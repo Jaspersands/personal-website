@@ -8,6 +8,28 @@
   <meta name="description"
     content="Jasper Sands, MS student in computer science at Columbia on the quantum computing track. Thesis research on automating silicon spin-qubit measurement with machine learning at Diraq and UNSW Sydney.">
   <meta name="author" content="Jasper Sands">
+  <link rel="canonical" href="https://jaspersands.com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jasper Sands",
+    "url": "https://jaspersands.com/",
+    "image": "https://jaspersands.com/assets/web/profile.jpg",
+    "description": "MS student in computer science at Columbia on the quantum computing track, working on quantum algorithms, error correction and machine learning for quantum hardware.",
+    "affiliation": [
+      { "@type": "CollegeOrUniversity", "name": "Columbia University" },
+      { "@type": "Organization", "name": "Diraq" },
+      { "@type": "CollegeOrUniversity", "name": "UNSW Sydney" }
+    ],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Washington University in St. Louis" },
+    "knowsAbout": ["Quantum error correction", "Quantum algorithms", "Fault-tolerant resource estimation", "Machine learning"],
+    "sameAs": [
+      "https://github.com/Jaspersands",
+      "https://www.linkedin.com/in/jaspersands"
+    ]
+  }
+  </script>
   <meta property="og:title" content="Jasper Sands | Quantum Algorithms and Machine Learning">
   <meta property="og:description"
     content="Quantum algorithms, error correction, and machine learning. Columbia MS, thesis research at Diraq and UNSW Sydney.">
@@ -40,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=2026-10-29">
+  <link rel="stylesheet" href="styles.css?v=2026-12-01">
   <!-- Sections reveal on scroll via script.js; without JavaScript they must simply be visible. -->
   <noscript><style>.rv { opacity: 1; transform: none; }</style></noscript>
 </head>
@@ -53,15 +75,21 @@
   <nav class="nav" id="nav">
     <div class="wrap">
       <a href="#top" class="mark">Jasper Sands</a>
-      <ul>
+      <ul id="nav-links">
         <li class="n"><a href="#about" class="link">About</a></li>
         <li class="n"><a href="#work" class="link">Work</a></li>
+        <li class="n"><a href="#papers" class="link">Papers</a></li>
         <li class="n"><a href="#research" class="link">Research</a></li>
         <li class="n"><a href="#experience" class="link">Experience</a></li>
         <li class="n"><a href="#education" class="link">Education</a></li>
+        <li class="n"><a href="#skills" class="link">Skills</a></li>
+        <li class="n"><a href="#outside" class="link">Outside work</a></li>
         <li class="n"><a href="#contact" class="link">Contact</a></li>
-        <li><button class="theme" id="theme" type="button" aria-label="Toggle light or dark mode">◑</button></li>
       </ul>
+      <div class="nav-ctl">
+        <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <button class="theme" id="theme" type="button" aria-label="Toggle light or dark mode">◑</button>
+      </div>
     </div>
   </nav>
 
@@ -73,7 +101,10 @@
         <p class="lede">
           Master's student in computer science at <strong>Columbia</strong>, on the quantum computing track.
           Currently based in Sydney for my thesis, working on automating silicon spin-qubit measurement
-          with machine learning. It's co-supervised at Diraq/UNSW and Columbia.
+          with machine learning, co-supervised at Diraq/UNSW and Columbia.
+        </p>
+        <p class="avail">
+          Open to quantum computing and AI research internships and roles from summer 2027.
         </p>
         <div class="cta">
           <a class="btn solid" href="assets/jaspersands_resume.pdf?v=ee74960a">Résumé</a>
@@ -277,33 +308,32 @@
           <article class="piece rv">
             <div class="piece-body">
               <h3>Q-Search</h3>
-              <div class="where">Proof-gated quantum algorithm research &amp; verification engine</div>
+              <div class="where">An open search for quantum speedups that keeps every idea that fails</div>
               <p>
-                An automated research engine investigating structural quantum advantage for hard computational
-                problems (non-abelian HSP, dihedral cosets, and linear code equivalence). Rather than generating
-                toy circuits, the platform pairs frontier theoretical reasoning (GPT) with autonomous agentic
-                engineering (Gemini) to attack proposed quantum mechanisms against 1,200+ classical baselines,
-                enforcing formal proof gates and permanently indexing 800+ negative results across 720+ theorem
-                modules.
+                Quantum computers beat classical ones on a few problems, like factoring. Q-Search asks whether the
+                same kind of speedup exists for harder relatives: the dihedral hidden subgroup problem, hidden
+                subgroups of symmetric groups, and deciding whether two error-correcting codes are equivalent. Each
+                candidate mechanism has to meet its proof obligations and survive the best classical attacks I can
+                find. Almost all of them fail, and every failure is recorded with its reason: as of November 2026,
+                969 ideas ruled out across 796 experiments. No speedup is claimed.
               </p>
               <div class="tags">
-                <span class="tag">Quantum Computing</span><span class="tag">Complexity Theory</span>
-                <span class="tag">Automated Science</span><span class="tag">Python</span>
-                <span class="tag">Proof Gates</span>
+                <span class="tag">Hidden subgroup problem</span><span class="tag">Complexity theory</span>
+                <span class="tag">AI-assisted research</span><span class="tag">Python</span>
               </div>
               <div class="inline-links">
                 <a href="https://github.com/Jaspersands/qsearch">GitHub</a>
-                <a href="https://qsearch.jaspersands.com/">Live engine</a>
+                <a href="https://qsearch.jaspersands.com/">Project site</a>
               </div>
             </div>
             <div class="demo">
               <div class="demo-head">
                 <span class="t">Proof-gate pipeline</span>
-                <span class="t">720+ theorem modules</span>
+                <span class="t">969 ruled out · Nov 2026</span>
               </div>
               <div class="demo-body">
                 <svg viewBox="0 0 300 208" role="img"
-                    aria-label="A candidate mechanism is proposed by GPT, built out by Gemini agents, then must clear a formal proof gate and beat 1,200 or more classical baselines. Anything that fails either gate is written to a permanent index of over 800 negative results.">
+                    aria-label="A candidate quantum mechanism is proposed and built, then must meet its proof obligations and survive the best known classical attacks. Anything that fails either gate is recorded with its reason; 969 ideas had been ruled out as of November 2026.">
                   <defs>
                     <marker id="qs-a" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto">
                       <path class="qs-arrowhead" d="M0 0 L6 3 L0 6 Z"/>
@@ -315,43 +345,43 @@
 
                   <rect class="qs-stage" x="4" y="6" width="170" height="30"/>
                   <text class="qs-cap" x="12" y="18">PROPOSE</text>
-                  <text class="qs-sub" x="12" y="30">GPT, theoretical reasoning</text>
+                  <text class="qs-sub" x="12" y="30">a candidate quantum mechanism</text>
 
                   <path class="qs-flow" d="M89 36 L89 48" marker-end="url(#qs-a)"/>
 
                   <rect class="qs-stage" x="4" y="52" width="170" height="30"/>
                   <text class="qs-cap" x="12" y="64">CONSTRUCT</text>
-                  <text class="qs-sub" x="12" y="76">Gemini, agentic engineering</text>
+                  <text class="qs-sub" x="12" y="76">implemented and run as experiments</text>
 
                   <path class="qs-flow" d="M89 82 L89 94" marker-end="url(#qs-a)"/>
 
                   <rect class="qs-stage gate" x="4" y="98" width="170" height="30"/>
                   <text class="qs-cap on" x="12" y="110">PROOF GATE</text>
-                  <text class="qs-sub" x="12" y="122">formal verification</text>
+                  <text class="qs-sub" x="12" y="122">proof obligations checked</text>
 
                   <path class="qs-flow" d="M89 128 L89 140" marker-end="url(#qs-a)"/>
 
                   <rect class="qs-stage gate" x="4" y="144" width="170" height="30"/>
                   <text class="qs-cap on" x="12" y="156">BENCHMARK</text>
-                  <text class="qs-sub" x="12" y="168">1,200+ classical baselines</text>
+                  <text class="qs-sub" x="12" y="168">best known classical attacks</text>
 
                   <path class="qs-flow" d="M89 174 L89 190" marker-end="url(#qs-a)"/>
-                  <text class="qs-cap" x="89" y="196" text-anchor="middle">STRUCTURAL ADVANTAGE</text>
+                  <text class="qs-cap" x="89" y="196" text-anchor="middle">CANDIDATE SPEEDUP</text>
 
                   <path class="qs-rej" d="M174 113 L204 113" marker-end="url(#qs-r)"/>
                   <path class="qs-rej" d="M174 159 L204 159" marker-end="url(#qs-r)"/>
 
                   <rect class="qs-sink" x="208" y="98" width="88" height="76"/>
-                  <text class="qs-cap" x="216" y="114">INDEXED</text>
-                  <text class="qs-num" x="216" y="134">800+</text>
-                  <text class="qs-sub" x="216" y="147">negative results,</text>
+                  <text class="qs-cap" x="216" y="114">RECORDED</text>
+                  <text class="qs-num" x="216" y="134">969</text>
+                  <text class="qs-sub" x="216" y="147">ideas ruled out,</text>
                   <text class="qs-sub" x="216" y="159">never re-proposed</text>
                 </svg>
                 <p class="hint">
-                  Candidate mechanisms for <span class="kz">non-abelian HSP</span>, dihedral cosets and linear
-                  code equivalence have to clear a formal proof gate and then beat the classical baselines.
-                  Failures are not discarded: they are written to a permanent index, which is what stops the
-                  engine from re-proposing the same dead end.
+                  Candidate mechanisms for the <span class="kz">dihedral and symmetric-group HSP</span> and
+                  code equivalence have to meet their proof obligations and then survive classical attack.
+                  Failures are kept with the reason they failed, which stops the same dead end being tried twice.
+                  Counts are from the project's snapshot of 12 November 2026.
                 </p>
               </div>
             </div>
@@ -478,9 +508,44 @@
       </div>
     </section>
 
+    <section class="section" id="papers">
+      <div class="wrap">
+        <div class="shead rv"><h2>Papers &amp; reports</h2><span class="idx">03</span></div>
+        <ol class="pubs rv">
+          <li>
+            <a href="https://ft.jaspersands.com/report/report.html">Factoring and Chemistry on a Simulated Fault-Tolerant Quantum Computer</a>
+            <span class="pub-meta">Jasper Sands · technical report, 2026</span>
+          </li>
+          <li>
+            <a href="https://qcompiler.jaspersands.com/report/report.html">A Surface-Code Simulator and Decoder, Checked against Stim, PyMatching and Google&rsquo;s Hardware</a>
+            <span class="pub-meta">Jasper Sands · technical report, 2026</span>
+          </li>
+          <li>
+            <a href="assets/noise-aware-adiabatic-ansatz.pdf">Noise-Aware Ansatz Design for Digitized Adiabatic Quantum Computing</a>
+            <span class="pub-meta">Kate Bonner and Jasper Sands · 2025 · <a href="assets/noise-aware-adiabatic-slides.pdf">slides</a></span>
+          </li>
+          <li>
+            <a href="assets/practical-llm-based-lossless-compression.pdf">Practical LLM-Based Lossless Compression: An Empirical Study</a>
+            <span class="pub-meta">Mike Azure and Jasper Sands · 2025</span>
+          </li>
+          <li>
+            <a href="assets/hyperamr_paper.pdf">Multimodal Hyperbolic Embeddings for AMR Detection and Taxonomic Modeling in Metagenomic Contigs</a>
+            <span class="pub-meta">John C. Papciak and Jasper Sands · 2025</span>
+          </li>
+        </ol>
+        <p class="also rv">
+          Talks: <a href="assets/mps_presentation.pdf">Matrix Product States for Efficient Representation of Quantum
+          Many-Body Systems</a> (2026) and <a href="assets/qsvt_presentation.pdf">Quantum Signal Processing via
+          QSVT</a>. Software: <a href="https://pypi.org/project/stabilizer-qec/">stabilizer-qec</a>
+          (<a href="https://doi.org/10.5281/zenodo.23212075">DOI</a>) and
+          <a href="https://pypi.org/project/ftalgo/">ftalgo</a> (<a href="https://doi.org/10.5281/zenodo.23792569">DOI</a>) on PyPI.
+        </p>
+      </div>
+    </section>
+
     <section class="section" id="research">
       <div class="wrap">
-        <div class="shead rv"><h2>Research</h2><span class="idx">03</span></div>
+        <div class="shead rv"><h2>Research</h2><span class="idx">04</span></div>
         <div class="tl rv">
           <div class="tl-item now">
             <h3>Diraq / UNSW Sydney</h3>
@@ -554,7 +619,7 @@
 
     <section class="section" id="experience">
       <div class="wrap">
-        <div class="shead rv"><h2>Experience</h2><span class="idx">04</span></div>
+        <div class="shead rv"><h2>Experience</h2><span class="idx">05</span></div>
         <div class="tl rv">
           <div class="tl-item">
             <h3>Smack Technologies &middot; AI Intern</h3>
@@ -615,7 +680,7 @@
 
     <section class="section" id="education">
       <div class="wrap">
-        <div class="shead rv"><h2>Education</h2><span class="idx">05</span></div>
+        <div class="shead rv"><h2>Education</h2><span class="idx">06</span></div>
         <div class="tl rv">
           <div class="tl-item now">
             <h3>Columbia University, MS in Computer Science</h3>
@@ -696,7 +761,7 @@
 
     <section class="section" id="skills">
       <div class="wrap">
-        <div class="shead rv"><h2>Skills</h2><span class="idx">06</span></div>
+        <div class="shead rv"><h2>Skills</h2><span class="idx">07</span></div>
         <div class="skills">
           <div class="rv">
             <h3>Quantum</h3>
@@ -723,7 +788,7 @@
 
     <section class="section" id="outside">
       <div class="wrap">
-        <div class="shead rv"><h2>Outside work</h2><span class="idx">07</span></div>
+        <div class="shead rv"><h2>Outside work</h2><span class="idx">08</span></div>
 
         <div class="list">
 
@@ -791,8 +856,12 @@
 
     <section class="section" id="contact">
       <div class="wrap">
-        <div class="shead rv"><h2>Contact</h2><span class="idx">08</span></div>
+        <div class="shead rv"><h2>Contact</h2><span class="idx">09</span></div>
         <div class="prose rv">
+          <p>
+            I'm looking for quantum computing and AI research internships and roles from summer 2027, and
+            email is the best way to reach me.
+          </p>
           <p>
             Happy to talk about research, quantum algorithms, or anything worth collaborating on. Also happy to
             talk about the Minnesota Vikings, Lego, Harry Potter, or Formula 1.
@@ -825,7 +894,7 @@
   <script src="csm-gen.js?v=2026-09-19" defer></script>
   <script src="csm-decode.js?v=2026-09-19" defer></script>
   <script src="csm-view.js?v=2026-09-19" defer></script>
-  <script src="script.js?v=2026-09-21" defer></script>
+  <script src="script.js?v=2026-12-01" defer></script>
 </body>
 
 </html>

@@ -13,6 +13,15 @@
 
   /* ============ Nav / progress / reveal / spy ============ */
   const nav = $('nav'), bar = $('progress');
+
+  // Narrow screens: the section links live in a menu under the bar.
+  const menu = $('menu');
+  const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+  menu.onclick = () => setMenu(!nav.classList.contains('open'));
+  nav.querySelectorAll('.link').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
+  document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false); });
+
   const onScroll = () => {
     nav.classList.toggle('stuck', scrollY > 8);
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -32,7 +41,7 @@
   const inView = new Set();   // sections currently crossing the spy band, so leaving one clears its link
   const spy = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
-    const cur = [...inView].map(linkFor).find(Boolean) || null;   // unlinked sections (Skills, Outside) highlight nothing
+    const cur = [...inView].map(linkFor).find(Boolean) || null;   // a section with no nav link highlights nothing
     links.forEach(l => l.classList.toggle('on', l === cur));
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));

@@ -5,7 +5,7 @@
     python3 ml/train_csm.py compact
     python3 ml/train_csm.py full
 
-Architectures follow the spec (docs/superpowers/specs/2026-09-17-csm-readout-design.md):
+Architectures (described in ml/README.md; the original design spec is in git history):
 compact reimplementations of the two networks of arXiv:2607.20871 with isotropic
 3x3 convolutions and a fixed, parameter-free histogram-invariant stem.
 """

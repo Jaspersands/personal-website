@@ -76,6 +76,14 @@ img { display: block; max-width: 100%; }
 }
 .theme:hover { color: var(--fg); border-color: var(--fg-3); }
 
+.nav-ctl { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+.menu {
+  display: none; height: 1.875rem; padding: 0 .875rem; border: 1px solid var(--rule); border-radius: 999px;
+  background: transparent; color: var(--fg-2); cursor: pointer; font: inherit; font-size: .8125rem; line-height: 1;
+  transition: color .2s, border-color .2s;
+}
+.menu:hover, .menu[aria-expanded="true"] { color: var(--fg); border-color: var(--fg-3); }
+
 /* ---------------- Reveal ---------------- */
 .rv { opacity: 0; transform: translateY(12px); transition: opacity .55s ease, transform .55s ease; }
 .rv.in { opacity: 1; transform: none; }
@@ -279,6 +287,8 @@ main .section, footer {
 
 .hero .lede { font-size: 1.0625rem; line-height: 1.62; color: var(--fg-2); max-width: 33rem; margin-bottom: 2rem; }
 .hero .lede strong { color: var(--fg); font-weight: 500; }
+.hero .avail { font-size: .9375rem; color: var(--fg); margin: -1rem 0 2rem; max-width: 33rem; }
+.hero .avail::before { content: ''; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); margin-right: .5rem; vertical-align: .1em; }
 
 .cta { display: flex; flex-wrap: wrap; gap: .625rem; }
 .btn {
@@ -489,6 +499,14 @@ main .section, footer {
 }
 .skills p { color: var(--fg-2); font-size: .875rem; }
 
+.pubs { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; max-width: 46rem; }
+.pubs li { display: flex; flex-direction: column; gap: .25rem; }
+.pubs li > a { font-family: var(--serif); font-size: 1.125rem; line-height: 1.4; color: var(--fg); }
+.pubs li > a:hover { color: var(--accent); }
+.pub-meta { font-size: .8125rem; color: var(--fg-3); }
+.pub-meta a { color: var(--accent); }
+.pubs + .also { margin-top: 2rem; }
+
 .addr { display: flex; flex-direction: column; gap: .5rem; font-size: .875rem; margin-top: 1.5rem; }
 .addr a { color: var(--accent); border-bottom: 1px solid transparent; align-self: flex-start; }
 .addr a:hover { border-bottom-color: var(--accent); }
@@ -497,8 +515,21 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0; font-size: .8125rem
 footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 footer a:hover { color: var(--fg); }
 
-@media (max-width: 1040px) { .nav ul { gap: 1rem; } }
-@media (max-width: 760px) { .nav ul li.n { display: none; } }
+@media (max-width: 1180px) { .nav ul { gap: 1rem; } }
+/* Too narrow for the full row of links: they move into a menu under the bar. */
+@media (max-width: 1000px) {
+  .nav .wrap { position: relative; }
+  .menu { display: inline-flex; align-items: center; }
+  .nav ul {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: .5rem 2.5rem 1rem; background: var(--bg); border-bottom: 1px solid var(--rule);
+  }
+  .nav.open ul { display: flex; }
+  .nav .link { display: block; padding: .75rem 0; font-size: .9375rem; color: var(--fg-2); }
+  .nav .link::after { display: none; }
+}
+@media (max-width: 560px) { .nav ul { padding-left: 1.25rem; padding-right: 1.25rem; } }
 
 /* Narrower than the text column plus the readout: put the text in the lower part
    of the hero and reserve the bottom for the readout, so the two never overlap. */
