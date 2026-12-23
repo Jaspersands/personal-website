@@ -29,5 +29,5 @@ node tests/csm-nn.test.js                    # the JS engine must reproduce the 
 Simplifications relative to the paper (all stated on the page): isotropic 3×3
 convolutions instead of the anisotropic multi-branch encoder; a fixed
 standardise-and-LCN stem instead of the learned histogram-invariant stem;
-synthetic training only (the paper fine-tunes on 32 real devices, and trains
-its classifier on real data only).
+synthetic training only (the paper fine-tunes on real maps from 16 devices and
+tests on 16 others, and trains its classifier on real data only).
