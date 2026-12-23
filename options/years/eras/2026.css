@@ -1,0 +1,91 @@
+/* 2026: the one a computer made. Cream, an elegant serif, one rust word in italics, tiny capitals a mile apart,
+   numbers on everything, and nine boxes with the same corner. It is all very tasteful. That's the problem. */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+#page {
+  --cream: #f6f0e4; --card: #fbf7ee; --line: #ddd2bf; --ink: #221d17; --soft: #6b6255; --rust: #b04a26;
+  position: relative; background: radial-gradient(720px 520px at 92% 0%, rgba(192, 98, 58, .17), transparent 70%) no-repeat, radial-gradient(760px 620px at 0% 26%, rgba(210, 160, 90, .13), transparent 70%) no-repeat, var(--cream);
+  color: var(--ink); font: 400 17px/1.7 Inter, "Segoe UI", Helvetica, sans-serif; padding: 0 20px 96px;
+
+  & ::selection { background: var(--rust); color: #fff; }
+  & a { color: var(--rust); text-decoration: none; } & p a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  & a:focus-visible, & button:focus-visible, & summary:focus-visible, & label:has(:focus-visible) { outline: 2px solid var(--rust); outline-offset: 4px; }
+  & h1, & h2, & h3, & .slogan { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.012em; } & em { font-style: italic; color: var(--rust); }
+  & p { margin: 0 0 16px; } & ul { margin: 0; padding: 0; list-style: none; } & figure, & blockquote { margin: 0; } & b { font-weight: 600; }
+  & .mono, & h2, & .meta, & .menu a, & figcaption, & .tagrow li { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.6; letter-spacing: .09em; text-transform: uppercase; }
+  & .spark { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; fill: var(--rust); }
+
+  /* ---------------------------------------- hero */
+  & header, & main, & footer { max-width: 1120px; margin: 0 auto; }
+  & header { display: flex; flex-direction: column; } & .menu { order: -1; padding: 14px 0 12px; border-bottom: 1px solid var(--line); } & .menu ul { display: flex; gap: 0 20px; margin-right: 56px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); } & .menu ul::-webkit-scrollbar { display: none; } & .menu a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; color: var(--soft); } & .menu a:hover { color: var(--rust); }
+  & .brand { display: flex; flex-direction: column; align-items: flex-start; padding: 44px 0 34px; }
+  & .greeting { order: -2; display: inline-flex; align-items: center; gap: 9px; margin: 0 0 24px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.5; letter-spacing: .13em; text-transform: uppercase; color: var(--soft); }
+  & h1 { font-size: clamp(74px, 23vw, 176px); line-height: .88; letter-spacing: -.035em; margin-left: -.03em; }
+  & .tagline { font-size: clamp(19px, 5.4vw, 25px); line-height: 1.48; color: var(--soft); max-width: 25em; margin: 26px 0 26px; }
+  & .cta26 { display: flex; flex-wrap: wrap; gap: 11px; margin: 0 0 26px; } & .cta26 a, & .email a { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 23px; box-sizing: border-box; border-radius: 25px; border: 1px solid var(--ink); background: var(--ink); color: var(--cream); font-weight: 500; font-size: 16px; text-decoration: none; transition: background-color .2s; } & .cta26 a + a { background: transparent; color: var(--ink); border-color: #b9ab93; } & .cta26 a:hover { background: var(--rust); border-color: var(--rust); color: #fff; }
+  & .live { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 6px 14px; margin: 0; } & .live i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2f9a55; } & .live i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2f9a55; animation: ping26 2s ease-out infinite; }
+  & .stats26 { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; } & .stats26 div { padding: 18px 18px 14px; box-shadow: 0 0 0 .5px var(--line); } & .stats26 strong { display: block; font: 400 47px/1 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; } & .stats26 span.mono { display: block; margin-top: 8px; color: var(--soft); letter-spacing: .05em; }
+
+  /* ---------------------------------------- sections, numbered in case you get lost */
+  & main { counter-reset: sec; } & main > section { counter-increment: sec; padding: 74px 0 0; scroll-margin-top: 0; }
+  & h2 { display: flex; align-items: center; gap: 12px; color: var(--soft); letter-spacing: .13em; } & h2::before { content: counter(sec, decimal-leading-zero) " /"; color: var(--rust); } & h2::after { content: ""; flex: 1; height: 1px; background: var(--line); } & #contact h2::before { content: none; }
+  & .slogan { font-size: clamp(42px, 11.6vw, 74px); line-height: 1.02; letter-spacing: -.022em; margin: 16px 0 28px; } & h3 { font-size: 27px; line-height: 1.16; margin: 0 0 8px; } & h3 a { color: var(--ink); } & h3 a:hover { color: var(--rust); }
+  & .meta, & figcaption { color: var(--soft); letter-spacing: .04em; } & .aside, & .hint { font-size: 16px; color: var(--soft); }
+  & .card26, & #patch, & #zero, & #paper .item, & .more, & .job { box-sizing: border-box; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 24px 22px 14px; transition: border-color .25s, transform .25s; } & .card26:hover { border-color: #c69a80; transform: translateY(-3px); }
+
+  & .portrait { max-width: 330px; margin-bottom: 26px; } & .photo img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-sizing: border-box; } & .portrait img { aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; } & .photo figcaption { padding: 10px 2px 0; }
+  & #hello [data-w="hello-1"] { font: 400 30px/1.24 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
+  & .job { border-left: 4px solid var(--rust); padding: 18px 20px; margin-top: 24px; } & .notadash { display: inline-block; width: .95em; height: .075em; min-height: 1px; background: currentColor; vertical-align: .29em; margin: 0 .22em; }
+  & #patch { margin-top: 26px; text-align: center; } & #patch h3 { font-size: 30px; } & .grid { margin: 10px auto 26px; max-width: 280px; } & .check { background: #efe3cd; } & .check.idle { background: #f5ecdb; } & .check.on { background: #e8a23c; } & .grid .q { border: 1px solid #a4957d; border-radius: 50%; background: #fffdf8; transition: background-color .15s; } & .grid .q:hover { border-color: var(--rust); } & .grid .q.bad { background: var(--rust); border-color: var(--rust); } & .grid .q.guess { outline: 2px solid var(--rust); outline-offset: 3px; }
+  & .buttons { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; } & .buttons button { min-height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--cream); font: 500 15.5px/1 Inter, sans-serif; cursor: pointer; } & .buttons button + button { background: transparent; color: var(--ink); border-color: #b9ab93; } & .status { font-size: 16px; color: var(--soft); margin: 0 0 10px; }
+
+  & .tagrow { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; } & .tagrow li { border: 1px solid #cdbfa8; border-radius: 15px; padding: 3px 12px; letter-spacing: .03em; text-transform: none; color: var(--soft); }
+  & #paper h3 { font-size: clamp(34px, 9.4vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin-bottom: 14px; } & #zero { background: var(--cream); margin: 22px 0; padding: 18px 18px 10px; } & #zero fieldset { border: 0; margin: 0 0 10px; padding: 0; } & #zero legend { font: 400 22px/1.2 "Instrument Serif", Georgia, serif; padding: 0 0 12px; } & #zero label { display: inline-block; margin: 0 5px 7px 0; } & #zero input { position: absolute; opacity: 0; width: 1px; height: 1px; } & #zero span { display: grid; place-items: center; min-width: 44px; height: 44px; box-sizing: border-box; padding: 0 6px; border: 1px solid #cdbfa8; border-radius: 22px; cursor: pointer; } & #zero input:checked + span { background: var(--rust); border-color: var(--rust); color: #fff; }
+  & .links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 8px 0 0; } & .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 15.5px; text-decoration: none; } & .links a::after { content: ""; width: .5em; height: .5em; margin-left: .5em; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); transition: transform .2s; } & .links a:hover::after { transform: translateX(3px) rotate(45deg); }
+
+  & #writing .item { border-top: 1px solid var(--line); padding: 22px 0 10px; } & #writing .item h3 { font-size: 31px; } & .ketchup { max-width: 420px; margin: 22px 0; } & .pull { border-left: 4px solid var(--rust); padding: 6px 0 6px 22px; margin: 26px 0 0; } & .pull p { margin: 0; font: italic 400 32px/1.2 "Instrument Serif", Georgia, serif; }
+  & .ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #cdbfa8; color: var(--rust); margin-bottom: 18px; } & .ico svg { width: 23px; height: 23px; }
+  & #projects .item, & #fun .item, & #outside .item { margin-bottom: 16px; } & .more li { padding: 0 0 12px; } & .more li + li { border-top: 1px solid var(--line); padding-top: 15px; }
+  & .map { max-width: 360px; margin-bottom: 26px; } & .map img { image-rendering: pixelated; } & summary { cursor: pointer; padding: 9px 0; color: var(--rust); } & #fun .item h3 { font-size: 25px; } & .laptop { margin-top: 26px; }
+  & #work .list { margin-bottom: 34px; } & #work .list ul { border-left: 1px solid #cdbfa8; padding-left: 24px; margin-left: 5px; } & #work li { position: relative; padding-bottom: 18px; } & #work li::before { content: ""; position: absolute; left: -29px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--rust); box-shadow: 0 0 0 4px var(--cream); } & #work li i { display: block; font: 400 13px/1.6 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); } & #work li span { display: block; color: var(--soft); } & #work h3 { margin-bottom: 16px; }
+  & .tie { white-space: nowrap; }
+  & #outside .item { padding: 14px 14px 10px; } & #outside .item > *:not(figure) { margin-left: 8px; margin-right: 8px; } & #outside .photo img { height: 230px; object-fit: cover; border-radius: 10px; } & .sourpatch img { object-position: 50% 24%; } & #outside h3 { margin-top: 18px; } & .tours li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; border-top: 1px solid var(--line); padding: 9px 0; } & .tours span { width: 100%; } & .tours b, & .tours i { font: 400 13.5px/1.6 "JetBrains Mono", monospace; color: var(--soft); }
+
+  & #contact { text-align: center; } & #contact .slogan { margin-bottom: 18px; } & .ask { font-size: 19px; max-width: 32em; margin: 0 auto 26px; color: var(--soft); } & .email a:hover { background: var(--rust); border-color: var(--rust); } & .places { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px 0 30px; } & .places a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 17px; border: 1px solid #cdbfa8; border-radius: 21px; color: var(--ink); font-size: 15.5px; } & .places a:hover { border-color: var(--rust); color: var(--rust); } & .secret { max-width: 36em; margin: 0 auto; color: var(--soft); }
+  & #foot { border-top: 1px solid var(--line); margin-top: 64px; padding: 26px 0 0; text-align: center; color: var(--soft); font-size: 16px; } & #foot p { max-width: 36em; margin: 0 auto 16px; } & .stop26 { min-height: 56px; padding: 0 26px; margin: 10px 0 10px; border: 0; border-radius: 3px; background: #17181a; color: #fff; font: 600 18px/1 "National Park", sans-serif; cursor: pointer; } & .stop26:hover { background: #e5341d; }
+
+  /* the museum's pencil marks */
+  & .tell { position: relative; display: inline-grid; place-items: center; width: 27px; height: 27px; margin: 0 5px 0 8px; padding: 0; vertical-align: middle; border: 0; border-radius: 50%; background: #e5341d; color: #fff; font: 600 15px/1 "National Park", sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; flex: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9); } & .tell::after { content: ""; position: absolute; inset: -9px; } & .tell.seen { background: #17181a; } & .tell:hover, & .tell[aria-expanded="true"] { transform: scale(1.14); } & .tell:focus-visible { outline-color: #17181a; } & h1 .tell { position: absolute; margin: 0 0 0 -4px; } & h1 em { position: relative; }
+
+  /* everything arrives from slightly below */
+  & .rise { opacity: 0; transform: translateY(26px); } & .rise.in { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
+
+  @media (min-width: 760px) {
+    padding: 0 48px 110px;
+    & .menu { padding: 14px 0 12px; } & .menu ul { gap: 0 26px; -webkit-mask-image: none; mask-image: none; } & .brand { padding: 92px 0 60px; } & .tagline { margin: 34px 0 32px; } & .stats26 { grid-template-columns: repeat(4, 1fr); } & .stats26 div { padding: 28px 28px 22px; } & .stats26 strong { font-size: 66px; }
+    & main > section { padding-top: 120px; } & .slogan { margin: 22px 0 46px; }
+    & #hello .body { display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: start; } & #hello [data-w="hello-1"] { font-size: 40px; line-height: 1.16; }
+    & #idea .body { display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: start; } & #idea .text { font-size: 19px; } & #patch { margin: 0; padding: 32px 30px 20px; }
+    & #paper .item { padding: 46px 50px 30px; } & #paper .item > p:not(.meta) { max-width: 44em; }
+    & #writing .body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 32px; } & #writing .intro { grid-column: 1 / -1; font-size: 19px; } & .ketchup { max-width: none; grid-column: 1; margin: 34px 0 0; } & .pull { grid-column: 2 / -1; align-self: center; } & .pull p { font-size: 50px; line-height: 1.08; }
+    & #projects .body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } & #projects .item { margin: 0; padding: 34px 34px 20px; } & .more { grid-column: 1 / -1; padding: 34px 34px 20px; } & .more ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; } & .more li:nth-child(2) { border: 0; padding-top: 0; }
+    & #thesis .body { display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: center; } & #thesis .text { font-size: 19px; } & .map { margin: 0; }
+    & #fun .body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; } & #fun .item { margin: 0; padding: 28px 26px 14px; } & #fun .aside { grid-column: 1; align-self: center; } & .laptop { grid-column: 2 / -1; margin: 0; }
+    & #work .body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 44px; }
+    & #outside .body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; } & #outside .item { margin: 0; padding: 18px 18px 14px; } & #outside .photo img { height: 300px; } & #gym { display: flex; flex-direction: column; } & #gym .photo { flex: 1; display: grid; grid-template-rows: 1fr auto; } & #outside #gym .photo img { height: 100%; min-height: 300px; }
+    & #contact .slogan { font-size: 104px; }
+  }
+  @media (prefers-reduced-motion: reduce) { & .live i::after { animation: none; } & * { transition: none !important; } }
+}
+@keyframes ping26 { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.8); opacity: 0; } }
+
+/* ------------------------------------------------ the museum guide walks in */
+#floats {
+  font: 400 16px/1.42 "National Park", "Trebuchet MS", sans-serif; color: #17181a;
+  & button { font: inherit; cursor: pointer; } & button:focus-visible { outline: 3px solid #e5341d; outline-offset: 2px; }
+  & .guide { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 12px; background: #fff; border-top: 1px solid #17181a; border-bottom: 1px solid #cfd2d0; } & .guide p { margin: 0 auto 0 4px; font-size: 16px; line-height: 1.2; white-space: nowrap; } & .guide b { font-weight: 800; } & .guide button { min-height: 44px; border: 0; padding: 0 clamp(8px, 2.6vw, 14px); background: none; font-weight: 600; font-size: 16px; line-height: 1.1; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; } & .guide button.stop { background: #17181a; color: #fff; text-decoration: none; border-radius: 3px; } & .guide button.stop:hover { background: #e5341d; }
+  & .note { position: absolute; box-sizing: border-box; width: min(290px, calc(100vw - 28px)); padding: 12px 15px 13px; background: #fff; box-shadow: 0 0 0 1px #17181a, 0 9px 26px rgba(30, 20, 5, .3); font-size: 17px; line-height: 1.38; } & .note::after { content: ""; position: absolute; left: var(--tip, 30px); bottom: -11px; width: 20px; height: 11px; background: #e5341d; clip-path: polygon(0 0, 100% 0, 50% 100%); } & .note.below::after { bottom: auto; top: -11px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  @media (min-width: 760px) { & .guide { gap: 14px; } & .guide p { margin: 0 14px 0 0; font-size: 17px; } & .note { width: 320px; font-size: 18px; } }
+}

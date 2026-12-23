@@ -15,7 +15,7 @@
     tdf:         { code: 'FRIES, UPHILL', amt: 1, name: 'Tour de France Fantasy Helper', links: [['Open', 'https://tdf.jaspersands.com']] },
     crossplay:   { code: 'WORD SAL, NO DRSG', amt: 1, name: 'CrossplayAI', links: [['Open', 'https://crossplay.jaspersands.com']] },
     compression: { code: 'RDCTN, V. SMALL', amt: 16, name: 'LLM-based lossless compression', links: [['Code', 'https://github.com/Jaspersands/LLMcompression'], ['Write-up', 'https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf']] },
-    chips:       { code: 'CHIPS, NOISY', amt: 'LOSS', name: 'Noise-aware adiabatic simulation', links: [['Write-up', 'https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf'], ['Code', 'https://github.com/Jaspersands/digitized-adiabatic-tfim']] },
+    chips:       { code: 'CHIPS, NOISY', amt: 'LOSS', name: 'Noise-aware adiabatic ansatz', links: [['Write-up', 'https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf'], ['Code', 'https://github.com/Jaspersands/digitized-adiabatic-tfim']] },
     yogurt:      { code: 'YOG, LIVE', amt: 1, name: 'HyperAMR', links: [['Paper', 'https://jaspersands.com/assets/hyperamr_paper.pdf']] },
     sliders:     { code: '2 SLIDERS', amt: 2, name: 'Two talks', links: [['Matrix product states', 'https://jaspersands.com/assets/mps_presentation.pdf'], ['Quantum signal processing', 'https://jaspersands.com/assets/qsvt_presentation.pdf']] },
     memoir:      { code: 'CHZCAKE, PROUD', amt: 1, name: 'Memoir of a reformed picky eater', links: [['Read it', 'https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater']] },

@@ -147,7 +147,7 @@
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cv.remove(); });
     function texture(name) {
       if (tex[name]) return tex[name];
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); maps[name](g);
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); maps[name](g);   // drawn without the graphics card: WebKit now and then hands over some other picture instead of the map
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
       for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, stock[name].lean < 0 ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_MAG_FILTER, stock[name].lean < 0 ? gl.LINEAR : gl.NEAREST]]) gl.texParameteri(gl.TEXTURE_2D, a, b);

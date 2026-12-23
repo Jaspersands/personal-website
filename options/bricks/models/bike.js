@@ -42,7 +42,7 @@
     { say: 'Start with the road. There is a lot of it.', bricks: [
       ['plate 10x11', 'dark', 0, 0, 0], ['plate 10x11', 'dark', 10, 0, 0]
     ] },
-    { say: 'Tarmac in the middle, grass at the edges.', bricks: [
+    { say: 'Blacktop in the middle, grass at the edges.', bricks: [
       ['plate 10x3', 'green', 0, 1, 0], ['plate 10x3', 'green', 10, 1, 0],
       ['tile 5x7', 'road', 0, 1, 3], ['tile 5x7', 'road', 5, 1, 3], ['tile 5x7', 'road', 10, 1, 3], ['tile 5x7', 'road', 15, 1, 3],
       ['plate 10x1', 'green', 0, 1, 10], ['plate 10x1', 'green', 10, 1, 10]
@@ -101,7 +101,7 @@
     ...bag(-2, 0.1, 0.72, 3, 8.2, -1), ...bag(-2, 0.1, 0.72, 3, 8.2, 1), reflector(-1.55, 0.55, 1.72),
     ...bag(8.7, -1.35, 0.6, 2, 6, -1), ...bag(8.7, -1.35, 0.6, 2, 6, 1), reflector(9.25, -0.95, 1.6)
   ] });
-  steps.push({ say: 'Tent, water, rain jacket. Strap it all down.', bricks: [
+  steps.push({ say: 'Tent, food, water. Strap it all down.', bricks: [
     ['custom', 'silver', ...at(-1.05, 4.55), { paint: 'black', key: ' tent', draw(m) {
       m.tube([[0, 0, -1.9], [0, 0, 1.9]], 0.66, { seg: 26 }); for (const z of [-1.1, 1.1]) m.tube([[0, 0, z - 0.14], [0, 0, z + 0.14]], 0.7, { seg: 26, c: 1 });
       const s = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * 12, r = 0.08 + i / 30 * 0.46; s.push([r * Math.cos(a), r * Math.sin(a), 1.91]); } m.stroke(s, 0.05, 'dark', [0, 0, 1]);

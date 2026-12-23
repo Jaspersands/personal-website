@@ -198,7 +198,10 @@
     const from = clamp(x - Math.sign(d) * 7, 0, END); blink(x, () => { put(from); rideTo(x, 1.7, { p, done }); });
   }
   function focusSign(s) { const h = $('h3', s.sign); h.tabIndex = -1; h.focus({ preventScroll: true }); }
-  function nextStop() { const s = stops.find((q) => q.top > scrolled() + 8); if (s) go(s.id, true); else go('start'); }
+  const ahead = () => stops.find((q) => q.top > scrolled() + 8), rideHome = () => { auto = null; rideTo(0, 21, { p: 0, rush: 1 }); };
+  let homeward = false; const nextEl = $('#nextbtn');
+  function nextLabel() { const end = !ahead(); if (end !== homeward) { homeward = end; nextEl.textContent = end ? 'Ride home' : 'Next stop'; } }        // past the last sign there is only one way to go
+  function nextStop() { const s = ahead(); if (s) go(s.id, true); else { setHash('start'); rideHome(); } }
 
   /* ------------------------------------------------ one frame ------------------------------------------------ */
   const map = $('#map'), keys = { right: 0, left: 0 };
@@ -209,8 +212,12 @@
     const w = 2 / (mode === 'signs' ? 0.18 : 0.12), x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), d = cam - goal, k = (vel + w * d) * dt;
     vel = (vel - w * k) * e; cam = goal + (d + k) * e; if (Math.abs(cam - goal) < 0.002 && Math.abs(vel) < 0.02) { cam = goal; vel = 0; }
   }
+  let fails = 0;
   function frame(now) {
     raf = requestAnimationFrame(frame);
+    try { pedal(now); fails = 0; } catch (e) { if (!fails++) console.error(e); if (fails > 20) stopRide(''); }        // if the drawing keeps failing, the words are still there
+  }
+  function pedal(now) {
     const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (dt <= 0 || map.open) return;
     if (keys.right !== keys.left) { cancel(); window.scrollBy(0, (keys.right - keys.left) * 1300 * dt); }
     autoStep(dt);
@@ -234,18 +241,23 @@
     V.lift = lift; V.set(cam, t); rider.step(dt); rider.paint();
     const v = Math.abs(vel); R.bank.frame(v > 3 ? 2.5 : 5, v > 3 ? 0.09 : 0.04);
     R.render(cb, mode === 'signs' ? cf : cb, V, { rider(ctx) { drawSnacks(ctx, dt); rider.draw(ctx); drawBird(ctx, dt); drawDing(ctx, dt); } });
-    showSigns(scrolled()); words(); R.computer.show(cam, eaten.gummy + eaten.bagel);
+    showSigns(scrolled()); words(); nextLabel(); tone(); R.computer.show(cam, eaten.gummy + eaten.bagel);
     if (Math.abs(cam - prepared) > 1.5 || prepared > 1e8) { const dir = Math.sign(vel) || rider.face; if (!R.prepare(V, clamp(cam + dir * 6 + clamp(vel * 0.5, -9, 9), 0, END), v > 3 ? 3 : 7)) prepared = cam; }
   }
-  /* the words painted on the quay wall slide off with the quay; the bell sits on the rider */
+  /* the browser's own colours follow the sky: the bar on a phone, and what shows when the page is pulled past either end */
+  const bar = $('meta[name="theme-color"]'), barWas = bar.content; let toned = 1e9;
+  function tone() { if (Math.abs(cam - toned) < 1.5) return; toned = cam; const c = R.css(V.P.sky[0]); bar.content = c; root.style.backgroundColor = cam > END - 20 ? '#3F6E5E' : c; }
+
+  /* the words painted on the bricks of the quay slide off with the quay; the bell sits on the rider */
   function words() {
-    const x = -cam * V.U * 1.17, on = x > -W; if (on) { const y = V.yh + (V.g + V.c * V.U) * 1.14 + 0.24 * V.U; startEl.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; }
-    if (startEl.hidden === on) startEl.hidden = !on;
+    const x = -cam * V.U * 1.17, on = x > -W; if (on) { const y = V.yh + V.g * 1.17 + (V.c + (0.545 - R.height(cam)) / 2) * V.U * 1.17; startEl.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; }
+    startEl.classList.toggle('gone', !on);
     bell.style.transform = `translate3d(${(V.ax - 0.9 * V.U).toFixed(1)}px,${(V.yg - 1.95 * V.U).toFixed(1)}px,0)`;
   }
 
   /* ------------------------------------------------ two ways to see the site ------------------------------------------------ */
-  function startRide(id) {
+  function startRide(id) { try { mount(id); } catch (e) { console.error(e); stopRide(''); } }
+  function mount(id) {
     if (!riding) {
       riding = true; root.className = 'ride'; computer.hidden = bell.hidden = false; R.calm = calmQuery.matches; const s = byId(id);
       tally(); layout(0); bell.style.width = 1.8 * V.U + 'px'; bell.style.height = 1.95 * V.U + 'px';
@@ -254,7 +266,7 @@
   }
   function stopRide(id) {
     riding = false; cancelAnimationFrame(raf); auto = null; blinking = false; blinkEl.style.opacity = 0; if (current) current = null; if (map.open) map.close();
-    root.className = 'page'; computer.hidden = bell.hidden = true; startEl.hidden = false; startEl.style.transform = ''; road.style.height = '';
+    root.className = 'page'; root.style.backgroundColor = ''; bar.content = barWas; toned = 1e9; computer.hidden = bell.hidden = true; startEl.classList.remove('gone'); startEl.style.transform = ''; road.style.height = '';
     for (const s of stops) { s.el.classList.remove('open', 'near', 'more'); s.on = false; s.el.removeAttribute('style'); s.sign.style.transform = ''; }
     R.toys.wake(); const to = id && document.getElementById(id); if (to && id !== 'everything') to.scrollIntoView(); else { window.scrollTo(0, 0); if (id) $('.contents-title').focus({ preventScroll: true }); }
   }
@@ -276,11 +288,12 @@
     startRide(id);
   }
   function setHash(id) { const y = window.scrollY; lastHash = id; try { if (location.hash.slice(1) !== id) location.hash = id; } catch (e) { /* sandboxed */ } if (riding) window.scrollTo(0, y); }
-  addEventListener('hashchange', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id !== lastHash) follows(id); });
+  const hashId = () => { const h = location.hash.slice(1); try { return decodeURIComponent(h).trim().toLowerCase(); } catch (e) { return h; } };
+  addEventListener('hashchange', () => { const id = hashId(); if (id !== lastHash) follows(id); });
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (!riding && id !== 'start' && id !== 'everything') return;     // the plain page has ordinary anchors
     e.preventDefault(); if (map.open) map.close(); setHash(id);
-    if (a.id === 'home') { auto = null; rideTo(0, 21, { p: 0, rush: 1 }); return; }
+    if (a.id === 'home') { rideHome(); return; }
     if (id === 'everything') stopRide(id); else if (!riding) startRide(id === 'start' ? '' : id); else go(id === 'start' ? '' : id, true);
   });
 
@@ -293,7 +306,7 @@
   });
   addEventListener('keyup', (e) => { if (e.key === 'ArrowRight') keys.right = 0; if (e.key === 'ArrowLeft') keys.left = 0; }); addEventListener('blur', () => { keys.right = keys.left = 0; });
   addEventListener('wheel', cancel, { passive: true }); addEventListener('touchstart', (e) => { if (!e.target.closest('#computer')) cancel(); }, { passive: true });
-  $('#nextbtn').addEventListener('click', nextStop); $('#mapbtn').addEventListener('click', () => { cancel(); R.map.open(cam); }); bell.addEventListener('click', ring);
+  nextEl.addEventListener('click', nextStop); $('#mapbtn').addEventListener('click', () => { cancel(); R.map.open(cam); }); bell.addEventListener('click', ring);
   const sound = $('#sound'); sound.addEventListener('click', () => { const on = R.sound.toggle(); sound.setAttribute('aria-pressed', on); sound.textContent = on ? 'Sound is on' : 'Sound is off'; });
   /* a browser that scrolls a long sign by itself (find in page, a screen reader) scrolls the road instead */
   for (const s of stops) s.el.addEventListener('scroll', () => { const d = s.el.scrollTop; if (!d) return; s.el.scrollTop = 0; if (riding && s.over) { cancel(); window.scrollBy(0, d); } });
@@ -310,13 +323,18 @@
   calmQuery.addEventListener && calmQuery.addEventListener('change', () => { R.calm = calmQuery.matches; });
 
   /* ------------------------------------------------ go ------------------------------------------------ */
+  /* paper gets the plain page; afterwards the bike is where you left it */
+  let parked = null;
+  addEventListener('beforeprint', () => { if (riding) { parked = window.scrollY; stopRide(''); } });
+  addEventListener('afterprint', () => { if (parked !== null) { const y = parked; parked = null; startRide(''); window.scrollTo(0, y); } });
   try { history.scrollRestoration = 'manual'; } catch (e) { /* fine */ }
   const kmBase = byId('signpost'); if (kmBase) for (const b of $$('[data-mi]')) { const m = Math.round((R.miles(+b.dataset.mi) - R.miles(kmBase.x)) / 10) * 10; b.textContent = m.toLocaleString('en-US'); }
   R.toys.start(); R.map.build(stops, (id) => { setHash(id); go(id, true); });
-  window.__jump = (x, p) => { auto = null; cam = x; vel = 0; mouth = x + 0.27; idle = 0; prepared = 1e9; window.scrollTo(0, p === undefined ? toP(x) : p); };   // TEST ONLY
+  /* a handle for the console: R.ride.go("paper"), R.ride.cam */
   Object.assign(R, { ride: { get cam() { return cam; }, get V() { return V; }, get mode() { return mode; }, get path() { return { total, table }; }, toP, toX, go, layout, rider, eaten, frame } });
 
-  const fonts = document.fonts && document.fonts.load ? Promise.all(['400 60px "Krona One"', '900 60px Overpass', '700 60px Overpass', '800 60px "National Park"'].map((f) => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
-  let begun = false; const begin = () => { if (begun) return; begun = true; size = root.clientWidth + 'x' + probe.offsetHeight + 'x' + (window.devicePixelRatio || 1); follows(decodeURIComponent(location.hash.slice(1)), true); };
+  const sheet = $('#fonts'), styled = new Promise((ok) => { if (!sheet || sheet.media !== 'print') ok(); else for (const e of ['load', 'error']) sheet.addEventListener(e, () => setTimeout(ok, 0)); });
+  const fonts = styled.then(() => (document.fonts && document.fonts.load ? Promise.all(['400 60px "Krona One"', '900 60px Overpass', '700 60px Overpass', '800 60px "National Park"'].map((f) => document.fonts.load(f))) : 0)).catch(() => {});
+  let begun = false; const begin = () => { if (begun) return; begun = true; size = root.clientWidth + 'x' + probe.offsetHeight + 'x' + (window.devicePixelRatio || 1); follows(hashId(), true); };
   fonts.then(() => { R.fontsReady = 1; if (begun && riding) { R.bank.clear(); relayout(); } else begin(); }); setTimeout(begin, 1800);
 })(window.R);

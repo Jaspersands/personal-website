@@ -1,0 +1,93 @@
+/* 1994: what a browser does when nobody tells it what to do.
+   Gray, Times, blue links. Almost every rule below only repeats a default out loud; the rest make it kind to phones. */
+
+#page {
+  background: #c0c0c0; color: #000; padding: 14px 16px 60px;
+  font: 18px/1.38 "Times New Roman", Tinos, Times, serif;
+
+  & main, & header, & footer { max-width: 40em; }
+  & a, & button.load { color: #0000ee; text-decoration: underline; }
+  & a:visited { color: #551a8b; }
+  & a:active, & button.load:active { color: #ff0000; }
+  & a:focus-visible, & button:focus-visible, & input:focus-visible, & summary:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+
+  & h1 { font-size: 36px; line-height: 1.1; margin: 10px 0 14px; }
+  & h2 { font-size: 27px; line-height: 1.15; margin: 0 0 14px; }
+  & h3 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; }
+  & p { margin: 0 0 14px; }
+  & hr { border: 0; height: 2px; margin: 26px 0 24px; border-top: 1px solid #808080; border-bottom: 1px solid #fff; border-left: 1px solid #808080; border-right: 1px solid #fff; box-sizing: content-box; }
+  & main > section { scroll-margin-top: 20px; }
+
+  & .greeting { display: block; }
+  & .tagline { font-size: 20px; }
+
+  & ul { margin: 0 0 16px; padding: 0 0 0 38px; list-style: disc; }
+  & li { margin: 0 0 9px; }
+  & li li { list-style: circle; }
+  & .menu li { margin: 0; }
+  & .menu a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 12px 0 0; }
+
+  & figure { margin: 0 0 16px; }
+  & figcaption { padding-top: 5px; }
+  & .frame94 { position: relative; display: block; width: max-content; max-width: 100%; background: #c0c0c0; }
+  & .frame94::before { content: ""; position: absolute; inset: 0; border: 1px solid; border-color: #808080 #fff #fff #808080; }
+  & .photo img { display: block; width: 240px; max-width: 100%; height: auto; image-rendering: pixelated; position: relative; }
+  & .photo.portrait img, & .photo.sourpatch img { width: 200px; }
+  & .photo.map img { width: 256px; }
+  & .photo.big img { width: min(480px, 100%); image-rendering: auto; }
+  & .photo.big .frame94 { width: auto; }
+  & .frame94 canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  & .bigger { display: block; }
+  & button.load { background: none; border: 0; padding: 8px 0; margin: 0; font: inherit; cursor: pointer; text-align: left; min-height: 40px; }
+  & .size { color: #333; }
+  & summary { cursor: pointer; padding: 10px 0; }
+  & details { display: block; }
+
+  & .item { margin: 0 0 26px; }
+  & .item > .meta { font-style: italic; }
+  & .links { margin-top: -4px; }
+  & .links a { display: inline-block; padding: 9px 14px 9px 0; }
+  & li .links { display: block; margin: 0; }
+  & .list { margin-bottom: 20px; }
+  & .list span { display: block; }
+  & .list i::before, & .tours i::before { content: "("; }
+  & .list i::after, & .tours i::after { content: ")"; }
+  & blockquote { margin: 0 0 16px 38px; }
+  & .aside { font-size: 17px; }
+  & .places a { display: inline-block; padding: 8px 0; }
+  & .places li { margin: 0; }
+  & .email { font-size: 22px; }
+  & .email a { display: inline-block; padding: 7px 0; }
+  & .secret { font-style: italic; }
+
+  /* a form, the way the window system drew it */
+  & .buttons button { font: 700 16px/1 Helvetica, Arial, sans-serif; color: #000; background: #c0c0c0; border: 2px solid; border-color: #fff #6b6b6b #6b6b6b #fff; outline: 1px solid #000; border-radius: 0; padding: 0 16px; min-height: 44px; margin: 1px 9px 5px 1px; cursor: pointer; }
+  & .buttons button:active { border-color: #6b6b6b #fff #fff #6b6b6b; }
+  & .buttons button:focus-visible { outline: 2px dotted #000; }
+  & .toy { margin: 20px 0 22px; }
+  & .status { border: 2px solid; border-color: #6b6b6b #fff #fff #6b6b6b; background: #fff; padding: 9px 10px; font: 16px/1.4 "Courier New", Courier, "Liberation Mono", monospace; max-width: 34em; }
+  & .grid { margin: 6px 0 20px; width: min(300px, 100%); background: #c0c0c0; }
+  & .grid .q { background: #c0c0c0; border: 2px solid; border-color: #fff #6b6b6b #6b6b6b #fff; border-radius: 0; }
+  & .grid .q.bad { background: #000; border-color: #000; }
+  & .grid .q.guess { background: #ee0000; border-color: #ff8a8a #7a0000 #7a0000 #ff8a8a; }
+  & .check { background: #a6a6a6; }
+  & .check.idle { background: #b4b4b4; }
+  & .check.on { background: #ffff00; box-shadow: inset 0 0 0 1px #000; }
+  & #zero fieldset { border: 0; margin: 0 0 8px; padding: 0; }
+  & #zero legend { padding: 0; }
+  & #zero label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-right: 17px; }
+  & #zero input { width: 17px; height: 17px; margin: 0; }
+  & address { font-style: italic; margin-top: 22px; }
+
+  @media (min-width: 700px) {
+    padding: 24px 40px 70px; font-size: 19px;
+    & h1 { font-size: 40px; }
+    & .aside { font-size: 18px; }
+    & .menu a { min-height: 29px; } & .places a { padding: 2px 0; } & .links a { padding: 4px 14px 4px 0; }
+  }
+  /* a wide window: pictures move to the right of the words they belong to */
+  @media (min-width: 1100px) {
+    & .photo { float: right; clear: right; width: 330px; margin: 4px -390px 20px 0; } & .photo.big { width: 500px; margin-right: -560px; } & .photo.portrait { margin-top: -44px; }
+    & .ketchup { margin-top: -262px; } & .laptop { margin-top: -290px; } & #outside .item { clear: right; min-height: 285px; } & #outside #candy { min-height: 330px; } & .photo.big { margin-top: 4px; }
+  }
+}

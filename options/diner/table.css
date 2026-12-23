@@ -105,6 +105,8 @@ dialog::backdrop { background: rgba(16,58,56,.55); }
 .jump__list i, .contents i { flex: 1; height: 5px; background: radial-gradient(circle, currentColor 1.2px, transparent 1.5px) 0 0 / 8px 5px repeat-x; opacity: .7; }
 .jump__list b { font: 500 15.5px/1.2 var(--sans); text-transform: none; letter-spacing: 0; }
 .jump__list a:hover span, .jump__list a:focus-visible span { color: var(--cherry); }
+/* short phones: two columns, so nothing on the list needs scrolling to */
+@media (max-width: 559px) and (max-height: 800px) { .jump__list { columns: 2; column-gap: 22px; } .jump__list li { break-inside: avoid; } .jump__list i, .jump__list b { display: none; } }
 .jump__links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 10px 0 0; } .jump__links a:first-child { margin-right: 20px; }
 .jump__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; }
 .jump__sound { margin: 0; display: flex; flex-wrap: wrap; gap: 0 28px; }
@@ -164,7 +166,7 @@ dialog::backdrop { background: rgba(16,58,56,.55); }
 /* ── a photo, closer up ── */
 .closer { position: fixed; inset: 0; margin: auto; width: min(760px, calc(100% - 24px)); height: max-content; max-height: calc(100dvh - 24px); background: #fff; padding: 14px 14px 8px; box-shadow: 0 20px 60px rgba(20,20,20,.5); overflow: auto; }
 .closer figure { margin: 0; } .closer img { width: 100%; height: auto; max-height: calc(100dvh - 190px); object-fit: contain; background: #fff; }
-.closer figcaption { padding: 14px 6px 4px; font-size: 18px; line-height: 1.4; }
+.closer figcaption { padding: 14px 6px 4px; font-size: 18px; line-height: 1.4; } .closer small { display: block; margin-top: 6px; font-size: 16px; }
 .closer__nav { display: flex; justify-content: space-between; }
 .closer__nav button { min-height: 46px; padding: 0 14px; background: none; border: 0; font: 400 23px/1 var(--thin); text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -203,6 +205,7 @@ dialog::backdrop { background: rgba(16,58,56,.55); }
   .bottle:hover .bottle__lie { transform: rotate(3deg) translateY(-8px); }
   .holding-ketchup .bottle::after { right: calc((100vw - 1080px) / 4 - 62px); top: auto; bottom: 4px; width: 100px; height: 290px; border-radius: 40px 40px 26px 26px; transform: rotate(7deg); }
 }
+#picky:target { scroll-margin-top: 100vh; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

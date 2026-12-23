@@ -24,7 +24,7 @@ Figure 1 shows how often the machine lands on a right answer when factoring 35, 
 
 {{Living figure|ftchart}}
 
-At distance 9 the machine is almost always wrong. At distance 17 it does as well as if nothing were breaking.
+At distance 9 the machine is almost always wrong. At distance 17, given cultivated magic states, it does as well as if nothing were breaking.
 
 == Larger numbers ==
 The model has been checked against two published estimates for machines that do not exist yet. It gives the same code distance, 25, as Craig Gidney's 2025 estimate for breaking RSA-2048 when it is run with that paper's assumptions about noise, and the same distance, 31, as Lee and others for the molecule FeMoco. With the noise Sands actually measured, a single RSA-2048 run needs a distance of 27 to 29.<ref name="ft-report" />

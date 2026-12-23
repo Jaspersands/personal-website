@@ -178,7 +178,7 @@ export function build() {
     const s = .052, word = 'DO NOT LOOK', w = textWidth(word) * s; engrave(m, word, s, (u, v) => [u - w / 2, -.555 - s / 2 + v, z0 + .0465, 0, 0, 1], DARK, .15);
   });
   // Seven lines into the top edge of the package, and three down each side that turn up into the bottom edge.
-  for (let i = 0; i < 7; i++) { const x = (i - 3) * .13; inside.at(x, c + .62, z0 - .1, 0, m => sma(m, 1, STEEL)); inside.tube(curve([[x, c + .77, z0 - .1], [x, c + .83, z0 - .1], [x * .93, CAN.top - .22, z0 - .02], [x * .93, CAN.top - .14, z0 - .02]], 6), .021, COPPER, { seg: 8, up: [0, 0, 1] }); }
+  for (let i = 0; i < 7; i++) { const x = (i - 3) * .13; inside.at(x, c + .62, z0 - .1, 0, m => sma(m, 1, STEEL)); inside.tube(curve([[x, c + .72, z0 - .1], [x, c + .84, z0 - .098], [x * .985, c + .97, z0 - .075], [x * .945, c + 1.1, z0 - .04], [x * .93, CAN.top - .14, z0 - .02]], 6), .021, COPPER, { seg: 8, up: [0, 0, 1] }); }
   for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const x0 = .69 + i * .062, x1 = .13 * (3 - i), y = c - .62; const R = (x0 - x1) / 2, pts = [[sd * x0, CAN.top - .14, z0 - .1], [sd * x0, c + .3, z0 - .1], [sd * x0, c - .3, z0 - .1], [sd * x0, y - .16, z0 - .1]]; for (let k = 1; k <= 28; k++) { const a = PI * k / 28; pts.push([sd * (x0 - R + R * cos(a)), y - .16 - R * sin(a), z0 - .1]); } inside.tube(pts, .021, COPPER, { seg: 8, up: [0, 0, 1] }); inside.at(sd * x1, y, z0 - .1, 0, m => sma(m, -1, STEEL)); }
 
   /* The can itself slides down and out of the way, so it is its own piece. */
@@ -200,7 +200,7 @@ export function build() {
   }
   wire(top, [P(7, 2.95, -.04), P(7, 2.95, .3), P(9, 3.0, .8), P(13, 2.9, 1.5), P(12, 2.7, 2.6), P(10, 2.6, 5)], RED, .034);
   for (const [a, b] of [[-50, -47], [-46, -45], [49, 46]]) wire(top, [P(a, 2.95, -.04), P(a, 2.95, .4), P(b, 2.8, 1.4), P(b, 2.6, 5)], WHITE, .03);
-  wire(last, [P(9, 1.5, yb + .02), P(9, 1.5, yb - .2), P(12, 1.42, yb - .55), P(16, 1.1, yb - .95), P(20, .86, CAN.top + .25), P(20, .82, CAN.top)], RED, .034);
+  wire(last, [P(9, 1.5, yb + .02), P(9, 1.5, yb - .14), P(12, 1.47, yb - .36), P(20, 1.22, yb - .58), P(28, .94, yb - .76), P(30, .82, yb - .9), P(30, .82, CAN.top + .1)], RED, .034); last.around(30 * RAD, .82, CAN.top, () => sma(last, 1, BRASS));      /* the red one goes all the way down */
 
   return [...pieces, last, inside, shell];
 }

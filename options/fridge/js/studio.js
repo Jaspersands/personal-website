@@ -131,7 +131,7 @@ void main() {
       }
 #endif
     } else if (vM == 15) {                                   // the cutter leaves fine arcs that each catch the window at a slightly different angle
-      float rr = length(vP.xy - vec2(-1.9, -15.6)), fw = fwidth(rr), g = sin(rr * 330.) * (1. - smoothstep(.3, 1.6, fw * 330.)) * .6 + sin(rr * 61.) * .5 + sin(rr * 23.7 + 1.) * .4; vec2 e = normalize(vP.xy - vec2(-1.9, -15.6)); N = normalize(N + vec3(e, 0.) * g * .011 * step(.8, N.z));
+      float rr = length(vP.xy - vec2(-1.9, -15.6)), fw = fwidth(rr), g = sin(rr * 330.) * (1. - smoothstep(.3, 1.6, fw * 330.)) * .55 + sin(rr * 187. + 2.) * (1. - smoothstep(.3, 1.6, fw * 187.)) * .4 + sin(rr * 61.) * .12 + sin(rr * 23.7 + 1.) * .1; vec2 e = normalize(vP.xy - vec2(-1.9, -15.6)); N = normalize(N + vec3(e, 0.) * g * .011 * step(.8, N.z));
       vec3 r = reflect(-V, N); L = world(vP, r, .16) * .85 + vec3(.84, .80, .72) * pane(vP, r, .012);
     } else L = world(vP, reflect(-V, N), rough);
     ao = .12 + .88 * ao; float occ = clamp(pow(nv + ao, exp2(-14. * rough - 1.)) - 1. + ao, 0., 1.);

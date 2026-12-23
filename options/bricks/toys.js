@@ -112,14 +112,21 @@
       function streak([x, y]) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'arrow'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<path d="M${x + 190} ${y - 720}L${x} ${y}" stroke="#17130F" stroke-width="11" stroke-linecap="round"/><path d="M${x + 190} ${y - 720}L${x} ${y}" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`; stage.host.append(s); s.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)', offset: 0.45 }, { clipPath: 'inset(0 0 0 0)', opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 420 }).onfinish = () => s.remove(); }
       const near = (x, y, r = 0.95) => { let best = -1, d = r * stage.eye.ppu; for (let q = 0; q < Q; q++) { const p = stage.project([q % D * 2 + 1, 1.8, Math.floor(q / D) * 2 + 1]), l = Math.hypot(p[0] - x, p[1] - y); if (l < d) { d = l; best = q; } } return best; };
       const touch = q => { if (q < 0 || busy || stroke.has(q)) return; if (secret) reset(); stroke.add(q); flip(q); tell(); };
-      let px = 0, py = 0;
+      /* a drag keeps to one row or one column, whichever it sets off along, so a wobbly finger still makes a straight chain */
+      let px = 0, py = 0, first = 0, line = null; const col = q => q % D, row = q => Math.floor(q / D);
+      const along = (x, y) => { let best = -1, d = 1e9; for (const q of line) { const p = stage.project([col(q) * 2 + 1, 1.8, row(q) * 2 + 1]), l = Math.hypot(p[0] - x, p[1] - y); if (l < d) { d = l; best = q; } } return best; };
+      const step = (x, y) => {
+        if (line) return touch(along(x, y)); const q = near(x, y, 0.8); if (q < 0 || q === first) return;
+        const flat = Math.abs(col(q) - col(first)) >= Math.abs(row(q) - row(first)); line = Array.from({ length: D }, (_, i) => flat ? row(first) * D + i : i * D + col(first)); touch(along(x, y));
+      };
       stage.toy = {
-        down(x, y) { const q = near(x, y); if (q < 0 || busy) return false; stroke = new Set(); px = x; py = y; touch(q); return true; },
-        move(x, y) { const k = Math.ceil(Math.hypot(x - px, y - py) / 8); for (let i = 1; i <= k; i++) touch(near(px + (x - px) * i / k, py + (y - py) * i / k, 0.8)); px = x; py = y; },
+        down(x, y) { const q = near(x, y); if (q < 0 || busy) return false; stroke = new Set(); px = x; py = y; first = q; line = null; touch(q); return true; },
+        move(x, y) { const k = Math.ceil(Math.hypot(x - px, y - py) / 8); for (let i = 1; i <= k; i++) step(px + (x - px) * i / k, py + (y - py) * i / k); px = x; py = y; },
         hover(x, y) { stage.canvas.style.cursor = near(x, y) >= 0 ? 'pointer' : ''; }
       };
       const fixB = button('Fix it', fix), rayB = button('Cosmic ray', ray), set = () => { fixB.disabled = rayB.disabled = busy; }; tools.append(fixB, rayB);
-      return () => { alive = false; stage.canvas.style.cursor = ''; if (session) session.free(); session = null; for (const b of peg) b.o[1] = 0; for (const c of list) c.lamp.s = 1; };
+      const grip = el('div', 'grip'); stage.room.append(grip); stage.pointer(grip);     // a finger on the board is not trying to scroll
+      return () => { alive = false; grip.remove(); stage.canvas.style.cursor = ''; if (session) session.free(); session = null; for (const b of peg) b.o[1] = 0; for (const c of list) c.lamp.s = 1; };
     }
   };
 

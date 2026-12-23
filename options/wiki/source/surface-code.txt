@@ -21,7 +21,7 @@ A few things to know before starting:
 * On a patch of distance 7, a row of three from the edge is repaired. After a row of four, the shortest explanation is the wrong one, and SyndromeBot will confidently finish the reader's work.
 
 == Bigger is sometimes better ==
-Below a certain level of noise, a bigger grid protects better. Above it, a bigger grid is just more places to break. The level at which this turns around is called the threshold. Measured on Sands's simulator it is 3.2% with exact matching and 2.7% with a faster decoder called Union-Find, for the kind of noise in which the checks themselves are also wrong some of the time.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
+Below a certain level of noise, a bigger grid protects better. Above it, a bigger grid is just more places to break. The level at which this turns around is called the threshold. Measured on Sands's simulator it is 3.2% with exact matching and 2.7% with another decoder, called Union-Find, for the kind of noise in which the checks themselves are also wrong some of the time.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
 
 Figure 2 runs the simpler version, in which the checks are always right, on the reader's own device. The threshold there is higher, because the problem is easier.
 

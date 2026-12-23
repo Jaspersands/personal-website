@@ -14,7 +14,7 @@ async function read(m, note) {
   if (calm.matches) rows(m, 128); else await new Promise(done => { const t0 = performance.now(); (function go(t) { if (me !== busy) return done(); const k = Math.min(128, Math.floor((t - t0) / 1100 * 128)); rows(m, Math.max(0, k)); k < 128 ? requestAnimationFrame(go) : done(); })(t0); });
   if (me !== busy) return; if (!csm) { title.textContent = 'One moment.'; line.textContent = 'The network is about a megabyte.'; csm = await net; if (me !== busy) return; }
   const q = await csm.screen(m); if (me !== busy) return;
-  if (q.clean < .5) { title.textContent = 'The network won’t count this one.'; line.textContent = q.unstable > q.unclear ? 'Something jumped halfway through.' : 'Too murky to tell.'; return; }
+  if (q.clean < .5) { title.textContent = 'The network won’t count this one.'; line.textContent = q.unstable > q.unclear ? 'It thinks something jumped partway through.' : 'Too murky to tell.'; return; }
   const r = await csm.count(m); if (me !== busy) return; ctx.lineWidth = 3; ctx.strokeStyle = '#E4312B'; ctx.lineCap = 'round'; for (const l of r.lines) { ctx.beginPath(); ctx.moveTo(l.xs * 4, l.ys * 4); ctx.lineTo(l.xe * 4, l.ye * 4); ctx.stroke(); }
   title.textContent = r.n === 1 ? 'One stripe, so one electron.' : `${words[r.n] || r.n} stripes, so ${(words[r.n] || String(r.n)).toLowerCase()} electrons.`; line.textContent = r.classical === r.n ? 'The old-fashioned counter agrees.' : `The old-fashioned counter says ${r.classical}.`;
 }

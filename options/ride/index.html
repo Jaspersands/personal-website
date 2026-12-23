@@ -10,9 +10,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F0A3A8'/%3E%3Cpath d='M0 0h64v26H0z' fill='%236C86BE' /%3E%3Ccircle cx='32' cy='26' r='12' fill='%23FFF3D0'/%3E%3Cpath d='M0 40h64v10a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50z' fill='%233F6E5E'/%3E%3Cpath d='M0 47h64v6H0z' fill='%23B4564A'/%3E%3Ccircle cx='32' cy='36' r='14.5' fill='none' stroke='%2314263A' stroke-width='4'/%3E%3Cpath d='M32 22v28M18 36h28M22.2 26.2l19.6 19.6M41.8 26.2 22.2 45.8' stroke='%2314263A' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='36' r='3' fill='%23D6F21B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&amp;family=National+Park:wght@600;800&amp;family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&amp;display=swap">
+<link id="fonts" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Krona+One&amp;family=National+Park:wght@600;800&amp;family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&amp;display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&amp;family=National+Park:wght@600;800&amp;family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&amp;display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 <script>
+/* The lettering arrives when it arrives (that is what media="print" is for); nothing waits for it. */
+(function (f) { function on() { f.media = 'all'; } if (f.sheet) on(); else f.addEventListener('load', on); })(document.getElementById('fonts'));
 /* Until the ride has started, hold back the long page so it doesn't flash by. If the ride never starts, show it after all. */
 document.documentElement.className = 'waiting';
 setTimeout(function () { document.documentElement.classList.remove('waiting'); }, 6000);
@@ -82,7 +85,6 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
     </article>
 
     <article class="stop rideonly" id="signpost" data-x="41.5" data-name="Shortcuts" data-at="signpost">
-      <img class="still" src="img/stops/signpost.webp" width="1280" height="640" loading="lazy" alt="Drawing: poplars, cows and a windmill behind the road, with the bike reflected in a canal.">
       <div class="sign cycle">
         <h3>If you’re in a hurry</h3>
         <ul class="arms">
@@ -106,7 +108,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <dl class="menu">
           <div><dt><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></dt><dd>Wordle, except the word is a quantum circuit. Five gates, six guesses, a new one every day.</dd></div>
           <div><dt><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></dt><dd>Picks a Formula 1 fantasy team under the budget cap. It has no favorite driver.</dd></div>
-          <div><dt><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></dt><dd>The same thing with more climbing.</dd></div>
+          <div><dt><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></dt><dd>The same thing with more climbing. Marek Šulik built the original.</dd></div>
           <div><dt><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></dt><dd>Show it a screenshot of your Crossplay board and it suggests moves. Whether that’s cheating is between you and your opponent.</dd></div>
         </dl>
       </div>
@@ -131,7 +133,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
 
   <!-- ======================= Savannah to Los Angeles ======================= -->
   <section class="leg" data-leg="south">
-    <h2><span class="from">Savannah to Los Angeles</span> <span class="year">2019, 3,200 miles</span></h2>
+    <h2><span class="from">Savannah to Los&nbsp;Angeles</span> <span class="year">2019, 3,200 miles</span></h2>
 
     <article class="stop" id="school" data-x="106" data-name="School" data-at="historical marker">
       <img class="still" src="img/stops/school.webp" width="1280" height="640" loading="lazy" alt="Drawing: live oaks hung with Spanish moss over a white fence at noon.">
@@ -149,7 +151,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <figure><img src="img/sour-patch.jpg" width="640" height="794" loading="lazy" alt="Jasper, eyes closed, hugging a shoulder-high red Sour Patch Kid statue in a candy shop"><figcaption>“My one true love”</figcaption></figure>
         <div>
           <h3>Fuel</h3>
-          <blockquote>“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella bagels.”</blockquote>
+          <blockquote>“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella&nbsp;bagels.”</blockquote>
           <p class="rideonly">Anything floating over the road is yours. Ride through it.</p>
         </div>
       </div>
@@ -191,8 +193,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <img class="still" src="img/stops/whattheduck.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike passes a two-story yellow duck in the desert.">
       <div class="sign duck">
         <h3>WhatTheDuck</h3>
-        <p>We won MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day. Yes, it’s really called WhatTheDuck.</p>
-        <p>The usual way takes about 1/ε² random samples to get within ε of the answer. Ours takes about 1/ε, and our measurements agreed.</p>
+        <p>We won the State Street and Classiq challenge at iQuHACK 2026, MIT’s quantum hackathon, with NVIDIA’s award on top, by estimating how much money a bank could lose on a bad day. Yes, it’s really called WhatTheDuck.</p>
+        <p>The usual way takes about 1/ε² random samples to get within ε of the answer. Ours takes about 1/ε, and our simulations came close to it.</p>
         <p class="links"><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a> <a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">Slides</a></p>
       </div>
     </article>
@@ -225,7 +227,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign finish">
         <figure><img src="img/oceanside.jpg" width="1120" height="528" loading="lazy" alt="Jasper crossing the finish line at Oceanside with both arms thrown wide, crowd along the barriers"></figure>
         <h3>Oceanside 70.3 in 5:18</h3>
-        <p>That was 2025. I started Lake Placid the same year, until a stress fracture had other ideas. I also do long ocean swims. “It’s definitely the least stimulating thing I do.”</p>
+        <p>That was 2025. Lake Placid the same year, until a stress fracture had other ideas. I also do long ocean swims. “It’s definitely the least stimulating thing I do.”</p>
       </div>
     </article>
   </section>
@@ -240,7 +242,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <h3>Memoir of a reformed picky eater</h3>
         <p>How I went from eating almost nothing to eating everything on the table, including yours.</p>
         <div class="snaps">
-          <figure><img src="img/ketchup.jpg" width="480" height="430" loading="lazy" alt="Jasper as a small boy, with a plate of apple and banana and a plate of ketchup"><figcaption>“I used to dip EVERYTHING in ketchup”</figcaption></figure>
+          <figure><img src="img/ketchup.jpg" width="480" height="430" loading="lazy" alt="Jasper as a small kid, with a plate of apple and banana and a plate of ketchup"><figcaption>“I used to dip EVERYTHING in ketchup”</figcaption></figure>
           <figure><img src="img/lettuce.jpg" width="480" height="683" loading="lazy" alt="Jasper looking glum over a burrito bowl full of lettuce"><figcaption>First lettuce.</figcaption></figure>
           <figure><img src="img/cheesecake.jpg" width="480" height="360" loading="lazy" alt="Deadpan selfie of Jasper next to a homemade cheesecake on the stove"><figcaption>“I’m so proud of this cheesecake I made.”</figcaption></figure>
         </div>
@@ -278,14 +280,14 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
   <section class="leg" data-leg="newyork">
     <h2><span class="from">New York</span> <span class="year">Columbia, off the bike</span></h2>
 
-    <article class="stop" id="newsstand" data-x="369" data-name="Earlier papers and labs" data-at="newsstand">
+    <article class="stop" id="newsstand" data-x="369" data-name="Earlier write-ups and labs" data-at="newsstand">
       <img class="still" src="img/stops/newsstand.webp" width="1280" height="640" loading="lazy" alt="Drawing: a newsstand and brick buildings with lit windows on a wet New York street at night.">
       <div class="sign news">
-        <h3>Earlier papers</h3>
+        <h3>Earlier write-ups</h3>
         <ul class="papers">
-          <li><h4>Text compression with language models</h4><p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. With Mike Azure.</p><p class="links"><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></p></li>
-          <li><h4>Noise-aware adiabatic simulation</h4><p>We had a correction that was perfect on paper. We ran it on a real IBM chip and it made things worse. With Kate Bonner.</p><p class="links"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></p></li>
-          <li><h4>HyperAMR</h4><p>Bits of bacterial DNA and antibiotic-resistance labels, put in the same hyperbolic space. With John C. Papciak.</p><p class="links"><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">Paper</a></p></li>
+          <li><h4>Text compression with language models</h4><p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. With Mike Azure.</p><p class="links"><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Write-up</a> <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></p></li>
+          <li><h4>Noise-aware adiabatic ansatz</h4><p>We had a correction that was perfect on paper. We simulated a real IBM chip, noise and all, and it made things worse. With Kate Bonner.</p><p class="links"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Write-up</a> <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></p></li>
+          <li><h4>HyperAMR</h4><p>Bits of bacterial DNA and antibiotic-resistance labels, put in the same hyperbolic space. With John C. Papciak.</p><p class="links"><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">Write-up</a></p></li>
         </ul>
         <h4>Labs</h4>
         <p>At Columbia: catching spam and phishing with Asaf Cidon, estimating crop losses with Eugene Wu (<a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>), and fewer hallucinations in protein models with Venkat Venkatasubramanian. At WashU: a model that <a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">answers questions about foster-care rules</a>, and parsing billions of forum posts with Umar Iqbal.</p>
@@ -299,7 +301,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign bulbs">
         <h3>Polynomial sequences and hidden subgroups in nilpotent groups</h3>
         <p class="by">Muhammad Imran and Jasper Sands, December 2026</p>
-        <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: <i>a</i> then <i>b</i> is the same as <i>b</i> then <i>a</i>. Muhammad and I wrote one for a family of problems where order does matter, up to a point. (The family is called nilpotent groups, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
+        <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: <i>a</i> then <i>b</i> is the same as <i>b</i> then <i>a</i>. Muhammad and I wrote one for a family of problems where order does matter, up to a point. (It’s nilpotent groups of fixed class, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
         <p class="small">The careful version: an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.</p>
         <p class="links"><a class="big" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Read it on arXiv</a> <a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a> <a href="#clock">The trick, on a clock</a></p>
       </div>
@@ -309,7 +311,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <img class="still" src="img/stops/clock.webp" width="1280" height="640" loading="lazy" alt="Drawing: a green street clock with only five hours on it, outside a bookshop.">
       <div class="sign clockface">
         <h3>The trick, on a clock</h3>
-        <p>Every measurement leaves behind a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and the clock has five hours. Get the hand back to 0.</p>
+        <p>Every copy of the quantum state rides with a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and the clock has five hours. Get the hand back to 0.</p>
         <div id="toy"></div>
         <p>Adding ones takes five copies. Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy, and stretching by 2 multiplies its number by 4. So 1² + 2² = 5, which is zero, and two copies will do.</p>
         <p class="small">One step in the paper was inspired by a manuscript my AI search project wrote. We don’t rely on it and haven’t verified it, so it got a citation and a raised eyebrow.</p>
@@ -327,7 +329,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <h3>The thesis</h3>
         <p>Before you can use a silicon qubit you have to find it, which means staring at grainy pictures and counting stripes, one per electron. People do this by hand. I’m teaching a neural network to do the staring.</p>
         <div id="stripes"></div>
-        <p class="small">At Diraq and UNSW Sydney until May 2027, supervised by Dr. Nard Dumoulin Stuyck, with Dr. Henry Yuen at Columbia. It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">work by Vallabhapurapu and colleagues</a>.</p>
+        <p class="small">At Diraq and UNSW Sydney until May 2027, supervised by Dr. Nard Dumoulin Stuyck, with Dr. Henry Yuen at Columbia. It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">work by Vallabhapurapu and colleagues</a><span id="theirs" hidden>, and the small network here is my copy of theirs</span>.</p>
       </div>
     </article>
 
@@ -349,7 +351,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <p>The end points are real. Everything drawn in between is an artist’s guess.</p>
         <p id="tally" class="rideonly"></p>
         <blockquote>“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</blockquote>
-        <p class="links"><a class="big rideonly" id="home" href="#start">Ride home</a> <a class="rideonly" href="#everything">Read it all on one page</a> <a class="pageonly toride" href="#start">Take the bike</a> <a href="mailto:jaspersands02@gmail.com">Tell me a secret</a></p>
+        <p class="secrets"><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p>
+        <p class="links"><a class="big rideonly" id="home" href="#start">Ride home</a> <a class="rideonly" href="#everything">Read it all on one page</a> <a class="pageonly toride" href="#start">Take the bike</a></p>
       </footer>
     </article>
   </section>
@@ -358,11 +361,11 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
 </main>
 
 <!-- The bike computer. Everything it says is also in the page. -->
-<div id="computer" hidden>
+<nav id="computer" aria-label="Bike computer" hidden>
   <canvas id="lcd" width="1" height="1" role="img" aria-label="0 miles, 2018, Amsterdam to Barcelona"></canvas>
   <button type="button" id="mapbtn" aria-haspopup="dialog">Map</button>
   <button type="button" id="nextbtn">Next stop</button>
-</div>
+</nav>
 
 <button type="button" id="bell" class="bell" hidden aria-label="Ring the bell"></button>
 

@@ -4,15 +4,19 @@ This is a '''list of works by [[Jasper Sands]]'''. It includes things that worke
 
 == Papers and write-ups ==
 {| class="wikitable stack"
-! scope="col" | Year !! scope="col" | Title !! scope="col" class="with" | With !! scope="col" | Finding
+! scope="col" | Title !! scope="col" class="with" | With !! scope="col" | Finding
 |-
-| 2026 || "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" ([https://arxiv.org/abs/2612.21838 arXiv]) || Muhammad Imran || An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class
+! scope="row" | "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" (2026, [https://arxiv.org/abs/2612.21838 arXiv])
+| Muhammad Imran || An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class
 |-
-| 2025 || "Practical LLM-based lossless compression" ([https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf PDF], [https://github.com/Jaspersands/LLMcompression code]) || Mike Azure || If a language model can guess the next word, nobody has to store it. Text comes out 5 to 16 times smaller on average, and 39 times at best. It beats gzip and zstd on size and is far slower than both.
+! scope="row" | "Practical LLM-based lossless compression" (2025 write-up, [https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf PDF], [https://github.com/Jaspersands/LLMcompression code])
+| Mike Azure || If a language model can guess the next word, nobody has to store it. Text comes out 5 to 16 times smaller on average, and 39 times at best. It beats gzip and zstd on size and is far slower than both.
 |-
-| 2025 || "Noise-aware adiabatic ansatz" ([https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf PDF], [https://github.com/Jaspersands/digitized-adiabatic-tfim code]) || Kate Bonner || A correction that is exact on paper was a net loss on a real, noisy IBM chip (Heron r2)
+! scope="row" | "HyperAMR" (2025, [https://jaspersands.com/assets/hyperamr_paper.pdf PDF])
+| John C. Papciak || Puts pieces of bacterial DNA and labels for antibiotic resistance in the same hyperbolic space
 |-
-| 2025 || "HyperAMR" ([https://jaspersands.com/assets/hyperamr_paper.pdf PDF]) || John C. Papciak || Puts pieces of bacterial DNA and labels for antibiotic resistance in the same hyperbolic space
+! scope="row" | "Noise-aware adiabatic ansatz" ([https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf PDF], [https://github.com/Jaspersands/digitized-adiabatic-tfim code])
+| Kate Bonner || A correction that is exact on paper was a net loss in a simulation with the noise of a real IBM chip (Heron r2)
 |}
 
 == Software ==
@@ -38,7 +42,7 @@ This is a '''list of works by [[Jasper Sands]]'''. It includes things that worke
 {| class="wikitable"
 ! scope="col" | Date !! scope="col" | Event !! scope="col" | Result
 |-
-| 2026 || MIT iQuHACK (''[[WhatTheDuck]]'') || {{Won|Overall winner, and NVIDIA Ecosystem Award}}
+| 2026 || State Street and Classiq challenge at MIT's iQuHACK (''[[WhatTheDuck]]'') || {{Won|Overall winner, and NVIDIA Ecosystem Award}}
 |-
 | 2026 || Harmoniqs Quantum Design Hackathon || {{Won|Audience Favorite}}
 |-
@@ -48,7 +52,7 @@ This is a '''list of works by [[Jasper Sands]]'''. It includes things that worke
 |}
 
 == Early works ==
-* Hamster report (undated; attributed). See [[Hamster maze trial]].
+* Hamster report (undated and unsigned; attribution uncertain). See [[Hamster maze trial]].
 
 {{Navbox Jasper Sands}}
 [[Category:Lists]]

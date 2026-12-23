@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jasper Sands</title>
 <meta name="claude:search" content="The personal website of Jasper Sands, who works on quantum error correction, drawn as one big red and pink picnic blanket. The blanket is a real error-correcting code: drag across it to make mistakes and a decoder stitches them up. Below it are Jasper's paper, projects, thesis (with a stripe-counting game), bike trips, food photos, essays, résumé and email.">
-<meta name="description" content="Jasper Sands is a master's student at Columbia working on quantum error correction, quantum algorithms and machine learning for silicon qubits, with a thesis year in Sydney. Papers, projects, writing and how to get in touch.">
+<meta name="description" content="Jasper Sands is a master's student at Columbia working on quantum error correction, quantum algorithms and machine learning for silicon qubits, with a thesis year in Sydney. The paper, projects, writing and how to get in touch.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ff4b2b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23ff4b2b' d='M10 10h20v20H10zM30 30h20v20H30zM30 10a10 10 0 0 1 20 0zM30 50a10 10 0 0 1-20 0z'/%3E%3Cpath fill='%23ff9fae' d='M30 10h20v20H30zM10 30h20v20H10zM10 30a10 10 0 0 1 0-20zM50 30a10 10 0 0 1 0 20z'/%3E%3Ccircle cx='30' cy='30' r='8.5' fill='%231f35ff' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
@@ -96,18 +96,18 @@
     <div class="paper-text">
       <h3><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Polynomial sequences and hidden subgroups in nilpotent groups</a></h3>
       <p class="meta">A paper with Muhammad Imran. arXiv, 14 December 2026, 28 pages.</p>
-      <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: a then b is the same as b then a. Muhammad and I wrote one for a family of problems where order does matter, up to a point. (The family is called nilpotent groups, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
+      <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: a then b is the same as b then a. Muhammad and I wrote one for a family of problems where order does matter, up to a point. (It’s nilpotent groups of fixed class, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
       <p class="links"><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Read it on arXiv</a> <a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a></p>
       <p class="footnote">One step was inspired by a manuscript that <a href="#qsearch">my AI search project</a> wrote. We don’t rely on it and haven’t verified it, so it got a citation and a raised eyebrow.</p>
       <details>
         <summary>The version for physicists</summary>
         <p>An exact polynomial-time quantum algorithm for the hidden subgroup problem in nilpotent groups of any fixed class. The primes dividing the group order have to be supplied, but they can be as large as you like; the earlier exact algorithm, by Imran and Ivanyos, needed them bounded.</p>
-        <p>The lift is to a group of polynomial sequences, where u(n) can become u(θn): the same values in a different order, with the label multiplied by a power of θ. For the Heisenberg group with every label equal to 1, the old way needs p copies and this never needs more than three.</p>
+        <p>The lift is to a group of polynomial sequences, where u(n) can become u(θn): the same values in a different order, with the label multiplied by a power of θ. For the Heisenberg group with every label equal to 1, the old exact way needs p copies at each of its two steps, and this needs at most three.</p>
       </details>
     </div>
     <div class="zero" id="zero" role="group" aria-labelledby="zero-title">
       <h4 id="zero-title">Make zero</h4>
-      <p class="zero-intro" id="ones-note">Every measurement leaves behind a number you don’t want. Say it’s always a 1. Collect copies until the numbers add up to zero, counting round a ring of <span id="zero-p">5</span> dots.</p>
+      <p class="zero-intro" id="ones-note">Every copy comes with a number you don’t want. Say it’s always a 1. Collect copies until the numbers add up to zero, counting round a ring of <span id="zero-p">5</span> dots.</p>
       <p class="zero-intro" id="stretch-note" hidden>Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy. Stretch it by 2 and it visits the same dots in a different order, and its number is multiplied by 4.</p>
       <div class="modes" role="group" aria-label="Rules">
         <button type="button" class="btn toggle" id="mode-ones" aria-pressed="true">Ones only</button>
@@ -146,7 +146,7 @@
       <p class="links"><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Play with the simulator</a> <a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code</a> <a href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI</a></p>
       <details>
         <summary>The version for physicists</summary>
-        <p>Rotated and XZZX surface codes, IBM’s gross code, and lattice surgery. Decoders: sparse-blossom matching (plain and correlated), BP+OSD and Union-Find. It agrees with Stim and PyMatching edge for edge and shot for shot. Thresholds measured on it under phenomenological noise: 3.2% with exact matching, 2.7% with Union-Find.</p>
+        <p>Rotated and XZZX surface codes, IBM’s gross code, and lattice surgery. Decoders: sparse-blossom matching (plain and correlated), BP+OSD and Union-Find. The matching agrees with Stim and PyMatching edge for edge and shot for shot. Thresholds measured on it under phenomenological noise: 3.2% with exact matching, 2.7% with Union-Find.</p>
       </details>
     </div>
     <div class="hem" data-start="1"></div>
@@ -228,10 +228,10 @@
       </div>
     </div>
     <div class="thesis-notes">
-      <p>These pictures are synthetic: a program draws them, so it knows the right answer. The network was trained on synthetic pictures only. On 2,000 it hadn’t seen it counted exactly right 99.65% of the time. An old-fashioned line counter got 75.4%.</p>
+      <p>The thesis continues work by <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu and others</a>, and the small network here is my copy of theirs. The pictures are synthetic: a program draws them, so it knows the right answer. The network was trained on synthetic pictures only. On 2,000 it hadn’t seen, it counted exactly right 99.65% of the time. An old-fashioned line counter got 75.4%.</p>
       <details>
         <summary>The version for physicists</summary>
-        <p>Automating the measurement of silicon spin qubits with machine learning, supervised by Dr. Nard Dumoulin Stuyck (Diraq/UNSW) with Dr. Henry Yuen (Columbia). It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu et al.</a>, where two small networks read how many electrons sit in a pair of quantum dots from a charge-stability map. One line per electron.</p>
+        <p>Automating the measurement of silicon spin qubits with machine learning, supervised by Dr. Nard Dumoulin Stuyck (Diraq/UNSW) with Dr. Henry Yuen (Columbia). In <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu et al.</a>, two small networks read how many electrons sit in a pair of quantum dots from a charge-stability map. One line per electron.</p>
         <p>The two running here, in your browser, are compact reimplementations trained on synthetic maps only. The first decides whether a map is fit to read. The second finds the lines.</p>
       </details>
     </div>
@@ -241,12 +241,12 @@
   <article class="duck on-b" id="whattheduck">
     <div class="duck-text">
       <h3>WhatTheDuck</h3>
-      <p class="lead">We won MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day.</p>
+      <p class="lead">We won State Street and Classiq’s challenge at iQuHACK 2026, MIT’s quantum hackathon, and NVIDIA’s award too, by estimating how much money a bank could lose on a bad day.</p>
       <p>Yes, it’s really called WhatTheDuck.</p>
       <p class="links"><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a> <a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">Slides</a></p>
       <details>
         <summary>The version for physicists</summary>
-        <p>Overall winner of the State Street × Classiq challenge, plus the NVIDIA Ecosystem Award. Quantum amplitude estimation for Value at Risk: classical sampling needs about 1/ε² samples, this needs about 1/ε, and the measurements matched. I wrote the GPU state preparation, the threshold oracle and the bisection search in CUDA-Q. It also qualified us for the NYU Abu Dhabi hackathon in 2027.</p>
+        <p>Overall winner of the State Street × Classiq challenge, plus the NVIDIA Ecosystem Award. Quantum amplitude estimation for Value at Risk: classical sampling needs about 1/ε² samples, this needs about 1/ε, and in our simulations it came close. I wrote the GPU state preparation, the threshold oracle and the bisection search in CUDA-Q. It also qualified us for the NYU Abu Dhabi hackathon in 2027.</p>
       </details>
     </div>
     <div class="pond" id="pond"><div class="water back"><div class="hem up" data-start="0"></div></div>
@@ -273,7 +273,7 @@
     <h3>Smaller things</h3>
     <div class="smaller-list">
       <p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. With Mike Azure, 2025: <a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener" class="nb">write-up</a>, <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">code</a>.</p>
-      <p>We had a correction that was perfect on paper. We ran it on a real IBM chip and it made things worse. With Kate Bonner, 2025: <a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">paper</a>, <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">code</a>.</p>
+      <p>We had a correction that was perfect on paper. In a simulation as noisy as a real IBM chip, it made things worse. With Kate Bonner: <a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">write-up</a>, <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">code</a>.</p>
       <p>HyperAMR puts bits of bacterial DNA and antibiotic-resistance labels in one hyperbolic space, so that related things end up near each other. With John C. Papciak, 2025: <a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener" class="nb">write-up</a>.</p>
       <p>Slides from two talks: <a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">matrix product states</a> and <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">quantum signal processing via QSVT</a>.</p>
       <p>Two more hackathons from 2026: Audience Favorite at the Harmoniqs Quantum Design Hackathon, Runner-Up at the Qualcomm Snapdragon Hackathon.</p>
@@ -288,12 +288,12 @@
   <ul class="checkers">
     <li><h3><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></h3><p>Wordle, except the word is a quantum circuit. Five gates, six guesses, a new one every day.</p></li>
     <li><h3><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></h3><p>Picks a Formula 1 fantasy team under the budget cap. It has no favorite driver.</p></li>
-    <li><h3><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></h3><p>The same thing with more climbing.</p></li>
+    <li><h3><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></h3><p>The same thing with more climbing. A rebuild of Marek Šulik’s.</p></li>
     <li><h3><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></h3><p>Show it a screenshot of your Crossplay board and it suggests moves. Whether that’s cheating is between you and your opponent.</p></li>
     <li><h3>ASLingo</h3><p>An app for learning sign language, made by three of us in fall 2024. The README says “FIRST PLACE BABY!!!!”</p></li>
     <li><h3>QubitYield</h3><p>Puts a price on a better quantum processor. Fictional data, simulated results, real hackathon.</p></li>
   </ul>
-  <p class="oldest">My oldest public repository is from October 2017 and its README is only its own name. There’s another from 2020 called JaspersCoolDirt.</p>
+  <p class="oldest">My oldest public repository is from October 2017. It holds one file, a README that is only its own name. There’s another from 2020 called JaspersCoolDirt.</p>
 </section>
 
 <!-- ======================================================= outside -->
@@ -382,7 +382,7 @@
   <div class="resume-head">
     <h2>The résumé part</h2>
     <p class="buttons"><a class="btn" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> <a class="btn" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
-    <figure class="laptop scallop"><img src="img/kid-laptop.jpg" width="900" height="675" loading="lazy" alt="Jasper as a small kid in a racing-car T-shirt at a big black laptop, with handwritten homework next to it."></figure>
+    <figure class="laptop scallop"><img src="img/kid-laptop.jpg" width="900" height="675" loading="lazy" alt="Jasper as a small kid in a racing-car T-shirt at a big black laptop, with a handwritten sheet about hamsters next to it."></figure>
     <p class="laptop-caption">“I was getting ready for our technological future from a young age”</p>
   </div>
   <div class="history">
@@ -406,7 +406,7 @@
       <dt>Sep to Dec 2025</dt><dd><b><a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>,</b> Columbia, with Dr. Eugene Wu. An open insurance toolkit. My part was estimating crop losses where there’s little history to go on.</dd>
       <dt>May to Dec 2025</dt><dd><b>CRIS Lab,</b> Columbia, with Dr. Venkat Venkatasubramanian. Fewer hallucinations in generative protein modeling.</dd>
       <dt>Sep 2024 to Jun 2025</dt><dd><b>Computer Vision &amp; AI Lab,</b> WashU, with Dr. Umar Iqbal. Pipelines that parsed billions of forum posts.</dd>
-      <dt>Sep 2024 to May 2025</dt><dd><b><a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Foster Care Policy Database</a>,</b> WashU. Taught LLaMA-3 to answer questions about foster-care rules from over 50,000 policy documents.</dd>
+      <dt>Sep 2024 to May 2025</dt><dd><b><a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Foster Care Policy Database</a>,</b> WashU. Taught LLaMA-3 to answer questions about foster-care rules from about 50,000 policy documents.</dd>
       <dt>At both</dt><dd><b>Teaching assistant</b> for Intro to Quantum Computing (Columbia), Parallel &amp; Concurrent Programming, and Reverse Engineering &amp; Malware Analysis (WashU).</dd>
     </dl>
   </div>

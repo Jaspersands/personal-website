@@ -155,14 +155,15 @@
   } };
   /* white drawbridge, seen from the side, one frame for each edge of the road */
   art.drawbridge = { box: [-8.6, -1.2, 9.6, 8.2], draw(g, C, r, L, v) {
-    const w = C('#FBF6EC', v ? 1 : 0.72), s = C('#C9C6D2', v ? 0.6 : 0.3), k = C('#2B3440', 0.5);
+    const w = C('#FBF6EC', v ? 1 : 0.72), s = C('#C9C6D2', v ? 0.6 : 0.3), k = C('#2B3440', 0.5), iron = C('#8C90A3', v ? 0.55 : 0.35);
     /* post, brace and the long balance beam with its counterweight */
-    const b0 = [-7.8, 5.75], b1 = [7.6, 7.35];
-    stroke(g, k, 0.05, [[7.3, 7.2], [6.4, 0.2]], 0, 'butt'); stroke(g, k, 0.035, [[-7.75, 5.3], [-7.75, 1.3]], 0, 'butt'); dot(g, k, -7.75, 1.22, 0.09);
+    const b0 = [-8.45, 5.68], b1 = [7.6, 7.35];
+    stroke(g, k, 0.05, [[7.3, 7.2], [6.4, 0.2]], 0, 'butt'); stroke(g, k, 0.02, [[-7.56, 5], [-7.56, 1.62]], 0, 'butt'); g.strokeStyle = k; g.lineWidth = 0.026; g.beginPath(); g.arc(-7.56, 1.54, 0.075, 0, 7); g.stroke();
     poly(g, s, [[1.5, 0], [1.72, 0], [0.26, 3.5], [0.2, 3.2]]); poly(g, w, [[-0.26, -0.6], [0.26, -0.6], [0.22, 6.95], [-0.22, 6.95]]); rect(g, s, 0.1, -0.6, 0.16, 7.3);
     poly(g, w, [[b0[0], b0[1]], [b1[0], b1[1]], [b1[0], b1[1] + 0.2], [0, 7.05], [b0[0], b0[1] + 0.42]]); poly(g, s, [[b0[0], b0[1]], [b1[0], b1[1]], [b1[0], b1[1] + 0.06], [b0[0], b0[1] + 0.13]]);
-    rect(g, w, -8.45, 5.3, 1.4, 0.98); rect(g, s, -8.45, 5.3, 1.4, 0.42); rect(g, s, -7.27, 5.3, 0.22, 0.98);             // ballast box, painted like the rest
-    for (const x of [-8.2, -7.44]) rect(g, k, x, 5.24, 0.1, 1.1); rect(g, k, -8.51, 5.2, 1.52, 0.1); rect(g, k, -8.51, 6.26, 1.52, 0.07); dot(g, C('#D9A441', 0.9), 0, 6.72, 0.14);
+    g.save(); g.translate(-7.62, 5.77); g.rotate(0.104);                                                                    // the ballast box hangs under the tail, painted like the rest
+    rect(g, w, -0.7, -0.84, 1.4, 0.86); rect(g, s, -0.7, -0.84, 1.4, 0.32); rect(g, s, 0.5, -0.84, 0.2, 0.86); for (const x of [-0.5, 0.26]) rect(g, iron, x, -0.88, 0.06, 0.9); rect(g, iron, -0.73, -0.9, 1.46, 0.06); g.restore();
+    dot(g, C('#D9A441', 0.9), 0, 6.72, 0.14);
     /* deck and railing */
     rect(g, C('#5A4A46', v ? 0.6 : 0.35), -0.4, -0.34, 7, 0.34); rect(g, C('#F3E7D2', 0.9), -0.4, -0.06, 7, 0.08);
     for (let x = -6.6; x <= 9; x += 1.3) { if (Math.abs(x) < 0.3) continue; rect(g, w, x - 0.05, 0, 0.1, 1.06); } rect(g, w, -7, 1.0, 16.4, 0.11); rect(g, s, -7, 0.52, 16.4, 0.07);
@@ -204,7 +205,7 @@
       const tall = V.tall, max = tall ? V.W * (!o.over && V.W > V.H * 0.66 ? 0.74 : 0.92) : V.W * (V.side ? (o.over ? 0.5 : 0.35) : o.wide || 0.5), ref = 200;
       if (!im || im.fontsReady !== R.fontsReady) {
         const cv = document.createElement('canvas'), g = cv.getContext('2d'), sz = lines.map((l) => { g.font = `${ref}px "Krona One", "Arial Black", sans-serif`; return g.measureText(l.t).width * (l.s || 1); });
-        const size = Math.min(max / Math.max(...sz) * ref, V.H * (tall ? 0.13 : 0.24)), lh = o.lh || 0.98; let hh = 0; for (const l of lines) hh += (l.s || 1) * size * lh + (l.gap || 0) * size;
+        const size = Math.min(max / Math.max(...sz) * ref, V.H * (tall ? 0.13 : o.over ? 0.19 : 0.24)), lh = o.lh || 0.98; let hh = 0; for (const l of lines) hh += (l.s || 1) * size * lh + (l.gap || 0) * size;
         cv.width = Math.ceil((max + 20) * V.dpr); cv.height = Math.ceil((hh + size * 0.4) * V.dpr); g.scale(V.dpr, V.dpr); g.fillStyle = '#fff'; let y = 0;
         for (const l of lines) { const s = (l.s || 1) * size; y += (l.gap || 0) * size + s * lh; g.font = `${s}px "Krona One", "Arial Black", sans-serif`; g.fillText(l.t, 4 + (l.dx || 0) * size, y - s * 0.12); }
         const sh = document.createElement('canvas'); sh.width = cv.width; sh.height = cv.height; sh.getContext('2d').drawImage(cv, 0, 0);

@@ -40,14 +40,28 @@ const Figures = (() => {
   /* ---------------------------------------------------------------- Figure 1: the surface code */
 
   const patch = {
-    host: null, session: null, busy: 0, bit: 0, flipped: new Set(), ring: new Set(),
+    host: null, session: null, busy: 0, bit: 0, flipped: new Set(), ring: new Set(), asked: '', lost: false,
 
     async start(host) {
       this.host = host;
-      const engine = await QEC.load('qec/stabilizer_qec.wasm');
-      this.session = QECSessions.create(engine.rawExports, 5);
+      try {
+        const engine = await QEC.load('qec/stabilizer_qec.wasm');
+        this.session = QECSessions.create(engine.rawExports, 5);
+      } catch (err) {
+        this.lost = true;
+        say('patch', 'The decoder could not be fetched, so this figure is only a picture.');
+        throw err;
+      }
       this.flip(12, true);
       this.draw();
+      if (this.asked) this[this.asked]();
+    },
+
+    /** Somebody pressed a button before the decoder had arrived. The picture shows the same qubit flipped, so do it then. */
+    later(what) {
+      this.asked = what;
+      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
+      say('patch', 'The decoder is still on its way.');
     },
 
     flip(q, quiet) {
@@ -62,25 +76,26 @@ const Figures = (() => {
 
     report() {
       const n = this.flipped.size, m = this.lit();
-      if (!n) return say('patch', this.bit ? 'All checks are satisfied. The stored bit is still wrong.' : 'All checks are satisfied.');
+      if (!n) { const was = this.bit; this.bit = 0; if (was) this.paint(); return say('patch', was ? 'All checks are satisfied, and the stored bit is right again.' : 'All checks are satisfied.'); }
       say('patch', `${count(n, 'qubit has', 'qubits have')} been flipped. ${count(m, 'check has', 'checks have')} noticed.`);
     },
 
     clear() {
-      if (!this.session) return;
+      if (!this.session) return this.later('clear');
       this.session.clear(); this.flipped.clear(); this.ring.clear(); this.bit = 0; this.busy = 0;
       this.paint();
       say('patch', 'All checks are satisfied.');
     },
 
     decode() {
-      if (!this.session || performance.now() < this.busy) return;
+      if (!this.session) return this.later('decode');
+      if (performance.now() < this.busy) return;
       const lit = this.lit(), before = [...this.flipped];
       if (!before.length) return say('patch', 'The decoder found nothing to do, and did it.');
       const { logical, cx, cz } = this.session.decode();
       const fix = [...cx.keys()].filter(q => cx[q]);
       const same = fix.length === before.length && fix.every(q => this.flipped.has(q));
-      const bit = logical ? 1 - this.bit : this.bit;
+      const was = this.bit, bit = logical ? 1 : 0; // the engine's verdict covers everything flipped since the last reset
       this.ring = new Set(fix);
       this.paint();
       const finish = () => {
@@ -89,12 +104,14 @@ const Figures = (() => {
           fix.forEach(q => this.flipped.has(q) ? this.flipped.delete(q) : this.flipped.add(q));
           this.session.applyCorrection(cx, cz);
           this.bit = bit;
-        } else { this.session.clear(); this.flipped.clear(); }
+        } else { this.session.clear(); this.flipped.clear(); this.bit = 0; }
         this.ring.clear();
         this.paint();
       };
       if (calm() || !fix.length) finish(); else { this.busy = performance.now() + 900; setTimeout(finish, 900); }
-      say('patch', logical
+      say('patch', was && logical ? (lit ? 'Those flips have been undone. The stored bit is still wrong from before.' : 'No check has noticed, so the decoder does nothing. The stored bit is still wrong.')
+        : was ? (lit ? 'The decoder guessed wrong a second time, so the stored bit is right again.' : 'No check noticed, and the stored bit is right again.')
+        : logical
         ? (lit ? `The decoder guessed wrong. The stored bit is now ${bit}, and nobody will be told.`
           : `No check noticed, so the decoder did nothing. The stored bit is now ${bit}.`)
         : !lit ? 'No check noticed, and no harm was done. These flips cancel out.'
@@ -341,20 +358,34 @@ const Figures = (() => {
   /* ---------------------------------------------------------------- Figure 4: a charge-stability map */
 
   const map = {
-    host: null, csm: null, current: null, lines: null, read: 0, right: 0, old: 0, busy: false,
+    host: null, csm: null, current: null, lines: null, read: 0, right: 0, old: 0, busy: false, asked: false, lost: false,
 
     async start(host) {
       this.host = host;
       this.draw();
-      for (const src of ['csm/csm-gen.js', 'csm/csm-decode.js', 'csm/csm-client.js']) {
-        await new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+      try {
+        for (const src of ['csm/csm-gen.js', 'csm/csm-decode.js', 'csm/csm-client.js']) {
+          await new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.append(s); });
+        }
+        this.csm = await CSM.create('csm/');
+      } catch (err) {
+        this.lost = true;
+        say('map', 'The network could not be fetched, so this figure is only a picture.');
+        throw err;
       }
-      this.csm = await CSM.create('csm/');
       do this.next(true); while (!(this.truth > 1 && this.truth < 6));       // the first one should be worth counting
+      if (this.asked) say('map', this.score('The network has arrived, with a new map.'));
+    },
+
+    later() {
+      this.asked = true;
+      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
+      say('map', this.score('The network is still on its way.'));
     },
 
     next(quiet) {
-      if (!this.csm || this.busy) return;
+      if (!this.csm) return this.later();
+      if (this.busy) return;
       this.current = this.csm.newMap('clean');
       this.truth = this.current.label.n;
       this.lines = null;
@@ -369,11 +400,13 @@ const Figures = (() => {
     },
 
     async count() {
-      if (!this.current || this.busy) return;
+      if (!this.current) return this.later();
+      if (this.busy) return;
       if (this.lines) return say('map', this.score('This one has been counted.'));
       this.busy = true;
-      const r = await this.csm.count(this.current), truth = this.truth;
-      this.busy = false;
+      const slow = setTimeout(() => say('map', this.score('The network is counting.')), 400), truth = this.truth;
+      let r;
+      try { r = await this.csm.count(this.current); } catch { return say('map', this.score('The network lost count.')); } finally { clearTimeout(slow); this.busy = false; }
       this.lines = r.lines;
       this.read++; if (r.n === truth) this.right++; if (r.classical === truth) this.old++;
       this.draw(!calm());

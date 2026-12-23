@@ -25,7 +25,7 @@
       newMap: kind => G.generate(rng, kind || rng.choiceP(mix.map(m => m[0]), mix.map(m => m[1]))),
       jump: (map, row, dx) => ({ img: G.injectJump(map.img, row, dx), label: { ...map.label, unstable: true } }),
       async screen(map) { const r = await run('classifier', map.img), p = r.out.probs; return { clean: p[0], unstable: p[1], unclear: p[2], ms: r.ms }; },
-      async count(map) { const r = await run('compact', map.img), lines = D.decodeLines(r.out.heat, H, W); return { n: lines.length, lines, heat: r.out.heat, ms: r.ms, classical: D.classicalCount(map.img, H, W, {}).count }; },
+      async count(map) { const r = await run('compact', map.img), lines = D.decodeLines(r.out.heat, H, W); return { n: lines.length, lines, heat: r.out.heat, ms: r.ms, classical: D.classicalCount(map.img, H, W, { sigmaY: 4, sigmaX: 2.5, prominence: 0.5, minSep: 6 }).count }; },
       close: () => worker.terminate() };
   }
   root.CSM = { create };

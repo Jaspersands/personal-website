@@ -31,7 +31,7 @@
   const road = el('path', { d: D.trails['long-way-loop'].d, class: 'road' }, lines);
 
   /* which trail belongs to which place, when the names differ */
-  const TRAIL = { 'adiabatic-shortcut': 'adiabatic', 'croissant-island': 'croissant' };
+  const TRAIL = { 'adiabatic-shortcut': 'adiabatic', 'croissant-island': 'croissant', 'childs-switchbacks': 'childs' };
   const trailOf = id => D.trails[TRAIL[id] || id];
 
   /* ground height, for the readout: 201 by 126 samples, 12 units apart */
@@ -45,7 +45,7 @@
 
   /* ---------------------------------------------------------------- the camera: k pixels per map unit, sheet corner at x, y */
   const cam = { k: 1, x: 0, y: 0 };
-  let vw = 1, vh = 1, laid = 0, insetR = 0, insetB = 0, frame = 0, settleTimer = 0;
+  let vw = 1, vh = 1, laid = 0, insetR = 0, insetB = 0, frame = 0, settleTimer = 0, kept = null;      // kept: the view to come back to while a paper copy is made
   const KMAX = 4.4, KHAND = 3;      // flights may go closer than hands, because the field on the Flats is drawn that small
   const isOpen = () => map.classList.contains('open');
   const freeW = () => vw - insetR, freeH = () => vh - insetB;
@@ -235,10 +235,10 @@
   function measure() { for (const p of pins) { p.node.className = p.node.className.replace(/ (off|bare)/g, ''); p.w = p.s.offsetWidth; p.h = p.s.offsetHeight; } }
   function declutter() {
     tidied = performance.now();
-    const k = cam.k, most = k < .56 ? 1 : k < .98 ? 2 : 4, taken = [], x0 = 18 - cam.x, y0 = 24 - cam.y, x1 = freeW() - 3 - cam.x, y1 = freeH() - 3 - cam.y;
+    const k = cam.k, most = kept ? 4 : k < .56 ? 1 : k < .98 ? 2 : 4, taken = [], x0 = 18 - cam.x, y0 = 24 - cam.y, x1 = freeW() - 3 - cam.x, y1 = freeH() - 3 - cam.y;
     const hits = b => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
-    const near = k > vw / W * 1.25; sea.classList.toggle('gone', near);       // the words on the sea are for arriving
-    if (sea.offsetWidth && !near) taken.push([552 * k, 1246 * k, 552 * k + sea.offsetWidth, 1246 * k + sea.offsetHeight]);
+    const near = closed.on || !kept && (k > vw / W * 1.25 || sea.offsetHeight > (H - 1252) * k); sea.classList.toggle('gone', near);       // the words on the sea are for arriving, and have to fit on it
+    if (sea.offsetWidth && !near) taken.push([552 * k, 1252 * k, 552 * k + sea.offsetWidth, 1252 * k + sea.offsetHeight]);
     const box = view.getBoundingClientRect(), walls = [...view.querySelectorAll('.corner, .tools, .notice:not([hidden])')].map(n => n.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - box.left - cam.x - 4, r.top - box.top - cam.y - 4, r.right - box.left - cam.x + 4, r.bottom - box.top - cam.y + 4]);
     const icons = pins.filter(p => p.rank <= most || p.id === current).map(p => [p.x * k - 12, p.y * k - 12, p.x * k + 12, p.y * k + 12, p]);
     for (const p of [...pins].sort((a, b) => (b.id === current) - (a.id === current))) {
@@ -436,6 +436,7 @@
     function show(on) {
       cancelAnimationFrame(run); self.on = on; notice.hidden = !on; cv.style.visibility = on ? 'visible' : 'hidden'; tip = null; if (tagEl) { tagEl.remove(); tagEl = null; }
       for (const b of document.querySelectorAll('[data-closed]')) { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Hide the closed trails' : 'Show all 966 closed trails'; }
+      declutter();
       if (!on) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); return; }
       if (!list) unpack();
       if (!desk.matches) closePlace(true);
@@ -473,7 +474,7 @@
   place(mile);
   function ride(now) {
     requestAnimationFrame(ride);
-    if (!riding && now - lastRide < 48) return;                      // twenty steps a second is plenty at this speed
+    if (kept || (!riding && now - lastRide < 48)) return;                      // twenty steps a second is plenty at this speed
     const dt = lastRide ? Math.min(90, now - lastRide) : 0; lastRide = now;
     if (dt && !document.hidden && onScreen) {
       mile = (mile + dt * (riding ? .034 : .011)) % 6200; const p = place(mile);
@@ -494,7 +495,10 @@
   resize(true); measure();
   Object.assign(cam, front());
   settle();
-  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 80); });
+  /* on paper the whole sheet is laid flat, 1280 wide, and goes back to where it was afterwards */
+  addEventListener('beforeprint', () => { if (kept) return; stop(); kept = { ...cam }; place(4400); map.classList.add('paper'); measure(); insetR = insetB = 0; vw = 1280; vh = 800; Object.assign(cam, { k: vw / W, x: 0, y: 0 }); laid = 0; settle(); for (const im of document.images) im.loading = 'eager'; });
+  addEventListener('afterprint', () => { if (!kept) return; const { k, x, y } = kept; kept = null; map.classList.remove('paper'); measure(); measureView(); sizeInsets(); Object.assign(cam, { k, x, y }); hold(cam); laid = 0; settle(); place(mile); });
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => kept || resize(), 80); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); declutter(); });
 
   window.Park = { el, lines, labels, fly, dot, cam, calm, desk, view, height };

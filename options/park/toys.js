@@ -93,7 +93,7 @@
       east.textContent = 'Step east';
       if (fix) { reset(); draw(); say.textContent = TALK.quiet; return; }
       const lit = s.syndrome().reduce((a, b) => a + b, 0);
-      if (!lit) { say.textContent = kicked.size ? 'No tile is lit, so the ranger stays in the hut. The bit is wrong and nobody will ever know.' : 'No tile is lit, so the ranger stays in the hut. Correctly, this time.'; return; }
+      if (!lit) { say.textContent = 'No tile is lit, so the ranger stays in the hut. ' + (!kicked.size ? 'Correctly, this time.' : s.decode().logical ? 'The bit is wrong and nobody will ever know.' : 'No harm done: those kicks cancel out.'); return; }
       const r = s.decode(), flips = []; r.cx.forEach((v, i) => { if (v) flips.push(i); });
       const from = tile, hadWalk = path.length > 0; fix = new Set(flips); s.applyCorrection(r.cx, r.cz); tile = from; draw();
       const line = flips.map(i => s.qubits[i]).sort((a, b) => a.x - b.x);
@@ -151,9 +151,13 @@
       do { map = csm.newMap('clean'); } while (map.label.n === 0); paint(map.img); over.textContent = '';
       box.classList.remove('counting'); void clock.offsetWidth; box.classList.add('open', 'counting'); clock.style.setProperty('--t', OPEN + 's');
       coin.hidden = true; guess.hidden = false; say.textContent = 'How many stripes? One stripe is one electron.';
-      clearTimeout(timer); if (!calm.matches) timer = setTimeout(() => { shut(); say.textContent = 'Time’s up. The network would have needed about a thirtieth of a second.'; }, OPEN * 1000);
+      clearTimeout(timer); if (!calm.matches) timer = setTimeout(late, OPEN * 1000);
       if (guess.contains(document.activeElement) || document.activeElement === document.body) guess.querySelector('button').focus({ preventScroll: true });
     };
+    async function late() {
+      const m = map; shut(); say.textContent = 'Time’s up.';
+      const r = await csm.count(m); if (map === m && !box.classList.contains('open')) say.textContent = `Time’s up. The network read the same picture, on this device, in ${(r.ms / 1000).toFixed(2)} seconds.`;
+    }
     async function answer(n) {
       clearTimeout(timer); box.classList.remove('counting'); guess.hidden = true; say.textContent = `You say ${n}. Asking the network.`;
       const r = await csm.count(map), t = map.label.n; over.textContent = '';

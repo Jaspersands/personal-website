@@ -1,43 +1,55 @@
 /* The wall, the tabs, and opening one picture at a time. Addresses are plain #names, so the back button works. */
 (() => {
   'use strict';
-  const $ = id => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)];
-  const calm = Toys.calm, wall = document.querySelector('.wall'), items = all('.wall li'), views = $('views'), tabs = all('.tabs [data-f]');
-  const view = id => { const v = id && $(id); return v && v.classList.contains('view') ? v : null; };
-  const tile = id => $('t-' + id);
+  const $ = id => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, home = document.title;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(r => setTimeout(r, ms));
+  const wall = document.querySelector('.wall'), hi = wall.querySelector('.hi'), items = all('.wall > li:not(.hi)'), views = $('views'), bar = document.querySelector('.tabs'), tabs = all('[data-f]', bar);
+  const view = id => { const v = id && $(id); return v && v.classList.contains('view') ? v : null; }, tile = id => $('t-' + id);
   let now = null, filter = '';
 
-  /* ---- toys: run only while they can be seen ---- */
-  const toys = new Map();
-  function fitCanvas(c) { const k = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k); if (!w || c.width === w && c.height === h) return false; c.width = w; c.height = h; return true; }
+  /* ---- toys run only while they can be seen. If toys.js never arrived, the words still work ---- */
+  const kit = window.Toys, toys = new Map(), small = all('.wall canvas');
+  function fit(c) { const k = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * k), h = Math.round(c.clientHeight * k); if (!w || c.width === w && c.height === h) return false; c.width = w; c.height = h; return true; }
   function toy(c) {
     if (toys.has(c)) return toys.get(c);
-    const v = c.closest('.view'), says = v && v.querySelector('.says'), t = Toys[c.dataset.toy](c, 'big' in c.dataset, says ? s => { says.textContent = s; } : undefined);
-    if (t.buttons) { const p = document.createElement('p'); p.append(...t.buttons); v.querySelector('.ctl').append(p); }
+    const v = c.closest('.view'), says = v && v.querySelector('.says');
+    const t = kit[c.dataset.toy](c, 'big' in c.dataset, (text, quietly) => { if (says) { says.setAttribute('aria-live', quietly ? 'off' : 'polite'); says.textContent = text; } });
+    if (t.buttons) { const p = document.createElement('p'); p.className = 'toys'; p.append(...t.buttons); says.after(p); }
     toys.set(c, t); return t;
   }
-  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !now) { fitCanvas(e.target) && toy(e.target).resize(); toy(e.target).start(); e.target.dataset.on = ''; } else if ('on' in e.target.dataset) { toy(e.target).stop(); delete e.target.dataset.on; } }), { rootMargin: '80px' });
-  const small = all('.wall canvas'); small.forEach(c => seen.observe(c));
+  const start = c => { fit(c); toy(c).resize(); toy(c).start(); };
+  if (kit) {
+    const seen = new IntersectionObserver(es => es.forEach(({ target: c, isIntersecting: on }) => { if (on && !now) { start(c); c.dataset.on = ''; } else if ('on' in c.dataset) { toy(c).stop(); delete c.dataset.on; } }), { rootMargin: '80px' });
+    small.forEach(c => seen.observe(c));
+    new ResizeObserver(() => all('canvas').forEach(c => { if (c.clientWidth && fit(c) && toys.has(c)) toy(c).resize(); })).observe(document.body);
+    if (document.fonts) document.fonts.ready.then(() => toys.forEach(t => t.resize()));
+  } else { root.classList.add('still'); all('.view.live').forEach(v => { v.classList.add('flat'); const s = v.querySelector('.says'); if (s) s.textContent = 'The part that moves didn’t load. The words still work.'; }); }
   const pause = on => small.forEach(c => { if ('on' in c.dataset) on ? toy(c).stop() : toy(c).start(); });
-  new ResizeObserver(() => all('canvas').forEach(c => { if (c.clientWidth && fitCanvas(c) && toys.has(c)) toy(c).resize(); })).observe(document.body);
-  document.fonts && document.fonts.ready.then(() => small.forEach(c => toys.has(c) && toy(c).resize()));
 
-  /* ---- scraps: plain squares that fill whatever is left at the end of the quilt ---- */
-  const scrapColours = ['#8cc63f', '#1c2b55', '#ff9a2e', '#ff9ec4', '#d3202a', '#bfe0f7', '#1e4a3a', '#f3ef2b'];
-  function mend() {
-    all('.scrap', wall).forEach(s => s.remove());
-    const shown = items.filter(i => !i.hidden), n = +getComputedStyle(document.documentElement).getPropertyValue('--n'), one = getComputedStyle(wall).gridTemplateRows.split(' ').length;
-    const used = shown.reduce((t, i) => { const c = getComputedStyle(i), span = v => +(v.match(/span (\d+)/) || [0, 1])[1]; return t + span(c.gridColumn) * span(c.gridRow); }, 0), holes = one * n - used;
-    if (holes > 0 && holes < n * 3) for (let k = 0; k < holes; k++) { const s = document.createElement('li'); s.className = 'scrap'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--c', scrapColours[k % 8]); wall.append(s); }
+  /* ---- squares left over at the end of a wall are filled with lines from the essays ---- */
+  const spares = all('#spares li'), paint = ['#1c2b55', '#8cc63f', '#d3202a', '#bfe0f7', '#ff9a2e', '#1e4a3a', '#ff9ec4', '#f3ef2b'], pale = c => /8c|bf|ff|f3/.test(c.slice(1, 3));
+  const wide = matchMedia('(min-width: 1001px)'), phone = matchMedia('(max-width: 700px)');
+  function fill() {
+    spares.forEach(s => s.remove());
+    const n = +getComputedStyle(root).getPropertyValue('--n'), on = [], down = phone.matches && !(filter && phone.matches) ? 1 : 0;
+    const free = (x, y, w, h) => { if (x + w > n) return false; for (let j = 0; j < h; j++) for (let k = 0; k < w; k++) if (on[y + j] && on[y + j][x + k]) return false; return true; };
+    const put = (x, y, w, h) => { for (let j = 0; j < h; j++) { on[y + j] ||= []; for (let k = 0; k < w; k++) on[y + j][x + k] = true; } };
+    if (!phone.matches) put(0, 0, wide.matches ? 4 : n, 2);
+    for (const i of items) { if (i.hidden) continue; const s = i.style, w = +s.getPropertyValue(phone.matches ? '--pw' : '--w'), h = +s.getPropertyValue(phone.matches ? '--ph' : '--h'); for (let y = 0, x = 0; ; x + w < n ? x++ : (x = 0, y++)) if (free(x, y, w, h)) { put(x, y, w, h); break; } }
+    const rows = on.length, left = spares.filter(s => s.dataset.k.split(' ').includes(filter)).concat(spares.filter(s => !s.dataset.k.split(' ').includes(filter))); let colour = 0;
+    for (let y = 0; y < rows; y++) for (let x = 0; x < n; x++) {
+      if (!free(x, y, 1, 1) || !left.length) continue; let w = 1, h = 1; while (w < 4 && free(x, y, w + 1, 1)) w++; while (h < 2 && y + h < rows && free(x, y + h, w, 1)) h++;
+      put(x, y, w, h); const fits = s => s.textContent.trim().length <= w * h * 52 + 8, li = left.splice(Math.max(0, left.findIndex(fits)), 1)[0], c = paint[colour++ % 8], len = li.textContent.trim().length;
+      li.className = 'spare'; li.style.cssText = `--c:${c};--i:${pale(c) ? '#111318' : '#fff'};--fs:${(100 * Math.sqrt(.8 * .84 * .86 * h / w / (.55 * len))).toFixed(1)}cqw;grid-area:${y + down + 1} / ${x + 1} / span ${h} / span ${w}`; wall.append(li);
+    }
   }
-  mend(); ['(max-width: 1000px)', '(max-width: 700px)'].forEach(q => matchMedia(q).addEventListener('change', mend));
 
   /* ---- shuffling the wall ---- */
   function shuffle(change) {
-    if (calm.matches) { change(); return mend(); }
+    if (calm.matches) { change(); return fill(); }
     const near = r => r.bottom > -innerHeight && r.top < innerHeight * 2, before = new Map(items.filter(i => !i.hidden).map(i => [i, i.getBoundingClientRect()]));
-    change(); mend();
-    for (const i of items) {
+    change(); fill();
+    for (const i of [...items, ...all('.spare', wall)]) {
       if (i.hidden) continue; const b = i.getBoundingClientRect(), a = before.get(i); if (!near(b)) continue;
       if (a && near(a)) i.animate([{ transformOrigin: '0 0', transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1)' });
       else i.animate([{ transform: 'scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' });
@@ -45,68 +57,69 @@
   }
   tabs.forEach(b => b.addEventListener('click', () => {
     filter = b.dataset.f; tabs.forEach(t => t.setAttribute('aria-pressed', t === b)); scrollTo({ top: 0, behavior: 'instant' });
-    shuffle(() => items.forEach(i => { i.hidden = !!filter && !i.dataset.k.split(' ').includes(filter); }));
+    shuffle(() => { wall.classList.toggle('only', !!filter); items.forEach(i => { i.hidden = !!filter && !i.dataset.k.split(' ').includes(filter); }); });
   }));
-  const steps = [4, 6, 8, 11, 16], zoom = d => { const n = +getComputedStyle(document.documentElement).getPropertyValue('--n'), i = steps.reduce((b, s, k) => Math.abs(s - n) < Math.abs(steps[b] - n) ? k : b, 0), to = steps[Math.min(steps.length - 1, Math.max(0, i + d))]; shuffle(() => document.documentElement.style.setProperty('--n', to)); };
+  const steps = [4, 6, 8, 11], size = () => steps.indexOf(+getComputedStyle(root).getPropertyValue('--n'));
+  function ends() { $('smaller').disabled = size() === steps.length - 1; $('bigger').disabled = size() === 0; }
+  const zoom = d => { const to = steps[size() + d]; if (to) shuffle(() => root.style.setProperty('--n', to)); ends(); };
   $('smaller').onclick = () => zoom(1); $('bigger').onclick = () => zoom(-1);
+  fill(); ends(); [wide, phone].forEach(q => q.addEventListener('change', () => { root.style.removeProperty('--n'); fill(); ends(); }));
 
   /* ---- one picture ---- */
-  const media = v => v.querySelector('figure img, figure canvas, figure .poster, figure .reel, figure svg');
-  function paint(v) {
+  const eager = v => { if (v && v.id !== 'film') all('img[loading=lazy]', v).forEach(m => { m.loading = 'eager'; }); };
+  const loaded = v => { const m = v.id !== 'film' && v.querySelector('figure img'); return m && !m.complete ? Promise.race([m.decode().catch(() => {}), wait(300)]) : null; };
+  function swap(v) {
     if (now) { const c = now.querySelector('canvas'); if (c && toys.has(c)) toy(c).stop(); if (now.id === 'film') film.stop(); now.classList.remove('on'); }
-    now = v; views.classList.toggle('on', !!v); $('wall').inert = !!v; document.querySelector('.tabs').inert = !!v; document.documentElement.style.overflow = v ? 'hidden' : '';
-    pause(!!v);
-    if (!v) { document.title = 'Jasper’s camera roll'; return; }
-    v.classList.add('on'); v.scrollTop = 0; if (v.scrollHeight > v.clientHeight + 2) v.tabIndex = 0; else v.removeAttribute('tabindex'); views.style.setProperty('--c', v.style.getPropertyValue('--c')); views.style.setProperty('--i', v.style.getPropertyValue('--i'));
-    document.title = v.querySelector('h2').textContent;
-    const img = v.querySelector('img[data-src]'); if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
-    const c = v.querySelector('canvas'); if (c) { fitCanvas(c); const t = toy(c); t.resize(); t.start(); }
-    if (v.id === 'film') film.start(v.querySelector('.reel'));
+    now = v; views.classList.toggle('on', !!v); $('wall').inert = bar.inert = !!v; root.style.overflow = v ? 'hidden' : ''; if (kit) pause(!!v);
+    if (!v) { document.title = home; return; }
+    eager(v); v.classList.add('on'); v.scrollTop = 0; for (const p of ['--c', '--i', '--ar']) views.style.setProperty(p, v.style.getPropertyValue(p));
+    if (v.scrollHeight > v.clientHeight + 2) v.tabIndex = 0; else v.removeAttribute('tabindex');
+    document.title = v.dataset.name; const c = v.querySelector('canvas'); if (c && kit) start(c); if (v.id === 'film') film.start();
   }
-  function show(id) {
+  let marked = [], last = null; const mark = pairs => { marked.forEach(([el]) => { el.style.viewTransitionName = ''; }); marked = pairs.filter(([el]) => el); marked.forEach(([el, name]) => { el.style.viewTransitionName = name; }); };
+  function show(id, way = 1) {
     const v = view(id); if (v === now) return;
-    const from = now, a = tile(id || (from && from.id)), li = a && a.parentElement;
-    const done = () => { if (v) v.querySelector('h2').focus({ preventScroll: true }); else if (a && !li.hidden) a.focus({ preventScroll: true }); };
-    if (!v && li && !li.hidden) { const r = li.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) { document.documentElement.style.overflow = ''; li.scrollIntoView({ block: 'center', behavior: 'instant' }); } }
-    if (calm.matches || !document.startViewTransition || !li || li.hidden || from && v) { paint(v); done(); return; }
-    const el = v ? null : media(from); (v ? a : el || a).style.viewTransitionName = 'pic';
-    const t = document.startViewTransition(() => { paint(v); if (v) { a.style.viewTransitionName = ''; const m = media(v); if (m) m.style.viewTransitionName = 'pic'; } else { if (el) el.style.viewTransitionName = ''; a.style.viewTransitionName = 'pic'; } done(); });
-    t.finished.finally(() => { a.style.viewTransitionName = ''; const m = v ? media(v) : el; if (m) m.style.viewTransitionName = ''; });
+    const from = now, a = tile((v || from).id), li = a.parentElement, flies = !li.hidden, big = w => w.classList.contains('flat') ? w : w.querySelector('figure'), words = w => w.classList.contains('flat') ? [a.querySelector('.in b'), w.querySelector('h2')] : [];
+    if (!v && flies) { const r = li.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) { root.style.overflow = ''; li.scrollIntoView({ block: 'center', behavior: 'instant' }); } }
+    const change = () => { swap(v); if (v) v.querySelector('h2').focus({ preventScroll: true }); else (flies ? a : tabs.find(t => t.dataset.f === filter)).focus({ preventScroll: true }); };
+    if (calm.matches || !document.startViewTransition || !(from && v) && !flies) { mark([]); change(); return; }
+    const [b, h] = words(v || from), onWall = [[a, 'pic'], [b, 'head']], open = w => [[big(w), 'pic'], [h, 'head']];
+    mark(from && v ? [[from, 'page']] : v ? onWall : open(from)); root.style.setProperty('--go', way);
+    const t = document.startViewTransition(async () => { mark([]); change(); mark(from && v ? [[v, 'page']] : v ? open(v) : onWall); if (v) await loaded(v); }), hush = () => {};
+    last = t; t.ready.catch(hush); t.updateCallbackDone.catch(hush); t.finished.catch(hush).finally(() => { if (last === t) mark([]); });
   }
   const read = () => show(view(location.hash.slice(1)) ? location.hash.slice(1) : null);
   addEventListener('hashchange', read);
-  let opened = false;
-  wall.addEventListener('click', e => { if (e.target.closest('a')) opened = true; });
-  function close() { if (opened && history.length > 1) { opened = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search + '#wall'); show(null); } }
+  const rename = id => { try { history.replaceState(null, '', '#' + id); } catch { location.replace('#' + id); } };
+  const move = (id, way) => { rename(id); show(id, way); };
+  /* a picture opened from the wall closes with "back", so the browser's own back button and this one agree */
+  let opened = false, soon = 0; const ahead = e => { const a = e.target.closest('.wall li > a'); return a && view(a.hash.slice(1)); };
+  wall.addEventListener('click', e => { if (ahead(e)) opened = true; });
+  wall.addEventListener('pointerdown', e => eager(ahead(e))); wall.addEventListener('pointerover', e => { clearTimeout(soon); const v = ahead(e); if (v) soon = setTimeout(eager, 120, v); });
+  function close() { if (opened && history.length > 1) { opened = false; history.back(); } else { rename('wall'); show(null); } }
   $('close').addEventListener('click', e => { e.preventDefault(); close(); });
-  function go(d) { const ids = items.filter(i => !i.hidden && i.querySelector('a')).map(i => i.querySelector('a').hash.slice(1)), k = ids.indexOf(now.id), id = ids[(k + d + ids.length) % ids.length]; history.replaceState(null, '', '#' + id); show(id); }
+  views.addEventListener('click', e => { const a = e.target.closest('.body a[href^="#"]'); if (a) { e.preventDefault(); move(a.hash.slice(1)); } });
+  function go(d) { if (now.id === 'film' && film.step(d)) return; const ids = items.filter(i => !i.hidden).map(i => i.firstElementChild.hash.slice(1)), k = ids.indexOf(now.id); move(ids[(k + d + ids.length) % ids.length], d); }
   $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
-  addEventListener('keydown', e => { if (!now) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
-  let sx = 0, sy = 0; views.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  views.addEventListener('touchend', e => { if (!now || e.target.closest('canvas')) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) go(dx < 0 ? 1 : -1); }, { passive: true });
+  addEventListener('keydown', e => { if (!now || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  let sx = 0, sy = 0, st = 0; views.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = e.touches.length > 1 ? 0 : e.timeStamp; }, { passive: true });
+  views.addEventListener('touchend', e => { if (!now || !st) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy, toy = e.target.closest('canvas'); if (Math.abs(dx) > (toy ? 90 : 60) && Math.abs(dx) > Math.abs(dy) * (toy ? 2.5 : 1.6) && (!toy || e.timeStamp - st < 500)) go(dx < 0 ? 1 : -1); }, { passive: true });
 
   /* ---- the motion picture ---- */
   const film = (() => {
-    const S = [['kid-bread', '“I’ve always loved bread”'], ['kid-yogurt', '“Yogurt my day 1 fr”'], ['kid-ketchup', '“I used to dip EVERYTHING in ketchup”'], ['kid-first-pizza', '“First photo I can find of me eating pizza”'], ['kid-carnivore', '“I was practically carnivorous until college”'], ['triple-steak', '“One might go as far as to say I was the pickiest eater of all time”'], ['first-lettuce', 'And then, one day, lettuce.'], ['five-food-groups', '“All five food groups”'], ['tomahawk', '“I became a vacuum.”'], ['cheesecake', '“I’m so proud of this cheesecake I made.”'], ['frozen-pizzas', '“I love food, I’m so excited to eat tomorrow.”']];
-    let reel, i = 0, timer = 0;
-    function build(r) {
-      reel = r; const card = (b, s) => { const d = document.createElement('div'); d.className = 'card'; const x = document.createElement('b'), y = document.createElement('span'); x.textContent = b; y.textContent = s; d.append(x, y); return d; };
-      const bits = document.createElement('div'); bits.className = 'bits'; for (let k = 0; k < S.length + 2; k++) bits.append(document.createElement('i'));
-      const sub = document.createElement('div'); sub.className = 'sub';
-      reel.append(card('EATING', 'the motion picture'), ...S.map(([n]) => { const m = new Image(); m.alt = ''; m.dataset.src = `img/f/${n}.jpg`; return m; }), card('The end', '“I rate being a picky eater 2.5/10, would not recommend.”'), sub, bits);
-      reel.addEventListener('click', e => step(e.clientX < reel.getBoundingClientRect().width * .3 ? -1 : 1));
-    }
-    const frames = () => [...reel.children].filter(x => x.matches('img, .card'));
+    const reel = document.querySelector('.reel'), shots = [...reel.children], bits = document.createElement('div'), knob = $('pause'), says = $('film').querySelector('.says'), last = shots.length - 1; let i = 0, timer = 0, rolling = false;
+    bits.className = 'bits'; bits.append(...shots.map(() => document.createElement('i'))); reel.append(bits);
     function draw() {
-      const f = frames(); f.forEach((x, k) => x.classList.toggle('on', k === i)); [i, i + 1].forEach(k => { const m = f[k]; if (m && m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } });
-      const line = S[i - 1], sub = reel.querySelector('.sub'); sub.replaceChildren(); if (line) { const s = document.createElement('span'); s.textContent = line[1]; sub.append(s); }
-      [...reel.querySelectorAll('.bits i')].forEach((b, k) => b.classList.toggle('on', k <= i)); $('film').querySelector('.says').textContent = line ? line[1] : i ? 'The end.' : '';
-      if (!calm.matches && f[i].animate && f[i].tagName === 'IMG') f[i].animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }], { duration: 5200, fill: 'forwards' });
-      clearTimeout(timer); if (!calm.matches && i < f.length - 1) timer = setTimeout(() => step(1), i ? 3600 : 2000);
+      shots.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('by', Math.abs(k - i) === 1); }); [...bits.children].forEach((b, k) => b.classList.toggle('on', k <= i)); says.textContent = shots[i].textContent;
+      const m = shots[i].querySelector('img'); if (m && !calm.matches) m.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }], { duration: 5200, fill: 'forwards' });
+      clearTimeout(timer); if (i === last) rolling = false; if (rolling) timer = setTimeout(step, i ? 3600 : 2000, 1); knob.textContent = rolling ? 'Pause' : i === last ? 'Again' : 'Play';
     }
-    const step = d => { const n = frames().length; i = Math.max(0, Math.min(n - 1, i === n - 1 && d > 0 ? 0 : i + d)); draw(); };
-    return { start(r) { if (!reel) build(r); i = 0; draw(); }, stop() { clearTimeout(timer); } };
+    function step(d) { if (i + d < 0 || i + d > last) return false; i += d; draw(); return true; }
+    knob.onclick = () => { rolling = !rolling; if (rolling) i = i === last ? 0 : i + 1; draw(); };
+    reel.addEventListener('click', e => { if (!step(e.clientX < innerWidth * .3 ? -1 : 1) && i === last) { i = 0; rolling = !calm.matches; draw(); } });
+    return { start() { i = 0; rolling = !calm.matches; knob.hidden = false; draw(); }, stop() { clearTimeout(timer); knob.hidden = true; }, step };
   })();
 
   read();
+  window.wallReady = true;
 })();

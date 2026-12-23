@@ -13,7 +13,7 @@
 }}
 '''Q-Search''' is an open, AI-assisted search for new quantum speedups, run by [[Jasper Sands]].<ref name="qsearch">{{cite web |last=Sands |first=Jasper |title=Q-Search |url=https://qsearch.jaspersands.com/ |access-date=23 December 2026}}</ref> Quantum computers beat ordinary ones at a few things, such as factoring. Q-Search looks for more of those things and writes down every idea that fails, with the reason, so that nobody has to fail the same way twice.
 
-As of 12 November 2026 it had ruled out 966 ideas in 796 experiments. No speedup is claimed.
+As of 12 November 2026 it had run 796 experiments and ruled out 966 ideas. No speedup is claimed.
 
 == Results ==
 {{Living figure|crosses}}

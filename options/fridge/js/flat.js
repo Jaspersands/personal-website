@@ -11,7 +11,7 @@ export class Flat {
   get tall() { return /phone/.test(this.img.currentSrc); }
   draw(p, W, H, ch, wide) {
     const k = this.tall ? SHOT.tall : SHOT.wide, q = p.scale / k.scale, x = p.fx * W, y = p.fy * ch, off = p.at < -15 || p.scale > 260;
-    this.img.style.transform = `translate(${x - k.x * q}px, ${y + (p.at - k.at) * p.scale - k.y * q}px) scale(${q})`; this.img.style.opacity = off ? 0 : 1; this.box.style.height = wide ? '' : p.edge * H + 'px';
+    this.img.style.transform = `translate(${x - k.x * q}px, ${y + (p.at - k.at) * p.scale - k.y * q}px) scale(${q})`; this.img.style.opacity = off ? 0 : 1; this.box.style.height = wide ? '' : p.edge * H + 'px'; this.box.style.setProperty('--fade', p.soft * ch + 'px');
     const c = .8 * p.scale, cy = y + (p.at + 13.5) * p.scale; this.chip.style.opacity = p.shell > .5 && p.at > -16 ? 1 : 0; this.chip.style.transform = `translate(${x - c / 2}px, ${cy - c / 2}px) scale(${c / 620})`;
     const r = 2.64 * p.scale; this.star.style.opacity = p.star > .6 ? 1 : 0; Object.assign(this.star.style, { width: 2 * r + 'px', transform: `translate(${x - r}px, ${y - r}px)` });
   }

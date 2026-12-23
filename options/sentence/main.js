@@ -1,199 +1,241 @@
-/* One sentence: unfolding, fitting the type to the screen, and four small toys.
+/* One sentence: unfolding, fitting the type to the screen, and five small toys.
    Everything readable is already in index.html; without this file it is simply all unfolded. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)];
-  const text = $('s'), bar = $('bar'), count = $('count'), allBtn = $('all'), index = $('index'), indexBtn = $('index-btn');
+  const root = document.documentElement, text = $('s'), main = text.parentElement;
+  const bar = $('bar'), row = bar.querySelector('.row'), count = $('count'), allBtn = $('all'), index = $('index'), indexBtn = $('index-btn');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const phrases = all('.o', text), box = o => $(o.hash.slice(1)), handle = u => u.previousElementSibling;
+  const phrases = all('.o', text), figures = all('.fig', text);
+  const box = o => $(o.hash.slice(1)), handle = u => u.previousElementSibling;
+  const around = el => { const us = []; for (let u = el.closest('.u'); u; u = u.parentElement.closest('.u')) us.push(u); return us; };
+  const isOpen = o => o.getAttribute('aria-expanded') === 'true';
+  const shown = el => around(el).every(u => u.classList.contains('open')), depth = el => around(el).length;
+  const top = el => { const r = el.getClientRects()[0]; return r ? r.top : null; };
 
-  /* ---- word counts: each parenthesis knows its own words, not its children's ---- */
-  const own = new Map();
-  const words = new Intl.NumberFormat('en-US');
+  /* ---- counting: each parenthesis knows its own words, not its children's ---- */
+  const own = new Map(), num = new Intl.NumberFormat('en-US').format;
+  let pairs = 0;
   (() => {
     const walk = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
     for (let n; (n = walk.nextNode());) {
-      if (n.parentElement.closest('.crosses, .after')) continue;
+      if (n.parentElement.closest('.crosses, .after, .still')) continue;
       const home = n.parentElement.closest('.u') || text, k = (n.data.match(/[\p{L}\p{N}][\p{L}\p{N}’'.,/@:-]*/gu) || []).length;
-      own.set(home, (own.get(home) || 0) + k);
+      own.set(home, (own.get(home) || 0) + k); pairs += n.data.split('(').length - 1;
     }
   })();
-  const total = [...own.values()].reduce((a, b) => a + b, 0), pairs = phrases.length;
-  const isOpen = o => o.getAttribute('aria-expanded') === 'true';
-  const shown = el => { for (let u = el.closest('.u'); u; u = u.parentElement.closest('.u')) if (!u.classList.contains('open')) return false; return true; };
-  const depth = el => { let d = 0; for (let u = el.closest('.u'); u; u = u.parentElement.closest('.u')) d++; return d; };
+  const total = [...own.values()].reduce((a, b) => a + b, 0);
 
   let touched = false;
   function report() {
-    const open = phrases.filter(o => isOpen(o) && shown(o));
-    const n = own.get(text) + open.reduce((a, o) => a + (own.get(box(o)) || 0), 0), deep = Math.max(0, ...open.map(o => depth(o) + 1));
+    const open = phrases.filter(o => isOpen(o) && shown(o)), deep = Math.max(0, ...open.map(o => depth(o) + 1));
+    const n = own.get(text) + open.reduce((a, o) => a + (own.get(box(o)) || 0), 0), everything = open.length === phrases.length;
     document.title = 'Jasper Sands' + (deep ? ' ' + '('.repeat(deep) : '');
-    const everything = open.length === pairs;
     allBtn.textContent = everything ? '(fold it up)' : '(unfold it all)';
-    if (!touched) return;
-    count.textContent = everything ? `All ${words.format(total)} words, ${pairs} pairs of parentheses, still one sentence.`
-      : deep ? `${words.format(n)} of ${words.format(total)} words, ${deep} ${deep > 1 ? 'parentheses' : 'parenthesis'} deep`
+    if (touched) count.innerHTML = everything ? `All ${num(total)} words,<span class="long"> ${pairs} pairs of parentheses,</span> still one sentence.`
+      : deep ? `${num(n)} of ${num(total)} words, ${deep} ${deep > 1 ? 'parentheses' : 'parenthesis'} deep`.replace(/ (?=of|1,|words|paren|deep)/g, '\u00a0')
       : 'Back to one short sentence.';
+    root.style.setProperty('--bar', row.offsetHeight + 'px');
   }
 
   /* ---- type size: as big as fits on one screen, until it would get hard to read ---- */
-  const main = text.parentElement;
-  let size = 0, raf = 0;
-  for (const i of all('img', text)) { i.width_ = +i.getAttribute('width'); i.height_ = +i.getAttribute('height'); }
-  const floor = () => innerWidth < 700 ? 20 : 22;
-  function fit() {
-    const pad = getComputedStyle(main), room = innerHeight - bar.querySelector('.row').offsetHeight - parseFloat(pad.paddingTop) - 18;
-    const was = text.style.fontSize, h = s => { text.style.fontSize = s + 'px'; margins(); return text.offsetHeight; };
-    let lo = floor(), hi = Math.min(innerWidth * .155, 168);
-    if (h(lo) < room) for (let i = 0; i < 8; i++) { const mid = (lo + hi) / 2; h(mid) <= room ? lo = mid : hi = mid; }
-    text.style.fontSize = was;
-    return Math.round(lo * 10) / 10;
+  let size = 0, photo = 0, beside = false, raf = 0;
+  const smallest = () => innerWidth < 700 ? 20 : Math.min(28, Math.max(22, innerWidth / 72)), ratio = f => f.getAttribute('height') / f.getAttribute('width');
+  const line = f => top(handle(f.closest('.u'))) - text.getBoundingClientRect().top;   // where in the text the phrase is that a photo belongs to
+  function set(s, p) {
+    size = s; photo = p; text.style.fontSize = s + 'px'; text.style.setProperty('--photo', p ? p + 'px' : '44%');
+    document.body.classList.toggle('beside', beside); text.style.width = text.style.minHeight = '';
+    if (beside) margin();
   }
-  const photos = all('img', text);
-  function margins() {   // when there is a margin, photos move into it, next to the words they belong to
-    const fs = parseFloat(text.style.fontSize) || 22, side = parseFloat(getComputedStyle(main).paddingLeft), column = fs * 35;
-    const free = main.clientWidth - side * 2 - column - 44, on = free > 230;
-    document.body.classList.toggle('margins', on);
-    if (!on) { photos.forEach(i => { i.style.cssText = ''; }); return; }
-    const cols = free > 430 ? 2 : 1, gap = 18, w = Math.min(cols === 2 ? 300 : 340, (free - gap * (cols - 1)) / cols), low = Array(cols).fill(0), top = text.getBoundingClientRect().top;
-    for (const img of photos) {
-      if (!shown(img)) continue;
-      const h = w * img.height_ / img.width_, at = handle(img.closest('.u')).getClientRects()[0].top - top, c = low.indexOf(Math.min(...low));
-      const y = Math.max(at, low[c]); low[c] = y + h + gap;
-      img.style.cssText = `width:${w}px;height:${h}px;left:${column + 44 + c * (w + gap)}px;top:${y}px`;
-    }
+  function fit() {   // sets the size, and how wide the photos are when the words wrap around them
+    const pad = getComputedStyle(main), high = innerHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom), wide = main.clientWidth - 2 * parseFloat(pad.paddingLeft);
+    const here = figures.filter(shown), tall = here.reduce((a, f) => a + ratio(f), 0), phone = innerWidth < 700, least = smallest();
+    const spare = here.some(f => f.matches('canvas')) ? 2.9 : 0, fills = () => text.offsetHeight + spare * size > high;   // a toy talks back, which can take two lines more
+    beside = false; figures.forEach(f => { f.style.cssText = ''; });
+    set(least, 0); text.style.width = 'min-content'; const longest = text.offsetWidth / least; text.style.width = '';
+    const fits = tenths => {
+      set(tenths / 10, 0);
+      if (!here.length || phone) return !fills();
+      for (let w = Math.min(wide * .44, size * 15, (high - line(here[0]) - size * here.length) / tall), over; w >= Math.max(180, size * 8); w -= over / tall + 1) {
+        set(size, w); if (!fills()) return true; over = text.offsetHeight + spare * size - high;
+      }
+      return false;
+    };
+    let lo = Math.round(least * 10), hi = Math.floor(Math.min(innerWidth * .155, 168, wide / longest) * 10) + 1;
+    if (fits(lo)) { while (hi - lo > 1) { const mid = lo + hi >> 1; if (fits(mid)) lo = mid; else hi = mid; } fits(lo); return; }
+    beside = here.length > 0 && wide - least * 35 - 44 > 230; set(least, 0);   // it takes more than a screen anyway
   }
-  function settle(anchor, quick) {
+  /* on a wide screen a long text gets a margin, and photos and toys move out there, next to the words they belong to */
+  function margin() {
+    const here = figures.filter(shown), column = smallest() * 35, free = main.clientWidth - 2 * parseFloat(getComputedStyle(main).paddingLeft) - column - 44, gap = 20;
+    text.style.width = column + 'px';
+    const at = here.map(line), two = free > 430, low = two ? [0, 0] : [0], half = two ? Math.min(360, (free - gap) / 2) : Math.min(380, free), full = Math.min(420, free);
+    here.forEach((f, i) => {
+      const y1 = Math.max(at[i], ...low), alone = !two || (y1 - at[i] < 40 && (i + 1 === at.length || at[i + 1] > y1 + full * ratio(f)));   // nothing else wants this stretch of margin
+      const w = two && alone ? full : half, h = w * ratio(f), c = alone ? 0 : low.indexOf(Math.min(...low)), y = alone ? y1 : Math.max(at[i], low[c]);
+      if (alone) low.fill(y + h + gap); else low[c] = y + h + gap;
+      f.style.cssText = `width:${w}px;height:${h}px;left:${column + 44 + c * (half + gap)}px;top:${y}px`;
+    });
+    text.style.minHeight = Math.max(...low) - gap + 'px';
+  }
+  /* go to the size that fits, keeping one phrase where the reader left it */
+  function settle(anchor, y, quick) {
     cancelAnimationFrame(raf);
-    const from = size, to = fit(), y = anchor && anchor.getClientRects()[0] ? anchor.getClientRects()[0].top : null;
-    size = to;
-    const set = s => { text.style.fontSize = s + 'px'; margins(); };
-    const hold = () => { if (y === null) return; const r = anchor.getClientRects()[0]; if (r) scrollBy({ top: r.top - y, behavior: 'instant' }); };
-    if (quick || calm.matches || Math.abs(from - to) < .6) { set(to); hold(); return; }
+    const s0 = size, p0 = photo, hold = () => { const t = anchor && top(anchor); if (typeof t === 'number') scrollBy({ top: t - y, behavior: 'instant' }); };
+    fit(); const s1 = size, p1 = photo, from = p0 || p1;
+    if (quick || calm.matches || Math.abs(s1 - s0) < .6) { hold(); return; }
+    set(s0, p1 && from); hold();
     const t0 = performance.now(), T = 420;
-    (function step(t) {
-      const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3);
-      set(from + (to - from) * e); hold();
+    raf = requestAnimationFrame(function step(t) {
+      const k = Math.min(1, Math.max(0, t - t0) / T), e = 1 - Math.pow(1 - k, 3);
+      set(k < 1 ? s0 + (s1 - s0) * e : s1, p1 && from + (p1 - from) * e); hold();
       if (k < 1) raf = requestAnimationFrame(step);
-    })(t0);
+    });
+  }
+  function change(anchor, work, quick, y = anchor ? top(anchor) : 0) {
+    touched = true; root.classList.remove('first');
+    work(); report(); settle(anchor, y, quick); spot = reading();
   }
 
   /* ---- open and close ---- */
+  let last = null, moving = 0;
   function put(o, open, fresh) {
     const u = box(o);
     o.setAttribute('aria-expanded', open);
-    u.classList.toggle('open', open);
-    u.classList.toggle('fresh', open && !!fresh);
+    u.classList.toggle('open', open); u.classList.toggle('fresh', open && !!fresh);
     if (open) { wake(u); if (fresh) setTimeout(() => u.classList.remove('fresh'), 1600); }
     else all('.o', u).forEach(c => { if (isOpen(c)) put(c, false); });   // folding a phrase folds what was inside it
   }
   function toggle(o) {
-    const before = o.getClientRects()[0].top; touched = true;
-    put(o, !isOpen(o), true); report();
-    const drift = o.getClientRects()[0].top - before; if (drift) scrollBy({ top: drift, behavior: 'instant' });
-    settle(o);
+    closeIndex(); moving = performance.now() + 430; last = o;
+    change(o, () => put(o, !isOpen(o), true));
+    remember(isOpen(o) ? o : around(o)[0] && handle(around(o)[0]));
   }
   function goTo(id) {
-    const u = $(id); if (!u || !u.classList.contains('u')) return false;
-    touched = true; closeIndex();
-    for (let v = u; v; v = v.parentElement.closest('.u')) if (!v.classList.contains('open')) put(handle(v), true, v === u);
-    report(); settle(null, true);
-    const r = handle(u).getClientRects()[0], top = r.top + scrollY - innerHeight * .22;
-    scrollTo({ top: Math.max(0, top), behavior: calm.matches ? 'instant' : 'smooth' });
+    const u = $(id); if (!u || !u.classList.contains('u')) return;
+    closeIndex(); last = handle(u);
+    change(null, () => around(u).reverse().forEach(v => { if (!v.classList.contains('open')) put(handle(v), true); }), true);
+    scrollTo({ top: Math.max(0, top(last) + scrollY - innerHeight * .22), behavior: calm.matches ? 'instant' : 'smooth' });
     u.classList.remove('fresh'); void u.offsetWidth; u.classList.add('fresh');
-    handle(u).focus({ preventScroll: true });
-    return true;
+    last.focus({ preventScroll: true }); remember(last);
   }
+  /* the address names the phrase you are in, so it can be sent to someone */
+  function remember(o) { try { history.replaceState(null, '', o ? o.hash : location.pathname + location.search); } catch (e) { /* not in every frame */ } }
 
   for (const o of phrases) {
     o.setAttribute('role', 'button'); o.setAttribute('aria-expanded', 'false'); o.setAttribute('aria-controls', o.hash.slice(1));
-    o.addEventListener('click', e => { e.preventDefault(); toggle(o); });
-    o.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); toggle(o); } });
   }
+  /* a second tap that lands while the words are still moving was meant for whatever was there before */
+  text.addEventListener('click', e => { if (e.detail && performance.now() < moving) { e.preventDefault(); e.stopPropagation(); } }, true);
   text.addEventListener('click', e => {
-    const p = e.target.closest('.l, .r'); if (!p) return;
-    const o = handle(p.parentElement); toggle(o); o.focus({ preventScroll: true });
+    const b = e.target.closest('[role="button"]'), p = e.target.closest('.l, .r');
+    if (b) e.preventDefault();
+    if (b && b.matches('.o')) toggle(b);
+    else if (p) { const o = handle(p.parentElement); toggle(o); o.focus({ preventScroll: true }); }
   });
+  text.addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); } });
   text.addEventListener('pointerover', e => { all('.match', text).forEach(u => u.classList.remove('match')); const p = e.target.closest('.l, .r'); if (p) p.parentElement.classList.add('match'); });
 
   /* the whole thing at once, one layer of parentheses at a time */
   let run = 0;
   allBtn.addEventListener('click', () => {
-    touched = true; closeIndex();
+    closeIndex(); remember(null);
     const opening = phrases.some(o => !isOpen(o)), layers = [0, 1, 2, 3, 4].map(d => phrases.filter(o => depth(o) === d)).filter(l => l.length);
-    const mine = ++run, seq = opening ? layers : [...layers].reverse();
-    if (!opening || calm.matches) scrollTo({ top: 0, behavior: 'instant' });
-    let i = 0;
+    const mine = ++run, seq = opening ? layers : layers.reverse(), inView = o => o && shown(o) && top(o) >= 0 && top(o) < innerHeight;
+    const keep = !opening ? null : last && isOpen(last) && inView(last) ? last : scrollY > 40 && spot ? spot[0] : null, y = keep ? top(keep) : 0;
+    if (!opening) scrollTo({ top: 0, behavior: 'instant' });
     (function next() {
-      if (mine !== run || i >= seq.length) return;
-      seq[i++].forEach(o => { if (isOpen(o) !== opening) put(o, opening, !calm.matches); });
-      report(); settle(null, calm.matches);
+      if (mine !== run || !seq.length) return;
+      const layer = seq.shift();
+      change(keep, () => layer.forEach(o => { if (isOpen(o) !== opening) put(o, opening, !calm.matches); }), calm.matches, y);
       if (calm.matches) next(); else setTimeout(next, 430);
     })();
   });
 
   /* index */
-  const closeIndex = () => { index.hidden = true; indexBtn.setAttribute('aria-expanded', 'false'); };
+  function closeIndex() { index.hidden = true; indexBtn.setAttribute('aria-expanded', 'false'); }
   indexBtn.addEventListener('click', () => { index.hidden = !index.hidden; indexBtn.setAttribute('aria-expanded', String(!index.hidden)); if (!index.hidden) index.querySelector('a').focus(); });
-  index.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); goTo(a.hash.slice(1)); } });
+  index.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash) { e.preventDefault(); goTo(a.hash.slice(1)); } });
+  addEventListener('pointerdown', e => { if (!index.hidden && !bar.contains(e.target)) closeIndex(); });
 
   /* typing "(" opens the next phrase, ")" closes the last one opened */
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && !index.hidden) { closeIndex(); indexBtn.focus(); }
-    if (e.key === '(') { const o = phrases.find(o => shown(o) && !isOpen(o)); if (o) { toggle(o); o.focus({ preventScroll: true }); } }
-    if (e.key === ')') { const o = phrases.filter(o => shown(o) && isOpen(o)).pop(); if (o) { toggle(o); o.focus({ preventScroll: true }); } }
+    const o = e.key === '(' ? phrases.find(o => shown(o) && !isOpen(o)) : e.key === ')' ? phrases.filter(o => shown(o) && isOpen(o)).pop() : null;
+    if (o) { toggle(o); o.focus({ preventScroll: true }); }
   });
 
   /* the only period */
   const stop = text.querySelector('.stop'), after = text.querySelector('.after');
-  stop.addEventListener('click', () => { after.hidden = !after.hidden; touched = true; settle(stop); if (after.hidden) report(); else count.textContent = 'That was the only period.'; });
+  stop.addEventListener('click', () => change(stop, () => { after.classList.toggle('open'); }) || (after.classList.contains('open') && (count.textContent = 'That was the only real period.')));
 
   /* ======================= toys ======================= */
-  const woken = new Set();
-  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const woken = new Set(), got = {};
+  const tell = (el, words) => { const [o, y] = reading() || []; el.textContent = words; if (o && scrollY > 0) scrollBy({ top: top(o) - y, behavior: 'instant' }); };   // without pushing what you are reading
+  const load = src => got[src] || (got[src] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete got[src]; no(new Error(src)); }; document.head.append(s); }));
   function wake(u) {
-    const start = { grid: patchToy, stripes: mapToy }[u.id];
-    if (start && !woken.has(u.id)) { woken.add(u.id); start().catch(err => { console.warn(err); }); }
+    const start = { grid: patchToy, stripes: mapToy }[u.id]; if (!start || woken.has(u.id)) return;
+    woken.add(u.id); u.classList.remove('lost');
+    start().catch(() => { woken.delete(u.id); u.classList.add('lost'); tell(u.querySelector('.still'), 'there’s a working one here, but it didn’t load'); refit(); });
   }
 
   /* a surface code patch, decoded by the real simulator */
   async function patchToy() {
     await load('qec/engine.js'); await load('qec/sessions.js');
     const eng = await QEC.load('qec/stabilizer_qec.wasm'), D = 7, s = QECSessions.create(eng.rawExports, D);
-    const c = $('patch'), g = c.getContext('2d'), says = $('patch-says'), U = c.width / (2 * D + 1), at = v => (v + .5) * U;
-    const broken = new Uint8Array(s.numQubits); let fix = null, wait = 0;
-    const col = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-    const A = '#d9f3ff', B = '#ffe0ef', LIT = col('--m0'), BAD = col('--k1'), GOOD = col('--k2');
+    const c = $('patch'), g = c.getContext('2d'), says = $('patch-says'), btn = $('patch-break'), U = c.width / (2 * D + 1), px = c.width / 640, at = v => (v + .5) * U;
+    const col = v => getComputedStyle(root).getPropertyValue(v).trim(), LIT = col('--m0'), BAD = col('--k1'), GOOD = col('--k2');
+    const broken = new Uint8Array(s.numQubits); let fix = null, wait = 0, cursor = -1;
+    const disc = (x, y, r, fill, line) => { g.beginPath(); g.arc(x, y, r * px, 0, 7); g.fillStyle = fill; g.fill(); if (line) { g.lineWidth = line * px; g.strokeStyle = '#111'; g.stroke(); } };
     function draw() {
-      g.clearRect(0, 0, c.width, c.height); const syn = s.syndrome();
+      g.clearRect(0, 0, c.width, c.height); const lit = s.syndrome();
       s.stabs.forEach((t, i) => {
-        const x = at(t.x), y = at(t.y), r = U; g.fillStyle = syn[i] ? LIT : t.type === 'X' ? A : B; g.beginPath();
-        if (t.x === 0) g.arc(at(1), y, r, Math.PI / 2, Math.PI * 1.5); else if (t.x === 2 * D) g.arc(at(2 * D - 1), y, r, -Math.PI / 2, Math.PI / 2);
-        else if (t.y === 0) g.arc(x, at(1), r, Math.PI, 0); else if (t.y === 2 * D) g.arc(x, at(2 * D - 1), r, 0, Math.PI);
-        else g.rect(x - r, y - r, 2 * r, 2 * r);
-        g.fill(); g.strokeStyle = '#111'; g.lineWidth = syn[i] ? 5 : 2.5; g.stroke();
+        const x = at(t.x), y = at(t.y); g.fillStyle = lit[i] ? LIT : t.type === 'X' ? '#d9f3ff' : '#ffe0ef'; g.beginPath();
+        if (t.x === 0) g.arc(at(1), y, U, Math.PI / 2, Math.PI * 1.5); else if (t.x === 2 * D) g.arc(at(2 * D - 1), y, U, -Math.PI / 2, Math.PI / 2);
+        else if (t.y === 0) g.arc(x, at(1), U, Math.PI, 0); else if (t.y === 2 * D) g.arc(x, at(2 * D - 1), U, 0, Math.PI);
+        else g.rect(x - U, y - U, 2 * U, 2 * U);
+        g.fill(); g.strokeStyle = '#111'; g.lineWidth = (lit[i] ? 5 : 2.5) * px; g.stroke();
       });
       s.qubits.forEach((q, i) => {
-        const x = at(q.x), y = at(q.y), f = fix && (fix.cx[i] || fix.cz[i]);
-        g.beginPath(); g.arc(x, y, broken[i] || f ? 15 : 8, 0, 7); g.fillStyle = f ? GOOD : broken[i] ? BAD : '#111'; g.fill();
-        if (broken[i] || f) { g.lineWidth = 3; g.strokeStyle = '#111'; g.stroke(); }
+        const x = at(q.x), y = at(q.y), fixed = fix && (fix.cx[i] || fix.cz[i]);
+        if (fixed && broken[i]) { disc(x, y, 19, GOOD, 3); disc(x, y, 9, BAD, 2); } else if (fixed) disc(x, y, 16, GOOD, 3); else if (broken[i]) disc(x, y, 16, BAD, 3); else disc(x, y, 8, '#111');
+        if (i === cursor) { g.beginPath(); g.arc(x, y, 26 * px, 0, 7); g.lineWidth = 6 * px; g.strokeStyle = col('--pen'); g.stroke(); }
       });
     }
-    const n = () => broken.reduce((a, b) => a + b, 0);
-    function breakIt(i) { if (fix) return; s.toggle(i, 'X'); broken[i] ^= 1; draw(); clearTimeout(wait); if (n()) { say(`${n()} broken`); wait = setTimeout(repair, 1500); } else say('nothing’s broken'); }
-    function say(t) { says.replaceChildren(t); }
-    function repair() {
-      fix = s.decode(); draw();
-      const lost = fix.logical;
-      setTimeout(() => {
-        s.clear(); broken.fill(0); fix = null; draw();
-        say(lost ? 'you broke enough of them in a row to fool it, so it fixed the wrong ones and the qubit is gone, which is called a logical error, well done' : 'the green ones were its guess, and it guessed right');
-        const b = document.createElement('button'); b.className = 'n'; b.type = 'button'; b.textContent = 'break a few more'; b.onclick = few; says.append(', ', b);
-      }, 1500);
+    const say = (t, b) => { btn.textContent = b; tell(says, t); };
+    const wipe = () => { clearTimeout(wait); s.clear(); broken.fill(0); fix = null; };
+    function breakIt(i) {
+      if (fix) wipe();
+      s.toggle(i, 'X'); broken[i] ^= 1; draw(); clearTimeout(wait);
+      const n = broken.reduce((a, b) => a + b, 0);
+      if (!n) return say('nothing’s broken any more, so ', 'break a few for me');
+      say(`that’s ${n} broken, and the decoder is thinking, so quick, `, 'break a few more');
+      wait = setTimeout(repair, 1500);
     }
-    function few() { if (fix) return; const k = 3 + Math.floor(Math.random() * 3), row = Math.floor(Math.random() * D), from = Math.floor(Math.random() * 3); for (let i = 0; i < 2; i++) breakIt(row * D + from + i); for (let i = 2; i < k; i++) breakIt(Math.floor(Math.random() * s.numQubits)); }
-    c.addEventListener('click', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * c.width, y = (e.clientY - r.top) / r.height * c.height; let best = -1, bd = (U * 1.5) ** 2; s.qubits.forEach((q, i) => { const d = (at(q.x) - x) ** 2 + (at(q.y) - y) ** 2; if (d < bd) { bd = d; best = i; } }); if (best >= 0) breakIt(best); });
-    says.querySelector('button').onclick = few;
+    function repair() {
+      const seen = s.syndrome().some(Boolean); fix = s.decode(); draw();
+      if (fix.logical) return seen ? say('the decoder’s guess is in green, and you fooled it, so the qubit is gone, which is called a logical error, well done; ', 'start over')
+        : say('you broke a whole row, so not one check noticed, and the qubit is gone; ', 'start over');
+      if (!seen) return say('not one check noticed, but those cancel each other out, so nothing really happened; ', 'break a few more');
+      say(broken.every((b, i) => b === (fix.cx[i] | fix.cz[i])) ? 'the decoder’s guess is in green, and it guessed right, so ' : 'the decoder’s guess is in green, and it went a different way round, which works just as well, so ', 'break a few more');
+    }
+    btn.addEventListener('click', () => {
+      if (fix) wipe();
+      if (btn.textContent === 'start over') { draw(); return say('nothing’s broken yet, so ', 'break a few for me'); }
+      const line = Math.floor(Math.random() * D) * D + Math.floor(Math.random() * 4), more = 1 + Math.floor(Math.random() * 3), picks = new Set([line, line + 1]);
+      while (picks.size < 2 + more) picks.add(Math.floor(Math.random() * s.numQubits));
+      picks.forEach(i => { if (!broken[i]) breakIt(i); });
+    });
+    c.addEventListener('click', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * (2 * D + 1) - .5, y = (e.clientY - r.top) / r.height * (2 * D + 1) - .5;
+      const near = s.qubits.map((q, i) => [Math.hypot(q.x - x, q.y - y), i]).sort((a, b) => a[0] - b[0])[0]; cursor = -1; if (near[0] < 1.5) breakIt(near[1]);
+    });
+    c.addEventListener('keydown', e => {
+      const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -D, ArrowDown: D }[e.key], to = cursor + by;
+      if (by) { e.preventDefault(); if (cursor < 0) cursor = 24; else if (to >= 0 && to < s.numQubits && (Math.abs(by) > 1 || Math.floor(to / D) === Math.floor(cursor / D))) cursor = to; draw(); }
+      if ((e.key === ' ' || e.key === 'Enter') && cursor >= 0) { e.preventDefault(); breakIt(cursor); }
+    });
+    c.addEventListener('blur', () => { cursor = -1; draw(); });
     draw();
   }
 
@@ -207,29 +249,50 @@
       m.img.forEach((v, i) => { const w = 250 - Math.min(1, v * 1.05) * 235; im.data.set([w, w, w, 255], i * 4); });
       small.getContext('2d').putImageData(im, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(small, 0, 0, 512, 512);
       const q = await csm.screen(m); if (mine !== job) return;
-      if (q.clean < .5) { says.textContent = q.unstable > q.unclear ? 'the network refuses to count this one, because a charge jumped halfway through and the bottom half is shifted' : 'the network refuses to count this one, and honestly I can’t blame it'; return; }
+      if (q.clean < .5) return tell(says, 'my network refuses to count this one, ' + (q.unstable > q.unclear ? 'because a charge jumped halfway through and the bottom half is shifted' : 'and honestly I can’t blame it'));
       const r = await csm.count(m); if (mine !== job) return;
-      g.save(); g.globalCompositeOperation = 'multiply'; g.lineCap = 'butt'; g.lineWidth = 26; g.strokeStyle = '#ffe83d';
+      g.save(); g.globalCompositeOperation = 'multiply'; g.lineWidth = 26; g.strokeStyle = '#ffe83d';
       r.lines.forEach(l => { g.beginPath(); g.moveTo(l.xs * 4, l.ys * 4); g.lineTo(l.xe * 4, l.ye * 4); g.stroke(); }); g.restore();
-      says.textContent = r.n ? `the network counts ${r.n} ${r.n === 1 ? 'stripe, so there is 1 electron' : `stripes, so there are ${r.n} electrons`}` : 'the network counts no stripes, so nobody’s home';
+      tell(says, 'my network counts ' + (r.n ? r.n === 1 ? '1 stripe, so there is 1 electron' : `${r.n} stripes, so there are ${r.n} electrons` : 'no stripes, so nobody’s home'));
     }
-    $('map-new').onclick = () => show(csm.newMap());
-    $('map-bump').onclick = () => show(csm.jump(map, 60, 9));
-    let first = csm.newMap('clean'); for (let i = 0; i < 40 && !(first.label.n >= 3); i++) first = csm.newMap('clean');
-    await show(first);
+    const good = () => { let m, i = 0; do m = csm.newMap('clean'); while (m.label.n < 3 && i++ < 40); return m; };
+    $('map-new').addEventListener('click', () => show(csm.newMap()));
+    $('map-bump').addEventListener('click', async () => {   // a bump it notices; an almost empty picture has nothing to shift, so then it is a new one
+      for (let m = map, i = 0; i < 9; i++, m = good()) for (const [row, dx] of [[60, 9], [50, -10], [64, 14]]) { const b = csm.jump(m, row, dx); if ((await csm.screen(b)).clean < .5) return show(b); }
+    });
+    await show(good());
   }
 
   /* numbers in the sentence */
-  const DIST = [[9, .6], [11, 29], [13, 70], [15, 78], [17, 79], [19, 79]], P = [[5, '1² + 2² = 5', 2], [7, '1² + 2² + 3² = 14', 3], [11, '1² + 1² + 3² = 11', 3], [13, '2² + 3² = 13', 2], [101, '1² + 10² = 101', 2], [3, '1² + 1² + 1² = 3', 3]];
-  const cycle = (btn, list, i, show) => btn.addEventListener('click', () => { i = (i + 1) % list.length; show(list[i]); btn.textContent = list[i][0]; });
-  cycle($('dist'), DIST, 2, ([d, v]) => { $('dist-pct').textContent = v + '%'; $('dist').setAttribute('aria-label', `distance ${d}, tap to change`); });
-  cycle($('prime'), P, 0, ([p, eq, k]) => { $('ones').textContent = p; $('squares').innerHTML = eq.replace(/²/g, '<sup>2</sup>'); $('copies').textContent = k; $('prime').setAttribute('aria-label', `mod ${p}, tap to change`); });
+  const cycle = (btn, list, i, show) => btn.addEventListener('click', () => { i = (i + 1) % list.length; btn.textContent = list[i][0]; show(list[i]); });
+  cycle($('dist'), [[9, .6], [11, 29], [13, 70], [15, 78], [17, 79], [19, 79]], 2, ([d, v]) => { $('dist-pct').textContent = v + '%'; $('dist').setAttribute('aria-label', `distance ${d}, tap to change`); });
+  /* p dots on a circle, joined by counting in steps: every copy visits the same dots, in its own order */
+  function star(p, steps) {
+    const at = k => [150 + 126 * Math.sin(2 * Math.PI * k / p), 150 - 126 * Math.cos(2 * Math.PI * k / p)].map(v => v.toFixed(1)), dots = Array.from({ length: p }, (_, k) => k), el = $('star');
+    el.innerHTML = steps.map(s => `<path pathLength="1" d="M${dots.map(k => at(k * s).join(' ')).join('L')}Z"/>`).join('') + dots.map(k => `<circle cx="${at(k)[0]}" cy="${at(k)[1]}" r="${p > 50 ? 2.5 : 8}"/>`).join('');
+    el.style.setProperty('--thick', p > 50 ? 2 : 11); el.setAttribute('aria-label', `${p} dots in a circle, joined up in steps of ${steps.join(', ')}`);
+    el.classList.remove('draw'); void el.getBoundingClientRect(); el.classList.add('draw');
+  }
+  cycle($('prime'), [[5, [1, 2]], [7, [1, 2, 3]], [13, [2, 3]], [101, [1, 10]]], 0, ([p, steps]) => {
+    $('ones').textContent = p; $('copies').textContent = steps.length; $('prime').setAttribute('aria-label', `mod ${p}, tap to change`);
+    $('squares').innerHTML = steps.map(s => s + '<sup>2</sup>').join(' + ') + ' = ' + steps.reduce((a, s) => a + s * s, 0); star(p, steps);
+  });
 
   /* ---- start ---- */
-  report(); size = fit(); text.style.fontSize = size + 'px'; margins();
-  const refit = () => { size = fit(); text.style.fontSize = size + 'px'; margins(); };
-  document.fonts && document.fonts.ready.then(refit);
-  let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w || innerWidth > 900) { w = innerWidth; refit(); } });
+  let spot = null;   // the phrase being read, and how far down the screen it is
+  const reading = () => { let r = null; for (const o of phrases) { const y = shown(o) ? top(o) : null; if (y === null) continue; if (r && y > innerHeight * .4) break; r = [o, y]; } return r; };
+  const refit = () => { cancelAnimationFrame(raf); fit(); };
+  const ready = () => { refit(); spot = reading(); root.classList.add('ready'); };
+  report(); refit();
+  const fonts = document.fonts ? Promise.race([document.fonts.load('1em Concrete'), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();
+  fonts.then(ready, ready); if (document.fonts) document.fonts.ready.then(() => { report(); refit(); });
+  addEventListener('scroll', () => { spot = reading(); }, { passive: true });
+  let wide = innerWidth;
+  addEventListener('resize', () => {   // a phone's address bar sliding away is not a reason to move the words
+    if (innerWidth === wide && innerWidth < 900) return;
+    const [o, y] = spot || [], was = scrollY; wide = innerWidth; report(); refit();
+    if (o && was > 0) scrollBy({ top: top(o) - Math.min(y, innerHeight * .6), behavior: 'instant' });
+  });
   const fromHash = () => { if (location.hash.length > 1) goTo(location.hash.slice(1)); };
-  addEventListener('hashchange', fromHash); if (location.hash) (document.fonts ? document.fonts.ready : Promise.resolve()).then(fromHash);
+  addEventListener('hashchange', fromHash); fonts.then(fromHash, fromHash);
 })();

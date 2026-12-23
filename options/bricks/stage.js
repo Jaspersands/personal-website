@@ -171,8 +171,8 @@
     }
     /* the same from the keyboard: turn a little, and swing back after a while */
     nudge(d) { this.held = { key: true }; this.turn += d; if (this.onturn) this.onturn(); clearTimeout(this.wait); this.wait = setTimeout(() => { if (this.held && this.held.key) { this.held = null; this.t = 0; this.ask(); } }, 1100); this.ask(); }
-    pointer() {
-      const c = this.canvas, xy = e => { const r = this.host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    pointer(c = this.canvas) {
+      const xy = e => { const r = this.host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       c.addEventListener('pointerdown', e => { if (e.button) return; const [x, y] = xy(e), grab = this.toy && this.toy.down && this.toy.down(x, y, e); this.held = { id: e.pointerId, x, y, x0: x, y0: y, t: performance.now(), turn: this.turn, tilt: this.tilt, grab, far: 0 }; this.vt = this.vl = 0; try { c.setPointerCapture(e.pointerId); } catch (_) {} this.ask(); });
       c.addEventListener('pointermove', e => {
         const h = this.held; if (!h || h.id !== e.pointerId) { if (e.pointerType === 'mouse' && this.toy && this.toy.hover && this.set) this.toy.hover(...xy(e)); return; }

@@ -35,8 +35,9 @@ h1, h2, h3, h4, legend, .btn, .number, .equation, .email, .sum, .score dd, .tab 
 .on-blue :focus-visible, .on-a :focus-visible, .swapped .on-b :focus-visible { outline-color: var(--ink); }
 .on-blue :focus-visible { outline-color: var(--white); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: fixed; left: 12px; top: -80px; z-index: 50; background: var(--cobalt); color: var(--white); padding: 14px 20px; border-radius: 30px; }
-.skip:focus { top: 12px; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 50; background: var(--cobalt); color: var(--white); padding: 14px 20px; border-radius: 30px; }
+.skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+.skip:focus-visible { outline: 5px solid var(--white); outline-offset: 0; }        /* so it doesn’t melt into the blue J */
 
 /* ---------- fields ---------- */
 .on-white { --bg: var(--white); --head: var(--tomato); --text: var(--ink); --link: var(--cobalt); --btn: var(--cobalt); --btn-text: var(--white); --quiet: var(--blush); --quiet-text: var(--cobalt); }
@@ -120,7 +121,7 @@ details p { padding: 4px 0 8px; }
 .cloth:focus-visible { outline: none; }
 html:not(.js) .cloth { height: calc(var(--t) * 9); background: conic-gradient(var(--two) 25%, var(--one) 0 50%, var(--two) 0 75%, var(--one) 0) 0 0 / calc(var(--t) * 2) calc(var(--t) * 2); }
 html:not(.js) :is(.cloth canvas, .band .buttons, .with-js, .how-patch, .zero, .fold, .wall, .game, .arrows, .menu, .step .buttons) { display: none; }
-html:not(.js) .step { padding-top: 26px; }
+.how-steps:not(.live) .step { padding-top: 26px; }
 .band { padding: calc(var(--t) * .62) var(--in) calc(var(--t) * 2.3); }
 h1 { font-size: 27.6cqw; line-height: .8; letter-spacing: -.045em; margin-left: -.03em; }
 h1 span { display: block; }
@@ -128,7 +129,7 @@ h1 span { display: block; }
 .say { margin: 10px 0 14px; min-height: 6.2em; }
 
 /* ================================================== hello */
-.hello { padding: 0 var(--in) calc(var(--t) * 1.6); }
+.hello { padding: 0 var(--in) calc(var(--t) * 1.6); scroll-margin-top: calc(var(--t) * 1.85); }        /* the photo sticks out above */
 .portrait { --w: 8; --h: 8; margin-left: calc(var(--in) * -1 + var(--t) / 2); top: calc(var(--t) * -1.1); }
 .portrait img { object-position: 50% 30%; }
 .hello-text > * + * { margin-top: 18px; }
@@ -466,7 +467,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
   .say { min-height: 3.1em; max-width: 38em; }
   .oneliner { margin-top: 12px; font-size: 3.6cqw; }
 
-  .hello { display: grid; grid-template-columns: repeat(13, var(--t)); align-items: start; }
+  .hello { display: grid; grid-template-columns: repeat(13, var(--t)); align-items: start; scroll-margin-top: 0; }
   .portrait { --s: calc(var(--t) * .75); --w: 8; --h: 10; grid-column: 8 / -1; grid-row: 1; margin: 0 0 0 calc(var(--t) * .3); top: calc(var(--t) * 1.4); }
   .hello-text { grid-column: 1 / 8; grid-row: 1; padding: calc(var(--t) * 1.2) 14px 0 0; }
   .hello-text h2 { font-size: 13cqw; }
@@ -545,6 +546,7 @@ input[type="range"]::-moz-range-thumb { width: 34px; height: 34px; border: 0; bo
 
 /* ================================================== laptops and up */
 @media (min-width: 1000px) {
+  .duck details p { max-width: calc(var(--t) * 11.2); }                          /* the duck starts further right than this */
   .pond { height: calc(var(--t) * 10.4); margin-top: calc(var(--t) * -4.4); }
   .duckling { width: calc(var(--t) * 11.8); right: calc(var(--t) * 1.6); bottom: calc(var(--t) * 1.4); }
   .band { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 0 calc(var(--t) * 1.4); align-items: end; padding: calc(var(--t) * .85) max(var(--in), 112px) 24px var(--in); }

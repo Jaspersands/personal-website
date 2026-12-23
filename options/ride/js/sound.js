@@ -11,7 +11,7 @@
   }
   R.sound = {
     get on() { return on; },
-    toggle() { try { if (!ac) start(); on = !on; if (on) { ac.resume(); R.sound.bell(); } } catch (e) { on = false; } return on; },
+    toggle() { try { if (!ac) start(); on = !on; if (on) { ac.resume(); R.sound.bell(); } else ac.suspend(); } catch (e) { on = false; } return on; },
     bell() { if (!on) return; const t = ac.currentTime; for (const k of [0, 0.13]) { tone(2350, t + k, 0.9, 0.16); tone(3920, t + k, 0.5, 0.07); tone(6240, t + k, 0.25, 0.03); } },
     bite() { if (!on) return; const t = ac.currentTime; puff(t, 0.05, 0.5, 1500, 0.8); puff(t + 0.09, 0.05, 0.35, 1100, 0.8); puff(t + 0.2, 0.04, 0.22, 1300, 0.8); },
     /* n clicks happened since the last frame */

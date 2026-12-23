@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="table.css">
 <link rel="stylesheet" href="sauce.css" id="sauce" media="screen">
 <link rel="stylesheet" href="plain.css" id="no-sauce" media="print">
+<noscript><style>/* without JavaScript: put away what can't work */
+.readerboard, .switch, .bubble, .add, .noise, .puzzle, .answers, .pad, .bottle, .menu-btn, .mat__hint, .mat__sub.full, .mat__crayons, a[href="#dots"], a[href="#pepperoni"], a[href="#bacon"], :is(p, span):has(> .inline) { display: none !important } .cover__food { margin-bottom: 30px !important }
+@media (max-width: 999px) { .counter { display: none !important } }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#mains">Skip to the mains</a>
@@ -72,14 +75,14 @@
   <h2 id="fresh-h" class="script">Fresh this month</h2>
   <h3 class="fresh__title"><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Polynomial sequences and hidden subgroups in nilpotent groups</a></h3>
   <p class="fresh__by">By Muhammad Imran and Jasper Sands. On arXiv since 14 December 2026, 28 pages.</p>
-  <p class="full">Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: <i>a</i> then <i>b</i> is the same as <i>b</i> then <i>a</i>. Muhammad Imran and I wrote one for a family of problems where order does matter, up to a point. (The family is called nilpotent groups, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
+  <p class="full">Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: <i>a</i> then <i>b</i> is the same as <i>b</i> then <i>a</i>. Muhammad Imran and I wrote one for a family of problems where order does matter, up to a point. (The family is called nilpotent groups of fixed class, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
   <div class="deal sauce" aria-hidden="true">
     <p class="deal__was"><s><b>5</b> copies</s></p>
     <p class="deal__now"><b>2</b> copies</p>
   </div>
   <div class="full fresh__trick">
     <h4>How we cut the price</h4>
-    <p>Every measurement leaves behind a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and you’re counting mod 5. Adding ones takes five copies. Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy, and stretching by 2 multiplies its number by 4. So 1² + 2² = 5, which is zero, and two copies will do.</p>
+    <p>Every copy brings along a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and you’re counting mod 5. Adding ones takes five copies. Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy, and stretching by 2 multiplies its number by 4. So 1² + 2² = 5, which is zero, and two copies will do.</p>
     <p class="fresh__note">One step was inspired by a manuscript from Q-Search, my AI-driven project (the <a href="#q-search">Burnt Toast</a>, further down). The paper doesn’t rely on anything in it, and we haven’t verified its claims.</p>
   </div>
   <p class="plain">A quantum algorithm that finds a hidden pattern and is right every single time.</p>
@@ -100,7 +103,7 @@
     <div class="dish__body">
       <h3 class="dish__name"><span class="food-name">The Odd Pepperoni</span><span class="real">stabilizer-qec</span></h3>
       <p class="price sauce"><i></i><b>27.5 million</b> shots</p>
-      <p class="full">I wrote a simulator for error-corrected quantum computers in Rust, along with the decoders that work out what went wrong. To check it, I took the raw measurements from Google’s Willow and Sycamore memory experiments, all 27.5 million shots, and rebuilt every one. It matches bit for bit.<a class="dagger" href="#print-qec" aria-label="Small print for stabilizer-qec">†</a></p>
+      <p class="full">I wrote a simulator for error-corrected quantum computers in Rust, along with the decoders that work out what went wrong. To check it, I took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments, 27.5 million shots, and rebuilt every one. It matches bit for bit.<a class="dagger" href="#print-qec" aria-label="Small print for stabilizer-qec">†</a></p>
       <p class="plain">A simulator for error-corrected quantum computers, and the decoder that cleans up after them.</p>
       <p class="contains full">Contains Rust. Also comes as a Python package and in your browser.</p>
       <p class="links"><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Website<span class="vh"> for stabilizer-qec</span></a> <a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code<span class="vh"> for stabilizer-qec</span></a> <a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report<span class="vh"> on stabilizer-qec</span></a> <a class="sauce" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI<span class="vh"> page for stabilizer-qec</span></a> <a class="sauce" href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI<span class="vh"> for stabilizer-qec</span></a></p>
@@ -108,7 +111,7 @@
     </div>
     <div class="howmade full">
       <h4>What’s in it</h4>
-      <p>Qubits make mistakes constantly, and you can’t look at them to check, because looking ruins them. So you spread one good qubit over a whole grid of mediocre ones and put little checks between the neighbors. A check can tell that something nearby changed. It can’t tell what. When something goes wrong a couple of checks light up, and from those lights you have to work out what happened. That’s called decoding. Guess right and nobody ever knows there was a problem. Guess wrong and you’ve broken the thing you were protecting.</p>
+      <p>Qubits make mistakes constantly, and you can’t look at them to check, because looking ruins them. So you spread one good qubit over a whole grid of mediocre ones and put little checks between the neighbors. A check notices when one of its neighbors flips. It can’t tell which one. When something goes wrong a couple of checks light up, and from those lights you have to work out what happened. That’s called decoding. Guess right and nobody ever knows there was a problem. Guess wrong and you’ve broken the thing you were protecting.</p>
       <p class="howmade__more"><a href="#pepperoni">You can try decoding one yourself, on the kids’ placemat.</a></p>
     </div>
   </article>
@@ -118,8 +121,8 @@
     <div class="dish__body">
       <h3 class="dish__name"><span class="food-name">Shor’s Waffle</span><span class="real">ft-algorithms</span></h3>
       <p class="price sauce"><i></i><b>143</b></p>
-      <p class="full">What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. It has factored numbers as big as 143. (It’s 11 × 13. You’re welcome. Count the squares.)<a class="dagger" href="#print-ft" aria-label="Small print for ft-algorithms">‡</a></p>
-      <p class="plain">Shor’s algorithm on a pretend quantum computer that breaks the way a real one does.</p>
+      <p class="full">What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 simulated experiments to learn how often the basic operations fail, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. The biggest number I’ve run it on is 143. (It’s 11 × 13. You’re welcome. Count the squares.)<a class="dagger" href="#print-ft" aria-label="Small print for ft-algorithms">‡</a></p>
+      <p class="plain">Shor’s algorithm on a pretend quantum computer that keeps breaking.</p>
       <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Website<span class="vh"> for ft-algorithms</span></a> <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code<span class="vh"> for ft-algorithms</span></a> <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report<span class="vh"> on ft-algorithms</span></a> <a class="sauce" href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI<span class="vh"> page for ftalgo</span></a> <a class="sauce" href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI<span class="vh"> for ft-algorithms</span></a></p>
       <button type="button" class="add" data-add="ft"><span class="vh">Add ft-algorithms to your check</span></button>
     </div>
@@ -155,8 +158,8 @@
     <div class="dish__body">
       <h3 class="dish__name"><span class="food-name">Duck, Live</span><span class="real">WhatTheDuck</span></h3>
       <p class="price sauce"><i></i><b>1st</b> place</p>
-      <p class="full">We won MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day. Yes, it’s really called WhatTheDuck. I wrote the GPU state preparation, the threshold oracle and the bisection search.<a class="dagger" href="#print-wtd" aria-label="Small print for WhatTheDuck">¶</a></p>
-      <p class="plain">We won MIT’s quantum hackathon by estimating how much money a bank could lose on a bad day.</p>
+      <p class="full">We won the State Street and Classiq challenge at iQuHACK 2026, MIT’s quantum hackathon, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day. Yes, it’s really called WhatTheDuck. I wrote the GPU state preparation, the threshold oracle and the bisection search.<a class="dagger" href="#print-wtd" aria-label="Small print for WhatTheDuck">¶</a></p>
+      <p class="plain">We won a challenge at MIT’s quantum hackathon by estimating how much money a bank could lose on a bad day.</p>
       <p class="links"><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code<span class="vh"> for WhatTheDuck</span></a> <a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">Slides<span class="vh"> for WhatTheDuck</span></a></p>
       <button type="button" class="add" data-add="duck"><span class="vh">Add WhatTheDuck to your check</span></button>
     </div>
@@ -186,7 +189,7 @@
         <p>Picks a Formula 1 fantasy team under the budget cap. It has no favorite driver.</p>
         <button type="button" class="add" data-add="f1"><span class="vh">Add F1 Fantasy Helper to your check</span></button></li>
       <li class="side item"><h3><span class="food-name">French Fries</span><span class="real"><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></span></h3><p class="price sauce"><i></i><b>steep</b></p>
-        <p>The same thing with more climbing.</p>
+        <p>The same thing with more climbing, after Marek Šulik’s original.</p>
         <button type="button" class="add" data-add="tdf"><span class="vh">Add Tour de France Fantasy Helper to your check</span></button></li>
       <li class="side item"><h3><span class="food-name">Word Salad</span><span class="real"><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></span></h3><p class="price sauce"><i></i><b>1 screenshot</b></p>
         <p>Show it a screenshot of your Crossplay board and it suggests moves. Whether that’s cheating is between you and your opponent.</p>
@@ -194,9 +197,9 @@
       <li class="side item"><h3><span class="food-name">The Reduction</span><span class="real"><a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">LLM-based lossless compression</a></span></h3><p class="price sauce"><i></i><b>5 to 16× smaller</b></p>
         <p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. <span class="with full">With Mike Azure. <a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Write-up</a></span></p>
         <button type="button" class="add" data-add="compression"><span class="vh">Add the compression project to your check</span></button></li>
-      <li class="side item"><h3><span class="food-name">Chips</span><span class="real"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Noise-aware adiabatic simulation</a></span></h3><p class="price sauce"><i></i><b>a net loss</b></p>
-        <p>We had a correction that was perfect on paper. We ran it on a real IBM chip and it made things worse. <span class="with full">With Kate Bonner. <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></span></p>
-        <button type="button" class="add" data-add="chips"><span class="vh">Add the IBM chip project to your check</span></button></li>
+      <li class="side item"><h3><span class="food-name">Chips</span><span class="real"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Noise-aware adiabatic ansatz</a></span></h3><p class="price sauce"><i></i><b>a net loss</b></p>
+        <p>We had a correction that was perfect on paper. We simulated it with a real IBM chip’s noise and it made things worse. <span class="with full">With Kate Bonner. <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></span></p>
+        <button type="button" class="add" data-add="chips"><span class="vh">Add the adiabatic project to your check</span></button></li>
       <li class="side item"><h3><span class="food-name">Yogurt, Live Cultures</span><span class="real"><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">HyperAMR</a></span></h3><p class="price sauce"><i></i><b>curved</b></p>
         <p>Puts bits of bacterial DNA and antibiotic-resistance labels in the same hyperbolic space. <span class="with full">With John C. Papciak.</span></p>
         <button type="button" class="add" data-add="yogurt"><span class="vh">Add HyperAMR to your check</span></button></li>
@@ -205,7 +208,7 @@
       <li class="side item"><h3><span class="food-name">Sliders</span><span class="real">two talks, with slides</span></h3><p class="price sauce"><i></i><b>2 decks</b></p>
         <p>On <a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">matrix product states</a> and <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">quantum signal processing</a>.</p>
         <button type="button" class="add" data-add="sliders"><span class="vh">Add the talks to your check</span></button></li>
-      <li class="side item"><h3><span class="food-name">Ribbon Platter</span><span class="real">other hackathons</span></h3><p class="price sauce"><i></i><b>3 ribbons</b></p>
+      <li class="side item"><h3><span class="food-name">Ribbon Platter</span><span class="real">other prizes</span></h3><p class="price sauce"><i></i><b>3 ribbons</b></p>
         <p>Audience Favorite at the Harmoniqs Quantum Design Hackathon and Runner-Up at the Qualcomm Snapdragon Hackathon, both 2026. And ASLingo, a sign-language learning app by a team of three, whose README says, in full capitals, FIRST PLACE BABY!!!!</p></li>
     </ul>
   </section>
@@ -213,11 +216,11 @@
   <section class="smallprint full" aria-labelledby="smallprint-h">
     <h2 id="smallprint-h">Small print for physicists</h2>
     <div class="smallprint__cols">
-    <p id="print-paper"><b>The paper.</b> An exact polynomial-time quantum algorithm for the hidden subgroup problem in nilpotent groups of any fixed class. The primes dividing the group’s order must be supplied, but may be as large as you like; the earlier exact algorithm (Imran and Ivanyos) needed them bounded. For the Heisenberg group with every label equal to 1, the old way needs <i>p</i> copies and this one never needs more than three.</p>
-    <p id="print-qec"><b>† stabilizer-qec.</b> Rotated and XZZX surface codes, IBM’s gross code, lattice surgery. Decoders: sparse-blossom matching (plain and correlated), BP+OSD, Union-Find. Agrees with Stim and PyMatching edge for edge and shot for shot. Threshold measured on it, phenomenological noise: 3.2% with exact matching, 2.7% with Union-Find. Below that, a bigger grid protects you better. Above it, a bigger grid is just more places to break.</p>
-    <p id="print-ft"><b>‡ ft-algorithms.</b> 316 circuit-level experiments on stabilizer-qec set the error rate of each logical operation. Shor’s algorithm and phase estimation for H₂, HeH⁺ and LiH then run fault by fault, with magic-state factories. With injected magic states instead of cultivated ones, the doneness chart reads 0.3, 22.2, 54.9, 60.7 and 61.2% for distances 9 to 17. Reproduces Gidney’s 2025 RSA-2048 code distance of 25 under that paper’s noise projection, and Lee et al.’s FeMoco distance of 31. With the noise actually measured, one RSA-2048 shot needs distance 27 to 29.</p>
+    <p id="print-paper"><b>The paper.</b> An exact polynomial-time quantum algorithm for the hidden subgroup problem in nilpotent groups of any fixed class. The primes dividing the group’s order must be supplied, but may be as large as you like; the earlier exact algorithm (Imran and Ivanyos) needed them bounded. For the Heisenberg group with every label equal to 1, the earlier exact method needs <i>p</i> copies at each of its two steps and this one at most three.</p>
+    <p id="print-qec"><b>† stabilizer-qec.</b> Rotated and XZZX surface codes, IBM’s gross code, lattice surgery. Decoders: sparse-blossom matching (plain and correlated), BP+OSD, Union-Find. The matching agrees with Stim and PyMatching edge for edge and shot for shot. Threshold measured on it, phenomenological noise: 3.2% with exact matching, 2.7% with Union-Find. Below that, a bigger grid protects you better. Above it, a bigger grid is just more places to break.</p>
+    <p id="print-ft"><b>‡ ft-algorithms.</b> 316 circuit-level simulations on stabilizer-qec set the error rates of the basic logical operations. Shor’s algorithm and phase estimation for H₂, HeH⁺ and LiH then run fault by fault, with magic-state factories. With injected magic states instead of cultivated ones, the doneness chart reads 0.3, 22.2, 54.9, 60.7 and 61.2% for distances 9 to 17. Reproduces Gidney’s 2025 RSA-2048 code distance of 25 under that paper’s noise projection, and Lee et al.’s FeMoco distance of 31. With the error rates measured in those simulations, one RSA-2048 shot would need distance 27 to 29.</p>
     <p id="print-qs"><b>§ Q-Search.</b> Counts as of 12 November 2026. No speedup is claimed. An older page said 969; the right number is 966.</p>
-    <p id="print-wtd"><b>¶ WhatTheDuck.</b> Overall winner, State Street × Classiq challenge, plus the NVIDIA Ecosystem Award. Quantum amplitude estimation for Value at Risk, in CUDA-Q. Classical sampling needs about 1/ε² samples, this needs about 1/ε, and the measurements matched. The win also qualified the team for the NYU Abu Dhabi hackathon in 2027.</p>
+    <p id="print-wtd"><b>¶ WhatTheDuck.</b> Overall winner, State Street × Classiq challenge, plus the NVIDIA Ecosystem Award. Quantum amplitude estimation for Value at Risk, in CUDA-Q. Classical sampling needs about 1/ε² samples, this needs about 1/ε, and the team’s simulations came close to that. The win also qualified the team for the NYU Abu Dhabi hackathon in 2027.</p>
     <p id="print-thesis"><b>‖ Thesis.</b> Two small networks read how many electrons sit in a pair of quantum dots from a charge-stability map: <i>n</i> lines, <i>n</i> electrons. The work continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu et al.</a>, which isn’t mine. The version on the placemat is a compact copy trained on synthetic maps only; on 2,000 held-out synthetic maps it counts the lines exactly 99.65% of the time, and an old-fashioned line counter gets 75.4%.</p>
     </div>
   </section>
@@ -228,13 +231,13 @@
 <!-- ───────────── the paper placemat ───────────── -->
 <section class="mat" id="kids" aria-labelledby="kids-h">
 <div class="mat__paper">
-  <header class="mat__head"><h2 id="kids-h">Kids’ menu</h2><p class="mat__sub full">The mains again in easier words, and four puzzles. For ages nine and under, and anyone who skipped a paragraph.</p><p class="mat__hint sauce">Tap a drawing to color it in. Nobody’s checking the lines.</p></header>
+  <header class="mat__head"><h2 id="kids-h">Kids’ menu</h2><p class="mat__sub full">The mains again in easier words, and four puzzles. For ages nine and under, and anyone who skipped a paragraph.</p><noscript><p class="mat__sub">The mains again in easier words. There are four puzzles too, but they run on JavaScript, and yours is off.</p></noscript><p class="mat__hint sauce">Tap a drawing to color it in. Nobody’s checking the lines.</p></header>
 
   <div class="kidfood">
     <div class="item"><button type="button" class="colorin sauce" data-color="pan"><img src="food/line-pan.svg" width="246" height="224" loading="lazy" alt=""><span class="vh">Color in the pizza</span></button><h3>The pizza</h3><p>Quantum computers make mistakes all day long. You’re not allowed to look, because looking breaks them. So you ask the neighbors what they noticed and work out who did it.</p></div>
     <div class="item"><button type="button" class="colorin sauce" data-color="waffle"><img src="food/line-waffle.svg" width="246" height="223" loading="lazy" alt=""><span class="vh">Color in the waffle</span></button><h3>The waffle</h3><p>Which two numbers multiply to make 143? For really big numbers nobody can say. I built a pretend quantum computer to see how good a real one has to get before it can.</p></div>
     <div class="item"><button type="button" class="colorin sauce" data-color="toast"><img src="food/line-toast.svg" width="246" height="201" loading="lazy" alt=""><span class="vh">Color in the toast</span></button><h3>The toast</h3><p>A computer that has ideas, checks them, and writes down why each one was wrong. It’s been wrong 966 times. It isn’t sad about it.</p></div>
-    <div class="item"><button type="button" class="colorin sauce" data-color="duck"><img src="food/line-duck.svg" width="246" height="199" loading="lazy" alt=""><span class="vh">Color in the duck</span></button><h3>The duck</h3><p>How much money could a bank lose on a really bad day? We worked it out in fewer tries than a normal computer needs, and came first.</p></div>
+    <div class="item"><button type="button" class="colorin sauce" data-color="duck"><img src="food/line-duck.svg" width="246" height="199" loading="lazy" alt=""><span class="vh">Color in the duck</span></button><h3>The duck</h3><p>How much money could a bank lose on a really bad day? We worked it out in fewer tries than a normal computer needs, and won a prize for it.</p></div>
     <div class="item"><button type="button" class="colorin sauce" data-color="bacon"><img src="food/line-bacon.svg" width="246" height="201" loading="lazy" alt=""><span class="vh">Color in the bacon</span></button><h3>The bacon</h3><p>Electrons are much too small to see, but you can make a picture where every electron is a stripe. I’m teaching a computer to count the stripes.</p></div>
   </div>
 
@@ -267,7 +270,7 @@
     <div class="bacon__stage"><canvas id="bacon-c" width="512" height="512" role="img" aria-label="A grainy picture with stripes in it"></canvas><button type="button" id="bacon-go">Put some bacon on<small>(loads two small neural networks)</small></button></div>
     <div class="bacon__guess" id="bacon-guess" role="group" aria-label="Your count" hidden></div>
     <p class="bacon__say" id="bacon-say" aria-live="polite"></p>
-    <p class="puzzle__truth">This is a small copy of <a href="#thesis">the thesis</a> demo. The bacon is synthetic: every picture is made up by a computer.</p>
+    <p class="puzzle__truth">The network is my small copy of one by <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu and others</a>, whose work <a href="#thesis">my thesis</a> continues. The bacon is synthetic: every picture is made up by a computer.</p>
   </section>
 
   <section class="puzzle puzzle--words sauce" id="words" aria-labelledby="words-h">
@@ -345,7 +348,7 @@
     <p class="story__lead">“One might go as far as to say I was the pickiest eater of all time”</p>
     <div class="full">
       <p>The system was simple. “I know all the foods I like, and anything I don’t like, I hate.” Steak was in. Pizza was in, at lunch, every school day. Rice was out. So were berries. People bribed me with Legos, iPad time and dessert to try one bite of something. I was once tricked into eating pasta by being told it was dessert, and I didn’t eat it again until junior year of high school. We brought tubs of peanut butter to France. (Croissants were the one exception.)</p>
-      <p>Then in college I started trying everything, and after that I started training for triathlons. “I became a vacuum. Especially of pizza.” A roommate framed something I said once and later printed it on a shirt:</p>
+      <p>Then in college I started trying everything, and after that I started training for triathlons. “I became a vacuum. Especially of pizza.” A roommate framed something I said once, and at graduation gave me a shirt with it on:</p>
       <p class="story__shirt">“I love food, I’m so excited to eat tomorrow.”</p>
       <p>“I rate being a picky eater 2.5/10, would not recommend.” I’ve since revised that to 1.5.</p>
       <p>If you miss it, there’s <button type="button" class="inline" data-picky>a switch</button>.</p>
@@ -404,7 +407,7 @@
       <p class="full">The résumé covers “my areas of mediocre expertise, computer science, math, and physics”.</p>
       <p class="links"><a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
     </div>
-    <p class="talkto item"><b>Things you can bring up at the counter:</b> the Minnesota Vikings, Lego, Harry Potter, Formula 1, Star Wars.</p>
+    <p class="talkto item"><b>Things you can bring up at the counter:</b> the Minnesota Vikings, Lego, Harry Potter, Formula 1.</p>
     <a class="ring sauce" id="ring" href="#hire"><img class="food" src="food/bell.svg" width="269" height="221" loading="lazy" alt=""><span>Ring for the cook</span></a>
     <p class="noise noise--bell sauce"><button type="button" role="switch" aria-checked="false" data-noise>Kitchen noise<span class="mini" aria-hidden="true"></span></button></p>
   </div>
@@ -436,7 +439,7 @@
       <li class="item"><h4>Cidon Systems Research Lab, Columbia</h4><p class="price"><i></i><b>2025 to 2026</b></p><p>Spam and phishing detection, with Dr. Asaf Cidon and Barracuda Networks.</p></li>
       <li class="item"><h4><a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr insurance toolkit</a>, Columbia</h4><p class="price"><i></i><b>fall 2025</b></p><p>Estimating crop losses where there’s little history to go on, with Dr. Eugene Wu.</p></li>
       <li class="item"><h4>CRIS Lab, Columbia</h4><p class="price"><i></i><b>2025</b></p><p>Fewer hallucinations in generative protein modeling, with Dr. Venkat Venkatasubramanian.</p></li>
-      <li class="item"><h4><a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Foster Care Policy Database</a>, WashU</h4><p class="price"><i></i><b>2024 to 2025</b></p><p>Fine-tuned LLaMA-3 to answer questions about foster-care rules, from more than 50,000 policy documents.</p></li>
+      <li class="item"><h4><a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Foster Care Policy Database</a>, WashU</h4><p class="price"><i></i><b>2024 to 2025</b></p><p>Fine-tuned LLaMA-3 to answer questions about foster-care rules, from about 50,000 policy documents.</p></li>
       <li class="item"><h4>Computer Vision &amp; AI Lab, WashU</h4><p class="price"><i></i><b>2024 to 2025</b></p><p>Pipelines that parsed billions of forum posts, with Dr. Umar Iqbal.</p></li>
     </ul>
   </div>
@@ -466,7 +469,7 @@
       <li class="fr fr--oval"><button type="button"><img src="photos/kid-bread.jpg" width="560" height="869" loading="lazy" alt="Baby Jasper in a blue sweater biting a bread roll bigger than a fist."></button><p>“Under one year old. Don’t worry. I’ve always loved bread”</p></li>
       <li class="fr fr--wood"><button type="button"><img src="photos/kid-ketchup.jpg" width="800" height="717" loading="lazy" alt="Small Jasper at a table with a plate of apple and banana and a second plate of only ketchup."></button><p>“I used to dip EVERYTHING in ketchup, including the apples and bananas you see in the background…”</p></li>
       <li class="fr fr--teal"><button type="button"><img src="photos/kid-yogurt.jpg" width="640" height="853" loading="lazy" alt="Toddler Jasper in green corduroy with a yogurt mustache."></button><p>“Yogurt my day 1 fr”</p></li>
-      <li class="fr fr--black"><button type="button"><img src="photos/kid-laptop.jpg" width="1000" height="750" loading="lazy" alt="Small Jasper in a racing-car T-shirt at a big black laptop, with handwritten homework beside it."></button><p>“I was getting ready for our technological future from a young age”</p></li>
+      <li class="fr fr--black" data-more="Also on the table: a handwritten sheet about timing a hamster in a maze, first with broccoli, then with cheese."><button type="button"><img src="photos/kid-laptop.jpg" width="1000" height="750" loading="lazy" alt="Small Jasper in a racing-car T-shirt at a big black laptop, with a handwritten sheet about hamsters beside it."></button><p>“I was getting ready for our technological future from a young age”</p></li>
       <li class="fr fr--polaroid"><button type="button"><img src="photos/kid-first-pizza.jpg" width="820" height="903" loading="lazy" alt="Young Jasper at a window table eating small triangles of pizza."></button><p>“First photo I can find of me eating pizza”</p></li>
       <li class="fr fr--gold"><button type="button"><img src="photos/kid-carnivore.jpg" width="800" height="597" loading="lazy" alt="Young Jasper gnawing on a rack of ribs in front of a mural."></button><p>“I was practically carnivorous until college”</p></li>
       <li class="fr fr--red"><button type="button"><img src="photos/sour-patch.jpg" width="820" height="1018" loading="lazy" alt="Jasper, eyes closed, hugging a shoulder-high statue of a red Sour Patch Kid."></button><p>“My one true love”</p></li>
@@ -575,7 +578,7 @@
 </dialog>
 
 <!-- a regular, closer up -->
-<dialog class="closer" id="closer" aria-label="Photo"><figure><img alt="" width="800" height="800" id="closer-img"><figcaption id="closer-cap"></figcaption></figure><div class="closer__nav"><button type="button" id="closer-prev">Previous</button><button type="button" data-close>Close</button><button type="button" id="closer-next">Next</button></div></dialog>
+<dialog class="closer" id="closer" aria-label="Photo"><figure><img alt="" width="800" height="800" id="closer-img"><figcaption><span id="closer-cap"></span><small id="closer-more" hidden></small></figcaption></figure><div class="closer__nav"><button type="button" id="closer-prev">Previous</button><button type="button" data-close>Close</button><button type="button" id="closer-next">Next</button></div></dialog>
 
 <!-- wrong turn -->
 <div class="lost" id="lost" role="status" hidden><p><b>86’d.</b> We’re out of <span id="lost-what">that</span>. Everything we do have is on the menu.</p><button type="button" id="lost-ok">Fine</button></div>

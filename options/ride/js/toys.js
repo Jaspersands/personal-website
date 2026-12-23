@@ -96,8 +96,9 @@
     }
     const side = $('div'); side.append(say, nums); const wrap = $('div', { className: 'stripetoy' }); wrap.append(cv, side);
     const note = $('p', { className: 'small', textContent: 'These pictures are synthetic. On 2,000 it had never seen, the network counted 99.65% exactly right. An old-fashioned line counter gets 75.4%.' });
+    const theirs = document.getElementById('theirs'); theirs.hidden = false;                   // whose network this is
     ask(); box.append(wrap, note);
-    return () => { if (rng) return; rng = 1; script('csm/csm-gen.js').then(() => { rng = window.CSMGen.makeRng(20260907); deal(); }).catch(() => { wrap.remove(); note.remove(); }); };
+    return () => { if (rng) return; rng = 1; script('csm/csm-gen.js').then(() => { rng = window.CSMGen.makeRng(20260907); deal(); }).catch(() => { wrap.remove(); note.remove(); theirs.hidden = true; }); };
   }
 
   /* called by ride.js; wake() is called when the wharf comes into view */

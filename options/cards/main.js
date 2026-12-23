@@ -70,7 +70,7 @@
   cards.forEach(c => $('.stock', c.back).addEventListener('scroll', () => more(c), { passive: true }));
   function caption() {
     const c = cards[cur]; finishEl.textContent = '';
-    if (c.id === 'essays') { const fixed = c.el.classList.contains('fixed'), b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = `<span>${fixed ? 'Put the error back' : 'Correct the error'}</span>`; b.onclick = () => correct(c); finishEl.append(b); if (fixed) finishEl.append(Object.assign(document.createElement('span'), { textContent: 'It was worth more before.' })); }
+    if (c.id === 'essays') { const fixed = c.el.classList.contains('fixed'), b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = `<span>${fixed ? 'Put the error back' : 'Correct the error'}</span>`; b.onclick = () => correct(c); finishEl.append(b); if (fixed) finishEl.append(' ', Object.assign(document.createElement('span'), { textContent: 'It was worth more before.' })); }
     else if (c.i === last18) finishEl.textContent = 'That was the last one. You have the whole set.';
     else if (side === 'front') { const live = foil && foil.ok && !calm.matches; finishEl.textContent = live ? c.finish : c.finish.replace(/ Tilt.*/, ''); if (c.foil && live && mustAsk) finishEl.append(' ', askButton()); }   // a printed foil cannot be tilted, so do not ask
   }

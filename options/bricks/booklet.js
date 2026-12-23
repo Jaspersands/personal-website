@@ -46,13 +46,15 @@
   }
   const LOOK = { yaw: 32, pitch: 30 };
   function measure(b) { const f = Render.build([b]).info[0], y = LOOK.yaw * Math.PI / 180, p = LOOK.pitch * Math.PI / 180, w = f.hi[0] - f.lo[0], h = f.hi[1] - f.lo[1], d = f.hi[2] - f.lo[2]; return [w * Math.cos(y) + d * Math.sin(y), h * Math.cos(p) + (w * Math.sin(y) + d * Math.cos(y)) * Math.sin(p)]; }
+  /* what a step uses. A step that only takes things away shows those, crossed out */
+  function uses(model, n) { const s = model.steps[n - 1], off = !s.bricks.length && !!s.remove; return { off, bricks: off ? model.steps.slice(0, n - 1).flatMap(t => t.bricks).filter(b => b[5] && s.remove.includes(b[5].tag)) : s.bricks }; }
   function partsOf(model, n) {
     const roomy = wide.matches && innerHeight > 520, scale = roomy ? clamp(Math.min(innerWidth / 1440, innerHeight / 860), 0.7, 1.600) : 0, id = model.title + n + scale.toFixed(1); if (pics.has(id)) return pics.get(id);
-    let list = kinds(model.steps[n - 1].bricks); const more = list.length > 7 && !model.steps[n - 1].all ? list.length - 6 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, 6);
+    const { off, bricks } = uses(model, n); let list = kinds(bricks); const more = list.length > 7 && !model.steps[n - 1].all ? list.length - 6 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, 6);
     const W = roomy ? 150 * scale : 84, H = roomy ? 84 * scale : 50, top = roomy ? 26 * scale : 15;
     for (const k of list) k.size = measure(k.b);
     const fits = list.map(k => Math.min(W / k.size[0], H / k.size[1])), common = clamp(Math.min(top, ...fits), top * 0.42, top);
-    const figs = list.map((k, i) => { const u = Math.min(common, fits[i]), w = Math.ceil(k.size[0] * u) + 6, h = Math.ceil(k.size[1] * u) + 6; const f = el('figure'); f.append(stage.r.picture([k.b], w, h, Math.min(2, devicePixelRatio || 1) * 1.250, { ...LOOK, pad: 3, max: u, ink: clamp(u * 0.075, 0.8, 1.350), shadow: 0 }), el('figcaption', '', k.n + '×')); return f; });
+    const figs = list.map((k, i) => { const u = Math.min(common, fits[i]), w = Math.ceil(k.size[0] * u) + 6, h = Math.ceil(k.size[1] * u) + 6; const f = el('figure', off ? 'off' : ''); f.append(stage.r.picture([k.b], w, h, Math.min(2, devicePixelRatio || 1) * 1.250, { ...LOOK, pad: 3, max: u, ink: clamp(u * 0.075, 0.8, 1.350), shadow: 0 }), el('figcaption', '', k.n + '×')); return f; });
     if (more) figs.push(el('figcaption', 'more', 'and ' + more + ' more'));
     pics.set(id, figs); return figs;
   }
@@ -94,8 +96,8 @@
 
   /* ---------- building ---------- */
   function put(n) {                                      // the words and pictures for step n
-    const s = stage.model.steps[n - 1]; stepno.textContent = n; say.textContent = s.say; const list = partsOf(stage.model, n); parts.replaceChildren(...list);
-    parts.setAttribute('aria-label', 'Pieces for this step: ' + kinds(s.bricks).reduce((t, k) => t + k.n, 0)); page.classList.add('building');
+    const s = stage.model.steps[n - 1]; stepno.textContent = n; say.textContent = s.say; const list = partsOf(stage.model, n), use = uses(stage.model, n); parts.replaceChildren(...list); stepno.classList.toggle('two', n > 9);
+    parts.setAttribute('aria-label', (use.off ? 'Pieces to take off again: ' : 'Pieces for this step: ') + use.bricks.length); page.classList.add('building');
   }
   function tidy() { tools.textContent = ''; if (stage) { if (stage.leave) stage.leave(); stage.leave = null; stage.toy = null; stage.tickers.clear(); stage.swap(null); stage.clean(); } say.setAttribute('aria-live', 'polite'); }
   function build(n) {

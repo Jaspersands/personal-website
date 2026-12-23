@@ -1,10 +1,10 @@
-{{Short description|Winning entry at iQuHACK 2026}}
+{{Short description|Winner of a challenge at iQuHACK 2026}}
 {{pp-semi}}
 {{Infobox competition
 | name = WhatTheDuck
-| event = MIT iQuHACK 2026
+| event = iQuHACK 2026, at MIT
 | challenge = State Street × Classiq
-| result = Overall winner
+| result = Overall winner of the challenge
 | also = NVIDIA Ecosystem Award
 | subject = How much a bank could lose
 | written_in = CUDA-Q
@@ -12,11 +12,11 @@
 | code = [https://github.com/ShayManor/WhatTheDuck GitHub]
 | slides = [https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf PDF]
 }}
-'''WhatTheDuck''' is a program that uses a quantum algorithm to estimate how much money a bank could lose on a bad day. It was the overall winner at iQuHACK 2026, MIT's quantum hackathon, and also won the NVIDIA Ecosystem Award.<ref name="duck">{{cite web |title=WhatTheDuck |url=https://github.com/ShayManor/WhatTheDuck |website=GitHub |access-date=23 December 2026}}</ref> [[Jasper Sands]] was a member of the team. The name is real.
+'''WhatTheDuck''' is a program that uses a quantum algorithm to estimate how much money a bank could lose on a bad day. It was the overall winner of the State Street and Classiq challenge at iQuHACK 2026, MIT's quantum hackathon, and also won the NVIDIA Ecosystem Award.<ref name="duck">{{cite web |title=WhatTheDuck |url=https://github.com/ShayManor/WhatTheDuck |website=GitHub |access-date=23 December 2026}}</ref> [[Jasper Sands]] was a member of the team. The name is real.
 
 == Method ==
 [[File:cheesecake.jpg|thumb|alt=A deadpan selfie of Jasper in a black T-shirt that reads Silicon Valley Bank 2023 Risk Management Team, standing next to a cheesecake on a stove|Sands in a T-shirt that reads "Silicon Valley Bank 2023 Risk Management Team", with an unrelated cheesecake]]
-Banks measure the size of a bad day with a figure called Value at Risk. The usual way to compute it is to simulate a great many days and look at the worst ones. To get the error down to {{math|''ε''}} this takes about {{math|1/''ε''<sup>2</sup>}} samples. A quantum technique called amplitude estimation needs about {{math|1/''ε''}}. The team built it, and the measurements matched.<ref name="duck-slides">{{cite web |title=WhatTheDuck: iQuHACK 2026 presentation |url=https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf |website=GitHub |format=PDF |access-date=23 December 2026}}</ref>
+Banks measure the size of a bad day with a figure called Value at Risk. The usual way to compute it is to simulate a great many days and look at the worst ones. To get the error down to {{math|''ε''}} this takes about {{math|1/''ε''<sup>2</sup>}} samples. A quantum technique called amplitude estimation needs about {{math|1/''ε''}}. The team built it, and in simulation it came close to that.<ref name="duck-slides">{{cite web |title=WhatTheDuck: iQuHACK 2026 presentation |url=https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf |website=GitHub |format=PDF |access-date=23 December 2026}}</ref>
 
 {| class="wikitable"
 |+ What the difference amounts to, roughly
@@ -32,7 +32,7 @@ Banks measure the size of a bad day with a figure called Value at Risk. The usua
 Sands wrote the preparation of the quantum state on the GPU, the threshold oracle, which recognizes a bad day, and the bisection search, which finds out how bad.
 
 == Aftermath ==
-The win qualified the team for the NYU Abu Dhabi hackathon in 2027. The sources do not explain the name.
+The win also qualified the team for the NYU Abu Dhabi hackathon in 2027. The sources do not explain the name.
 
 == See also ==
 * [[Jasper Sands#Hackathons|Other hackathons]]
@@ -40,6 +40,6 @@ The win qualified the team for the NYU Abu Dhabi hackathon in 2027. The sources 
 == References ==
 {{reflist}}
 {{Navbox Jasper Sands}}
-[[Category:Hackathon winners]]
+[[Category:Hackathon projects]]
 [[Category:Banking]]
 [[Category:Things that are not ducks]]

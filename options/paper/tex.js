@@ -76,6 +76,9 @@ const TeX = (() => {
     return w;
   }
 
+  /** New letters have arrived, so every width has to be measured again. */
+  function forget() { widths.clear(); currentFont = ctx.font = '10px serif'; }
+
   function fontOf(el) {
     const s = getComputedStyle(el);
     return {
@@ -409,8 +412,8 @@ const TeX = (() => {
       parts.forEach((part, nth) => {
         const r = box(part), item = { el: part, shell: part === el ? null : el, nth, top: r.top - zero, bottom: r.bottom - zero, h: r.height, marks: [] };
         if (part.matches('p, li')) {
-          item.lh = parseFloat(getComputedStyle(part).lineHeight);
-          item.lines = Math.max(1, Math.round(r.height / item.lh));
+          item.lines = Math.max(1, Math.round(r.height / parseFloat(getComputedStyle(part).lineHeight)));
+          item.lh = r.height / item.lines;                                 // as set, not as asked for: Safari drops the fraction
         }
         for (const mark of part.querySelectorAll('a.fm')) item.marks.push({ line: item.lh ? Math.floor((box(mark).top - r.top) / item.lh + .3) : 0, note: noteOf(mark) });
         item.keep = part.matches('h2, h3, .keep, .thm:has(+ .proof)');     // never the last thing on a page
@@ -543,5 +546,5 @@ const TeX = (() => {
     return rest;
   }
 
-  return { hyphenate, setParagraphs, restore, paginate };
+  return { hyphenate, setParagraphs, restore, paginate, forget };
 })();

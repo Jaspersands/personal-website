@@ -49,9 +49,9 @@ Sands is due to become available for full-time work in July 2027.{{efn|In quantu
 [[File:kid-laptop.jpg|thumb|alt=Jasper as a small child in a racing-car T-shirt at a big black laptop, with a sheet of red handwriting upside down on the table beside it|Sands with a laptop and, lower left, the written report of a [[Hamster maze trial|hamster experiment]]]]
 Most of what is known about Sands's early life concerns food. The earliest photograph in the record, taken before the age of one, shows the subject eating bread. Later, Legos, iPad time and dessert were offered in exchange for a single bite of anything new.<ref name="memoir" />
 
-An undated photograph shows Sands at a laptop. Sands has captioned it "I was getting ready for our technological future from a young age".<ref name="humanity">{{cite web |last=Sands |first=Jasper |date=4 December 2026 |title=Humanity was never the goal |url=https://sasperjands.substack.com/p/humanity-was-never-the-goal |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref> The caption does not mention the [[Hamster maze trial|sheet of paper beside the laptop]], which describes an experiment on a hamster.
+An undated photograph shows Sands at a laptop. Sands has captioned it "I was getting ready for our technological future from a young age".<ref name="humanity">{{cite web |last=Sands |first=Jasper |date=4 December 2026 |title=Humanity was never the goal |url=https://sasperjands.substack.com/p/humanity-was-never-the-goal |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref> The caption does not mention the [[Hamster maze trial|sheet of paper beside the laptop]], which describes an experiment on a hamster and is not signed.
 
-Sands's oldest public repository dates from October 2017. It holds one page, and a README that consists entirely of the repository's own name. A later one, from September 2020, is called JaspersCoolDirt.<ref name="github">{{cite web |title=Jaspersands |url=https://github.com/Jaspersands |website=GitHub |access-date=23 December 2026}}</ref> There are no secondary sources on the dirt.
+Sands's oldest public repository dates from October 2017. It holds one file, a README that consists entirely of the repository's own name. A later one, from September 2020, is called JaspersCoolDirt.<ref name="github">{{cite web |title=Jaspersands |url=https://github.com/Jaspersands |website=GitHub |access-date=23 December 2026}}</ref> There are no secondary sources on the dirt.
 
 == Education ==
 Sands studied computer science and economics at Washington University in St. Louis (WashU) from August 2021 to May 2025, with the spring of 2024 at DIS Copenhagen.<ref name="cv" /> While there Sands was a teaching assistant for two courses, Parallel & Concurrent Programming and Reverse Engineering & Malware Analysis, and captained the club [[Gymnastics and triathlon|gymnastics]] team. Sands also tutored math and reading for St. Louis Tutor Me and worked on voter registration drives with WashU Votes.
@@ -63,7 +63,7 @@ Sands describes the result as "my areas of mediocre expertise, computer science,
 == Research ==
 === Hidden subgroups ===
 {{Main|Polynomial sequences and hidden subgroups in nilpotent groups}}
-Shor's algorithm factors numbers by finding a hidden repeating pattern. It can do this because in that problem order does not matter: {{math|''a''}} then {{math|''b''}} is the same as {{math|''b''}} then {{math|''a''}}. In a nilpotent group order does matter, but the damage done by swapping things fades to nothing after a fixed number of steps. Imran and Sands gave a quantum algorithm that finds the hidden pattern in these groups and is exact, meaning that it returns the right answer with probability one.<ref name="paper" /> This is a higher standard than the rest of this article is held to.
+Shor's algorithm factors numbers by finding a hidden repeating pattern. It can do this because in that problem order does not matter: {{math|''a''}} then {{math|''b''}} is the same as {{math|''b''}} then {{math|''a''}}. In a nilpotent group order does matter, but the damage done by swapping things fades to nothing after a fixed number of steps, called the class. Imran and Sands gave a quantum algorithm that finds the hidden pattern in nilpotent groups of any fixed class and is exact, meaning that it returns the right answer with probability one.<ref name="paper" /> This is a higher standard than the rest of this article is held to.
 
 === Error correction ===
 {{Main|Surface code|stabilizer-qec|ft-algorithms}}
@@ -85,25 +85,25 @@ Sands has also worked in the following groups.<ref name="cv" />
 |+ Research positions
 ! scope="col" | Dates !! scope="col" | Group !! scope="col" class="with" | With !! scope="col" | Subject
 |-
-| Sep 2024 – May 2025 || Foster Care Policy Database, WashU || || Taught LLaMA-3 to answer questions about foster-care rules, over 50,000 policy documents<ref name="foster">{{cite web |title=fosterTuning |url=https://github.com/Jaspersands/fosterTuning |website=GitHub |access-date=23 December 2026}}</ref>
+| Sep&nbsp;2024&nbsp;– May&nbsp;2025 || Foster Care Policy Database, WashU || || Taught LLaMA-3 to answer questions about foster-care rules, using about 50,000 policy documents<ref name="foster">{{cite web |title=fosterTuning |url=https://github.com/Jaspersands/fosterTuning |website=GitHub |access-date=23 December 2026}}</ref>
 |-
-| Sep 2024 – Jun 2025 || Computer Vision & AI Lab, WashU || Umar Iqbal || Pipelines that parsed billions of forum posts
+| Sep&nbsp;2024&nbsp;– Jun&nbsp;2025 || Computer Vision & AI Lab, WashU || Umar Iqbal || Pipelines that parsed billions of forum posts
 |-
-| May 2025 – Dec 2025 || CRIS Lab, Columbia || Venkat Venkatasubramanian || Fewer hallucinations in generative protein modeling
+| May&nbsp;2025&nbsp;– Dec&nbsp;2025 || CRIS Lab, Columbia || Venkat Venkatasubramanian || Fewer hallucinations in generative protein modeling
 |-
-| Sep 2025 – Dec 2025 || Desdr, Columbia || Eugene Wu || Estimating crop losses where there is little history<ref name="desdr">{{cite web |title=Desdr |url=https://columbia-desdr.github.io/ |publisher=Columbia University |access-date=23 December 2026}}</ref>
+| Sep&nbsp;2025&nbsp;– Dec&nbsp;2025 || Desdr, Columbia || Eugene Wu || Estimating crop losses where there is little history<ref name="desdr">{{cite web |title=Desdr |url=https://columbia-desdr.github.io/ |publisher=Columbia University |access-date=23 December 2026}}</ref>
 |-
-| Sep 2025 – Jun 2026 || Cidon Systems Research Lab, Columbia || Asaf Cidon || Spam and phishing detection, with Barracuda Networks
+| Sep&nbsp;2025&nbsp;– Jun&nbsp;2026 || Cidon Systems Research Lab, Columbia || Asaf Cidon || Spam and phishing detection, with Barracuda Networks
 |-
-| Sep 2026 – May 2027 || Diraq and UNSW Sydney || Nard Dumoulin Stuyck, Henry Yuen || [[Charge-stability map|Thesis]]
+| Sep&nbsp;2026&nbsp;– May&nbsp;2027 || Diraq and UNSW Sydney || Nard Dumoulin Stuyck, Henry Yuen || [[Charge-stability map|Thesis]]
 |}
-Smaller write-ups cover compressing text with a language model (it makes files 5 to 16 times smaller, very slowly), a correction for quantum simulation that is exact on paper and made things worse on a real IBM chip, and bacterial DNA in hyperbolic space. They are described in the [[List of works by Jasper Sands|list of works]].
+Smaller write-ups cover compressing text with a language model (it makes files 5 to 16 times smaller, very slowly), a correction for quantum simulation that is exact on paper and made things worse in a simulation of a real IBM chip's noise, and bacterial DNA in hyperbolic space. They are described in the [[List of works by Jasper Sands|list of works]].
 
 == Career ==
 Sands has had five jobs outside a university. The sixth is vacant.<ref name="cv" />
 {| class="wikitable stack"
 |+ Employment
-! scope="col" | Dates !! scope="col" | Employer !! scope="col" | Position !! scope="col" | Notes
+! scope="col" class="when" | Dates !! scope="col" | Employer !! scope="col" | Position !! scope="col" | Notes
 |-
 | Jan – Jul 2020 || Sparkiverse || Programming instructor || Taught children to code. When COVID hit, moved class onto Zoom and custom Minecraft servers.
 |-
@@ -113,14 +113,14 @@ Sands has had five jobs outside a university. The sixth is vacant.<ref name="cv"
 |-
 | May – Jul 2024 || Highnote || Cybersecurity engineer intern || Built the security monitoring for a company that issues payment cards: over a terabyte of logs a day, more than 100 detections.
 |-
-| May – Aug 2026 || Smack Technologies || AI intern || Built physics and sensor simulations for the company's AI, with simulator error bounded at 0.55%. Made corpus generation 64 times faster.
+| May – Aug 2026 || Smack Technologies || AI intern || Built physics and sensor simulations for the company's AI, and made corpus generation 64 times faster. Bounded the error from one simplification at 0.55%.
 |-
 | From Jul 2027 || [[Vacant]] || Quantum computing or AI research || Full time. [[Jasperpedia:Personal appeal|Applications from employers are open.]]
 |}
 
 === Hackathons ===
 {{Main|WhatTheDuck}}
-Sands was on the team that won MIT's iQuHACK 2026 overall, and NVIDIA's Ecosystem Award with it, by estimating how much money a bank could lose on a bad day. The project is called [[WhatTheDuck]].<ref name="duck">{{cite web |title=WhatTheDuck |url=https://github.com/ShayManor/WhatTheDuck |website=GitHub |access-date=23 December 2026}}</ref> In the same year Sands took Audience Favorite at the Harmoniqs Quantum Design Hackathon and Runner-Up at the Qualcomm Snapdragon Hackathon.<ref name="cv" /> An earlier entry, ASLingo, is a sign-language learning app made by a team of three in the fall of 2024. Its README gives the result as "FIRST PLACE BABY!!!!"{{sic}}
+Sands was on the team that won the State Street and Classiq challenge at iQuHACK 2026, MIT's quantum hackathon, by estimating how much money a bank could lose on a bad day. The project is called [[WhatTheDuck]], and also won the NVIDIA Ecosystem Award.<ref name="duck">{{cite web |title=WhatTheDuck |url=https://github.com/ShayManor/WhatTheDuck |website=GitHub |access-date=23 December 2026}}</ref> In the same year Sands took Audience Favorite at the Harmoniqs Quantum Design Hackathon and Runner-Up at the Qualcomm Snapdragon Hackathon.<ref name="cv" />
 
 == Personal life ==
 === Diet ===
@@ -141,7 +141,7 @@ Sands has made four long bicycle tours, carrying the tent, food, tools and water
 Sands was a gymnast for twelve years and has reported that "both my ankles had been destroyed" by the end of them.<ref name="memoir" /> Sands then took up triathlon, which includes running.
 
 === Interests ===
-Sands is willing to talk about the Minnesota Vikings, Lego, Harry Potter, Formula 1 and Star Wars. Of these the last takes up the most room: Sands puts the contents of their own brain at "roughly 50% Star Wars quotes".<ref name="humanity" />
+Sands is willing to talk about the Minnesota Vikings, Lego, Harry Potter and Formula 1. Star Wars is not on the list, but Sands puts the contents of their own brain at "roughly 50% Star Wars quotes", so it is likely to come up.<ref name="humanity" />
 
 == Writing ==
 {{Main|Sasper Jands}}
@@ -150,7 +150,7 @@ Sands has published essays on Substack since September 2026, at an address that 
 Editors citing these essays should first read the [[Jasperpedia:About#Disclaimer|general disclaimer]], which Sands supplied.
 
 == In popular culture ==
-Sands's remark "I love food, I'm so excited to eat tomorrow." was framed and hung on a wall by a roommate, who later had it printed on a shirt.<ref name="memoir" /> It is the only one of Sands's works known to be available as clothing.
+Sands's remark "I love food, I'm so excited to eat tomorrow." was framed and hung on a wall by a roommate, who at graduation gave Sands a shirt with it on.<ref name="memoir" /> It is the only one of Sands's works known to be available as clothing.
 
 == Selected works ==
 {{Main|List of works by Jasper Sands}}

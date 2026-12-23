@@ -73,6 +73,9 @@
         if (d < 5) { dx = e.clientX - px || 1; dy = e.clientY - py; } const n = Math.hypot(dx, dy) || 1, f = (R - d) * .5; x += dx / n * f; y += dy / n * f; vx = dx / n * Math.min(9, f * .6); vy = dy / n * Math.min(9, f * .6); if (!raf) raf = requestAnimationFrame(draw);
       } px = e.clientX; py = e.clientY;
     }
+    // it starts at the end of the short line under the switch, where there is nothing to cover, whatever the screen
+    function rest() { if (x || y || !b.isConnected) return; const n = $('picky-note').getBoundingClientRect(), w = $('switch-home').getBoundingClientRect(), s = sheet.getBoundingClientRect(); if (!b.offsetWidth || !n.height) return; b.style.left = Math.round(w.right - s.left - 64) + 'px'; b.style.top = Math.round(n.top + n.height / 2 - s.top - 21) + 'px'; }
+    if (window.ResizeObserver) new ResizeObserver(rest).observe(sheet); rest();
     sheet.addEventListener('pointermove', push); b.addEventListener('pointerdown', e => { px = e.clientX - 1; py = e.clientY; if (e.pointerType !== 'mouse') { try { b.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } } push(e); });
   })();
 
@@ -85,7 +88,7 @@
 
   /* ── the regulars, closer up ── */
   const closer = $('closer'), regs = [...document.querySelectorAll('.fr')]; let at = 0;
-  function show(i) { at = (i + regs.length) % regs.length; const im = regs[at].querySelector('img'), b = $('closer-img'); b.src = im.getAttribute('src'); b.alt = im.alt; b.width = im.getAttribute('width'); b.height = im.getAttribute('height'); $('closer-cap').textContent = regs[at].querySelector('p').textContent; }
+  function show(i) { at = (i + regs.length) % regs.length; const im = regs[at].querySelector('img'), b = $('closer-img'); b.src = im.getAttribute('src'); b.alt = im.alt; b.width = im.getAttribute('width'); b.height = im.getAttribute('height'); $('closer-cap').textContent = regs[at].querySelector('p').textContent; const m = regs[at].dataset.more; $('closer-more').textContent = m || ''; $('closer-more').hidden = !m; }
   regs.forEach((f, i) => { const b = f.querySelector('button'); b.addEventListener('click', () => { show(i); closer.showModal(); }); });
   $('closer-prev').addEventListener('click', () => show(at - 1)); $('closer-next').addEventListener('click', () => show(at + 1));
   closer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); }); closer.addEventListener('close', () => regs[at].querySelector('button').focus({ preventScroll: true }));

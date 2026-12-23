@@ -23,7 +23,7 @@ Often order does matter. Socks and shoes are the usual example. A '''nilpotent g
 An earlier exact algorithm, by Imran and Ivanyos, needed the primes that divide the size of the group to stay below a fixed bound. In the new one they may be as large as anybody likes, provided that somebody says what they are.<ref name="paper" />
 
 == The trouble with labels ==
-Every measurement in the algorithm leaves behind an unwanted label, which is a number counted modulo a prime {{math|''p''}}. The way to get rid of labels is to combine several copies of the quantum state so that their labels add up to zero.
+Every copy of the quantum state that the algorithm works with carries an unwanted label, which is a number counted modulo a prime {{math|''p''}}. The way to get rid of labels is to combine several copies so that their labels add up to zero.
 
 If a copy can only be used or not used, this gets expensive. Suppose every label is 1 and the counting is modulo 5. The only way to reach zero is 1 + 1 + 1 + 1 + 1, which takes five copies. If the prime has three hundred digits, so does the number of copies.
 
@@ -32,7 +32,7 @@ The paper moves the problem to a bigger group, made of polynomial sequences in t
 
 {{Living figure|star}}
 
-In the example, stretching a copy by 2 multiplies its label by 4. Then {{math|1<sup>2</sup> + 2<sup>2</sup> {{=}} 5}}, which is zero, and two copies are enough. For the Heisenberg group, with every label equal to 1, the old method needs {{math|''p''}} copies and the new one never needs more than three.<ref name="paper" />
+In the example, stretching a copy by 2 multiplies its label by 4. Then {{math|1<sup>2</sup> + 2<sup>2</sup> {{=}} 5}}, which is zero, and two copies are enough. For the Heisenberg group, with every label equal to 1, the earlier exact method needs {{math|''p''}} copies at each of its two steps. The new one needs at most three.<ref name="paper" />
 
 {{Living figure|zero}}
 
@@ -40,21 +40,21 @@ In the example, stretching a copy by 2 multiplies its label by 4. Then {{math|1<
 |+ Copies needed to make zero out of ones
 ! scope="col" class="num" | Prime !! scope="col" class="num" | Adding ones !! scope="col" class="num" | With squares !! scope="col" | How
 |-
-| 3 || 3 || 3 || 1<sup>2</sup> + 1<sup>2</sup> + 1<sup>2</sup> = 3
+| 3 || 3 || 3 || 1<sup>2</sup> + 1<sup>2</sup> + 1<sup>2</sup> =&nbsp;3
 |-
-| 5 || 5 || 2 || 1<sup>2</sup> + 2<sup>2</sup> = 5
+| 5 || 5 || 2 || 1<sup>2</sup> + 2<sup>2</sup> =&nbsp;5
 |-
-| 7 || 7 || 3 || 1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> = 2 × 7
+| 7 || 7 || 3 || 1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> =&nbsp;2&nbsp;×&nbsp;7
 |-
-| 11 || 11 || 3 || 1<sup>2</sup> + 1<sup>2</sup> + 3<sup>2</sup> = 11
+| 11 || 11 || 3 || 1<sup>2</sup> + 1<sup>2</sup> + 3<sup>2</sup> =&nbsp;11
 |-
-| 13 || 13 || 2 || 2<sup>2</sup> + 3<sup>2</sup> = 13
+| 13 || 13 || 2 || 2<sup>2</sup> + 3<sup>2</sup> =&nbsp;13
 |-
-| 101 || 101 || 2 || 1<sup>2</sup> + 10<sup>2</sup> = 101
+| 101 || 101 || 2 || 1<sup>2</sup> + 10<sup>2</sup> =&nbsp;101
 |}
 
 == What it does not do ==
-The result concerns nilpotent groups of fixed class. It does not solve the problem for every group, and it does not break any cryptography. The numbers it takes apart are the sizes of groups, which nobody is keeping secret.
+The result concerns nilpotent groups of fixed class. It does not solve the problem for every group, and it does not break any cryptography. It does not factor anything either: the primes that divide the size of the group have to be supplied by whoever is asking.
 
 == Relation to Q-Search ==
 One step was inspired by a manuscript produced by [[Q-Search]], Sands's AI-driven search for quantum speedups. The paper does not rely on anything in that manuscript, and the authors have not verified its claims. The paper cites it and says so.<ref name="paper" />

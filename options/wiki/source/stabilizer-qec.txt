@@ -28,7 +28,7 @@
 IBM's gross code is named after the number 144.
 
 == Checking ==
-A program that corrects errors is in an awkward position when it contains one. stabilizer-qec was therefore compared with two established tools, Stim and PyMatching, and agrees with them edge for edge and shot for shot.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
+A program that corrects errors is in an awkward position when it contains one. The matching in stabilizer-qec was therefore compared with two established tools, Stim and PyMatching, and agrees with them edge for edge and shot for shot.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
 
 It was then given the raw measurements from Google's Willow and Sycamore memory experiments, 27.5 million shots in all, and rebuilt every one of the experiments from them. The result matches bit for bit.<ref name="qec-report" />
 

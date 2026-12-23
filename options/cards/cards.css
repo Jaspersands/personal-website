@@ -39,7 +39,7 @@
 /* only shows while there is more to read */
 .cont { position: absolute; left: 50%; bottom: 2.6cqw; margin: 0; padding: 5px 34px 5px 14px; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; pointer-events: none; visibility: hidden; white-space: nowrap; }
 .cont::after { content: ''; position: absolute; right: 13px; top: 50%; margin-top: -4px; border: 6px solid transparent; border-top: 8px solid var(--pink); border-bottom: 0; } .back.more .cont { visibility: visible; }
-.bio p { margin: 0 0 .5em; } .bio p:last-child { margin-bottom: 0; }
+.bio p { margin: 0 0 .5em; } .bio p, .posts p, .vitals div, .stats td { text-wrap: pretty; } .trivia p, .stats caption, .full-title { text-wrap: balance; } .nb { white-space: nowrap; } .bio p:last-child { margin-bottom: 0; }
 .full-title { font: 700 clamp(17px, 4.9cqw, 22px)/1.16 Archivo, Arial, sans-serif; font-stretch: 84%; }
 
 .stats { width: calc(100% - 5.6cqw); border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(15px, 3.95cqw, 17.5px); line-height: 1.24; }
@@ -54,10 +54,11 @@
 .stats:not(.figs):not(.two):not(.three):not(.record) tbody th { white-space: normal; }
 .stats.figs td, .stats.figs th { text-align: right; } .stats.figs th:first-child { text-align: left; }
 .stats.figs.wide2 :is(td, th):nth-child(2) { text-align: left; }
+.stats.sums { font-size: clamp(14px, 3.95cqw, 17.5px); } .stats.sums :is(th, td) { padding-inline: .36em; } @container (min-width: 325px) { .stats.sums :is(th, td) { white-space: nowrap; } }
 .stats.prose tbody th { font-weight: 800; }
 .stats.two tbody th { white-space: normal; } .stats.two:not(.prose) tbody th { width: 36%; }
 .stats a, .vitals a { color: inherit; font-weight: 700; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
-.ln { display: flex; flex-wrap: wrap; gap: 0 1.3em; } .ln a { display: inline-flex; align-items: center; min-height: 44px; }
+.ln { display: flex; flex-wrap: wrap; gap: 0 1.3em; } .ln a { display: inline-flex; align-items: center; min-height: 44px; } td > .ln:first-child { margin-top: -12px; }
 
 /* season by season: a real table, folded to two lines a season so it can be read on a phone */
 .record, .record tbody, .record tfoot { display: block; } .record caption { display: block; }

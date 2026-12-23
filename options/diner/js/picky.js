@@ -6,10 +6,14 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), say = t => { document.getElementById('announce').textContent = t; };
   let on = false, busy = false;
 
+  // set on the loaded sheet, not the <link>: changing the link makes Safari fetch it again, and the page is measured half dressed
+  const use = (link, q) => { if (link.sheet && link.sheet.media) link.sheet.media.mediaText = q; else link.media = q; };
   function apply(v) {
-    on = v; root.classList.toggle('picky', v); sauce.media = v ? 'not all' : 'screen'; plain.media = v ? 'all' : 'print'; sw.setAttribute('aria-checked', v); sw2.setAttribute('aria-checked', v);
+    on = v; root.classList.toggle('picky', v); use(sauce, v ? 'not all' : 'screen'); use(plain, v ? 'all' : 'print'); sw.setAttribute('aria-checked', v); sw2.setAttribute('aria-checked', v);
     if (window.Ketchup) Ketchup.clear();
   }
+  // the address follows the switch, so the plain page can be shared and a refresh doesn't put the sauce back
+  const mark = v => { if (v || location.hash === '#picky') try { history.replaceState(null, '', v ? '#picky' : location.pathname + location.search); } catch (e) { /* not allowed in here */ } };
   // what is on screen right now, top to bottom
   function onScreen() {
     const H = innerHeight; return [...document.querySelectorAll('.item, #switch-home, .sign, .contents, h2.script, .mat__head')].map(el => ({ el, r: el.getBoundingClientRect() })).filter(o => o.r.width && o.r.bottom > 40 && o.r.top < H - 90).sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left).slice(0, 12);
@@ -21,7 +25,7 @@
     const items = onScreen(), src = (from && from.offsetParent !== null ? from : sw), knob = (src === sw ? sw.querySelector('.switch__plate') : src).getBoundingClientRect(), cx = knob.left + knob.width / 2, cy = knob.top + knob.height / 2;
     // stay beside whatever was pressed, or beside the thing nearest the top
     const near = src === sw ? document.getElementById('switch-home') : (items.find(o => o.el.contains(src)) || items[0] || {}).el, y0 = near ? Math.max(24, Math.min(innerHeight * .4, near.getBoundingClientRect().top)) : 0;
-    const change = () => { apply(v); keepPlace(near, y0); };
+    const change = () => { apply(v); mark(v); keepPlace(near, y0); };
     say(v ? 'Everything is plain now. Nothing is touching.' : 'The sauce is back.');
     if (calm.matches || !document.startViewTransition) { change(); if (!calm.matches) slide(items); return; }
     busy = true; if (window.Ketchup) Ketchup.put();
@@ -43,7 +47,13 @@
         ], { duration: T + i * 26, easing: 'cubic-bezier(.3,0,.3,1)', pseudoElement: g, fill: 'both' }));
       });
     }).catch(() => {});
-    vt.finished.finally(() => { runs.forEach(a => a.cancel()); items.forEach(o => { o.el.style.viewTransitionName = ''; }); root.classList.remove('switching'); busy = false; });
+    // while things slide, the browser's own overlay takes the taps. So a tap finishes the slide, and goes through if it was on something that holds still
+    const hurry = e => {
+      if (e.target !== root) return; const x = e.clientX, y = e.clientY; vt.skipTransition();
+      vt.finished.then(() => requestAnimationFrame(() => { const t = document.elementFromPoint(x, y), b = t && t.closest('.counter button, .counter a, .switch button'); if (b) b.click(); }));
+    };
+    addEventListener('click', hurry);
+    vt.finished.finally(() => { runs.forEach(a => a.cancel()); removeEventListener('click', hurry); items.forEach(o => { o.el.style.viewTransitionName = ''; }); root.classList.remove('switching'); busy = false; });
   }
   // browsers without view transitions: jump, then slide from the old spots
   function slide(items) { for (const o of items) { const b = o.el.getBoundingClientRect(); if (b.width && o.el.animate) o.el.animate([{ transform: `translate(${o.r.left - b.left}px,${o.r.top - b.top}px)` }, { transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.5,0,.2,1)' }); } }
@@ -51,6 +61,7 @@
   sw.addEventListener('click', () => flip(!on));
   sw2.addEventListener('click', () => { sw2.closest('dialog').close(); flip(!on, document.getElementById('menu-btn')); });
   document.querySelectorAll('[data-picky]').forEach(b => b.addEventListener('click', () => flip(true, b)));
-  if (location.hash === '#picky') apply(true);
+  // opened as a plain page: start at the top, not at the switch. Safari jumps to #picky after loading, so it's off the address until then
+  if (location.hash === '#picky') { apply(true); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* not allowed in here */ } addEventListener('load', () => { sw.blur(); sw.style.scrollMarginTop = 0; setTimeout(() => mark(on), 900); }); }
   window.Picky = { flip, get on() { return on; } };
 })();

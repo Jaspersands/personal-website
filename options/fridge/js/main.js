@@ -61,7 +61,7 @@ function measure() {
   }
   /* 10 mK: the can slides off and the chip comes up */
   const toy = $('#toy'), chipOut = $('[data-stop=chip-end]'), tt = top(toy) + parseFloat(getComputedStyle(toy).paddingTop);
-  const mid = (col.right + 26 + W - 20) / 2, room = W - 46 - col.right, tight = Math.min(room / 1.74, H * .84 / 1.34), big = wide ? (H / 2 / tight > 1.36 ? Math.min(tight, room / 2.12) : tight) : Math.min(W / .93, (H * .57 - 82) / .86), cy = wide ? .5 : (H * .57 + 26) / 2 / H, close = (more, k = 1) => pose(-13.5, cy, -13.32, big * k, 0, 12, { fx: wide ? mid / W : .5, edge: wide ? 1 : .57, shell: 1, ...more });
+  const mid = (col.right + 26 + W - 20) / 2, room = W - 46 - col.right, tight = Math.min(room / 1.74, H * .84 / 1.34), big = wide ? (H / 2 / tight > 1.36 ? Math.min(tight, room / 2.12) : tight) : Math.min(W / .93, (H * .57 - 82) / .86), cy = wide ? .5 : (H * .57 + 26) / 2 / H, close = (more, k = 1) => pose(-13.5, cy, -13.32, big * k, 0, 12, { fx: wide ? mid / W : .5, edge: wide ? 1 : .545, soft: .07, shell: 1, ...more });
   const small = wide ? .62 : (H * .36 - 62) / 1.5 / big, after = (w, t) => close({ yaw: wide ? w : t, edge: wide ? 1 : .36, fy: wide ? .5 : fh((H * .36 + 46) / 2 / H), soft: .1 }, small);
   const chipIn = tt - H * (wide ? .42 : .66); key(chipIn - H * (wide ? .45 : .5), U[5], pose(-12.9, wide ? .5 : .27, -12.4, S(1.86, 1.15), .12, 14, { edge: E, shell: .02 }));
   key(chipIn, U[5], close(), 'chip'); const ce = top(chipOut); key(ce - H * (wide ? .5 : .75), U[5], close()); key(ce - H * (wide ? .1 : .3), U[5], after(.42, .34));
@@ -92,13 +92,13 @@ const wake = () => { if (!running && !hidden) { running = true; last = 0; reques
 export const touch = () => { dirty = true; wake(); };
 
 function frame(t) {
-  const dt = last ? Math.min(.1, (t - last) / 1000) : 1 / 60; last = t; let busy = false;
-  if (trip) {                                              // flying between floors
-    trip.t += dt / trip.time; const e = trip.t < .5 ? 4 * trip.t ** 3 : 1 - (2 - 2 * Math.min(1, trip.t)) ** 3 / 2; s = trip.path(e); vs = 0; busy = true;
+  const real = last ? Math.min(.6, (t - last) / 1000) : 1 / 60, dt = Math.min(.1, real); last = t; let busy = false;
+  if (trip) {                                              // flying between floors: takes the same time on any machine
+    trip.t += real / trip.time; const e = trip.t < .5 ? 4 * trip.t ** 3 : 1 - (2 - 2 * Math.min(1, trip.t)) ** 3 / 2; s = trip.path(e); vs = 0; busy = true;
     if (trip.t >= 1) { const done = trip.done; trip = null; s = scrollY; done(); }
   } else if (calm.matches) { const y = scrollY; let k = 0; const marks = Object.values(stops); marks.forEach((m, i) => { if (y > m - H * .55) k = i; }); s = marks[k]; }
   else {                                                   // follow the scroll like something heavy
-    const w = wide ? 8.5 : 13, target = scrollY; for (let h = dt; h > 0; h -= .012) { const d = Math.min(h, .012); vs += (w * w * (target - s) - 2 * w * vs) * d; s += vs * d; }
+    const w = wide ? 8.5 : 13, target = scrollY; for (let h = real; h > 0; h -= .012) { const d = Math.min(h, .012); vs += (w * w * (target - s) - 2 * w * vs) * d; s += vs * d; }
     if (Math.abs(target - s) > .3 || Math.abs(vs) > 2) busy = true; else { s = target; vs = 0; }
   }
   if (!dragging) { yaw += vyaw * dt; vyaw *= Math.exp(-2.6 * dt); if (Math.abs(vs) > 60) yaw *= Math.exp(-2.2 * dt); if (Math.abs(vyaw) > .004) busy = true; else vyaw = 0; } else busy = true;
@@ -128,15 +128,16 @@ function settle() { clearTimeout(timer); timer = setTimeout(() => { if (!running
 /* ---------- numbers, colours, ladder ---------- */
 /* Without WebGL the picture can't zoom as far in, so it keeps a calmer distance. */
 const poseFlat = p => p.star > .5 || p.shell > .5 ? p : { ...p, scale: Math.min(p.scale, wide ? 150 : 120) };
-const COLOUR = c => `rgb(${c.map(Math.round).join(' ')})`; let lastText = '', lastAir = '', here = -1;
+const COLOUR = c => `rgb(${c.map(Math.round).join(' ')})`; let lastText = '', lastAir = '', here = -1, tinting = 0;
+const tint = c => { $('meta[name=theme-color]').content = '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); };      // the browser's own bars take the temperature too, once it settles
 function show(p) {
   const K = kelvin(p.u), text = say(K), a = COLOUR(air(p.u)), d = deep(p.u);
-  if (a !== lastAir) { lastAir = a; airEl.style.backgroundColor = a; root.style.setProperty('--air', a); }
+  if (a !== lastAir) { lastAir = a; airEl.style.backgroundColor = a; root.style.setProperty('--air', a); clearTimeout(tinting); tinting = setTimeout(tint, 140, air(p.u)); }
   if (d !== inkDeep) { inkDeep = d; root.style.setProperty('--ink', d ? 'var(--pale)' : 'var(--dark)'); }
   root.classList.toggle('past', s > H * .5 && s < stops.contact + H * 5);
   if (text !== lastText) { lastText = text; now.textContent = text; flight.textContent = text; }
   let k = 0; LEVELS.forEach((l, i) => { if (s >= stops[l.id] - 3) k = i; }); if (s >= stops.contact - 3) k = 7;
-  falls.forEach((f, i) => { const at = s >= f.arrive - 3, show = at ? f.label : text; if (f.live.textContent !== show) f.live.textContent = show; f.el.classList.toggle('here', at); if (!at && k === i) { let m = null; if (i < 6) for (const q of PASSING) if (p.u > q.from && p.u < q.to) m = q; if (m && f.passing.textContent !== m.text) f.passing.textContent = m.text; f.passing.classList.toggle('on', !!m); } else f.passing.classList.remove('on'); });
+  falls.forEach((f, i) => { const at = s >= f.arrive - 3, show = at ? f.label : text; if (f.live.textContent !== show) f.live.textContent = show; f.el.classList.toggle('here', at); f.el.classList.toggle('near', Math.abs(s - f.arrive) < H * 2.5); if (!at && k === i) { let m = null; if (i < 6) for (const q of PASSING) if (p.u > q.from && p.u < q.to) m = q; if (m && f.passing.textContent !== m.text) f.passing.textContent = m.text; f.passing.classList.toggle('on', !!m); } else f.passing.classList.remove('on'); });
   if (k !== here) { here = k; rungs.forEach((r, i) => i === k ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current')); hush(); }
   grip.style.transform = wide ? '' : `scaleY(${(p.edge / .64).toFixed(4)})`;             // the part of the screen you can drag is exactly the part with machine in it
   moveBead(p);

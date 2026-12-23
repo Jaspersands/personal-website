@@ -84,7 +84,7 @@
             <path id="n-lossless" d="M1772 1448C1806 1384 1850 1340 1882 1284S1934 1204 1968 1180"/>
             <path id="n-ice" d="M676 492C708 512 730 550 742 612"/>
             <path id="n-harbor" d="M850 1100C900 1090 960 1088 1030 1078"/>
-            <path id="n-strait" d="M236 1238C280 1290 330 1290 380 1262"/>
+            <path id="n-strait" d="M229 1229C274 1289 334 1296 394 1254"/>
             <path id="n-coast" d="M30 1310C120 1332 230 1332 330 1310"/>
             <path id="n-coast2" d="M30 1360C120 1382 230 1382 330 1360"/>
             <path id="n-coast3" d="M30 1410C120 1432 230 1432 330 1410"/>
@@ -132,9 +132,9 @@
       </div>
       <canvas class="dead" id="dead" aria-hidden="true"></canvas>
       <div class="labels" id="labels">
-        <p class="onsea" style="--x:552;--y:1246"><b>This is a map of Jasper, who helps quantum computers remember things.</b> Jasper is a master’s student at Columbia, writing a thesis in Sydney until May 2027. The projects are trails, the summit is a new paper, the campgrounds are universities and the red road is about 6,200 miles of bicycle tours.</p>
+        <p class="onsea" style="--x:552;--y:1252"><b>This is a map of Jasper, who helps quantum computers remember things.</b> Jasper is a master’s student at Columbia, writing a thesis in Sydney until May 2027. The projects are trails, the summit is a new paper, the campgrounds are universities and the red road is about 6,200 miles of bicycle tours.</p>
         <a class="pin r1 r" href="#mount-nilpotent" style="--x:890.5;--y:309.5"><svg class="icon" aria-hidden="true"><use href="#i-peak"/></svg><span>Mount Nilpotent <small>2,612 m</small></span></a>
-        <a class="pin r1 r" href="#surface-code-flats" style="--x:2008;--y:692"><svg class="icon" aria-hidden="true"><use href="#i-tiles"/></svg><span>Surface Code Flats</span></a>
+        <a class="pin r1 l" href="#surface-code-flats" style="--x:2008;--y:692"><svg class="icon" aria-hidden="true"><use href="#i-tiles"/></svg><span>Surface Code Flats</span></a>
         <a class="pin r1 r" href="#shors-pass" style="--x:1395;--y:1118"><svg class="icon" aria-hidden="true"><use href="#i-hiker"/></svg><span>Shor’s Pass <small>143 m</small></span></a>
         <a class="pin r1 r" href="#q-search-junction" style="--x:1262;--y:742"><svg class="icon" aria-hidden="true"><use href="#i-post"/></svg><span>Q-Search Junction</span></a>
         <a class="pin r1 l" href="#quantum-dot-overlook" style="--x:742;--y:905"><svg class="icon" aria-hidden="true"><use href="#i-viewer"/></svg><span>Quantum Dot Overlook</span></a>
@@ -170,7 +170,7 @@
         <a class="pin r3 r" href="#little-history-farm" style="--x:1764;--y:742"><svg class="icon" aria-hidden="true"><use href="#i-farm"/></svg><span>Little History Farm</span></a>
         <a class="pin r3 l" href="#llama-pasture" style="--x:1040;--y:856"><svg class="icon" aria-hidden="true"><use href="#i-llama"/></svg><span>Llama Pasture</span></a>
         <a class="pin r3 l" href="#forum-falls" style="--x:1172;--y:556"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Forum Falls</span></a>
-        <a class="pin r1 r" href="#rangers-journal" style="--x:262;--y:262"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Ranger’s Journal</span></a>
+        <a class="pin r1 r" href="#rangers-journal" style="--x:305;--y:405"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span>Ranger’s Journal</span></a>
         <a class="pin r0 r" href="#you-are-here" style="--x:1012;--y:1138"><svg class="icon" aria-hidden="true"><use href="#i-here"/></svg><span>You are here</span></a>
       </div>
       <div class="edge edge-x" id="edge-x" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
@@ -201,10 +201,10 @@
         <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: <i>a</i> then <i>b</i> is the same as <i>b</i> then <i>a</i>. This paper covers a family of problems where order does matter, up to a point. The family is called nilpotent groups, a name that has never drawn crowds.</p>
         <p>The result is an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. Exact means it gives the right answer with probability one.</p>
         <h4>The loop at the top</h4>
-        <p>Every measurement leaves behind a number you don’t want, counted around a ring of <i>p</i> posts, and you need a few copies whose numbers cancel to zero. Say every number is 1. Adding ones takes <i>p</i> copies. The paper swaps the problem for a bigger one where a copy may be stretched. A stretched copy visits the same posts in a different order, and stretching by 2 multiplies its number by 4.</p>
+        <p>Every copy of the quantum state carries a number you don’t want, counted around a ring of <i>p</i> posts, and you need a few copies whose numbers cancel to zero. Say every number is 1. Adding ones takes <i>p</i> copies. The paper swaps the problem for a bigger one where a copy may be stretched. A stretched copy visits the same posts in a different order, and stretching by 2 multiplies its number by 4.</p>
         <div class="toy" id="loops"></div>
-        <p>For the Heisenberg group with every number equal to 1, the old way needs <i>p</i> copies and this way never needs more than three.</p>
-        <p class="fine">A faint path leads down to <a href="#q-search-junction">Q-Search Junction</a>. One step of the paper was inspired by a manuscript produced by Jasper’s AI-driven Q-Search project. The paper does not rely on anything in that manuscript, and the authors have not verified its claims. The path is not maintained.</p>
+        <p>For the Heisenberg group with every number equal to 1, the earlier exact method needs <i>p</i> copies at each of its two steps. This one needs at most three.</p>
+        <p class="fine">A faint path leads down to <a href="#q-search-junction">Q-Search Junction</a>. One step of the paper was inspired by a manuscript produced by Jasper’s AI-driven <span class="whole">Q-Search</span> project. The paper does not rely on anything in that manuscript, and the authors have not verified its claims. The path is not maintained.</p>
         <ul class="links">
           <li><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">The paper on arXiv, 2612.21838</a></li>
           <li><a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">The paper as a PDF</a></li>
@@ -307,12 +307,12 @@
           <p><svg class="grade" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2f8f4e"/></svg> Easiest</p>
         </header>
         <dl class="facts">
-          <div><dt>Result</dt><dd>Overall winner, MIT iQuHACK 2026</dd></div>
+          <div><dt>Overall winner</dt><dd>State Street × Classiq challenge, 2026</dd></div>
           <div><dt>Also</dt><dd>NVIDIA Ecosystem Award</dd></div>
         </dl>
         <figure class="profile" data-trail="duck-pond"></figure>
-        <p><b>WhatTheDuck</b> won MIT’s quantum hackathon in the State Street × Classiq challenge by estimating how much money a bank could lose on a bad day. The name has not been changed for this map.</p>
-        <p>To be ten times more accurate, ordinary sampling has to do about a hundred times the work. This method does about ten. The team’s measurements matched. Jasper wrote the GPU state preparation, the threshold oracle and the bisection search, in CUDA-Q.</p>
+        <p><b>WhatTheDuck</b> won that challenge at iQuHACK, MIT’s quantum hackathon, by estimating how much money a bank could lose on a bad day. The name has not been changed for this map.</p>
+        <p>To be ten times more accurate, ordinary sampling has to do about a hundred times the work. This method needs about ten, and in the team’s simulations it came close to that. Jasper wrote the GPU state preparation, the threshold oracle and the bisection search, in CUDA-Q.</p>
         <p>The win also qualified the team for the NYU Abu Dhabi hackathon in 2027. Other sightings in 2026: Audience Favorite at the Harmoniqs Quantum Design Hackathon, and Runner-Up at the Qualcomm Snapdragon Hackathon.</p>
         <p class="fine">The pond has been duck-shaped since the last ice age. It is a coincidence.</p>
         <ul class="links">
@@ -346,9 +346,9 @@
           <p><svg class="grade" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l11 11-11 11L1 12z" fill="#000"/></svg> Most difficult</p>
         </header>
         <figure class="profile" data-trail="adiabatic"></figure>
-        <p>A correction for adiabatic simulation that is exact on paper. On IBM’s Heron r2, which is a real chip and a noisy one, it turned out to be a net loss.</p>
+        <p>Some quantum calculations only work if they are taken slowly. This is a correction for taking them fast, and on paper it is exact. In a simulator given the noise of a real chip, IBM’s Heron r2, it turned out to be a net loss. A few runs on the chip itself came out about even with 4 qubits and slightly ahead with 8.</p>
         <p>The shortcut marked here leaves the summit trail, crosses the ice and comes back to it. It is 3.0 km longer than the trail it is a shortcut for.</p>
-        <p>With Kate Bonner, 2025.</p>
+        <p>With Kate Bonner.</p>
         <ul class="links">
           <li><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">The write-up (PDF)</a></li>
           <li><a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code on GitHub</a></li>
@@ -364,7 +364,7 @@
         <p><b>HyperAMR</b> puts bits of bacterial DNA and antibiotic-resistance labels in a shared hyperbolic space. Hyperbolic ground gets roomier the farther out you walk, so the basin holds more than it appears to from the road.</p>
         <p>With John C. Papciak, 2025.</p>
         <ul class="links">
-          <li><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">The paper (PDF)</a></li>
+          <li><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">The write-up (PDF)</a></li>
         </ul>
       </article>
 
@@ -380,7 +380,7 @@
           <dt><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></dt>
           <dd>Fits the best Formula 1 fantasy team it can under the budget cap. The method is called the knapsack problem, so it feels at home here.</dd>
           <dt><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></dt>
-          <dd>The same knapsack, with more climbing.</dd>
+          <dd>More climbing. Rebuilt from Marek Šulik’s site of the same name.</dd>
           <dt><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></dt>
           <dd>Reads a screenshot of your Crossplay board and suggests moves. Rangers will not take sides.</dd>
           <dt>ASLingo</dt>
@@ -397,7 +397,7 @@
           <p><svg class="grade" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#2f8f4e"/></svg> Easiest</p>
         </header>
         <p>In September 2020 Jasper made a public code repository and called it JaspersCoolDirt. This is the dirt.</p>
-        <p>It is not the oldest. That one is a web page from October 2017 whose README is only its own name.</p>
+        <p>It is not the oldest. That one is from October 2017 and holds a single file, a README that is only its own name.</p>
         <ul class="links">
           <li><a href="https://github.com/Jaspersands" target="_blank" rel="noopener">Everything since, on GitHub</a></li>
         </ul>
@@ -449,7 +449,7 @@
         </header>
         <figure class="profile" data-trail="lake-placid"></figure>
         <p>The Lake Placid Ironman, 2025, cut short by a stress fracture.</p>
-        <p>The fracture is on the map. It crosses the lake, and the trail stops on its near side. The rest of the way around is drawn in red for anybody who would like to see how much was left.</p>
+        <p>The fracture is on the map. It crosses the lake, and the trail stops at its edge. The way around is drawn in red for anybody who would like to see what was planned.</p>
       </article>
 
       <article id="rings-rock" class="place">
@@ -485,12 +485,12 @@
       <article id="picky-point" class="place">
         <header class="sign">
           <h3 tabindex="-1">Picky Point</h3>
-          <p><svg class="grade" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#e2473d" stroke-width="4.5" fill="none"/></svg> Closed permanently</p>
+          <p><svg class="grade" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#e2473d" stroke-width="4.5" fill="none"/></svg> Closed</p>
         </header>
         <figure class="profile" data-trail="picky-point"></figure>
         <p>As far as a person could get from other food and still be on the map. “One might go as far as to say I was the pickiest eater of all time.”</p>
         <p>“I know all the foods I like, and anything I don’t like, I hate.” Untried before college: rice and berries, among others.</p>
-        <p>Closed during college and never reopened. Visitor rating, from the only visitor: “I rate being a picky eater 2.5/10, would not recommend.” It was later revised to 1.5.</p>
+        <p>Closed during college. Visitor rating, from the only visitor: “I rate being a picky eater 2.5/10, would not recommend.” It was later revised to 1.5.</p>
         <ul class="links">
           <li><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></li>
         </ul>
@@ -602,7 +602,7 @@
           <p><svg class="icon" aria-hidden="true"><use href="#i-station"/></svg> May to August 2026</p>
         </header>
         <p>AI intern. Built physics and sensor simulations for the company’s AI, and made corpus generation 64 times faster.</p>
-        <p>The instruments at this station are simulated. Checked against an independent source, they are off by at most 0.55%.</p>
+        <p>The instruments at this station are simulated. One simplification in them was checked against an independent source. It costs 0.55% at most.</p>
       </article>
 
       <article id="highnote-lookout" class="place">
@@ -670,7 +670,7 @@
           <h3 tabindex="-1">Llama Pasture</h3>
           <p><svg class="icon" aria-hidden="true"><use href="#i-llama"/></svg> September 2024 to May 2025</p>
         </header>
-        <p>The Foster Care Policy Database at WashU. A LLaMA-3 model, fine-tuned to answer questions about foster-care rules after grazing on more than 50,000 policy documents.</p>
+        <p>The Foster Care Policy Database at WashU. A LLaMA-3 model, fine-tuned to answer questions about foster-care rules after grazing on about 50,000 policy documents.</p>
         <ul class="links">
           <li><a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Code on GitHub</a></li>
         </ul>
@@ -748,7 +748,7 @@
     <section class="group">
       <h3>Services</h3>
       <ul>
-        <li><a href="#rangers-journal"><b>Ranger’s Journal</b> <span>Three essays on Substack</span></a> <i>A1</i></li>
+        <li><a href="#rangers-journal"><b>Ranger’s Journal</b> <span>Three essays on Substack</span></a> <i>B2</i></li>
         <li><a href="#you-are-here"><b>You are here</b> <span>Sydney, Australia, until May 2027</span></a> <i>D4</i></li>
         <li><a href="#contact"><b>Getting here</b> <span>Email, GitHub, LinkedIn, résumé, CV</span></a> <i></i></li>
       </ul>
@@ -761,9 +761,9 @@
         <li><a href="#shors-pass"><b>Shor’s Pass</b> <span>ft-algorithms, Shor’s algorithm on a faulty machine</span></a> <i>E4</i></li>
         <li><a href="#q-search-junction"><b>Q-Search Junction</b> <span>Q-Search, 966 ideas that did not work</span></a> <i>E3</i></li>
         <li><a href="#quantum-dot-overlook"><b>Quantum Dot Overlook</b> <span>The thesis: reading silicon qubits</span></a> <i>C4</i></li>
-        <li><a href="#duck-pond"><b>Duck Pond</b> <span>WhatTheDuck, winner at MIT iQuHACK 2026</span></a> <i>D4</i></li>
+        <li><a href="#duck-pond"><b>Duck Pond</b> <span>WhatTheDuck, a winner at iQuHACK 2026</span></a> <i>D4</i></li>
         <li><a href="#compression-canyon"><b>Compression Canyon</b> <span>Lossless compression with language models</span></a> <i>G4</i></li>
-        <li><a href="#adiabatic-shortcut"><b>Adiabatic Shortcut</b> <span>Noise-aware adiabatic simulation</span></a> <i>C2</i></li>
+        <li><a href="#adiabatic-shortcut"><b>Adiabatic Shortcut</b> <span>A noise-aware adiabatic ansatz</span></a> <i>C2</i></li>
         <li><a href="#hyperbolic-basin"><b>Hyperbolic Basin</b> <span>HyperAMR, bacterial DNA in hyperbolic space</span></a> <i>H1</i></li>
         <li><a href="#the-arcade"><b>The Arcade</b> <span>QWordle and five other things made for fun</span></a> <i>H4</i></li>
         <li><a href="#jaspers-cool-dirt"><b>JaspersCoolDirt</b> <span>A repository from 2020</span></a> <i>H5</i></li>
@@ -885,42 +885,42 @@
     <div>
       <h3>Walk on a quantum computer</h3>
       <p>stabilizer-qec simulates error-corrected quantum computers and decodes what went wrong in them. It has rebuilt every one of Google’s Willow and Sycamore memory experiments, 27.5 million shots, bit for bit.</p>
-      <p><a href="#surface-code-flats">Surface Code Flats</a><br><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">qcompiler.jaspersands.com</a><br><a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code</a></p>
+      <p><a class="to-map" href="#surface-code-flats"><svg class="icon" aria-hidden="true"><use href="#i-tiles"/></svg>Surface Code Flats</a> <a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">qcompiler.jaspersands.com</a><br><a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener" aria-label="Code for stabilizer-qec">Code</a></p>
     </div>
     <div>
       <h3>Factor 143</h3>
       <p>ft-algorithms sends Shor’s algorithm across a pretend quantum computer that keeps breaking, one fault at a time.</p>
-      <p><a href="#shors-pass">Shor’s Pass</a><br><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft.jaspersands.com</a><br><a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a></p>
+      <p><a class="to-map" href="#shors-pass"><svg class="icon" aria-hidden="true"><use href="#i-hiker"/></svg>Shor’s Pass</a> <a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft.jaspersands.com</a><br><a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener" aria-label="Code for ft-algorithms">Code</a></p>
     </div>
     <div>
       <h3>Get nowhere, 966 ways</h3>
       <p>Q-Search looks for new quantum speedups and keeps every idea that fails, with the reason. Score so far: 966 ideas ruled out, 0 breakthroughs.</p>
-      <p><a href="#q-search-junction">Q-Search Junction</a><br><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">qsearch.jaspersands.com</a><br><a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">Code</a></p>
+      <p><a class="to-map" href="#q-search-junction"><svg class="icon" aria-hidden="true"><use href="#i-post"/></svg>Q-Search Junction</a> <a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">qsearch.jaspersands.com</a><br><a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener" aria-label="Code for Q-Search">Code</a></p>
     </div>
     <div>
       <h3>Count electrons</h3>
       <p>The thesis. Finding a silicon qubit means counting stripes in a grainy picture. Put a coin in the viewer and race a neural network.</p>
-      <p><a href="#quantum-dot-overlook">Quantum Dot Overlook</a></p>
+      <p><a class="to-map" href="#quantum-dot-overlook"><svg class="icon" aria-hidden="true"><use href="#i-viewer"/></svg>Quantum Dot Overlook</a></p>
     </div>
     <div>
       <h3>See a duck</h3>
-      <p>WhatTheDuck, overall winner at MIT iQuHACK 2026, estimates how much money a bank could lose on a bad day.</p>
-      <p><a href="#duck-pond">Duck Pond</a><br><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a></p>
+      <p>WhatTheDuck estimates how much money a bank could lose on a bad day. It won the State Street × Classiq challenge at iQuHACK 2026, MIT’s quantum hackathon.</p>
+      <p><a class="to-map" href="#duck-pond"><svg class="icon" aria-hidden="true"><use href="#i-duck"/></svg>Duck Pond</a> <a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener" aria-label="Code for WhatTheDuck">Code</a></p>
     </div>
     <div>
       <h3>Squeeze through</h3>
       <p>Lossless compression with a language model. Text comes out 5 to 16 times smaller, eventually.</p>
-      <p><a href="#compression-canyon">Compression Canyon</a></p>
+      <p><a class="to-map" href="#compression-canyon"><svg class="icon" aria-hidden="true"><use href="#i-canyon"/></svg>Compression Canyon</a></p>
     </div>
     <div>
       <h3>Play</h3>
-      <p>Wordle with quantum circuits, two fantasy-sports optimizers and a Crossplay adviser.</p>
-      <p><a href="#the-arcade">The Arcade</a><br><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">qwordle.jaspersands.com</a></p>
+      <p>Wordle with quantum circuits, a Formula 1 fantasy optimizer, a Crossplay adviser and three more.</p>
+      <p><a class="to-map" href="#the-arcade"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>The Arcade</a> <a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">qwordle.jaspersands.com</a></p>
     </div>
     <div>
       <h3>Take the long way</h3>
       <p>Four self-supported bicycle tours, about 6,200 miles, drawn as one red road.</p>
-      <p><a href="#long-way-loop">Long Way Loop</a><br><a href="#oceanside-beach">Oceanside Beach</a><br><a href="#rings-rock">Rings Rock</a></p>
+      <p><a class="to-map" href="#long-way-loop"><svg class="icon" aria-hidden="true"><use href="#i-bike"/></svg>Long Way Loop</a> <a class="to-map" href="#oceanside-beach"><svg class="icon" aria-hidden="true"><use href="#i-swim"/></svg>Oceanside Beach</a> <a class="to-map" href="#rings-rock"><svg class="icon" aria-hidden="true"><use href="#i-rings"/></svg>Rings Rock</a></p>
     </div>
   </section>
 
@@ -964,7 +964,7 @@
     <div class="cut">
       <p class="turf"><svg aria-hidden="true"><use href="#i-tent"/></svg><svg aria-hidden="true"><use href="#i-hiker"/></svg> This fault is Jasper’s</p>
       <ol class="beds">
-      <li class="jasper"><svg class="slip" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.9238 0L.9231 1"/></svg><span class="when">From July 2027</span> <b>Jasper, at the surface</b> <span>Not yet laid down. Open for full-time work.</span></li>
+      <li class="jasper"><svg class="slip" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.9238 0L.9231 1"/></svg><span class="when">From July 2027</span> <b>Jasper, at the surface</b> <span>Not yet laid down. Open for full&#8209;time work.</span></li>
       <li class="silicon"><svg class="seam" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path class="u" d="M0 18L0 18L65 18L131 16L196 15L262 17L327 17L393 17L458 17L524 18L589 18L655 16L720 13L785 13L851 11L916 10L982 8L1047 7L1113 11L1178 11L1244 13L1309 12L1328 11L1330 18L1375 18L1440 18L1440 18Z"/><path class="d" d="M0 18L0 19L65 18L131 18L196 18L262 18L327 18L393 18L458 18L524 19L589 19L655 18L720 18L785 18L851 18L916 18L982 18L1047 18L1113 18L1178 18L1244 18L1309 18L1328 18L1330 25L1375 25L1440 25L1440 18Z"/><path d="M0 19L65 18L131 16L196 15L262 17L327 17L393 17L458 17L524 19L589 19L655 16L720 13L785 13L851 11L916 10L982 8L1047 7L1113 11L1178 11L1244 13L1309 12L1328 11L1330 25L1375 25L1440 25"/></svg><svg class="slip" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.9231 0L.9207 1"/></svg><span class="when">Sep 2026 to now</span> <b>Diraq Silicon</b> <span>Thesis year at Diraq and UNSW Sydney. Still settling.</span></li>
       <li class="sand"><svg class="seam" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path class="u" d="M0 18L0 15L65 17L131 17L196 15L262 18L327 18L393 18L458 18L524 16L589 16L655 15L720 12L785 9L851 10L916 12L982 11L1047 11L1113 11L1178 12L1244 12L1309 11L1325 10L1327 18L1375 18L1440 18L1440 18Z"/><path class="d" d="M0 18L0 18L65 18L131 18L196 18L262 18L327 19L393 20L458 18L524 18L589 18L655 18L720 18L785 18L851 18L916 18L982 18L1047 18L1113 18L1178 18L1244 18L1309 18L1325 18L1327 23L1375 23L1440 24L1440 18Z"/><path d="M0 15L65 17L131 17L196 15L262 18L327 19L393 20L458 18L524 16L589 16L655 15L720 12L785 9L851 10L916 12L982 11L1047 11L1113 11L1178 12L1244 12L1309 11L1325 10L1327 23L1375 23L1440 24"/></svg><svg class="slip" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.9207 0L.9193 1"/></svg><span class="when">May to Aug 2026</span> <b>Smack Sandstone</b> <span>AI intern, Smack Technologies. Physics and sensor simulation.</span></li>
       <li class="shale"><svg class="seam" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path class="u" d="M0 18L0 16L65 18L131 18L196 18L262 18L327 16L393 16L458 17L524 14L589 13L655 14L720 15L785 16L851 13L916 11L982 11L1047 11L1113 8L1178 7L1244 8L1309 11L1323 11L1325 18L1375 18L1440 18L1440 18Z"/><path class="d" d="M0 18L0 18L65 19L131 21L196 21L262 18L327 18L393 18L458 18L524 18L589 18L655 18L720 18L785 18L851 18L916 18L982 18L1047 18L1113 18L1178 18L1244 18L1309 18L1323 18L1325 24L1375 25L1440 25L1440 18Z"/><path d="M0 16L65 19L131 21L196 21L262 18L327 16L393 16L458 17L524 14L589 13L655 14L720 15L785 16L851 13L916 11L982 11L1047 11L1113 8L1178 7L1244 8L1309 11L1323 11L1325 24L1375 25L1440 25"/></svg><svg class="slip" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="M.9193 0L.9141 1"/></svg><span class="when">Sep 2025 to Jun 2026</span> <b>Barracuda Shale</b> <span>Cidon Systems Research Lab, Columbia. Spam and phishing detection.</span><svg class="fossil" aria-hidden="true"><use href="#i-fish"/></svg></li>
@@ -1010,14 +1010,14 @@
 
   <section class="history" id="history" aria-labelledby="history-h">
     <div class="columns ruled">
-      <h2 id="history-h">Early days of the park</h2>
+      <h2 id="history-h">Early days</h2>
       <p class="span2">From the archive. The captions are Jasper’s.</p>
     </div>
     <div class="strip" tabindex="0" role="group" aria-label="Six old photographs, scroll sideways">
       <figure><img src="img/kid-bread.webp" width="420" height="651" loading="lazy" alt="Jasper as a baby in a blue sweater, biting a roll bigger than a fist"><figcaption>“Under one year old. Don’t worry. I’ve always loved bread”</figcaption></figure>
       <figure><img src="img/kid-yogurt.webp" width="480" height="640" loading="lazy" alt="Jasper as a toddler in green corduroy with a yogurt mustache"><figcaption>“Yogurt my day 1 fr”</figcaption></figure>
       <figure><img src="img/kid-first-pizza.webp" width="560" height="617" loading="lazy" alt="Jasper as a child at a window table, eating small triangles of pizza"><figcaption>“First photo I can find of me eating pizza”</figcaption></figure>
-      <figure><img src="img/kid-laptop.webp" width="760" height="570" loading="lazy" alt="Jasper as a small child in a racing-car T-shirt at a big black laptop, with handwritten homework beside it"><figcaption>“I was getting ready for our technological future from a young age”</figcaption></figure>
+      <figure><img src="img/kid-laptop.webp" width="760" height="570" loading="lazy" alt="Jasper as a small child in a racing-car T-shirt at a big black laptop, with a handwritten sheet about hamsters beside it"><figcaption>“I was getting ready for our technological future from a young age”</figcaption></figure>
       <figure><img src="img/first-lettuce.webp" width="520" height="740" loading="lazy" alt="Jasper, glum, holding a burrito bowl full of lettuce"><figcaption>“Pictured: Jasper with his first ever Chipotle including an ingredient other than steak”</figcaption></figure>
       <figure><img src="img/frozen-pizzas.webp" width="560" height="638" loading="lazy" alt="Jasper solemnly presenting a stack of three frozen pizzas in a shop"><figcaption>“Katie’s found in NYC!”</figcaption></figure>
     </div>
@@ -1066,6 +1066,7 @@
 
 <script src="mapdata.js"></script>
 <script src="map.js"></script>
+<script>window.Park || document.documentElement.classList.remove('js')</script> <!-- no map script, no map layout: everything is shown as a plain page -->
 <script src="toys.js"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
   steps.push({ say: 'Big windows, for looking busy in.', bricks: [
     pane(1, 4), pane(7, 4), ...[2, 3].flatMap(y => [...course(y, 0, true), ...end(y, 0), ...end(y, 11), ['brick 1x1', c(y), 0, 1 + y * 3, 6], ['brick 2x1', c(y + 3), 5, 1 + y * 3, 6], ['brick 1x1', c(y + 1), 11, 1 + y * 3, 6]])
   ] });
-  steps.push({ say: 'Lintel, gutter, sign.', bricks: [['tile 6x1', 'pale', 0, 13, 6], ['tile 6x1', 'pale', 6, 13, 6], ['tile 1x6', 'pale', 11, 13, 0]] });
+  steps.push({ say: 'White trim. It’s a respectable factory.', bricks: [['tile 6x1', 'pale', 0, 13, 6], ['tile 6x1', 'pale', 6, 13, 6], ['tile 1x6', 'pale', 11, 13, 0]] });
   const tooth = x => [
     ['slope 6x4', 'dark', x, 13, 0, { turn: 3, h: 5, flat: 0.12, lip: 0.2 }],
     ['custom', 'glass', x + 4, 13.4, 0.35, { key: ' skylight', paint: 'white', draw(m) { m.box(0, 0, 0, 0.12, 1.55, 5.3); for (let i = 0; i <= 5; i++) m.box(0.12, 0, i * 1.03, 0.2, 1.55, i * 1.03 + 0.13, 1); m.box(0.12, 0, 0, 0.22, 0.13, 5.28, 1); m.box(0.12, 1.42, 0, 0.22, 1.55, 5.28, 1); } }]
@@ -42,7 +42,7 @@
     for (const x of [1.2, 5.7, 10.2]) { m.box(x - 0.18, 0, 0.1, x + 0.18, y - 0.3, 0.4, 1); m.box(x - 0.18, 0, d - 0.4, x + 0.18, y - 0.3, d - 0.1, 1); }
   } }];
   steps.push({ say: 'The line. Black belt, nine rollers.', bricks: [belt] });
-  steps.push({ say: 'Goods out.', bricks: [
+  steps.push({ say: 'A shed. Bricks come out of it, and that’s all anyone knows.', bricks: [
     ['brick 4x1', 'yellow', 0, 2, 7, { h: 8 }], ['brick 4x1', 'yellow', 0, 2, 10.4, { h: 8 }], ['brick 1x2', 'yellow', 0, 2, 8, { h: 8 }], ['brick 1x1', 'yellow', 0, 2, 9.7, { h: 8 }],
     ['custom', 'black', 3.55, 2.2, 8, { key: ' mouth', draw(m) { m.box(0, 0, 0, 0.1, 3.0, 2.4); } }], ['tile 4x5', 'dark', 0, 10, 6.9], ['round 1x1', 'lamp', 3, 11, 7, { h: 2 }]
   ] });

@@ -58,11 +58,12 @@
 
   /* ---------- what's going on, in one line ---------- */
   const WORDS = ['Nobody', 'One tile', 'Two tiles', 'Three tiles', 'Four tiles', 'Five tiles', 'Six tiles'];
+  const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
   const awake = () => { const k = cloth.awake(); return (WORDS[k] || k + ' tiles') + (k < 2 ? ' is awake.' : ' are awake.'); };
   function report() {
     const broken = cloth.err.reduce((a, e) => a + (e ? 1 : 0), 0);
     if (mode === 'break' && !broken) tell('Everyone is asleep.');
-    else if (mode === 'break' && !cloth.awake()) tell(`${broken} broken knots and nobody woke up. That’s the dangerous kind.`);
+    else if (mode === 'break' && !cloth.awake()) tell(`${COUNT[broken] || broken} broken knots and nobody woke up. ${cloth.session().decode().logical ? 'That’s the dangerous kind.' : 'No harm done, they cancel out.'}`);
     else tell(awake());
   }
 
@@ -157,5 +158,8 @@
       // One knot goes by itself the first time you get here, so there is something to look at.
       if (seen && !met) { met = true; setTimeout(() => { if (mode === 'break' && !cloth.err.some(Boolean)) { cloth.toggle(7, 'X'); cloth.kick(7, 0, 2.4); last = 7; press(); report(); } }, still() ? 0 : 700); }
     }, { threshold: 0.35 }).observe(box);
-  }).catch(() => { steps.classList.remove('live'); box.hidden = true; });
+  }).catch(() => {                                                             // no decoder, no toy: the three steps become three paragraphs
+    steps.classList.remove('live'); box.hidden = true; say.remove(); tabs.remove();
+    steps.querySelectorAll('.buttons').forEach(b => { b.hidden = true; }); list.forEach(t => ['role', 'aria-labelledby'].forEach(a => t.panel.removeAttribute(a)));
+  });
 })();

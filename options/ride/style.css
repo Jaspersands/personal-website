@@ -18,6 +18,8 @@ a:hover { text-decoration-thickness: .16em; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid #14263A; outline-offset: 2px; box-shadow: 0 0 0 7px #FFF; border-radius: 4px; }
 [tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+.sign .links a:not(.big) { padding-inline: 6px; margin-inline: -6px; }     /* room for the focus ring */
+.sign .links a:not(.big):focus-visible { outline-offset: -3px; box-shadow: 0 0 0 2px #FFF; }
 ::selection { background: #D6F21B; color: #14263A; }
 .skiplink { position: absolute; left: 12px; top: -80px; z-index: 50; background: #fff; color: var(--ink); padding: 12px 18px; font-weight: 700; }
 .skiplink:focus { top: 12px; }
@@ -28,6 +30,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ------------------------------------------------------------------ signs */
 .sign { position: relative; padding: 24px 24px 22px; font-size: 17px; line-height: 1.48; }
 .sign h3 { font-weight: 800; font-size: 28px; line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
+p, dd, blockquote { text-wrap: pretty; }     /* no lonely last words */
+figcaption { text-wrap: balance; }
 .sign h4 { font-weight: 800; font-size: 18px; line-height: 1.25; }
 .sign p + p, .sign p + ul, .sign ul + p, .sign p + blockquote, .sign blockquote + p, .sign p + dl { margin-top: 10px; }
 .sign .small { font-size: 15px; line-height: 1.45; }
@@ -35,7 +39,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sign figcaption { font-size: 14px; line-height: 1.35; margin-top: 7px; }
 .links { display: flex; flex-wrap: wrap; gap: 2px 17px; align-items: center; }
 .sign .links { margin-top: 10px; margin-bottom: -8px; }
-.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.links a::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 100%; min-width: 44px; height: 44px; }     /* short words get a full thumb's width */
 .links a.big { text-decoration: none; padding: 4px 18px 2px; font-weight: 800; font-size: 18px; min-height: 48px; }
 
 /* blue enamel, like a street name in Amsterdam */
@@ -57,7 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* café slate in a wooden frame */
 .slate { background: #26322F; color: #F5F3E9; border: 11px solid #A5713A; border-top-color: #BC8648; border-bottom-color: #8A5A2C; padding: 18px 20px 16px; border-radius: 3px; }
 .slate h3 { text-align: center; font-size: 26px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px dashed rgba(245, 243, 233, .55); }
-.menu dt a { display: inline-block; padding: 8px 0 1px; min-height: 36px; font-weight: 800; font-size: 19px; }
+.menu dt a { display: inline-block; position: relative; padding: 12px 6px 4px; margin: -4px -6px -3px; min-height: 44px; font-weight: 800; font-size: 19px; }
 .menu dd { font-size: 16px; line-height: 1.4; }
 
 /* French kilometre stone */
@@ -145,6 +150,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-top: 14px; padding: 12px 0 9px; border-top: 3px solid #1C5B4C; border-bottom: 3px solid #1C5B4C; }
 .facts dt { font-size: 15px; }
 .facts dd { font-weight: 800; font-size: 20px; line-height: 1.2; }
+@media (max-width: 620px) { .facts { display: block; padding: 8px 0 7px; } .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 2px 0; } .facts dd { font-size: 18px; } }
 
 /* front page */
 .news { background: #FBFBF8; color: #17181C; padding: 18px 22px 18px; }
@@ -158,7 +164,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* rooftop billboard with bulbs round it */
 .bulbs { background: #FFF2CC; color: #1E2350; border: 16px solid #2B2550; padding: 22px 22px 18px; }
-.bulbs::before { content: ""; position: absolute; inset: -12px; border: 8px dotted #FFD35A; pointer-events: none; }
+.bulbs::before { content: ""; position: absolute; inset: -16px; pointer-events: none; --bulb: radial-gradient(circle, #FFD35A 3.8px, rgba(255, 211, 90, 0) 4.4px);
+  background: var(--bulb) 0 4px / 16px 8px round no-repeat, var(--bulb) 0 calc(100% - 4px) / 16px 8px round no-repeat, var(--bulb) 4px 0 / 8px 16px no-repeat round, var(--bulb) calc(100% - 4px) 0 / 8px 16px no-repeat round; }
 .bulbs h3 { font-weight: 900; font-size: 27px; line-height: 1.08; margin-bottom: 6px; }
 .bulbs .by { color: #B3231B; font-weight: 700; margin-bottom: 10px; }
 .bulbs a.big { background: #C92A20; color: #fff; }
@@ -176,17 +183,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .roo { background: #FFCD00; color: #141414; border-radius: 14px; padding: 28px 28px 22px; }
 .roo::before { content: ""; position: absolute; inset: 7px; border: 4px solid #141414; border-radius: 9px; pointer-events: none; }
 .roo h3 { font-weight: 900; font-size: 30px; margin-bottom: 8px; }
-.roo .mail a { display: inline-block; font-weight: 800; font-size: 21px; padding: 9px 0 5px; }
+.roo .mail a { display: inline-block; font-weight: 800; font-size: 21px; padding: 9px 6px 5px; margin-inline: -6px; }
 
 /* the last one */
 .last { background: #17465A; color: #FFF6E6; padding: 26px 26px 20px; }
 .last h3 { font: 400 25px/1.2 var(--big); }
 .last blockquote { margin-top: 12px; font-size: 16px; }
+.sign.last .secrets { margin: 2px 0 0; }
+.secrets a { display: inline-block; min-height: 44px; padding: 11px 6px 5px; margin-inline: -6px; font-weight: 700; }
 .last a.big { background: #D6F21B; color: #14263A; }
 .last a.big:hover { background: #fff; }
 
 /* focus rings that show on dark signs */
 .enamel :focus-visible, .slate :focus-visible, .marker :focus-visible, .rhyme :focus-visible, .exits :focus-visible, .camp :focus-visible, .view :focus-visible, .clockface :focus-visible, .last :focus-visible, .cycle .foot :focus-visible { outline-color: #fff; box-shadow: 0 0 0 7px #14263A; }
+.rhyme .links a:not(.big):focus-visible, .camp .links a:not(.big):focus-visible, .last .links a:not(.big):focus-visible { box-shadow: 0 0 0 2px #14263A; }
 
 /* ------------------------------------------------------------------ toys */
 .clocktoy { display: grid; grid-template-columns: 128px 1fr; gap: 14px 18px; align-items: center; margin: 14px 0; }
@@ -259,9 +269,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ride .rideonly { display: revert !important; }
 .ride .links a.rideonly { display: inline-flex !important; }
 .ride #start { min-height: 0; background: none; position: fixed; left: 0; top: 0; width: 100%; height: 0; z-index: 3; display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 0 18px; color: #FFF3D9; will-change: transform; }
-.ride #start[hidden] { display: none; }
 .ride #start h1 { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .ride #start .hint, .ride #start .skip { display: block; }
+.ride #start.gone .hint, .ride #start.gone .skip { display: none; }     /* ridden past; the name stays for screen readers */
 .ride #start .hint { font: 400 clamp(18px, 5.4vw, 22px)/1 var(--big); color: inherit; margin: 0; white-space: nowrap; }
 .ride #start .skip a { color: inherit; font-size: 17px; line-height: 1; padding: 14px 0 12px; white-space: nowrap; }
 .ride .stop { visibility: hidden; margin: 0; padding: 0; max-width: none; display: block; z-index: 1; }

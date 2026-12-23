@@ -6,7 +6,8 @@
  */
 
 /* ------------------------------------------------------------------ type
-   Latin Modern, the outline version of Computer Modern. LaTeX does not scale one font: each size has its own drawing. */
+   Latin Modern, the outline version of Computer Modern (fonts/LICENSE.txt). LaTeX does not scale one font: each
+   size has its own drawing. */
 @font-face { font-family: "LM 17"; src: url("fonts/roman17.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "LM 12"; src: url("fonts/roman12.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "LM 12"; font-weight: 700; src: url("fonts/roman12-bold.woff2") format("woff2"); font-display: swap; }
@@ -95,6 +96,7 @@ sub { top: .22em; }
 .m { font-family: "LM 10", "LM Symbols", var(--serif); font-style: normal; white-space: nowrap; word-spacing: -.055em; }
 .m i { font-family: "LM Math", "LM 10", var(--serif); font-style: normal; }
 .m sup { margin-left: .04em; }
+.bin { margin: 0 -.055em; }                                          /* 4mu beside + and ∪, 5mu beside = */
 .thm em .m { font-style: normal; }
 .eq { position: relative; margin: calc(var(--u) * 10.95) 0; text-align: center; }
 .eqno { position: absolute; right: 0; top: 0; }
@@ -193,7 +195,7 @@ pre { margin: 0; font: calc(var(--u) * 9.4) / calc(var(--u) * 12) var(--mono); w
 
 /* On a phone a footnote opens where it is marked, rule and all. */
 html:not(.sheets) .js-fn { display: none; }
-.opened { display: block; white-space: normal; padding: calc(var(--u) * 5) 0 calc(var(--u) * 7); font: calc(var(--u) * 9.3) / calc(var(--u) * 12.4) var(--small); font-style: normal; text-align: left; text-indent: 0; }
+.opened { display: block; white-space: normal; padding: calc(var(--u) * 5) 0 calc(var(--u) * 7); font: calc(var(--u) * 9.3) / calc(var(--u) * 12.194) var(--small); font-style: normal; text-align: left; text-indent: 0; }
 .opened::before { content: ""; display: block; width: 40%; margin-bottom: calc(var(--u) * 3); border-top: 1px solid #000; }
 .opened sup:first-child { margin-right: .3em; }
 
@@ -236,23 +238,26 @@ html:not(.sheets) .js-fn { display: none; }
 .sheets #figure-9 img { width: calc(var(--u) * 210); }
 
 /* ------------------------------------------------------------------ one column: phones, tablets, windows beside other things */
-html:not(.sheets) #paper { --lead: 14.7; padding-top: 30px; }
+/* the leadings here come to whole pixels: 23 for the text, 21 for the abstract, 20 and 19 for smaller type */
+html:not(.sheets) #paper { --lead: 14.761; padding-top: 30px; }
 html:not(.sheets) .stamp { left: 0; top: 44px; font-size: 18px; color: #767676; }
 html:not(.sheets) .top, html:not(.sheets) .abs-head { margin-left: 14px; margin-right: 14px; }
 html:not(.sheets) .abs { margin-left: 16px; margin-right: 16px; }
 html:not(.sheets) h1 { margin-top: 4px; }
 html:not(.sheets) .where { line-height: 2.2; }
 html:not(.sheets) [id] { scroll-margin-top: 14px; }
-html:not(.sheets) .abs { line-height: calc(var(--u) * 13.2); }
+html:not(.sheets) .abs { line-height: calc(var(--u) * 13.478); }
+html:not(.sheets) .gallery figcaption { line-height: calc(var(--u) * 12.836); }
+html:not(.sheets) pre { line-height: calc(var(--u) * 12.194); }
 html:not(.sheets) figure { margin: calc(var(--u) * 17) 0; }
 html:not(.sheets) .photo img, html:not(.sheets) .gallery .row figure:only-child { width: 100% !important; }
-html:not(.sheets) .gallery .row { gap: 14px; }
+
 html:not(.sheets) #patch { width: min(100%, 400px); }
 html:not(.sheets) #plot { width: min(100%, 520px); }
 html:not(.sheets) #map { width: min(100%, 400px); }
-html:not(.sheets) .bt { width: 100%; font-size: calc(var(--u) * 9.4); line-height: calc(var(--u) * 11.9); }
+html:not(.sheets) .bt { width: 100%; font-size: calc(var(--u) * 9.4); line-height: calc(var(--u) * 12.194); }
 html:not(.sheets) #table-1 .bt, html:not(.sheets) #table-3 .bt { width: auto; min-width: 74%; }
-html:not(.sheets) .fn, html:not(.sheets) .bio p { font-size: calc(var(--u) * 9.3); line-height: calc(var(--u) * 12.4); }
+html:not(.sheets) .fn, html:not(.sheets) .bio p { font-size: calc(var(--u) * 9.3); line-height: calc(var(--u) * 12.194); }
 
 @media (min-width: 701px) {
   /* a tablet has a margin for the stamp, and is too wide to be filled with a face */

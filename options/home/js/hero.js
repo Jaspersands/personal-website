@@ -82,7 +82,8 @@
   }
 
   /* ---------- play ---------- */
-  const count = k => (k === 1 ? 'One tile' : k === 2 ? 'Two tiles' : k + ' tiles');
+  const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  const count = k => `${WORDS[k] || k} tile${k === 1 ? '' : 's'}`;
   function report() {
     const k = cloth.awake();
     if (!k) return;
@@ -101,7 +102,7 @@
       if (r.logical) { document.dispatchEvent(new CustomEvent('logical', { detail: { silent: false } })); return; }
       if (ambientOne) return;
       mends++;
-      tell(same ? (mends % 2 ? 'Mended. That is exactly what you broke.' : 'Mended, stitch for stitch.')
+      tell(!hadAwake ? 'Nobody noticed, and no harm done. Those cancel out.' : same ? (mends % 2 ? 'Mended. That is exactly what you broke.' : 'Mended, stitch for stitch.')
         : 'Mended, by a different route from yours. That still counts.');
       ambient(9000);
     });
@@ -146,13 +147,16 @@
   function beginStroke(q) {
     stroke.mode = cloth.err[q] ? 'fix' : 'break'; stroke.live = true; touch(q, stroke.mode); stroke.last = q; report();
   }
+  function poke(q) {
+    const d = cloth.d, c = q % d, r = Math.floor(q / d);
+    for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) if (c + x >= 0 && c + x < d && r + y >= 0 && r + y < d) cloth.kick(q + y * d + x, x * 3, 1.5 + y * 3);
+  }
   canvas.addEventListener('pointerdown', e => {
     if (e.button) return;
     handsOn = now(); clearTimeout(ambientTimer);
-    if (state === 'name') { mendName(); return; }
-    if (!free()) return;
-    clearTimeout(mendTimer);
     const [x, y] = point(e), q = cloth.nearest(x, y);
+    if (!free()) { poke(q); if (state === 'name') mendName(); return; }        // busy, but it still gives under a finger
+    clearTimeout(mendTimer);
     stroke = { id: e.pointerId, start: q, last: null, live: false, x, y };
     cloth.cursor = null;
     if (e.pointerType === 'mouse') { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} beginStroke(q); }

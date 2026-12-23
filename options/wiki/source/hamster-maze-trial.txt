@@ -1,6 +1,6 @@
 {{Short description|Experiment of unknown date and outcome}}
 {{pp-semi}}
-{{Hatnote|For other research by Sands in which nothing was found, see [[Q-Search]].}}
+{{Hatnote|For research by Sands in which nothing was found, see [[Q-Search]].}}
 {{Infobox experiment
 | name = Hamster maze trial
 | image = hamster-report.jpg
@@ -9,6 +9,7 @@
 | question = Broccoli or string cheese?
 | apparatus = One maze, made of blocks
 | participants = 1 (hamster)
+| signed = No
 | date = Unknown
 | result = Outside the frame
 | replications = None known
@@ -16,7 +17,7 @@
 The '''hamster maze trial''' is an experiment described on a sheet of paper that appears in the corner of a childhood photograph of [[Jasper Sands]]. A hamster was timed while it looked for broccoli at the end of a maze built from blocks, and then timed again with cheese. The result is not known, because the photograph stops before it.
 
 == Source ==
-The trial is known only from the photograph, which Sands published in December 2026 in the essay [[Humanity was never the goal]].<ref name="humanity">{{cite web |last=Sands |first=Jasper |date=4 December 2026 |title=Humanity was never the goal |url=https://sasperjands.substack.com/p/humanity-was-never-the-goal |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref> It shows Sands as a small child at a laptop. The sheet lies on the table beside the machine, written in red ink and facing away from the camera. The essay uses the picture to make a point about technology and does not mention the hamster.
+The trial is known only from the photograph, which Sands published in December 2026 in the essay [[Humanity was never the goal]].<ref name="humanity">{{cite web |last=Sands |first=Jasper |date=4 December 2026 |title=Humanity was never the goal |url=https://sasperjands.substack.com/p/humanity-was-never-the-goal |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref> It shows Sands as a small child at a laptop. The sheet lies on the table beside the machine, written in red ink and facing away from the camera. It is not signed, and whether Sands wrote it is not known. The essay uses the picture to make a point about technology and does not mention the hamster.
 
 == Text ==
 The following can be read. Dots mark the edge of the photograph.

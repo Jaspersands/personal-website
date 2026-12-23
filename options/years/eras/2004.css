@@ -1,0 +1,154 @@
+/* 2004: the blog.
+   760 pixels wide because screens were 800, tabs cut from two pictures, Verdana because it was drawn for screens. */
+
+#page {
+  --link: #225588; --deep: #1d4f80; --line: #b9c7d6; --pale: #eef3f8; --bar: #3c6ea5;
+  background: #d5dee8 url(../img/04/lines.png); color: #333; padding: 10px 8px 34px;
+  font: 15px/1.62 Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, sans-serif;
+
+  &.skin2 { --link: #226688; --deep: #1d5a80; --bar: #3c78a5; }
+  & a { color: var(--link); text-decoration: underline; }
+  & a:visited { color: #6b5b95; }
+  & a:hover { color: #cc3300; }
+  & a:focus-visible, & button:focus-visible, & input:focus-visible, & summary:focus-visible { outline: 2px solid #ff9900; outline-offset: 1px; }
+  & h1, & h2, & h3 { font-family: "Trebuchet MS", "Fira Sans", "Lucida Grande", sans-serif; margin: 0; }
+  & p { margin: 0 0 13px; }
+  & ul { margin: 0; padding: 0; list-style: none; }
+  & figure { margin: 0; }
+
+  /* ---------------------------------------- the masthead */
+  & header { background: #fff; border: 1px solid #8fa5bd; border-bottom: 0; border-radius: 10px 10px 0 0; overflow: hidden; }
+  & .brand { background: #4f82b5 url(../img/04/header.jpg) right top / cover no-repeat; padding: 26px 16px 20px; color: #fff; }
+  &.skin2 .brand { filter: hue-rotate(-9deg); }
+  & h1 { font-size: 36px; line-height: 1.05; letter-spacing: -1px; font-weight: 700; text-shadow: 1px 2px 2px rgba(10, 35, 65, .75); }
+  & .tagline { font-size: 14.5px; line-height: 1.45; margin: 7px 0 0; text-shadow: 0 1px 2px rgba(10, 35, 65, .9); max-width: 17em; }
+  & .greeting { font-size: 13px; margin: 4px 0 0; color: #e6f0fa; text-shadow: 0 1px 2px rgba(10, 35, 65, .9); }
+  & .menu ul { display: flex; flex-wrap: wrap; padding: 3px 9px; background: linear-gradient(#f8fafc, #dfe8f1); border-top: 1px solid #fff; border-bottom: 1px solid var(--line); }
+  & .menu li { display: flex; align-items: center; }
+  & .menu li + li::before { content: "|"; color: #8fa5bd; }
+  & .menu a { padding: 10px 7px; font: 700 15px/1.4 "Trebuchet MS", "Fira Sans", sans-serif; text-decoration: none; color: var(--deep); }
+  & .menu a:hover { text-decoration: underline; color: #cc3300; }
+
+  /* ---------------------------------------- posts */
+  & main, & .sidebar { background: #fff; border: 1px solid #8fa5bd; border-width: 0 1px; padding: 20px 15px 4px; }
+  & main > section { margin: 0 0 32px; scroll-margin-top: 12px; }
+  & h2 { font-size: 24px; line-height: 1.2; color: var(--deep); border-bottom: 1px dotted #7f97b0; padding-bottom: 5px; margin-bottom: 12px; }
+  & h3 { font-size: 18px; line-height: 1.3; margin: 0 0 4px; color: #333; }
+  & .item { margin-bottom: 22px; }
+  & .meta { font-size: 13px; color: #5f6b78; margin-bottom: 8px; }
+  & .aside, & .hint { font-size: 14px; color: #555; }
+  & .job { background: #ffffdd; border: 1px solid #e3d58a; padding: 9px 12px; }
+  & .links a { display: inline-block; padding: 10px 13px 10px 0; }
+  & .links a::before { content: "\00BB\00A0"; color: #cc6600; text-decoration: none; display: inline-block; }
+  & li .links { display: block; }
+  & .posted span { display: block; } & .posted { clear: both; font-size: 13px; line-height: 1.5; color: #5f6b78; border-top: 1px solid #dde5ed; border-bottom: 1px solid #dde5ed; background: #f7f9fb; padding: 3px 8px; margin: 14px 0 0; }
+  & .posted a, & .posted button { display: inline-block; padding: 11px 3px; font: inherit; }
+  & .posted button { background: none; border: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
+  & .posted button:hover { color: #cc3300; }
+  & .comments { font-size: 14px; background: var(--pale); border: 1px solid #dde5ed; border-top: 0; padding: 10px 12px; margin: 0; }
+
+  /* pictures: a white mat and a thin line, set into the text like a magazine */
+  & .photo { background: #fff; border: 1px solid #bcc6d0; padding: 5px; margin: 2px 0 14px; max-width: 262px; }
+  & .photo img { display: block; width: 100%; height: auto; }
+  & .photo figcaption { font-size: 13px; line-height: 1.45; color: #5f6b78; text-align: center; padding: 6px 3px 3px; }
+  & .photo.portrait { max-width: 172px; }
+  & .photo.map img { image-rendering: pixelated; }
+  & summary { cursor: pointer; color: var(--link); padding: 11px 0; }
+
+  & .more { border-top: 1px dotted #7f97b0; padding-top: 14px; }
+  & .more li, & .list li, & .tours li { padding: 0 0 11px 17px; background: linear-gradient(#7f9db9, #7f9db9) 3px 9px / 5px 5px no-repeat; }
+  & .list { margin-bottom: 18px; }
+  & .list li i, & .tours i { font-style: normal; color: #5f6b78; }
+  & .list li i::before { content: "("; }
+  & .list li i::after { content: ")"; }
+  & .list li span { display: block; }
+  & .tours b { font-weight: 400; }
+  & .pull { margin: 0 0 14px; padding: 12px 14px 1px 40px; border: 1px dashed var(--line); background: var(--pale); position: relative; font: italic 17px/1.5 Georgia, Gelasio, serif; color: #445; }
+  & .pull::before { content: "\201C"; position: absolute; left: 9px; top: 2px; font: 700 54px/1 Georgia, Gelasio, serif; color: #a9bfd6; }
+  & .email { font: 700 19px/1.3 "Trebuchet MS", "Fira Sans", sans-serif; }
+  & .email a { display: inline-block; padding: 8px 0; }
+  & .places { display: flex; flex-wrap: wrap; margin-bottom: 8px; }
+  & .places a { display: inline-block; padding: 10px 14px 10px 0; }
+
+  /* ---------------------------------------- the toys: whatever buttons the operating system had */
+  & .toy { background: var(--pale); border: 1px solid var(--line); padding: 13px 13px 5px; margin: 16px 0; }
+  & .buttons button, & .size-box button, & .skin-box button { font: 14px/1 Tahoma, Verdana, "DejaVu Sans", sans-serif; color: #000; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #f1f0ec 70%, #dcd6ca); padding: 0 14px; min-height: 42px; margin: 0 7px 7px 0; cursor: pointer; }
+  & .buttons button:hover { box-shadow: inset 0 0 0 2px #fbc761; }
+  & .buttons button:active { background: #e3e0d7; }
+  & .status { background: #fff; border: 1px solid #7f9db9; padding: 8px 10px; font-size: 14px; }
+  & .grid { margin: 4px auto 18px; border: 0; background: #fff; box-shadow: 0 0 0 1px #7f9db9; width: min(286px, 100%); }
+  & .grid .q { background: linear-gradient(#fdfeff, #c9d9ea); border: 1px solid #5d82a8; border-radius: 50%; }
+  & .grid .q:hover { background: linear-gradient(#fffdf5, #ffe3a1); }
+  & .grid .q.bad { background: linear-gradient(#e86a5a, #b01e12); border-color: #7a0f07; }
+  & .grid .q.guess { box-shadow: 0 0 0 3px #66aa33; }
+  & .check { background: #dce7f2; }
+  & .check.idle { background: #eef3f8; }
+  & .check.on { background: #ffcc33; }
+  & #zero fieldset { border: 0; margin: 0; padding: 0; }
+  & #zero legend { padding: 0; font-weight: 700; }
+  & #zero label { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-right: 14px; }
+  & #zero input { width: 16px; height: 16px; margin: 0; }
+
+  /* ---------------------------------------- the sidebar */
+  & .sidebar { background: #f3f6fa; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.55; padding-top: 16px; }
+  & .side h3 { font-size: 15px; color: #fff; background: linear-gradient(#6b98c6, var(--bar)); padding: 4px 10px 5px; margin: 0 0 9px; border-radius: 4px 4px 0 0; text-shadow: 0 1px 1px rgba(0, 0, 0, .35); }
+  & .side { margin-bottom: 20px; }
+  & .side > p, & .side > ul, & .side > table, & .side > div { margin-left: 4px; margin-right: 4px; }
+  & .side li a, & .side li button { display: inline-block; padding: 9px 4px 9px 0; }
+  & .side li button { font: inherit; background: none; border: 0; color: var(--link); text-decoration: underline; cursor: pointer; min-height: 40px; }
+  & .side li button:hover { color: #cc3300; }
+  & .archives { columns: 2; }
+  & .mini { float: left; width: 62px; height: auto; border: 1px solid #bcc6d0; padding: 3px; background: #fff; margin: 3px 10px 4px 0; }
+  & .cal { border-collapse: collapse; width: calc(100% - 8px); background: #fff; border: 1px solid var(--line); font-size: 13px; }
+  & .cal caption { font-weight: 700; padding: 0 0 6px; }
+  & .cal th { font-weight: 400; color: #5f6b78; background: #e7eef5; }
+  & .cal td, & .cal th { text-align: center; width: 14.28%; height: 34px; padding: 0; }
+  & .cal a { display: grid; place-items: center; height: 100%; background: #ffeeaa; font-weight: 700; }
+  & .cal .today { box-shadow: inset 0 0 0 1px #cc3300; }
+  & .size-box button { width: 44px; padding: 0; font-family: "Trebuchet MS", "Fira Sans", sans-serif; }
+  & .size-box button:nth-child(1) { font-size: 13px; }
+  & .size-box button:nth-child(2) { font-size: 17px; }
+  & .size-box button:nth-child(3) { font-size: 22px; }
+  & [aria-pressed="true"] { background: #cfe0f1; }
+  & .album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; } & .album img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid #bcc6d0; padding: 3px; background: #fff; } & .album a:hover img { border-color: #cc3300; } & .side .skin-box button { padding: 0 11px; margin: 0 5px 6px 0; } & .bar { display: block; margin-top: 7px; padding: 4px 8px; background: var(--bar); color: #fff; font-weight: 700; } & .side .out:empty { display: none; } & .side .plain { font: inherit; background: none; border: 0; padding: 8px 0; color: var(--link); text-decoration: underline; cursor: pointer; } & .quote .q { font-style: italic; }
+  & .ads > div { border: 1px solid #7f9db9; background: #fff; padding: 12px 10px 2px; } & .ads p { font: 14px/1.4 Arial, Helvetica, sans-serif; color: #000; margin: 0 0 18px; } & .ads a { display: block; font-size: 15px; font-weight: 700; padding: 4px 0 2px; } & .ads i { display: block; font-style: normal; color: #127012; font-size: 13px; overflow-wrap: anywhere; }
+  & .badges80 { display: flex; flex-wrap: wrap; gap: 8px; }
+  & .badges80 img { width: 120px; height: 22.5px; image-rendering: pixelated; display: block; }
+
+  & #foot { background: linear-gradient(var(--bar), #28527f); color: #fff; border: 1px solid #28527f; border-radius: 0 0 10px 10px; padding: 14px 16px 3px; font-size: 13.5px; }
+  & #foot .last { font-style: italic; }
+
+  &.size1 main { font-size: 13px; }
+  &.size3 main { font-size: 18px; }
+
+  @media (max-width: 829px) {
+    max-width: 640px; margin: 0 auto; box-shadow: 0 0 0 100vmax #d5dee8;
+    & .photo.portrait, & .photo.sourpatch { float: right; margin-left: 14px; max-width: 46%; }
+  }
+  @media (min-width: 830px) {
+    /* the sidebar is a float, so the posts take the whole width once it runs out, as they did */
+    padding: 22px max(12px, calc(50% - 380px)) 60px; position: relative; font-size: 14.5px;
+    &::before { content: ""; position: absolute; left: max(12px, calc(50% - 380px)); right: max(12px, calc(50% - 380px)); top: 22px; bottom: 60px; border-radius: 10px; box-shadow: 0 2px 12px rgba(40, 62, 90, .38); }
+    & header { position: relative; }
+    & main { position: relative; padding: 24px 24px 4px; } & main > section { display: flow-root; }
+    & .sidebar { float: right; position: relative; z-index: 1; width: 236px; box-sizing: border-box; margin: 0 0 26px 22px; border: 1px solid #8fa5bd; border-width: 0 1px 1px; border-left-color: var(--line); border-bottom-color: var(--line); padding: 24px 14px 0; font-size: 13.5px; }
+    & #foot { clear: both; position: relative; padding-left: 24px; }
+    & .brand { height: 200px; box-sizing: border-box; padding: 38px 26px 0; background-size: 760px 200px; }
+    & h1 { font-size: 46px; letter-spacing: -1.5px; }
+    & .posted { padding: 5px 8px 2px; } & .posted a, & .posted button { padding: 4px 2px; }
+    & .menu { background: linear-gradient(#5b86b3, var(--bar)); border-top: 1px solid #28527f; }
+    & .menu ul { flex-wrap: nowrap; background: none; border: 0; padding: 7px 10px 0; gap: 3px; justify-content: space-between; }
+    & .menu li + li::before { display: none; }
+    & .menu a { font-size: 13.5px; font-weight: 700; padding: 6px 10px 7px; color: #274b6e; white-space: nowrap; border: 1px solid #28527f; border-bottom: 0; border-radius: 6px 6px 0 0; background: linear-gradient(#f4f8fc, #c3d5e8 92%, #a9c1da); min-height: 27px; box-sizing: content-box; }
+    & .menu a:hover { background: linear-gradient(#fff, #fbe9c0); text-decoration: none; }
+    & .menu li:first-child a { background: #fff; color: #cc3300; }
+    & .photo { float: right; margin: 4px 0 10px 16px; max-width: 240px; }
+    & .item { clear: both; }
+    & #outside .item:nth-child(even) .photo { float: left; margin: 4px 16px 10px 0; }
+    & #writing .photo { float: none; margin: 0 0 14px; }
+    & .toy { clear: both; }
+    & .badges80 img { width: 80px; height: 15px; }
+    & .cal td, & .cal th { height: 27px; }
+    & .side li a, & .side li button { padding: 4px 4px 4px 0; min-height: 0; }
+  }
+}

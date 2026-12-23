@@ -107,7 +107,8 @@ details table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .tally figcaption { display: flex; justify-content: space-between; gap: 20px; font-size: 17px; } .tally b { font-size: 46px; font-weight: 200; letter-spacing: -.03em; line-height: 1; display: block; }
 .panel { font-variant-numeric: tabular-nums; } .panel > * + * { margin-top: 10px; }
 [hidden] { display: none !important; }
-.status { font-size: 19px; line-height: 1.25; min-height: 147px; } .status b { display: block; font-weight: 200; font-size: 76px; line-height: .95; letter-spacing: -.03em; margin-left: -.03em; } .status b.word { font-size: 60px; padding-bottom: .14em; }
+/* phones: the count sits beside its message, so the chip, the count and the buttons share even a short screen */
+.status { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; min-height: 90px; font-size: 17px; line-height: 1.3; } .status b { display: block; font-weight: 200; font-size: 76px; line-height: .95; letter-spacing: -.03em; margin-left: -.03em; } .status b.word { font-size: 38px; }
 .heat { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; } .heat span { font-weight: 600; } .heat output { font-size: 16px; }
 .panel .heat + input { margin-top: 0; }
 
@@ -125,11 +126,12 @@ html:not(.live) #stage { position: relative; z-index: 0; height: calc(55 * var(-
 #poster, .flat-chip, .flat-star { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; } .lit #poster, .lit .flat-chip, .lit .flat-star { display: none; }
 .flat-star { overflow: visible; opacity: 0; } .flat-star path { fill: none; stroke: var(--gold); stroke-width: .009; } .flat-star circle { fill: var(--gold); }
 .flat-chip { opacity: 0; box-shadow: 0 0 0 26px #D9D6E0, 0 0 0 108px #CFA445, 0 0 0 112px #7A5418; }
-.flat #stage { overflow: hidden; background: var(--air); } :is(.flat, html:not(.live)) #stage::after { content: ""; position: absolute; inset: auto 0 0; height: 84px; background: linear-gradient(transparent, var(--air) 80%); } .flat #stage::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 72px; background: linear-gradient(var(--air) 66%, transparent); }
+.flat #stage { overflow: hidden; background: var(--air); } :is(.flat, html:not(.live)) #stage::after { content: ""; position: absolute; inset: auto 0 0; height: var(--fade, 84px); background: linear-gradient(transparent, var(--air) 80%); } .flat #stage::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 72px; background: linear-gradient(var(--air) 66%, transparent); }
 #grip { height: calc(64 * var(--vh)); transform-origin: 0 0; z-index: 3; touch-action: pan-y; cursor: grab; } #grip:active { cursor: grabbing; }
 
 #bar { position: fixed; z-index: 6; left: 0; right: 0; top: 0; height: 54px; padding: 0 var(--side); display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-weight: 600; pointer-events: none; }
 #bar a, #bar button { pointer-events: auto; min-height: 46px; display: inline-flex; align-items: center; } #bar .name { text-decoration: none; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; } .past #bar .name { opacity: 1; visibility: visible; }
+#bar .new { position: absolute; left: var(--side); transition: opacity .3s, visibility .3s; } .past #bar .new { opacity: 0; visibility: hidden; }           /* until you scroll, your eye lands here first, so the newest thing does too */
 #open-index { margin-left: auto; border: 0; background: none; padding: 0 0 0 20px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; cursor: pointer; }
 
 #ladder { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; height: calc(var(--foot) + env(safe-area-inset-bottom)); background: var(--air); color: var(--ink); font-size: 13px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -152,9 +154,9 @@ html:not(.live) #stage { position: relative; z-index: 0; height: calc(55 * var(-
 .live .readout { position: sticky; top: calc(100 * var(--edge) * var(--vh) + 2px); width: var(--col); margin: 0 var(--side); min-height: 8.6em; }
 .fall:not(.live *) { padding: 60px 0 0; } html:not(.live) .readout { margin: 0 var(--side); }
 .live .first { padding-top: calc(55 * var(--vh) + 2px); }
-.live .feel { transition: opacity .35s; } .live .fall .feel { opacity: 0; } .live .here .feel { opacity: 1; }
+.live .near :is(.feel, .passing) { transition: opacity .35s; } .live .fall .feel { opacity: 0; } .live .here .feel { opacity: 1; }
 .live .readout { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; } .live .fall .feel, .readout .passing { grid-area: 2 / 1; margin-top: .3em; }
-.readout .passing { font-size: 19px; line-height: 1.4; opacity: 0; transition: opacity .35s; } .readout .passing.on { opacity: 1; }
+.readout .passing { font-size: 19px; line-height: 1.4; opacity: 0; } .readout .passing.on { opacity: 1; }
 .live .column { position: relative; } .live .level > .column:last-of-type { padding-bottom: calc(30 * var(--vh)); }
 .live .toy { padding-top: calc(62 * var(--vh)); }
 .live #contact .column { padding-bottom: 30px; } .live footer.column { padding-bottom: calc(var(--foot) + 40px) !important; }
@@ -186,11 +188,12 @@ html:not(.live) #stage { position: relative; z-index: 0; height: calc(55 * var(-
   h1 { font-size: clamp(76px, 8.1vw, 142px); } .num { font-size: clamp(100px, 9.5vw, 158px); }
   .first h1 { margin-top: 0; } .first .num { display: block; font-size: clamp(76px, 8.1vw, 142px); letter-spacing: -.035em; margin: 0 0 0 -.045em; } .first h1 + .num { margin-top: 0; } .first .feel { display: block; margin: .7em 0 0; }
   .live .first, html:not(.live) .first { padding-top: max(76px, 11vh); min-height: 100vh; }
+  .status { display: block; min-height: 147px; font-size: 19px; line-height: 1.25; } .status b.word { font-size: 60px; padding-bottom: .14em; }
   .live .toy { padding-top: 46vh; } .live .toy + .column { padding-top: 14vh; }
   .live .fall { height: 160vh; } .live .lift { height: 260vh; } .live .readout { top: 30vh; min-height: 12em; }
   .feel, .readout .passing { font-size: 21px; }
   .live .level > .column:last-of-type { padding-bottom: 26vh; }
-  #bar { height: 84px; padding: 0 36px; right: auto; } #bar #open-index { display: none; }
+  #bar { height: 84px; padding: 0 36px; right: auto; } #bar :is(#open-index, .new) { display: none; }
   #ladder .cv { display: flex; position: absolute; left: 42px; top: calc(100% + 34px); padding: 0; min-height: 44px; align-items: center; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } #ladder .cv::before { display: none; }
   #ladder { left: 0; right: auto; top: calc(50vh - var(--long) / 2); bottom: auto; width: var(--side); height: var(--long); --long: min(600px, 100vh - 230px); background: none; font-size: 14px; line-height: 1.2; }
   #ladder ol { display: block; padding: 0; height: 100%; position: relative; } #ladder li { position: absolute; left: 42px; top: calc((var(--at) + .13) / 1.28 * 100%); translate: 0 -50%; display: block; }

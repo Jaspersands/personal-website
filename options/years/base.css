@@ -1,0 +1,126 @@
+/* base.css: the dial, the panel behind the page and the contents list.
+   Nothing in here decides how #page looks. Every year's look lives in eras/<year>.css. */
+
+:root {
+  --plate: #17181a;
+  --engraved: #f1f3f2;
+  --index: #e5341d;
+  --dock: 146px;              /* measured by main.js, this is only the first guess */
+  color-scheme: only light;
+}
+* { box-sizing: border-box; }
+html { background: var(--plate); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: transparent; }
+html.locked { overflow: hidden; }
+
+/* The page slides sideways, the way a slide projector changes slides. */
+#page { position: relative; z-index: 1; min-height: calc(100vh - var(--dock)); min-height: calc(100svh - var(--dock)); overflow: clip; }
+body { overflow-x: clip; }
+html.js body { padding-bottom: var(--dock); }
+html.away #page, html.away #floats { pointer-events: none; }
+#floats { position: fixed; z-index: 700; left: 0; right: 0; top: 0; bottom: var(--dock); pointer-events: none; overflow: clip; }
+#floats > * { pointer-events: auto; }
+
+/* ------------------------------------------------ between two years: the panel shows through, with the year cut into it */
+#between { position: fixed; z-index: 0; inset: 0 0 var(--dock) 0; overflow: hidden; color: var(--engraved); visibility: hidden; background: var(--plate); }
+html.turning #between { visibility: visible; }
+#between div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; will-change: transform; }
+#between div[hidden] { display: none; }
+#between svg { width: min(82vw, 1180px, calc((100vh - var(--dock)) * 1.9)); height: auto; display: block; overflow: visible; }
+#between p { margin: 34px 24px 0; max-width: 22em; text-align: center; font: 400 20px/1.35 "National Park", "Trebuchet MS", sans-serif; }
+
+/* ------------------------------------------------ the qubit grid: where things go, never what they look like */
+.grid { position: relative; width: min(300px, 100%); aspect-ratio: 1; margin: 0 auto; touch-action: manipulation; }
+.grid .q, .grid .check { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; }
+.grid .q { width: 15%; height: 15%; padding: 0; cursor: pointer; z-index: 1; -webkit-tap-highlight-color: transparent; }
+.grid .check { width: 20%; height: 20%; }
+.grid .north { height: 10%; transform: translate(-50%, 0); } .grid .south { height: 10%; transform: translate(-50%, -100%); }
+.grid .west { width: 10%; transform: translate(0, -50%); } .grid .east { width: 10%; transform: translate(-100%, -50%); }
+
+/* ------------------------------------------------ the dock */
+html:not(.js) #dock, html:not(.js) #contents, html:not(.js) #between { display: none; }
+#dock { position: fixed; z-index: 1000; left: 0; right: 0; bottom: 0; font: 400 15px/1.35 "National Park", "Trebuchet MS", sans-serif; color: var(--engraved); -webkit-user-select: none; user-select: none; }
+#dock p { margin: 0; }
+#dock button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.plate { position: relative; height: 98px; background: var(--plate); overflow: hidden; box-shadow: 0 -1px 0 #000, inset 0 1px 0 #3b3e40; }
+.dial { position: absolute; inset: 0; touch-action: none; cursor: grab; outline: 0; }
+.dial.held { cursor: grabbing; }
+.dial canvas { width: 100%; height: 100%; display: block; }
+.dial:focus-visible::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 116px; height: 46px; margin-left: -58px; border: 3px solid var(--index); border-radius: 8px; }
+.maker { display: none; }
+
+.key { position: absolute; top: 5px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.key svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.key .i-play, .key .i-stop { fill: currentColor; stroke-linejoin: round; }
+.key .i-stop { display: none; }
+.key[aria-pressed=true] .i-stop { display: block; } .key[aria-pressed=true] .i-play { display: none; }
+.key span { display: none; }
+.key::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1.5px solid #5d6163; }
+.key:hover::before { border-color: var(--engraved); }
+.key:active { transform: translateY(1px); }
+.key[aria-pressed=true]::before, .key[aria-expanded=true]::before { background: var(--index); border-color: var(--index); z-index: -1; }
+#play { left: 6px; } #open-contents { right: 6px; }
+#dock :focus-visible, #contents :focus-visible { outline: 3px solid var(--index); outline-offset: 2px; }
+#dock .dial:focus-visible { outline: 0; }
+
+/* the museum label: a white card, stuck to the top edge */
+.label { display: flex; align-items: center; gap: 4px; background: #fff; color: #17181a; padding: 7px 2px 7px 14px; min-height: 50px; box-shadow: 0 -1px 0 rgba(0,0,0,.35); }
+.label p { flex: 1; font-size: 14.5px; line-height: 1.3; text-wrap: pretty; }
+.label b { font-weight: 800; margin-right: 1px; }
+.label button { flex: none; width: 44px; height: 44px; margin: -8px 0; display: grid; place-items: center; }
+.label svg { width: 15px; height: 15px; stroke: #17181a; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+html.unlabelled .label { display: none; }
+
+/* ------------------------------------------------ contents: the same panel, opened */
+#contents { position: fixed; z-index: 900; inset: 0 0 var(--dock) 0; overflow: auto; overscroll-behavior: contain; background: var(--plate); color: var(--engraved); font: 400 17px/1.35 "National Park", "Trebuchet MS", sans-serif; }
+#contents[hidden] { display: none; }
+.contents-in { max-width: 1120px; margin: 0 auto; padding: 22px 20px 26px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px 22px; }
+#contents h2 { font-size: 15px; font-weight: 400; margin: 0 0 4px; color: #b4b9b8; }
+#contents ul { list-style: none; margin: 0; padding: 0; }
+#contents a, #contents .year { display: flex; align-items: center; min-height: 40px; width: 100%; color: inherit; text-decoration: none; background: none; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; }
+#contents .c-sections a { font-size: 20px; font-weight: 600; }
+.year b { font-weight: 800; width: 3em; font-feature-settings: "tnum"; flex: none; }
+.year span { color: #c9cecd; }
+.year[aria-current=true] { color: #ff6a55 !important; } .year[aria-current=true] span { color: inherit; }
+#contents a:hover, #contents .year:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.c-more { grid-column: 1 / -1; border-top: 1px solid #47494b; padding-top: 14px; margin-top: 10px; }
+.c-more ul { display: flex; flex-wrap: wrap; column-gap: 24px; }
+#contents .c-more ul a { width: auto; }
+.switches { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 6px 0 0; }
+.switch { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.switch i { width: 42px; height: 24px; border-radius: 12px; border: 1.5px solid #8b9091; position: relative; flex: none; }
+.switch i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 15px; height: 15px; border-radius: 50%; background: #b4b9b8; transition: transform .14s; }
+.switch[aria-checked=true] i { background: var(--index); border-color: var(--index); }
+.switch[aria-checked=true] i::after { transform: translateX(18px); background: #fff; }
+.fine { margin: 8px 0 0; color: #b4b9b8; font-size: 15px; }
+
+.skip { position: fixed; z-index: 2000; left: 8px; top: -80px; background: #fff; color: #17181a; padding: 12px 16px; font: 600 16px "National Park", sans-serif; }
+.skip:focus { top: 8px; }
+
+/* ------------------------------------------------ wide: everything sits in the panel itself */
+@media (min-width: 1000px) {
+  .plate { height: 112px; }
+  .dial { left: 50%; right: auto; width: 720px; margin-left: -360px; }
+  .maker { display: block; position: absolute; left: 24px; top: 13px; width: calc(50vw - 330px); font-size: 15px; line-height: 20px; pointer-events: none; }
+  .maker b { font-weight: 600; display: block; } .maker span { display: none; color: #b4b9b8; }
+  html.unlabelled .maker { top: 34px; } html.unlabelled .maker span { display: block; }
+  .label { position: absolute; z-index: 2; left: 24px; bottom: 11px; width: min(calc(50vw - 330px), 440px); min-height: 0; padding: 7px 0 7px 12px; box-shadow: none; }
+  .keys { position: absolute; right: 18px; top: 10px; display: grid; justify-items: start; }
+  .key, #play, #open-contents { position: relative; inset: auto; width: auto; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 0; }
+  .key span { display: block; font-size: 16px; }
+  .key svg { width: 46px; height: 22px; padding: 0 12px; }
+  .key::before { inset: 5px auto 5px 5px; width: 36px; }
+  .contents-in { grid-template-columns: 1.1fr 1fr 1fr; padding: 48px 32px; gap: 40px; }
+  .c-more { grid-column: auto; border: 0; margin: 0; padding: 0; }
+  .c-more ul { display: block; }
+  #contents { font-size: 19px; }
+  #contents .c-sections a { font-size: 27px; min-height: 50px; }
+  #contents .year, #contents .c-more ul a { min-height: 45px; }
+}
+@media (min-width: 1000px) and (max-width: 1240px) { .label { width: 230px; font-size: 13.5px; } .label p { font-size: 13.5px; line-height: 1.22; } .maker { display: none; } .plate { height: 118px; } .label { top: 12px; } .key span { font-size: 15px; } }
+
+/* short screens, for instance a phone on its side: the label gives way */
+@media (max-height: 480px) { .label { display: none; } .plate { height: 86px; } }
+
+@media (prefers-reduced-motion: reduce) { .switch i::after { transition: none; } }
+@media print { #dock, #contents, #between, .skip { display: none !important; } html.js body { padding: 0; } }

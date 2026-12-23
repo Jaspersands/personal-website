@@ -1,0 +1,38 @@
+/* 2027: 1994 again, with better paper.
+   One typeface, one size for reading, blue links. Nothing moves and nothing is for sale. The rest is one tap away. */
+
+#page {
+  --link: #0000ee; --gray: #5d5d5d;
+  display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100vh - var(--dock)); min-height: calc(100svh - var(--dock));
+  background: #fff; color: #000; font: 400 19px/1.52 "STIX Two Text", "Times New Roman", Times, serif; font-variant-numeric: oldstyle-nums; hanging-punctuation: first last; padding: 26px 24px 30px;
+
+  & ::selection { background: #ffee66; color: #000; }
+  & a { color: var(--link); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; } & a:hover { text-decoration-thickness: 2px; } & a:visited { color: #551a8b; }
+  & a:focus-visible, & button:focus-visible, & summary:focus-visible, & label:has(:focus-visible) { outline: 2px solid #000; outline-offset: 3px; }
+  & h1, & h2, & h3 { margin: 0; font: inherit; } & h2, & h3 { font-weight: 600; } & p { margin: 0 0 .8em; text-wrap: pretty; } & ul { margin: 0; padding: 0; list-style: none; } & figure, & blockquote { margin: 0; } & b { font-weight: 600; } & i { font-style: normal; }
+
+  & header, & main { display: contents; }
+  & .brand { order: 1; } & #contact { order: 2; } & .menu { order: 3; } & main > section:not(#contact) { order: 4; } & #foot { order: 5; }
+
+  /* the page, all of it */
+  & h1 { margin-bottom: 15vh; } & .tagline { display: none; }
+  & .greeting { font-size: clamp(39px, 11.2vw, 76px); line-height: 1.06; letter-spacing: -.022em; margin: 0 0 .62em; max-width: 9.5em; text-wrap: balance; }
+  & #contact h2, & .secret { display: none; } & .ask { max-width: 27em; margin-bottom: .7em; }
+  & .email { margin: 0 0 .15em; } & .email a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); } & .places { display: flex; flex-wrap: wrap; gap: 0 1.1em; } & .places a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .menu { margin-top: auto; padding-top: 11vh; color: var(--gray); } & .menu .rest { margin: 0; } & .menu ul { display: flex; flex-wrap: wrap; gap: 0 1.1em; } & .menu li:has(a[href="#contact"]) { display: none; } & .menu a, & .menu button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; } & .menu a[aria-expanded="true"] { color: #000; text-decoration: none; }
+
+  /* everything else, once you've asked for it */
+  & main > section:not(#contact) { display: none; } & main > section.open:not(#contact) { display: block; border-top: 1px solid #000; margin-top: 26px; padding: 22px 0 14px; scroll-margin-top: 0; }
+  &:not(.reading) #foot { display: none; } & #foot { border-top: 1px solid #000; margin-top: 26px; padding-top: 22px; color: var(--gray); max-width: none; } & #foot p { max-width: 31em; }
+  & h2 { margin-bottom: 1.1em; } & .text, & .item, & .list, & .more, & .intro, & .aside { max-width: 33em; } & .item, & .list { margin-bottom: 1.7em; } & .meta, & .aside, & .hint, & figcaption, & .tours b, & .tours i, & #work i { color: var(--gray); font-weight: 400; } & .links, & .more .links { display: flex; flex-wrap: wrap; gap: 0 1.1em; margin: 0; } & .links a { display: inline-flex; align-items: center; min-height: 42px; }
+  & figcaption { font-size: 17px; line-height: 1.4; padding-top: 7px; } & .photo { max-width: 420px; margin: 0 0 1.4em; } & .portrait { max-width: 210px; } & .photo img { display: block; width: 100%; height: auto; } & .map { max-width: 256px; } & .map img { image-rendering: pixelated; } & summary { cursor: pointer; padding: 9px 0; color: var(--link); }
+  & .list li, & .more li { margin-bottom: .8em; } & .list li span { display: block; } & .tours li { margin-bottom: .25em; } & .pull { margin: 0 0 1.4em; }
+  & #patch { max-width: 330px; margin-top: 1.6em; } & .grid { margin: 14px 0 22px; max-width: 290px; } & .check { background: #efefef; } & .check.idle { background: #f8f8f8; } & .check.on { background: #ffd800; } & .grid .q { border: 1px solid #000; border-radius: 50%; background: #fff; } & .grid .q.bad { background: #000; } & .grid .q.guess { outline: 2px solid var(--link); outline-offset: 2px; } & .buttons { display: flex; gap: 1.1em; margin: 0; } & .buttons button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; cursor: pointer; }
+  & #zero { margin: 0 0 1em; } & #zero fieldset { border: 0; margin: 0; padding: 0; } & #zero legend { padding: 0; } & #zero label { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1.1em; cursor: pointer; } & #zero input { width: 18px; height: 18px; margin: 0 7px 0 0; accent-color: #000; }
+
+  @media (min-width: 760px) {
+    font-size: 21px; padding: 44px 8vw 40px;
+    & h1 { margin-bottom: 14vh; } & figcaption { font-size: 18px; } & .menu { padding-top: 9vh; } & .menu ul { gap: 0 1.35em; }
+    & main > section.open:not(#contact) { display: grid; grid-template-columns: 11em 1fr; column-gap: 2em; padding: 30px 0 20px; margin-top: 34px; } & #foot { padding-top: 30px; } & .photo { max-width: 520px; } & .portrait { max-width: 250px; } & .map { max-width: 300px; }
+  }
+}

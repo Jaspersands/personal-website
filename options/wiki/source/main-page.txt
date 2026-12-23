@@ -4,7 +4,7 @@
 {{Main Page column|left|
 {{Main Page box|green|title=From today's featured article|
 [[File:kid-ketchup.jpg|border|link=Diet of Jasper Sands|alt=Jasper as a small child at a table with a plate of apple and banana and a plate that holds only ketchup]]
-The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: Bread, Ketchup, Pizza, Sour Patch and Vacuum. For most of its history it was narrow. Every lunch in middle school and high school was pizza, and a trip to France was packed for with tubs of peanut butter. In college Sands started trying everything, and later trained for triathlon on as much as 8,000 calories a day. The table of foods lists nineteen, among them apple in ketchup and banana in ketchup. ([[Diet of Jasper Sands|'''Full article...''']])
+The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: Bread, Ketchup, Pizza, Sour Patch and Vacuum. For most of its history it was narrow. Every lunch in middle school and high school was pizza, and tubs of peanut butter were packed for a trip to France. In college Sands started trying everything, and later trained for triathlon on as much as 8,000 calories a day. The table of foods lists nineteen, among them apple in ketchup and banana in ketchup. ([[Diet of Jasper Sands|'''Full article...''']])
 
 {{Main Page more|Recently featured: [[Surface code]] · [[Hamster maze trial]] · [[Cycling tours of Jasper Sands]]}}
 }}
@@ -32,12 +32,12 @@ The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: B
 }}
 }}
 {{Main Page box|purple|title=Today's featured picture|
-{{Featured picture|bike-icefields.jpg|alt=A two-lane road running downhill between dark pines toward a turquoise lake under glaciated peaks, with Jasper seen from behind on a loaded bicycle on the shoulder|'''[[Cycling tours of Jasper Sands|Jasper leaving Jasper]]''', 2025. The Icefields Parkway, on the way from Jasper, Alberta, to Banff. The tent, the food, the tools and the water are on the bicycle. It is 500 miles.}}
+{{Featured picture|bike-icefields.jpg|alt=A two-lane road running downhill between dark pines toward a turquoise lake under glaciated peaks, with Jasper seen from behind on a loaded bicycle on the shoulder|'''[[Cycling tours of Jasper Sands|Jasper leaving Jasper]]''', 2025. The Icefields Parkway, on the way from Jasper, Alberta, to Banff. The tent, the food, the tools and the water are on the bicycle. The whole ride was 500 miles.}}
 }}
 {{Main Page box|plain|title=Other areas of Jasperpedia|
-* '''[[Talk:Jasper Sands|Talk page]]''': the place for disagreements, most of them about ketchup.
+* '''[[Talk:Jasper Sands|Talk page]]''': the place for disagreements, such as whether to delete the number 143.
 * '''[[Jasper Sands (Simple English)|Simple English edition]]''': the same person in shorter sentences. One article.
-* '''[[Jasperpedia:About|About Jasperpedia]]''': the policies, including the one on lettuce.
+* '''[[Jasperpedia:About|About Jasperpedia]]''': the policies, including the official position on ketchup.
 * '''[[Jasperpedia:Personal appeal|Personal appeal]]''': how to hire the subject.
 }}
 {{Main Page box|plain|title=Jasperpedia's sister projects|

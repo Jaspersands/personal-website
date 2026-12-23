@@ -7,7 +7,7 @@
   const game = $('game'), canvas = $('map'); if (!game) return;
   const ctx = canvas.getContext('2d'), answers = $('answers'), verdict = $('verdict'), next = $('next-map'), ask = $('ask');
   const buttons = Array.from(answers.querySelectorAll('button')), reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'], word = k => WORD[k] || String(k), Word = k => word(k)[0].toUpperCase() + word(k).slice(1);
+  const WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'], word = k => WORD[k] || String(k), Word = k => word(k)[0].toUpperCase() + word(k).slice(1);
   let csm = null, gen = null, rng = null, round = 0, map = null, reading = null, done = true, net = true, anim = 0;
   const score = { you: 0, net: 0, old: 0 };
 
@@ -61,7 +61,7 @@
     const said = theirs === -1 ? 'refused to count' : `counted ${word(theirs)}`;
     let title, text;
     if (bad) {
-      const why = map.label.unstable ? 'A charge jumped halfway through the scan, so half the stripes moved.' : 'It’s too much of a mess for a count to mean anything.';
+      const why = map.label.unstable ? 'A charge jumped partway through the scan, so from there down every stripe has shifted.' : 'It’s too much of a mess for a count to mean anything.';
       title = me ? 'Good call.' : 'Trick question.'; text = why;
       if (r) text += it ? (me ? ' The network wouldn’t touch it either.' : ' The network refused to answer.') + (old >= 0 ? ` The old line counter said ${word(old)} with a straight face.` : '') : ` The network fell for it and counted ${word(theirs)}.`;
     } else {

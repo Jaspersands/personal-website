@@ -13,29 +13,35 @@
   const paper = $('#paper'), stamp = $('.stamp'), outline = $('#outline'), button = $('#contents-button'), now = $('.now'), card = $('#card');
   const blocks = [...paper.children].filter(el => el !== stamp);          // the paper in reading order
   const PARAGRAPHS = 'p:not(.stamp):not(.tnote):not(.copy), figcaption, .itemize li, .enum li, .bib li';
-  const BODY = 10.91;                                                      // body type in points
+  const BODY = 10.91, LEAD = 13.55;                                        // body type and leading in points
 
   /* ---------------------------------------------------------------- the shape of the page */
+
+  /** One point in pixels, such that the lines of the text are a whole number of pixels apart. Safari cuts off the
+   *  fraction, and on an ordinary screen the other browsers have to space such lines unevenly. */
+  const unit = pixels => Math.ceil(pixels / LEAD * 1e5) / 1e5;
 
   function shapeOf(w, h) {
     if (w < 1000) return { sheets: false, u: 17 / BODY };
     const gap = 14, outlineWidth = 262, bar = 47;
     const make = (u, spread) => ({ sheets: true, spread, u, docked: w >= (spread ? 2 * 612 * u + gap : 612 * u) + outlineWidth + 36 });
     // two sheets side by side, but only if both fit whole: nobody wants to scroll back up to start the second one
-    const whole = Math.min((h - 2 * gap) / 792, 19 / BODY), tight = Math.min(whole, (h - 2 * gap - bar) / 792);
-    for (const u of [whole, tight]) {
-      const two = make(u, true);
-      if (u * BODY >= 15.5 && w >= 2 * 612 * u + 3 * gap && (two.docked || u === tight)) return two;
+    const whole = Math.min((h - 2 * gap) / 792, unit(23)), tight = Math.min(whole, (h - 2 * gap - bar) / 792);
+    for (const most of [whole, tight]) {
+      const u = unit(Math.floor(LEAD * most)), two = make(u, true);
+      if (u * BODY >= 15.5 && w >= 2 * 612 * u + 3 * gap && (two.docked || most === tight)) return two;
     }
-    return make((w < 1400 ? 17 : w < 1600 ? 17.5 : 18.5) / BODY, false);
+    return make(unit(w < 1400 ? 21 : w < 1600 ? 22 : 23), false);
   }
 
-  let shape = null, sheets = [];
+  let shape = { sheets: false, u: 17 / BODY }, sheets = [];                // before the first setting: the browser's own column
+  const ready = () => root.classList.contains('ready');
 
-  function layout(next = shapeOf(root.clientWidth, innerHeight)) {
+  function layout(next = shapeOf(root.clientWidth, innerHeight), afresh = false) {
     closeCard();
     const anchor = topmost();
-    const same = shape && shape.sheets && next.sheets;
+    const same = !afresh && shape.sheets && next.sheets;
+    if (afresh) TeX.forget();
     shape = next;
     root.style.setProperty('--u', shape.u.toFixed(5) + 'px');
     root.classList.toggle('sheets', shape.sheets);
@@ -272,7 +278,7 @@
   }
 
   function openCard(link, touch) {
-    const content = preview(link);
+    const content = ready() && preview(link);
     if (!content) { closeCard(); return false; }
     clearTimeout(timer);
     owner = link;
@@ -338,7 +344,7 @@
   document.addEventListener('click', e => {
     if (e.target.closest('[data-close]')) { closeCard(); return; }
     const link = e.target.closest('a[href^="#"]');
-    if (!link) return;
+    if (!link || !ready()) return;
     // a footnote in the single column opens under the line that carries its mark
     if (link.matches('.fm') && !shape.sheets) { e.preventDefault(); toggleNote(link); return; }
     const target = document.getElementById(link.hash.slice(1));
@@ -415,7 +421,7 @@
 
   /** The block at the top of the window, to come back to after the page changes shape. */
   function topmost() {
-    if (!shape || scrollY < 200) return null;
+    if (!ready() || scrollY < 200) return null;
     for (const el of $$('h2, h3, p, figure, li', paper)) if (el.id && el.getBoundingClientRect().bottom > 0) return { el };
     return null;
   }
@@ -426,6 +432,7 @@
   addEventListener('resize', () => {
     clearTimeout(wait);
     wait = setTimeout(() => {
+      if (!ready()) return;
       const next = shapeOf(root.clientWidth, innerHeight);
       // a phone's address bar changes the height all the time; only the width matters to a column
       if (!next.sheets && !shape.sheets && root.clientWidth === width) return;
@@ -456,6 +463,9 @@
     Object.keys(jobs).forEach(id => near.observe(document.getElementById(id)));
   }
 
-  const faces = ['400 17px "LM 10"', 'italic 400 17px "LM 10"', '700 17px "LM 10"', '400 17px "LM 9"', '400 17px "LM 8"', '700 17px "LM 12"', '400 17px "LM Math"', '400 17px "LM Symbols"', '400 17px "LM Mono"', '400 17px "LM 12"'];
-  Promise.race([Promise.all(faces.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]).then(start, start);
+  const faces = ['400 17px "LM 10"', 'italic 400 17px "LM 10"', '700 17px "LM 10"', '400 17px "LM 9"', 'italic 400 17px "LM 9"', '700 17px "LM 9"', '400 17px "LM 8"', '400 17px "LM 12"', '700 17px "LM 12"', '400 17px "LM 17"', '400 17px "LM Math"', '400 17px "LM Symbols"', '400 17px "LM Mono"'];
+  const arrived = Promise.allSettled(faces.map(f => document.fonts.load(f)));
+  Promise.race([arrived, new Promise(r => setTimeout(r, 1500))]).then(start);
+  // on a slow line the paper is first set in a stand-in, and again when the real letters come
+  arrived.then(() => { if (ready()) layout(undefined, true); });
 })();

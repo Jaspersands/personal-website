@@ -779,13 +779,13 @@ window.Figures = (() => {
   const FIRST = {
     n: 5,
     net: 5,
-    old: 12,
+    old: 6,
     lines: [
-      [15, 106, 15, 69],
-      [33, 109, 33, 71],
-      [55, 106, 54, 75],
-      [72, 110, 71, 70],
-      [90, 106, 90, 76]
+      [28, 104, 21, 64],
+      [44, 101, 39, 61],
+      [61, 104, 53, 56],
+      [78, 104, 73, 62],
+      [96, 104, 90, 61]
     ]
   };
   const VIRIDIS = [
@@ -848,7 +848,7 @@ window.Figures = (() => {
       guess.hidden = true;
       next.hidden = false;
       next.textContent = 'Another map';
-      read.innerHTML = `<b>There are ${t.n}.</b> You said ${g}. The neural network said ${t.net}. The older method said ${t.old}.`;
+      read.innerHTML = `<b>There ${t.n === 1 ? 'is' : 'are'} ${t.n}.</b> You said ${g}. The neural network said ${t.net}. The older method said ${t.old}.`;
       tally.hidden = false;
       tally.innerHTML = `<table class="wikitable"><caption>Right so far</caption><tbody><tr><th scope="row">You</th><td class="num">${score[0]} of ${round}</td></tr><tr><th scope="row">Neural network</th><td class="num">${score[1]} of ${round}</td></tr><tr><th scope="row">Older method</th><td class="num">${score[2]} of ${round}</td></tr></tbody></table>`;
     }
@@ -895,7 +895,7 @@ window.Figures = (() => {
       g.putImageData(d, 0, 0);
     }
     $('figcaption', f).innerHTML =
-      '<b>Figure 1.</b> A charge-stability map. It is synthetic: a program drew it, stripes and noise included. The network that counts the others runs on your device.';
+      '<b>Figure 1.</b> A charge-stability map. It is synthetic: a program drew it, stripes and noise included. The network is Sands’s small copy of one by <a class="ext" href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu and others</a>. It runs on your device.';
     ask();
   };
 
