@@ -15,7 +15,7 @@
 '''WhatTheDuck''' is a program that uses a quantum algorithm to estimate how much money a bank could lose on a bad day. It was the overall winner of the State Street and Classiq challenge at iQuHACK 2026, MIT's quantum hackathon, and also won the NVIDIA Ecosystem Award.<ref:duck> [[Jasper Sands]] was a member of the team. The name is real.
 
 == Method ==
-[[File:cheesecake.jpg|thumb|alt=A deadpan selfie of Jasper in a black T-shirt that reads Silicon Valley Bank 2023 Risk Management Team, standing next to a cheesecake on a stove|Sands in a T-shirt that reads "Silicon Valley Bank 2023 Risk Management Team", with an unrelated cheesecake]]
+[[File:svb-shirt.jpg|thumb|alt=A deadpan selfie of Jasper in a black T-shirt that reads Silicon Valley Bank 2023 Risk Management Team|Sands in a T-shirt that reads "Silicon Valley Bank 2023 Risk Management Team"]]
 Banks measure the size of a bad day with a figure called Value at Risk. The usual way to compute it is to simulate a great many days and look at the worst ones. To get the error down to {{math|''ε''}} this takes about {{math|1/''ε''<sup>2</sup>}} samples. A quantum technique called amplitude estimation needs about {{math|1/''ε''}}. The team built it, and in simulation it came close to that.<ref:duck-slides>
 
 {| class="wikitable"

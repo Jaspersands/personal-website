@@ -11,46 +11,36 @@ Jasperpedia works by consensus. With one editor, this is usually reached by lunc
 ! scope="col" | Policy !! scope="col" | In practice
 |-
 ! scope="row" | Notability
-| A topic is notable if Jasper Sands has eaten it, ridden it or corrected its errors. Numbers are considered [[Talk:Jasper Sands#Is 143 notable?|case by case]].
+| A topic is notable if Jasper Sands has built it, ridden it or corrected its errors. Numbers are considered [[Talk:Jasper Sands#Is 143 notable?|case by case]].
 |-
 ! scope="row" | Verifiability
 | Every statement needs a source, and every source here is a link that opens. Where the source is Sands, the article says so.
 |-
 ! scope="row" | Neutral point of view
-| Articles do not take sides on ketchup.
+| Articles report how Sands's ideas turned out, including the [[Q-Search|966]] that turned out badly.
 |-
 ! scope="row" | No original research
-| One exception has been granted, for the [[hamster maze trial]].
-|-
-! scope="row" | Quotations
-| Quotations from Sands are word for word, including the capital letters.
+| Not enforced. Most of the research here is original.
 |-
 ! scope="row" | Conflict of interest
 | Required.
 |}
 
 == Editing ==
-All pages are semi-protected so that only Jasper can edit them. Everybody else is welcome to press [edit] and read why not.
+All pages are semi-protected so that only Jasper can edit them. Everybody else is welcome to press [edit] and read why not. Figure 1 of [[Surface code]] is an exception, and may be damaged by anybody.
 
 == Stubs ==
-A stub is an article that is too short to be useful. There are two, [[Ketchup]] and [[Lettuce]]. The first is short because the subject is well understood, and the second because it is not.
+A stub is an article that is too short to be useful. There is one, [[Quantum algorithms reading group]].
 
 == Logo ==
 [[File:stone.webp|thumb|class=stone|alt=A polished oval pebble of red jasper with cream, ochre and black bands|The logo]]
 The Jasperpedia logo is a polished pebble of red jasper, an opaque stone whose color comes from iron. The bands were drawn by a program written for this page. No such pebble exists, and it would not be hard to find a similar one.
 
 == What is real ==
-The facts, quotations, photographs and links are real. So is the [[Special:History/Jasper Sands|page history]], which is taken from the code of Sands's website. The decoder in [[Surface code]] is Sands's own work, and the neural network in [[Charge-stability map]] is Sands's small copy of one by Vallabhapurapu and others. Both run in the reader's browser. The editors on the [[Talk:Jasper Sands|talk page]] are invented.
+The facts, quotations, photographs and links are real. So is the [[Special:History/Jasper Sands|page history]], which is taken from the code of Sands's website. The decoder in [[Surface code]] is Sands's own work, and the neural network in [[Charge-stability map]] is Sands's small copy of one by Vallabhapurapu and others. The wiring in [[Gross code]] is the real wiring, and the text model in [[Compression with a language model]] really has read nothing but this. All of them run in the reader's browser. The editors on the [[Talk:Jasper Sands|talk page]] are invented.
 
 Jasperpedia does not count its readers or follow them around.
 
 == Disclaimer ==
-Statements by Sands are subject to the following general disclaimer.
-
-{{Blockquote|You are a new person every single second (this is my official position on anything I've said in the past).|source=Sands, ''Humanity was never the goal''<ref:humanity>}}
-
 Jasperpedia is not affiliated with Wikipedia or the Wikimedia Foundation, who have standards.
-
-== References ==
-{{reflist}}
 [[Category:Jasperpedia]]

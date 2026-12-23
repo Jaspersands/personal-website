@@ -8,20 +8,20 @@ A quantum computer is a new kind of computer. It is very good at a few things. I
 == Work ==
 Jasper writes programs that help. The computer keeps one thing in many places at once. Then it checks the places against each other. If something changed, a light comes on. The light does not say what changed. The program has to guess. If it guesses right, nobody ever knows there was a problem. If it guesses wrong, that is bad.
 
+Jasper made a pretend quantum computer. It breaks a lot. Jasper asked it to split 143 into two numbers. It said 11 and 13. That is right.
+
 Jasper wrote a [https://arxiv.org/abs/2612.21838 paper] with Muhammad Imran. It is about finding a hidden pattern. It is right every time.
 
 Jasper also keeps a list of 966 ideas that do not work. This is useful. Now nobody has to try them again.
 
-Jasper goes to school at Columbia University. This year Jasper is in Australia, teaching a computer to count stripes.
-
-== Food ==
-Jasper used to eat very few foods. One was pizza. Jasper put ketchup on many things, even bananas. In college Jasper tried more foods. It went well.
+== School ==
+Jasper goes to school at Columbia University. This year Jasper is in Australia, teaching a computer to count stripes. Each stripe is one electron. Electrons are very small.
 
 == Bicycles ==
 Jasper has gone about 6,200 miles on a bicycle. That is far.
 
 == Job ==
-Jasper would like a job. It can start in July 2027. It should be about quantum computers or AI. You can write to Jasper at [mailto:jaspersands02@gmail.com jaspersands02@gmail.com].
+Jasper has had five jobs. Jasper would like one more. It can start in July 2027. It should be about quantum computers or AI. You can write to Jasper at [mailto:jaspersands02@gmail.com jaspersands02@gmail.com].
 
 == Other pages ==
 * [[Jasper Sands]] (harder)

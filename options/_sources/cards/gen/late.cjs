@@ -1,8 +1,0 @@
-/* arriving straight at a shiny card, the misprint corrected, and a phone that refuses the tilt */
-module.exports = async ({ page, shot, log }) => {
-  const errs = []; page.on('pageerror', e => errs.push(String(e))); const w = ms => page.waitForTimeout(ms), base = page.url().split('#')[0];
-  for (const id of ['paper', 'duck', 'essays', 'thesis-back']) { await page.goto('about:blank'); await page.goto(base + '#card-' + id); await w(2600); log(id, JSON.stringify(await page.evaluate(() => ({ hash: location.hash, name: document.querySelector('#hand-name').textContent, open: !document.querySelector('#hand').hidden, live: !!document.querySelector('.slot.top canvas'), note: document.querySelector('#finish').innerText })))); await shot('arrive-' + id); }
-  await page.goto('about:blank'); await page.goto(base + '#card-essays'); await w(1800); await page.locator('#finish button').click(); await w(900); await shot('fixed'); log('gap', await page.evaluate(() => { const b = document.querySelector('#finish .btn').getBoundingClientRect(), s = document.querySelector('#finish span:last-child').getBoundingClientRect(); return [b.right, s.left, b.bottom, s.top].map(Math.round).join(' '); }));
-  await page.goto('about:blank'); await page.goto(base + '#card-paper'); await w(1800); const plain = page.locator('#finish .plain'); if (await plain.count()) { await page.evaluate(() => { DeviceOrientationEvent.requestPermission = async () => 'denied'; }); await plain.click(); await w(400); log('refused:', await page.locator('#finish').innerText()); await shot('refused'); } else log('no tilt button here');
-  log('page errors: ' + JSON.stringify(errs));
-};

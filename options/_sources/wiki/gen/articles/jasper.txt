@@ -21,7 +21,6 @@
 
 == Other uses ==
 * [[Jasperpedia:About|Jasperpedia]], this
-* [[Sasper Jands]], a spoonerism
 
 == Comparison ==
 {| class="wikitable"
@@ -37,8 +36,8 @@
 ! scope="row" | Can be cycled out of
 | {{No}} || {{Yes|Yes (2025)}} || {{No}}
 |-
-! scope="row" | Has dipped a banana in ketchup
-| {{No}} || {{No}} || {{Yes}}
+! scope="row" | Contains iron
+| {{Yes}} || {{Yes}} || {{Yes|A few grams}}
 |-
 ! scope="row" | Looking for work
 | {{No}} || {{No}} || {{Yes|[[Jasperpedia:Personal appeal|From July 2027]]}}

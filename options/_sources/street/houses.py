@@ -98,14 +98,14 @@ def park():
     return s
 def cards():
     s=''
-    s+='<g transform="rotate(-16 50 60)">'+R(34,22,44,60,'#ffd23f',4)+R(40,28,32,26,'#2fae66')+'</g>'
-    s+='<g transform="rotate(4 72 52)">'+R(52,12,44,60,'#ff5fa8',4)+R(58,18,32,28,'#fff')+C(74,30,7,'#2a7de1')+'</g>'
-    s+='<g transform="rotate(20 96 62)">'+R(72,26,44,60,'#2a7de1',4)+R(78,32,32,26,'#ffd23f')+'</g>'
+    s+='<g transform="rotate(-16 50 60)">'+R(34,22,44,60,'#fff',4)+R(40,28,32,26,'#ffd23f')+'</g>'
+    s+='<g transform="rotate(4 72 52)">'+R(52,12,44,60,'#fff',4)+R(58,18,32,28,'#1f8a78')+C(74,32,7,'#ffd23f')+'</g>'
+    s+='<g transform="rotate(20 96 62)">'+R(72,26,44,60,'#fff',4)+R(78,32,32,26,'#2a4bb0')+'</g>'
     z='M22 66'+''.join(f'l6 -8 6 8' for _ in range(8))+'V172'+''.join('l-6 8 -6 -8' for _ in range(8))+'z'
-    s+=P(z,'#7a3cff')
-    s+=P('M22 96 118 78v34L22 130z','#ffd23f')
-    s+=P('M70 86l6 12 13 1-10 9 4 13-13-7-13 7 4-13-10-9 13-1z','#fff')
-    s+=P('M56 172v-26a14 14 0 0 1 28 0v26z','#ff5fa8')+C(78,156,1.8,K)
+    s+=P(z,'#e8442f')
+    s+=L(24,78,116,78,extra='stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"')
+    s+=R(34,92,38,42,'#fff')+R(39,97,28,24,'#cadbe2')+C(53,107,5,'#16213d',nos)+P('M43 121a10 9 0 0 1 20 0z','#16213d',nos)
+    s+=P('M56 172v-26a14 14 0 0 1 28 0v26z','#cadbe2')+C(78,156,1.8,K)
     return s
 def years():
     s=''

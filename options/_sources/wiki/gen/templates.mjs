@@ -41,7 +41,7 @@ const issueText = (page, name, t) => name === 'More citations needed' ? page.inl
 /* ---- infoboxes ---- */
 const LABELS = {
   doi: 'DOI', arxiv: 'arXiv', url: 'URL', best_703: 'Best 70.3', known_for: 'Known for', notable_works: 'Notable work', years_active: 'Years active', written_in: 'Written in', pdf: 'PDF',
-  other_names: 'Also known as', peak_intake: 'Peak intake', preceded_by: 'Preceded by', followed_by: 'Followed by', previously_known: 'Previously known', favorite_food: 'Favorite food', written_at: 'Written at', open: 'Still open', also: 'Also won', chance: 'Chance of being right', largest: 'Largest number tried', package: 'Package', leftovers: 'Leftovers', resume: 'Résumé',
+  other_names: 'Also known as', preceded_by: 'Preceded by', followed_by: 'Followed by', previously_known: 'Previously known', best_result: 'Best result', written_at: 'Written at', open: 'Still open', also: 'Also won', chance: 'Chance of being right', largest: 'Largest number tried', package: 'Package', resume: 'Résumé',
 };
 const label = k => LABELS[k] || (k[0].toUpperCase() + k.slice(1)).replace(/_/g, ' ');
 const HEADERS = /^header_/;
@@ -49,7 +49,7 @@ function infobox(page, kind, a) {
   const rows = []; let html = '';
   html += `<caption class="infobox-title">${page.inline(a.name)}</caption>\n<tbody>\n`;
   if (a.subtitle && kind !== 'essay') html += `<tr><td colspan="2" class="infobox-sub">${page.inline(a.subtitle)}</td></tr>\n`;
-  if (a.image) html += `<tr><td colspan="2" class="infobox-image">${img(page, a.image, a.alt || '', { eager: true })}${a.image === 'hamster-report.jpg' ? '<span class="turn-slot"></span>' : ''}${a.caption ? `<div class="infobox-caption">${page.inline(a.caption)}</div>` : ''}</td></tr>\n`;
+  if (a.image) html += `<tr><td colspan="2" class="infobox-image">${img(page, a.image, a.alt || '', { eager: true })}${a.image === 'none.jpg' ? '<span class="turn-slot"></span>' : ''}${a.caption ? `<div class="infobox-caption">${page.inline(a.caption)}</div>` : ''}</td></tr>\n`;
   for (const [k, v] of Object.entries(a)) {
     if (['_', 'name', 'image', 'alt', 'caption'].includes(k) || (k === 'subtitle' && kind !== 'essay')) continue;
     if (/^(alt|caption)\d$/.test(k)) continue;
@@ -62,12 +62,12 @@ function infobox(page, kind, a) {
 
 /* ---- navigation box ---- */
 const NAV = [
-  ['Research', ['Polynomial sequences and hidden subgroups in nilpotent groups', 'Surface code', 'Charge-stability map']],
+  ['Quantum', ['Polynomial sequences and hidden subgroups in nilpotent groups', 'Surface code', 'Gross code', 'Charge-stability map', 'Noise-aware adiabatic ansatz']],
   ['Software', ['stabilizer-qec', 'ft-algorithms', 'Q-Search', 'WhatTheDuck', 'QWordle and other web applications']],
-  ['Writing', ['Sasper Jands', 'Humanity was never the goal', 'List of works by Jasper Sands|List of works']],
-  ['Food', ['Diet of Jasper Sands|Diet', ['Diet of Jasper Sands#Bread|Bread', 'Diet of Jasper Sands#Ketchup|Ketchup', 'Diet of Jasper Sands#Pizza|Pizza', 'Diet of Jasper Sands#Sour Patch|Sour Patch', 'Diet of Jasper Sands#Vacuum|Vacuum'], 'Ketchup|Ketchup (sauce)', 'Lettuce', 'Leftovers']],
-  ['Sport', ['Cycling tours of Jasper Sands|Cycling tours', 'Gymnastics and triathlon']],
-  ['Related', ['Jasper', '143 (number)|143', 'Hamster maze trial', 'Breakthrough', 'Talk:Jasper Sands|Talk page']],
+  ['Machine learning', ['Compression with a language model', 'HyperAMR', 'Charge-stability map#Thesis|Thesis']],
+  ['Life', ['Career of Jasper Sands|Career', ['Career of Jasper Sands#Smack Technologies (2026)|Smack', 'Career of Jasper Sands#Highnote (2024)|Highnote', 'Career of Jasper Sands#Mindtrip (2023)|Mindtrip', 'Career of Jasper Sands#Bugcrowd (2020)|Bugcrowd', 'Career of Jasper Sands#Sparkiverse (2020)|Sparkiverse'], 'Jasper Sands#Education|Education', 'Quantum algorithms reading group|Reading group']],
+  ['Outside', ['Cycling tours of Jasper Sands|Cycling tours', 'Gymnastics and triathlon', 'Sasper Jands|Essays']],
+  ['Related', ['List of works by Jasper Sands|List of works', 'Jasper', '143 (number)|143', 'Breakthrough', 'Talk:Jasper Sands|Talk page']],
   ['Hiring', ['Jasperpedia:Personal appeal|Personal appeal', '@https://jaspersands.com/assets/jaspersands_resume.pdf Résumé', '@https://jaspersands.com/assets/jaspersands_cv.pdf CV', '@mailto:jaspersands02@gmail.com jaspersands02@gmail.com']],
 ];
 function navbox(page) {
@@ -79,8 +79,8 @@ function navbox(page) {
 /* ---- sister projects, used on the main page ---- */
 const SISTERS = [
   ['https://qcompiler.jaspersands.com/', 'stabilizer-qec', 'A simulated quantum computer that corrects itself'], ['https://ft.jaspersands.com/', 'ft-algorithms', "Shor's algorithm, one fault at a time"], ['https://qsearch.jaspersands.com/', 'Q-Search', '966 ideas that did not work'],
-  ['https://sasperjands.substack.com', 'Sasper Jands', 'Essays, and lunch'], ['https://qwordle.jaspersands.com', 'QWordle', 'Wordle with quantum circuits'], ['https://f1.jaspersands.com', 'F1 Fantasy Helper', 'Teams under the budget cap'],
-  ['https://tdf.jaspersands.com', 'Tour de France Fantasy Helper', "The same, uphill, after Marek Šulik's"], ['https://crossplay.jaspersands.com', 'CrossplayAI', 'Moves from a screenshot'], ['https://github.com/Jaspersands', 'GitHub', 'Code, and some dirt'],
+  ['https://qwordle.jaspersands.com', 'QWordle', 'Wordle with quantum circuits'], ['https://f1.jaspersands.com', 'F1 Fantasy Helper', 'Teams under the budget cap'],
+  ['https://tdf.jaspersands.com', 'Tour de France Fantasy Helper', "The same, uphill, after Marek Šulik's"], ['https://crossplay.jaspersands.com', 'CrossplayAI', 'Moves from a screenshot'], ['https://github.com/Jaspersands', 'GitHub', 'Code, and some dirt'], ['https://sasperjands.substack.com', 'Substack', 'Essays'],
 ];
 
 const MONTH = d => { const [y, m, dd] = d.split('-').map(Number); return `${dd} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`; };
@@ -172,7 +172,7 @@ function living(page, id) {
 }
 function appealForm() {
   const M = 'mailto:jaspersands02@gmail.com?subject=';
-  const o = [['job', 'A job', 'A job from July 2027'], ['interview', 'An interview', 'An interview'], ['question', 'A question', 'A question'], ['secret', 'A deep, dark secret', 'A deep, dark secret']];
+  const o = [['job', 'A job', 'A job from July 2027'], ['interview', 'An interview', 'An interview'], ['question', 'A question', 'A question'], ['correction', 'A correction', 'A correction']];
   return `<div class="appeal-form" data-figure="appeal"><h2 id="appeal-how-much-would-you-like-to-give">How much would you like to give?</h2>
   <ul class="amounts">${o.map(([k, t, s]) => `<li><a class="amount" data-give="${k}" href="${M}${encodeURIComponent(s)}">${t}</a></li>`).join('')}</ul>
   <p class="give-to">Each of these opens an email to <a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a>, with the subject line filled in.</p></div>`;

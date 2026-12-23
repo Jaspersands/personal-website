@@ -171,7 +171,7 @@ fs.writeFileSync(OUT + 'index.html', page);
 // every revision keeps its number and its date, so that counts and gaps are right; only the ones listed under View history keep their words
 fs.writeFileSync(OUT + 'data/commits.json', JSON.stringify(commits.map(c => [c.id.slice(0, 7), c.date, listed(c) ? c.message.split('\n')[0] : '']), null, 0).replace(/\],\[/g, '],\n['));
 fs.writeFileSync(OUT + 'data/pages.json', JSON.stringify(Object.fromEntries(ARTICLES.map(a => [a.slug, a.commits ? a.commits.source === '.' ? 'all' : a.commits.source : '']))));
-const D = { 'patch.svg': F.patchSVG(), 'star.svg': F.starSVG(), 'ft.svg': F.ftSVG() }; for (const [n, s] of Object.entries(D)) fs.writeFileSync(OUT + 'img/' + n, s + '\n');
+const D = { 'patch.svg': F.patchSVG(), 'star.svg': F.starSVG(), 'ft.svg': F.ftSVG(), 'gross.svg': F.grossSVG(), 'disk.svg': F.diskSVG(), 'surprise.svg': F.surpriseSVG() }; for (const [n, s] of Object.entries(D)) fs.writeFileSync(OUT + 'img/' + n, s + '\n');
 // every # link must land somewhere
 const all = new Set([...page.matchAll(/ id="([^"]+)"/g)].map(m => m[1])); const dup = {}; for (const m of page.matchAll(/ id="([^"]+)"/g)) dup[m[1]] = (dup[m[1]] || 0) + 1;
 for (const m of page.matchAll(/href="#([^"]+)"/g)) if (!all.has(m[1])) problems.push('dead link #' + m[1]);

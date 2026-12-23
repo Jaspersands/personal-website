@@ -1,68 +1,79 @@
 {{Short description|Discussion of the article Jasper Sands}}
-{{Talk header|This is the [[Jasperpedia:About#Policies|talk page]] for discussing improvements to the '''[[Jasper Sands]]''' article. It is not a forum for general discussion of pizza.}}
+{{Talk header|This is the [[Jasperpedia:About#Policies|talk page]] for discussing improvements to the '''[[Jasper Sands]]''' article. It is not a forum for general discussion of the Minnesota Vikings.}}
 {{Tmbox|icon=people|The editors on this page are invented. The facts they are arguing about are not, and are sourced in the articles.}}
 {{Projects|
-{{Project|Food|Top|knife}}
-{{Project|Error correction|High|grid}}
+{{Project|Quantum computing|Top|grid}}
+{{Project|Things that did not work|High|grid}}
 {{Project|Ankles|Inactive since 2025|ankle}}
 }}
 
-== The pickiest eater of all time ==
-{{Closed|The quotation stays, because Sands did write it. The word "arguably" goes, because nobody here was able to stop.|MinorEditMike|20:02, 18 September 2026}}
-The introduction calls Sands "arguably the pickiest eater of all time". This is not neutral, and the only source for it is Sands. {{sig|KetchupTruther|19:02, 17 September 2026}}
-: The claim is taken from a published memoir. I also thought the article was very fair, and that its subject came across well. {{sig|NotJasper|19:10, 17 September 2026}}
-:: The memoir says "One might go as far as to say I was the pickiest eater of all time". It says that one ''might''. We have gone ahead and done it. {{sig|KetchupTruther|19:14, 17 September 2026}}
-:: Moved a comma. {{sig|MinorEditMike|19:15, 17 September 2026|minor}}
-: Every single lunch in middle school and high school was pizza. That is evidence. {{sig|NotJasper|19:23, 17 September 2026}}
-:: That is a sentence. The sentence after it is "I wish I had receipts for this". So do I. {{sig|KetchupTruther|19:26, 17 September 2026}}
-: In fairness to the subject, a picky eater does not put ketchup on a banana. That took courage. {{sig|NotJasper|19:31, 17 September 2026}}
-:: This is the strongest argument anybody has made ''against'' the claim, and I think you made it by accident. {{sig|KetchupTruther|19:33, 17 September 2026}}
-:: Something near this comment has changed. I am not able to say what. {{sig|SyndromeBot|19:34, 17 September 2026}}
-::: That was me. I moved the comma back. {{sig|MinorEditMike|19:35, 17 September 2026|minor}}
-: NotJasper, do you have any connection to the subject? {{sig|KetchupTruther|19:41, 17 September 2026}}
-:: It's in the username. {{sig|NotJasper|19:41, 17 September 2026}}
+== "Right every time" ==
+{{Closed|The wording stays, because it is a theorem. The request for "usually" fails with probability one.|MinorEditMike|20:02, 15 December 2026}}
+The article says that the algorithm in [[Polynomial sequences and hidden subgroups in nilpotent groups|the paper]] returns the right answer "with probability one". This reads like advertising. Could we say "usually"? {{sig|TwoSourcesPlease|19:02, 15 December 2026}}
+: It is exact. That is the result. {{sig|NotJasper|19:10, 15 December 2026}}
+:: Nothing else on this website is right every time. {{sig|TwoSourcesPlease|19:14, 15 December 2026}}
+:: Moved a comma. {{sig|MinorEditMike|19:15, 15 December 2026|minor}}
+: There is a proof. It is 28 pages. {{sig|NotJasper|19:23, 15 December 2026}}
+:: I have no objection to any one of the pages. Taken together they seem very sure of themselves. {{sig|TwoSourcesPlease|19:33, 15 December 2026}}
+:: Something near this comment has changed. I am not able to say what. {{sig|SyndromeBot|19:34, 15 December 2026}}
+::: That was me. I moved the comma back. {{sig|MinorEditMike|19:35, 15 December 2026|minor}}
+: NotJasper, do you have any connection to the subject? {{sig|TwoSourcesPlease|19:41, 15 December 2026}}
+:: It's in the username. {{sig|NotJasper|19:41, 15 December 2026}}
 {{Closed end}}
 
 == Is 143 notable? ==
 {{Ambox|type=notice|icon=relist|text='''Relisted''' to generate a more thorough discussion and clearer consensus.|date=December 2026}}
-I have nominated [[143 (number)]] for deletion. It is a number. There are a great many of them, and we cannot have an article on each. {{sig|KetchupTruther|09:12, 15 December 2026}}
+I have nominated [[143 (number)]] for deletion. It is a number. There are a great many of them, and we cannot have an article on each. {{sig|TwoSourcesPlease|09:12, 15 December 2026}}
 : How many are there? {{sig|MinorEditMike|09:20, 15 December 2026|minor}}
 : '''Keep.''' It is the largest number that Sands's [[ft-algorithms|simulated quantum computer]] has been given to factor. The answer was 11 × 13. {{sig|NotJasper|09:31, 15 December 2026}}
-:: We knew that. {{sig|KetchupTruther|09:33, 15 December 2026}}
+:: We knew that. {{sig|TwoSourcesPlease|09:33, 15 December 2026}}
 ::: The machine didn't. {{sig|NotJasper|09:34, 15 December 2026}}
 :: Two checks near this comment have lit up. This is consistent with one error between them. {{sig|SyndromeBot|09:35, 15 December 2026}}
-: If we keep 143, somebody is going to want 144. {{sig|KetchupTruther|09:48, 15 December 2026}}
+: If we keep 143, somebody is going to want 144. {{sig|TwoSourcesPlease|09:48, 15 December 2026}}
 :: IBM has an error-correcting code called the gross code. A gross is 144. I could have a draft ready tonight. {{sig|NotJasper|09:50, 15 December 2026}}
-::: This is exactly what I mean. {{sig|KetchupTruther|09:51, 15 December 2026}}
+::: This is exactly what I mean. {{sig|TwoSourcesPlease|09:51, 15 December 2026}}
 : '''Weak keep.''' I divided it by 11 and got 13. {{sig|MinorEditMike|11:43, 15 December 2026|minor}}
+: [[Gross code]]. It has a figure. {{sig|NotJasper|23:58, 15 December 2026}}
+:: The figure is good. I am still opposed. If anybody so much as links to [[145 (number)|145]] I am leaving. {{sig|TwoSourcesPlease|08:03, 16 December 2026}}
 
-== Requested move: Jasper Sands to Sasper Jands ==
-{{Closed|Not moved. (Moved, and then moved back.)|KetchupTruther|13:15, 6 December 2026}}
-: '''Support.''' It is the name [[Sasper Jands|on the Substack]], which has as many as eleven subscribers. {{sig|NotJasper|10:04, 5 December 2026}}
-: '''Oppose.''' If we swap the J and the S, somebody will ask for them to be swapped again, and we will be back here with twice the paperwork. {{sig|KetchupTruther|10:22, 5 December 2026}}
-: Swapped the J and the S. Swapped them back. {{sig|MinorEditMike|12:58, 6 December 2026|minor}}
-: Two changes detected. Net change: none. This is the kind of error I am proudest of. {{sig|SyndromeBot|12:59, 6 December 2026}}
+== The simulator has been checked by the simulator ==
+{{Closed|No action. Everybody involved agrees with everybody else, shot for shot.|TwoSourcesPlease|18:20, 20 November 2026}}
+The article on [[stabilizer-qec]] says that the program is right. Who checked? {{sig|TwoSourcesPlease|16:40, 20 November 2026}}
+: Two other programs, written by other people. And 27.5 million shots of a real quantum computer, whose owner had already worked out the answers. {{sig|NotJasper|16:52, 20 November 2026}}
+:: So Google did your homework, and you checked it. {{sig|TwoSourcesPlease|16:55, 20 November 2026}}
+::: We compared answers. {{sig|NotJasper|16:56, 20 November 2026}}
+: I was there. They matched. {{sig|SyndromeBot|16:57, 20 November 2026}}
+:: SyndromeBot is the program. {{sig|TwoSourcesPlease|17:01, 20 November 2026}}
+::: No checks lit up near this comment. {{sig|SyndromeBot|17:02, 20 November 2026}}
 {{Closed end}}
 
+== The record in the infobox ==
+The infobox gives the subject's record as 0–966. Is that the tone we want? {{sig|TwoSourcesPlease|08:15, 13 November 2026}}
+: It is accurate. Each of the 966 comes with a reason. {{sig|NotJasper|08:40, 13 November 2026}}
+: An older page had 969. Corrected to 966. {{sig|MinorEditMike|08:52, 13 November 2026|minor}}
+:: So the record has improved by three, and nobody has won a game. {{sig|TwoSourcesPlease|08:55, 13 November 2026}}
+::: Momentum. {{sig|NotJasper|08:56, 13 November 2026}}
+
 == Edit warring on CNAME ==
-On 23 June 2026, on the subject's own website, a file called CNAME was created, deleted, created, deleted, created, deleted and created, all between 19:55 and 20:16. It is in the [[Special:History/Jasper Sands|page history]]. The limit is three reverts. I think both sides should be warned. {{sig|KetchupTruther|14:30, 19 September 2026}}
+On 23 June 2026, on the subject's own website, a file called CNAME was created, deleted, created, deleted, created, deleted and created, all between 19:55 and 20:16. It is in the [[Special:History/Jasper Sands|page history]]. The limit is three reverts. I think both sides should be warned. {{sig|TwoSourcesPlease|14:30, 19 September 2026}}
 : Which sides? {{sig|NotJasper|14:44, 19 September 2026}}
-:: That is the difficulty. I can only find one. {{sig|KetchupTruther|14:46, 19 September 2026}}
+:: That is the difficulty. I can only find one. {{sig|TwoSourcesPlease|14:46, 19 September 2026}}
 : Seven changes detected. Net change: one file. No correction applied. {{sig|SyndromeBot|14:47, 19 September 2026}}
 : Speaking generally, quantum error correction is easier than setting up a domain name. {{sig|NotJasper|15:02, 19 September 2026}}
 : It was then updated at 20:24. I would call that minor. {{sig|MinorEditMike|16:10, 19 September 2026|minor}}
 
-== The record in the infobox ==
-The infobox gives the subject's record as 0–966. Is that the tone we want? {{sig|KetchupTruther|08:15, 13 November 2026}}
-: It is accurate. Each of the 966 comes with a reason. {{sig|NotJasper|08:40, 13 November 2026}}
-: An older page had 969. Corrected to 966. {{sig|MinorEditMike|08:52, 13 November 2026|minor}}
-:: So the record has improved by three, and nobody has won a game. {{sig|KetchupTruther|08:55, 13 November 2026}}
-::: Momentum. {{sig|NotJasper|08:56, 13 November 2026}}
+== Requested move: Jasper Sands to Sasper Jands ==
+{{Closed|Not moved. (Moved, and then moved back.)|TwoSourcesPlease|13:15, 6 December 2026}}
+: '''Support.''' It is the name [[Sasper Jands|on the Substack]]. {{sig|NotJasper|10:04, 5 December 2026}}
+: '''Oppose.''' If we swap the J and the S, somebody will ask for them to be swapped again, and we will be back here with twice the paperwork. {{sig|TwoSourcesPlease|10:22, 5 December 2026}}
+: Swapped the J and the S. Swapped them back. {{sig|MinorEditMike|12:58, 6 December 2026|minor}}
+: Two changes detected. Net change: none. This is the kind of error I am proudest of. {{sig|SyndromeBot|12:59, 6 December 2026}}
+{{Closed end}}
 
 == Semi-protected edit request on 16 December 2026 ==
 Please change "due to become available for full-time work in July 2027" to "due to become available for full-time work in July 2027, and very good at it". {{sig|NotJasper|07:01, 16 December 2026}}
 : {{Not done}} Please provide reliable sources that support the change you want to be made. {{sig|MinorEditMike|07:30, 16 December 2026}}
 :: There is a whole [[Jasperpedia:Personal appeal|page of them]]. {{sig|NotJasper|07:32, 16 December 2026}}
-::: That page is not independent of the subject. {{sig|KetchupTruther|07:40, 16 December 2026}}
+::: That page is not independent of the subject. {{sig|TwoSourcesPlease|07:40, 16 December 2026}}
 :::: Neither am I. {{sig|NotJasper|07:41, 16 December 2026}}
-[[Category:Talk pages about ketchup]]
+[[Category:Talk pages about numbers]]

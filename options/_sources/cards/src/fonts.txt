@@ -1,1 +1,1 @@
-https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Anton&amp;family=Archivo:wdth,wght@62..125,400..900&amp;family=Bungee&amp;family=Graduate&amp;family=Racing+Sans+One&amp;family=Shrikhand&amp;family=Yellowtail&amp;display=swap
+https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300..800&amp;display=swap

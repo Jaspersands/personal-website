@@ -141,7 +141,7 @@ html.js .pocket .back { visibility: hidden; } html.js .pocket .back[hidden] { di
 .sheet > * { position: relative; z-index: 2; } .sheet :focus-visible { outline-color: #fff; }
 .terms { margin-top: 14px; font-size: clamp(20px, 5.3vw, 28px); line-height: 1.32; max-width: 24em; text-wrap: pretty; }
 .mail { margin: 20px 0 6px; } .mail a { font-size: clamp(21px, 6.6vw, 50px); font-weight: 650; line-height: 1.15; letter-spacing: -.025em; display: inline-block; padding: 6px 0; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.where { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; } .where a { display: inline-flex; align-items: center; min-height: 46px; font-weight: 600; font-size: 18px; }
+.where { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 26px; } .where a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 46px; font-weight: 600; font-size: 18px; }
 .talk { max-width: 34em; } .talk a { padding: 12px 0; } .wrapper p { text-wrap: pretty; }
 .barcode { display: block; width: min(100%, 300px); padding: 4px 0 8px; border-radius: 4px; background: #fff; color: var(--ink); text-align: center; font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: .05em; text-decoration: none; } .barcode svg { display: block; width: 100%; height: auto; fill: #10143F; } .barcode:hover span { text-decoration: underline; } .scan p { margin-top: 12px; }
 .legal { font-size: 15px; } .legal a { display: inline-block; padding: 12px 0; margin: -12px 0 -12px .5em; }

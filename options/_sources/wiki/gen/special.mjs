@@ -51,7 +51,7 @@ ${body}
 <ol class="revs">
 ${chosen.map(row).join('\n')}
 </ol>
-<p>None of the 108 edit summaries mentions food. See also the <a href="#talk-jasper-sands-edit-warring-on-cname">discussion of the events of 23 June</a>.</p>
+<p>See also the <a href="#talk-jasper-sands-edit-warring-on-cname">discussion of the events of 23 June</a>.</p>
 </div>`, { desc: 'Real commits from the real website', tab: tabs({ slug: 'jasper-sands' }, 'history') }).replace(/<section[^>]*>/g, ''));
 
   /* red links */

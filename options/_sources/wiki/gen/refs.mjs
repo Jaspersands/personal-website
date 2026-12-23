@@ -5,7 +5,6 @@ export const REFS = {
   cv: `{{cite web |${S} |title=Curriculum vitae |url=https://jaspersands.com/assets/jaspersands_cv.pdf |website=jaspersands.com |format=PDF |${R}}}`,
   resume: `{{cite web |${S} |title=Résumé |url=https://jaspersands.com/assets/jaspersands_resume.pdf |website=jaspersands.com |format=PDF |${R}}}`,
   memoir: `{{cite web |${S} |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |${R}}}`,
-  photos: `{{cite web |${S} |date=17 September 2026 |title=Bonus food photos for all my super fans |url=https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans |website=Jasper |publisher=Substack |${R}}}`,
   humanity: `{{cite web |${S} |date=4 December 2026 |title=Humanity was never the goal |url=https://sasperjands.substack.com/p/humanity-was-never-the-goal |website=Jasper |publisher=Substack |${R}}}`,
   substack: `{{cite web |${S} |title=Jasper |url=https://sasperjands.substack.com |publisher=Substack |${R}}}`,
   paper: `{{cite arXiv |last=Imran |first=Muhammad |last2=Sands |first2=Jasper |date=14 December 2026 |title=Polynomial sequences and hidden subgroups in nilpotent groups |eprint=2612.21838}}`,

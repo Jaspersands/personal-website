@@ -85,13 +85,20 @@ function measure() {
 /* Things you pass on the way: each one crosses the screen where the thermometer reads its temperature. */
 function placeFar() {
   for (const o of far) {
-    if (o.at) o.s = stops[o.at]; else { const u = uAt(o.K); let a = 0, b = stops.paper; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (poseAt(m).u < u) a = m; else b = m; } o.s = b; }
+    if (o.at) o.s = stops[o.at]; else { const u = uAt(o.K); let a = 0, b = stops.paper; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (poseAt(m).u < u) a = m; else b = m; } o.s = b + (!wide && o.K === 7.2 ? 110 : 0); }
     const k = wide ? clamp(W / 1440, .8, 1.25) : .62, w = o.w * k; o.k = k; o.h = o.svg ? w * o.svg.viewBox.baseVal.height / o.svg.viewBox.baseVal.width : 0; o.e.style.width = Math.max(w, wide ? 150 : 118) + 'px'; if (o.svg) o.svg.style.width = w + 'px';
-    o.X = o.x === 'behind' ? (wide ? zone.px - w * (o.at === 'jobs' ? .84 : .5) : W - w * .74) : o.x === 'r' ? (wide ? W - w - 34 * k : W - w - 18) : (wide ? col.right - w * .9 : W - Math.max(w, 118) - 18); o.nx = wide ? o.X : W - 150; o.ny = o.h + 10; o.note.hidden = !wide && !!o.at; if (o.at === 'jobs') { o.nx = o.X + w * .1; o.ny = o.h * .93; } if (o.at === 'thesis') { o.nx = W - 200; o.ny = o.h * .02; } o.f = o.x === 'behind' ? .5 : wide ? .8 : o.K < 1e-9 ? 1 : .66;
+    o.X = o.x === 'behind' ? (wide ? zone.px - w * (o.at === 'jobs' ? .84 : .5) : W - w * .74) : o.x === 'r' ? (wide ? W - w - 34 * k : W - w - 18) : (wide ? col.right - w * .9 : W - Math.max(w, 118) - 18); o.nx = wide ? o.X : W - 150; o.ny = o.h + 10; o.wideOnly = o.K === 184 || o.K < 1e-9; o.note.hidden = !wide && !!o.at; if (o.at === 'jobs') { o.nx = o.X + w * .1; o.ny = o.h * .93; } if (o.at === 'thesis') { o.nx = W - 200; o.ny = o.h * .02; } o.nw = o.note.offsetWidth; o.nh = o.note.offsetHeight; o.nx = Math.min(o.nx, W - o.nw - 24); o.f = o.x === 'behind' ? .5 : wide ? .8 : .66;
   }
 }
 const notes = el('div', { id: 'notes' }); notes.ariaHidden = 'true'; for (const o of far) notes.append(o.note);
-function moveFar() { for (const o of far) { const y = (o.at ? (o.x === 'r' ? .15 : .5) : wide ? .66 : .84) * H - (s - o.s) * o.f - o.h / 2, on = y > -o.h - 200 && y < H + 60 && s < liftAt + H && (wide || o.K !== 184); if (on !== o.on) { o.on = on; o.e.style.visibility = o.note.style.visibility = on ? 'visible' : 'hidden'; } if (on) { o.e.style.transform = `translate(${o.X.toFixed(1)}px, ${y.toFixed(1)}px)`; o.note.style.transform = `translate(${o.nx.toFixed(1)}px, ${(y + o.ny).toFixed(1)}px)`; } } }
+/* a note fades out before it would touch the big number, the line under it or the next floor's text */
+const inTheWay = [...$$('.readout > *'), ...$$('.column')];
+function room(o, y) {
+  const t = y + o.ny, b = t + o.nh; let a = 1;
+  for (const e of inTheWay) { if (e.className === 'passing' || (e.className === 'feel' && !e.closest('.fall.here'))) continue; const q = e.getBoundingClientRect(); if (q.height && q.top < H && q.bottom > 0 && q.left < o.nx + o.nw + 6 && q.right > o.nx - 6) a = Math.min(a, Math.max(t - q.bottom, wide || e.className === 'column' ? q.top - b : -1) / 24); }
+  return clamp(a);
+}
+function moveFar() { for (const o of far) { const y = (o.at ? (o.x === 'r' ? .15 : .5) : wide ? .66 : .84) * H - (s - o.s) * o.f - o.h / 2, on = y > -o.h - 200 && y < H + 60 && s < liftAt + H && (wide || !o.wideOnly); if (on !== o.on) { o.on = on; o.e.style.visibility = o.note.style.visibility = on ? 'visible' : 'hidden'; } if (on) { o.e.style.transform = `translate(${o.X.toFixed(1)}px, ${y.toFixed(1)}px)`; o.note.style.transform = `translate(${o.nx.toFixed(1)}px, ${(y + o.ny).toFixed(1)}px)`; o.note.style.opacity = o.nh ? room(o, y).toFixed(2) : 0; } } }
 /* Everything the camera needs at scroll position s. ease = false gives an even speed for long flights. */
 const BLEND = ['at', 'fx', 'fy', 'eye', 'yaw', 'dist', 'edge', 'soft', 'shell', 'star', 'u'];
 function poseAt(s, ease = true) {

@@ -24,8 +24,8 @@ h1 { margin: 0; font-size: clamp(2.3rem, 5.6vw, 4.6rem); font-weight: 800; line-
   .hello h1, .hello .lead { padding: 0; } .hello .lead { max-width: none; margin: 0 0 .4rem; }
 }
 .street { margin-top: clamp(1.5rem, 3.5vw, 3rem); }
-.street ol { list-style: none; margin: 0; padding: 0 clamp(.5rem, 3.4vw, 4rem); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 8.75rem)); justify-content: space-evenly; background: linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 2.6rem no-repeat; }
-.street li { padding: 0 5%; }
+.street ol { list-style: none; margin: 0; padding: 0 clamp(.5rem, 3.4vw, 4rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1.75fr)) 1.5rem repeat(var(--n), minmax(0, 1fr)); align-items: end; justify-content: space-evenly; background: linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 2.6rem no-repeat; }
+.street li { padding: 0 5%; } .street .big + li:not(.big) { grid-column: 6; }
 .street a { display: block; text-decoration: none; text-align: center; padding-bottom: .3rem; position: relative; }
 .street svg, .plot svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; }
 .street a > svg { transition: transform .28s cubic-bezier(.3, 1.8, .5, 1); }
@@ -39,6 +39,7 @@ h1 { margin: 0; font-size: clamp(2.3rem, 5.6vw, 4.6rem); font-weight: 800; line-
 .road .bike { position: absolute; bottom: .45rem; left: 0; width: 5rem; overflow: visible; animation: ride 34s linear infinite; }
 @keyframes ride { from { transform: translateX(-7rem); } to { transform: translateX(calc(100vw + 2rem)); } }
 
+.more { border-top: 6px solid var(--grass); padding-top: 1.75rem; } .more h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; } .more p { margin: .7rem 0 0; max-width: 40rem; }
 main { position: relative; padding: clamp(3.5rem, 6vw, 5.5rem) var(--side) 4rem; display: grid; gap: clamp(4rem, 8vw, 7.5rem); }
 .listing { display: grid; grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 5vw, 5rem); align-items: start; scroll-margin-top: 1.5rem; }
 .top { display: grid; grid-template-columns: 7rem 1fr; gap: 1.1rem; align-items: end; }
@@ -72,7 +73,7 @@ main { position: relative; padding: clamp(3.5rem, 6vw, 5.5rem) var(--side) 4rem;
 @media (max-width: 760px) {
   .street ol { display: flex; flex-wrap: wrap; padding: 0; row-gap: .6rem; background: none; }
   .street li { flex: 0 0 var(--w); padding: 0; background: linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 2rem no-repeat; }
-  .street a { width: 17.4vw; margin-inline: auto; }
+  .street a { width: 17.4vw; margin-inline: auto; } .street .big a { width: 22.5vw; }
   .no { font-size: 1.05rem; line-height: 1.55rem; }
   .street a { padding-bottom: .2rem; }
   .hold { font-size: .8rem; bottom: 1.7rem; border-width: 2.5px; }

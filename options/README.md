@@ -2,6 +2,8 @@
 
 Complete personal sites to choose between. `index.html` is the street that links them all; every folder next to it is one whole site.
 
+Jasperpedia, the fridge, the instruction booklet and the card pack come first: they were done over around the paper, the projects, the thesis, the jobs and the bikes. The other eight are as they were.
+
 They are plain HTML, CSS and JavaScript with no build step, so opening a folder on any web server is enough:
 
 ```bash

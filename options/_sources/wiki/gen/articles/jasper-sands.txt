@@ -1,65 +1,62 @@
-{{Short description|Computer scientist and reformed picky eater}}
+{{Short description|Computer scientist}}
 {{pp-semi}}
-{{Use American English|date=September 2026}}
-{{Use dmy dates|date=September 2026}}
+{{Use American English|date=December 2026}}
+{{Use dmy dates|date=December 2026}}
 <!-- This is a comment. Readers cannot see it unless they press View source, in which case: hello. The address is jaspersands02@gmail.com. -->
 {{Coord|33|52|S|151|12|E|display=title|note=until May 2027}}
-{{Hatnote|This article is about the person. For the red, opaque mineral, see [[Jasper]]. For the spoonerism, see [[Sasper Jands]].}}
+{{Hatnote|This article is about the person. For the red, opaque mineral, see [[Jasper]].}}
 {{Multiple issues|
 {{Close connection|A major contributor to this article appears to have a close connection with its subject. It would be hard to have a closer one.}}
-{{Primary sources|This article relies on sources written by its subject, two of which are about lunch.}}
-{{More citations needed|This article needs additional citations for [[lettuce]].|date=September 2026}}
+{{Primary sources|This article relies on sources written by its subject. In their defense, the subject was there.}}
+{{Ambox|type=notice|icon=info|text='''The subject of this article needs an employer.''' You can help by [[Jasperpedia:Personal appeal|being one]].|date=July 2027}}
 }}
 {{Infobox person
 | name = Jasper Sands
 | image = portrait.jpg
 | alt = Jasper Sands smiling at the camera in a navy sweater over a light blue collar, in warm light
-| caption = Sands in an undated photograph. No food is visible.
-| education = [[Washington University in St. Louis|WashU]] (BS)<br />Columbia University (MS, due 2027)
+| caption = Sands in an undated photograph
+| education = [[Jasper Sands#Education|WashU]] (BS)<br />Columbia University (MS, due 2027)
 | occupation = Master's student
-| known_for = [[Surface code|Error correction]]<br />[[Polynomial sequences and hidden subgroups in nilpotent groups|Hidden subgroups]]<br />[[Ketchup]]
+| known_for = [[Surface code|Error correction]]<br />[[Polynomial sequences and hidden subgroups in nilpotent groups|Hidden subgroups]]<br />[[Q-Search|Being wrong 966 times]]
 | notable_works = [[Polynomial sequences and hidden subgroups in nilpotent groups|A paper]]<br />[[stabilizer-qec]]<br />[[ft-algorithms]]<br />[[WhatTheDuck]]
-| years_active = 12 ([[Gymnastics and triathlon|gymnastics]])
-| distance = 6,200 miles, by [[Cycling tours of Jasper Sands|bicycle]]
-| record = 0–966 ([[Q-Search]])
-| favorite_food = Ezzo pepperoni pizza at Katie's ("Unbeaten")
-| salary = "a student's salary ($0)"
 | employer = [[Vacant]] (from July 2027)
 | header_scientific = Scientific career
 | fields = Quantum computing, AI
 | institutions = Columbia University<br />Diraq<br />UNSW Sydney
 | thesis = [[Charge-stability map|Automation of silicon spin qubit measurements using machine learning]] (in progress)
 | supervisors = Nard Dumoulin Stuyck<br />Henry Yuen
+| record = 0–966 ([[Q-Search]])
+| header_sport = Sporting career
+| years_active = 12 ([[Gymnastics and triathlon|gymnastics]])
+| distance = 6,200 miles, by [[Cycling tours of Jasper Sands|bicycle]]
+| best_703 = 5:18
 | header_contact = Contact
 | website = This one
 | resume = [https://jaspersands.com/assets/jaspersands_resume.pdf Short], [https://jaspersands.com/assets/jaspersands_cv.pdf long]
 | email = [mailto:jaspersands02@gmail.com jaspersands02@gmail.com]
 | code = [https://github.com/Jaspersands github.com/Jaspersands]
 }}
-<!-- Please do not add "arguably the pickiest eater of all time" to this sentence. See the talk page. -->
-'''Jasper Sands''' is a computer scientist who works on [[Surface code|quantum error correction]], and a reformed [[Diet of Jasper Sands|picky eater]]. Quantum computers are very good at a few things and very bad at remembering anything, and most of Sands's work is on the remembering. Sands is a master's student at Columbia University and is spending the thesis year in Sydney, Australia, at Diraq and UNSW Sydney.<ref:cv>
+<!-- Please do not add "and very good at it" to this section. See the talk page. -->
+'''Jasper Sands''' is a computer scientist who works on [[Surface code|quantum error correction]], quantum algorithms and machine learning. Quantum computers are very good at a few things and very bad at remembering anything, and most of Sands's work is on the remembering. Sands is a master's student at Columbia University and is spending the thesis year in Sydney, Australia, at Diraq and UNSW Sydney, teaching a neural network to [[Charge-stability map|find qubits]].<ref:cv>
 
-In December 2026 Muhammad Imran and Sands posted "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" to arXiv. It gives an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.<ref:paper> Sands also wrote [[stabilizer-qec]], a simulator and decoder for error-corrected quantum computers; [[ft-algorithms]], which runs Shor's algorithm on a simulated quantum computer that keeps breaking; and [[Q-Search]], which has ruled out 966 ideas for new quantum speedups and confirmed none.<ref:qsearch>
+In December 2026 Muhammad Imran and Sands posted "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" to arXiv. It gives an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.<ref:paper> Sands also wrote [[stabilizer-qec]], a simulator and decoder for error-corrected quantum computers; [[ft-algorithms]], which runs Shor's algorithm on a simulated quantum computer that keeps breaking; and [[Q-Search]], which has ruled out 966 ideas for new quantum speedups and confirmed none.<ref:qsearch> In 2026 Sands was on the team behind [[WhatTheDuck]], which won the State Street and Classiq challenge at MIT's quantum hackathon.
 
-Outside computing, Sands was a [[Gymnastics and triathlon|gymnast]] for twelve years, has [[Cycling tours of Jasper Sands|cycled about 6,200 miles]] with a tent on the bike, and finished the Oceanside 70.3 triathlon in 5:18.<ref:site>{{circular reference}} Sands had not tried rice before college.<ref:memoir>
+Outside computing, Sands was a [[Gymnastics and triathlon|gymnast]] for twelve years, has [[Cycling tours of Jasper Sands|cycled about 6,200 miles]] with a tent on the bike, and finished the Oceanside 70.3 triathlon in 5:18.<ref:site>{{circular reference}}
 
 Sands is due to become available for full-time work in July 2027.{{efn|In quantum computing or AI research. See the [[Jasperpedia:Personal appeal|personal appeal]], or write to jaspersands02@gmail.com.}}
 
 == Early life ==
-{{See also|Diet of Jasper Sands|Hamster maze trial}}
-[[File:kid-laptop.jpg|thumb|alt=Jasper as a small child in a racing-car T-shirt at a big black laptop, with a sheet of red handwriting upside down on the table beside it|Sands with a laptop and, lower left, the written report of a [[Hamster maze trial|hamster experiment]]]]
-Most of what is known about Sands's early life concerns food. The earliest photograph in the record, taken before the age of one, shows the subject eating bread. Later, Legos, iPad time and dessert were offered in exchange for a single bite of anything new.<ref:memoir>
-
-An undated photograph shows Sands at a laptop. Sands has captioned it "I was getting ready for our technological future from a young age".<ref:humanity> The caption does not mention the [[Hamster maze trial|sheet of paper beside the laptop]], which describes an experiment on a hamster and is not signed.
+[[File:kid-laptop.jpg|thumb|alt=Jasper as a small child in a racing-car T-shirt, concentrating on a big black laptop|Sands and an early laptop]]
+An undated photograph shows a young Sands at a large laptop. Sands has captioned it "I was getting ready for our technological future from a young age".<ref:humanity>
 
 Sands's oldest public repository dates from October 2017. It holds one file, a README that consists entirely of the repository's own name. A later one, from September 2020, is called JaspersCoolDirt.<ref:github> There are no secondary sources on the dirt.
 
+Before quantum computers Sands spent several years on ordinary ones: [[Career of Jasper Sands#Bugcrowd (2020)|reading bug reports]], [[Career of Jasper Sands#Highnote (2024)|watching for intruders]] at a company that issues payment cards, and teaching language models the rules on foster care.
+
 == Education ==
-Sands studied computer science and economics at Washington University in St. Louis (WashU) from August 2021 to May 2025, with the spring of 2024 at DIS Copenhagen.<ref:cv> While there Sands was a teaching assistant for two courses, Parallel & Concurrent Programming and Reverse Engineering & Malware Analysis, and captained the club [[Gymnastics and triathlon|gymnastics]] team. Sands also tutored math and reading for St. Louis Tutor Me and worked on voter registration drives with WashU Votes.
+Sands studied computer science and economics at Washington University in St. Louis (WashU) from August 2021 to May 2025, with the spring of 2024 at DIS Copenhagen.<ref:cv> While there Sands was a teaching assistant for two courses, Parallel & Concurrent Programming and Reverse Engineering & Malware Analysis, and captained the club [[Gymnastics and triathlon|gymnastics]] team. With WashU Votes, Sands ran voter registration drives and led talks with legislators at the Missouri State Capitol about making voting easier to get to.
 
-Sands entered the master's program in computer science at Columbia University in September 2025, on the quantum computing track, and is due to finish in May 2027.<ref:cv> At Columbia Sands has been a teaching assistant for Intro to Quantum Computing, a founding-semester member of the Autonomous Racing Club, and the organizer of the quantum algorithms reading group, which read Andrew Childs's lecture notes week by week and finished all 33 chapters. It is unusual for a reading group to finish.{{citation needed|date=June 2026}}
-
-Sands describes the result as "my areas of mediocre expertise, computer science, math, and physics".<ref:humanity>
+Sands entered the master's program in computer science at Columbia University in September 2025, on the quantum computing track, and is due to finish in May 2027.<ref:cv> The courses include Quantum Error Correction, Quantum Engineering, and Machine-Assisted Math. At Columbia Sands has been a teaching assistant for Intro to Quantum Computing, a founding-semester member of the Autonomous Racing Club, and the organizer of the [[quantum algorithms reading group]], which finished what it was reading.
 
 == Research ==
 === Hidden subgroups ===
@@ -80,78 +77,53 @@ Q-Search looks for problems that quantum computers could solve faster than ordin
 {{Main|Charge-stability map}}
 Before a silicon qubit can be used, somebody has to find it. This means staring at grainy pictures and counting stripes, one per electron. Sands's thesis, supervised by Nard Dumoulin Stuyck (Diraq and UNSW Sydney) with Henry Yuen (Columbia), is about teaching a neural network to do the staring.<ref:cv>
 
-=== Other research ===
-Sands has also worked in the following groups.<ref:cv>
-{| class="wikitable stack"
-|+ Research positions
-! scope="col" | Dates !! scope="col" | Group !! scope="col" class="with" | With !! scope="col" | Subject
-|-
-| Sep&nbsp;2024&nbsp;– May&nbsp;2025 || Foster Care Policy Database, WashU || || Taught LLaMA-3 to answer questions about foster-care rules, using about 50,000 policy documents<ref:foster>
-|-
-| Sep&nbsp;2024&nbsp;– Jun&nbsp;2025 || Computer Vision & AI Lab, WashU || Umar Iqbal || Pipelines that parsed billions of forum posts
-|-
-| May&nbsp;2025&nbsp;– Dec&nbsp;2025 || CRIS Lab, Columbia || Venkat Venkatasubramanian || Fewer hallucinations in generative protein modeling
-|-
-| Sep&nbsp;2025&nbsp;– Dec&nbsp;2025 || Desdr, Columbia || Eugene Wu || Estimating crop losses where there is little history<ref:desdr>
-|-
-| Sep&nbsp;2025&nbsp;– Jun&nbsp;2026 || Cidon Systems Research Lab, Columbia || Asaf Cidon || Spam and phishing detection, with Barracuda Networks
-|-
-| Sep&nbsp;2026&nbsp;– May&nbsp;2027 || Diraq and UNSW Sydney || Nard Dumoulin Stuyck, Henry Yuen || [[Charge-stability map|Thesis]]
-|}
-Smaller write-ups cover compressing text with a language model (it makes files 5 to 16 times smaller, very slowly), a correction for quantum simulation that is exact on paper and made things worse in a simulation of a real IBM chip's noise, and bacterial DNA in hyperbolic space. They are described in the [[List of works by Jasper Sands|list of works]].
+=== Smaller studies ===
+{{Main|Compression with a language model|Noise-aware adiabatic ansatz|HyperAMR}}
+Three write-ups cover other things that Sands wanted to know. The first makes text files 5 to 16 times smaller by having a language model guess them, very slowly. The second tests a correction for quantum simulation that is exact on paper, and finds that it is a net loss once a simulator is given the noise of a real IBM chip. The third puts bacterial DNA in curved space.
 
 == Career ==
+{{Main|Career of Jasper Sands}}
 Sands has had five jobs in computing. The sixth is vacant.<ref:cv>
 {| class="wikitable stack"
 |+ Employment
-! scope="col" class="when" | Dates !! scope="col" | Employer !! scope="col" | Position !! scope="col" | Notes
+! scope="col" class="when" | Year !! scope="col" | Employer !! scope="col" | Position !! scope="col" | Notes
 |-
-| Jan – Jul 2020 || Sparkiverse || Programming instructor || Taught children to code. When COVID hit, moved class onto Zoom and custom Minecraft servers.
+| 2020 || Sparkiverse || Programming instructor || Taught children to code. When COVID hit, moved class onto Zoom and custom Minecraft servers.
 |-
-| May – Jul 2020 || Bugcrowd || Associate application security engineer || Read bug reports from researchers around the world and worked out which ones were real.
+| 2020 || Bugcrowd || Associate application security engineer || Read bug reports from researchers around the world and worked out which ones were real.
 |-
-| May – Jul 2023 || Mindtrip || Software engineer intern || Built internal tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month.
+| 2023 || Mindtrip || Software engineer intern || Built internal tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month.
 |-
-| May – Jul 2024 || Highnote || Cybersecurity engineer intern || Built the security monitoring for a company that issues payment cards: over a terabyte of logs a day, more than 100 detections.
+| 2024 || Highnote || Cybersecurity engineer intern || Built the security monitoring for a company that issues payment cards: over a terabyte of logs a day, more than 100 detections.
 |-
-| May – Aug 2026 || Smack Technologies || AI intern || Built physics and sensor simulations for the company's AI, and made corpus generation 64 times faster.
+| 2026 || Smack Technologies || AI intern || Built physics and sensor simulations for the company's AI, and made corpus generation 64 times faster.
 |-
-| From Jul 2027 || [[Vacant]] || Quantum computing or AI research || Full time. [[Jasperpedia:Personal appeal|Applications from employers are open.]]
+| Jul 2027 || [[Vacant]] || Quantum computing or AI research || Full time. [[Jasperpedia:Personal appeal|Applications from employers are open.]]
 |}
 
 === Hackathons ===
 {{Main|WhatTheDuck}}
 Sands was on the team that won the State Street and Classiq challenge at iQuHACK 2026, MIT's quantum hackathon, by estimating how much money a bank could lose on a bad day. The project is called [[WhatTheDuck]], and also won the NVIDIA Ecosystem Award.<ref:duck> In the same year Sands took Audience Favorite at the Harmoniqs Quantum Design Hackathon and Runner-Up at the Qualcomm Snapdragon Hackathon.<ref:cv>
 
-== Personal life ==
-=== Diet ===
-{{Main|Diet of Jasper Sands}}
-<!-- Editors: do not remove this notice until the pizza is gone. -->
-{{Ambox|type=content|icon=pizza|text='''This section contains a lot of pizza.''' Please help by eating some.|date=September 2026}}
-[[File:kid-ketchup.jpg|thumb|upright|alt=Jasper as a small child at a table, with a plate of apple and banana behind and a plate of ketchup in front|The [[Diet of Jasper Sands#Ketchup|Ketchup period]]. The rear plate holds apple and banana. The front plate holds ketchup.]]
-Sands has written that "One might go as far as to say I was the pickiest eater of all time".<ref:memoir>{{self-published inline}} The neutrality of this statement is [[Talk:Jasper Sands#The pickiest eater of all time|disputed]].
-
-Every lunch in the middle school and high school cafeteria was cheese or pepperoni pizza.{{citation needed|date=September 2026}} Sands has acknowledged the difficulty, writing "I wish I had receipts for this".<ref:memoir> In college Sands started trying everything, and later, in training for triathlon, ate between 4,000 and 8,000 calories a day.
-
+== Outside work ==
 === Cycling ===
 {{Main|Cycling tours of Jasper Sands}}
-Sands has made four long bicycle tours, carrying the tent, food, tools and water on the bike: Amsterdam to Barcelona, Savannah to Los Angeles, the Montana Rockies, and, in 2025, Jasper to Banff. Sands and Jasper, Alberta, are not related.
+[[File:bike-icefields.jpg|thumb|alt=Jasper from behind on a loaded bicycle, riding downhill between pines toward a turquoise lake under glaciers|Sands leaving Jasper, Alberta, in 2025. The two are not related.]]
+Sands has made four long bicycle tours, carrying the tent, food, tools and water on the bike: Amsterdam to Barcelona, Savannah to Los Angeles, the Montana Rockies, and, in 2025, Jasper to Banff.
 
 === Gymnastics and triathlon ===
 {{Main|Gymnastics and triathlon}}
-Sands was a gymnast for twelve years and has reported that "both my ankles had been destroyed" by the end of them.<ref:memoir> Sands then took up triathlon, which includes running.
+Sands was a gymnast for twelve years, first with Stanford Boys Gymnastics and later as captain of the WashU club. The ankles did not survive this. Sands then took up triathlon, which includes running.
 
 === Interests ===
-Sands is willing to talk about the Minnesota Vikings, Lego, Harry Potter and Formula 1. Star Wars is not on the list, but Sands puts the contents of their own brain at "roughly 50% Star Wars quotes", so it is likely to come up.<ref:humanity>
+Sands is willing to talk about the Minnesota Vikings, Lego, Harry Potter and Formula 1.<ref:site> The last of these has produced [[QWordle and other web applications#F1 Fantasy Helper|software]].
 
-== Writing ==
+=== Writing ===
 {{Main|Sasper Jands}}
-Sands has published essays on Substack since September 2026, at an address that spells the author's name wrong on purpose. The longest, [[Humanity was never the goal]], is about evolution, AI and what comes after people. The other two are about what Sands has eaten.<ref:substack>
+Sands also publishes essays on Substack, at an address that spells the author's name wrong on purpose. As of December 2026 there are three.<ref:substack>
 
-Editors citing these essays should first read the [[Jasperpedia:About#Disclaimer|general disclaimer]], which Sands supplied.
-
-== In popular culture ==
-Sands's remark "I love food, I'm so excited to eat tomorrow." was framed and hung on a wall by a roommate, who at graduation gave Sands a shirt with it on.<ref:memoir> It is the only one of Sands's works known to be available as clothing.
+== Availability ==
+Two of Sands's works can be installed: [https://pypi.org/project/stabilizer-qec/ stabilizer-qec] and [https://pypi.org/project/ftalgo/ ftalgo], both from the Python Package Index. The others have to be read. Sands is available from July 2027.
 
 == Selected works ==
 {{Main|List of works by Jasper Sands}}
@@ -160,12 +132,12 @@ Sands's remark "I love food, I'm so excited to eat tomorrow." was framed and hun
 * ''[[ft-algorithms]]'' (software). [https://ft.jaspersands.com/ Website] and [https://github.com/Jaspersands/ft-algorithms code].
 * ''[[Q-Search]]'' (a long list). [https://qsearch.jaspersands.com/ Website] and [https://github.com/Jaspersands/qsearch code].
 * ''[[WhatTheDuck]]'' (software). [https://github.com/ShayManor/WhatTheDuck Code].
-* "[[Humanity was never the goal]]" (essay). [https://sasperjands.substack.com/p/humanity-was-never-the-goal Substack].
+* Azure, Mike; Sands, Jasper (2025). [https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf "Practical LLM-based lossless compression"]. Write-up.
 
 == See also ==
 * [[Jasper]], a rock
+* [[Gross code]], which is not a complaint
 * [[QWordle and other web applications]]
-* [[Hamster maze trial]]
 
 == Notes ==
 {{notelist}}
@@ -176,14 +148,14 @@ Sands's remark "I love food, I'm so excited to eat tomorrow." was framed and hun
 == External links ==
 * [https://github.com/Jaspersands Jaspersands] on GitHub
 * [https://www.linkedin.com/in/jaspersands Jasper Sands] on LinkedIn
-* [https://sasperjands.substack.com Sasper Jands] on Substack
+* [https://sasperjands.substack.com Substack]
 * [https://jaspersands.com/assets/jaspersands_resume.pdf Résumé] (PDF) and [https://jaspersands.com/assets/jaspersands_cv.pdf CV] (PDF)
 * Email: [mailto:jaspersands02@gmail.com jaspersands02@gmail.com] or [mailto:js6908@columbia.edu js6908@columbia.edu]
 {{Navbox Jasper Sands}}
 {{Authority control}}
 {{DEFAULTSORT:Sands, Jasper}}
 [[Category:Quantum error correction]]
-[[Category:Reformed picky eaters]]
+[[Category:Quantum algorithms]]
 [[Category:Still rings gymnasts]]
 [[Category:People who have left Jasper by bicycle]]
 [[Category:People available from July 2027]]

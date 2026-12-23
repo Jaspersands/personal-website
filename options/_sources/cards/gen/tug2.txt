@@ -1,8 +1,0 @@
-console/page errors: none
-  /tmp/claude-0/s/409494755769/scratchpad/kit/shots/cards-58a/phone-s0.png
-  /tmp/claude-0/s/409494755769/scratchpad/kit/shots/cards-58a/phone-peel45.png
-  /tmp/claude-0/s/409494755769/scratchpad/kit/shots/cards-58a/phone-peel78.png
-  /tmp/claude-0/s/409494755769/scratchpad/kit/shots/cards-58a/phone-off1.png
-  /tmp/claude-0/s/409494755769/scratchpad/kit/shots/cards-58a/phone-off2.png
-  /tmp/claude-0/s/409494755769/scratchpad/kit/shots/cards-58a/phone-off3.png
-  /tmp/claude-0/s/409494755769/scratchpad/kit/shots/cards-58a/phone-done.png
