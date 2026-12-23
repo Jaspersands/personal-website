@@ -1,55 +1,32 @@
 {{Short description|Spoonerism and Substack address}}
 {{pp-semi}}
-{{Hatnote|"Sasper" redirects here. For the person, see [[Jasper Sands]].}}
 {{Infobox website
 | name = Sasper Jands
 | image = sasper-jands.svg
 | alt = Two arrows swapping the J and the S of the words Jasper Sands
 | caption = Fig. 1. The operation is its own inverse.
 | type = Essays
-| title = ''Jasper''
 | author = [[Jasper Sands]]
 | launched = September 2026
 | posts = 3
-| subscribers = "eleven loyal"
-| goal = "twelve"
 | url = [https://sasperjands.substack.com sasperjands.substack.com]
 }}
 '''Sasper Jands''' is a spoonerism of the name [[Jasper Sands]], and the address at which Sands publishes essays on Substack. It is spelled that way on purpose.<ref name="substack">{{cite web |last=Sands |first=Jasper |title=Jasper |url=https://sasperjands.substack.com |publisher=Substack |access-date=23 December 2026}}</ref>
 
-== Posts ==
 {| class="wikitable stack"
 |+ Posts by Sasper Jands
-! scope="col" | Date !! scope="col" | Title !! scope="col" | Subtitle
+! scope="col" | Date !! scope="col" | Title !! scope="col" | Subject
 |-
-| 17 September 2026 || [https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater Memoir of a reformed picky eater] || "For people who want to learn a little too much about me"
+| 17 September 2026 || [https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater Memoir of a reformed picky eater] || Lunch
 |-
-| 17 September 2026 || [https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans Bonus food photos for all my super fans] || "An add on to Memoir of a reformed picky eater"
+| 17 September 2026 || [https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans Bonus food photos for all my super fans] || Photographs of lunch
 |-
-| 4 December 2026 || [https://sasperjands.substack.com/p/humanity-was-never-the-goal Humanity was never the goal] || "Humans will have to get over humans"
+| 4 December 2026 || [https://sasperjands.substack.com/p/humanity-was-never-the-goal Humanity was never the goal] || Evolution, AI and what comes after people
 |}
 
-=== Memoir of a reformed picky eater ===
-The memoir follows Sands from a childhood of eating almost nothing to a college career of eating everything on the table, including the food of others.<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref> It covers the bribes, the pasta, the pizza lunches and the two bicycle trips, and gives being a picky eater a score of 2.5 out of 10. A second part, written later, lowers the score. It is the main source for [[Diet of Jasper Sands]].
-
-=== Bonus food photos for all my super fans ===
-The second post is a supplement to the first and consists of photographs with captions.<ref name="photos">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Bonus food photos for all my super fans |url=https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref> It is the main source for what Jasperpedia knows about [[lettuce]]. The post reviews itself in its last line: "Maybe went a bit overkill here but it's my substack so whatever".
-
-=== Humanity was never the goal ===
-{{Main|Humanity was never the goal}}
-The third post is a long essay on evolution, AI and what comes after people.<ref name="humanity">{{cite web |last=Sands |first=Jasper |date=4 December 2026 |title=Humanity was never the goal |url=https://sasperjands.substack.com/p/humanity-was-never-the-goal |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref> It has 25 footnotes. There is one picture of food in it, for which it apologizes.
-
-== Readership ==
-Sands has addressed the readers as "my eleven loyal subscribers", and on another occasion as "All eleven of you, form an orderly line."<ref name="humanity" /> The target for the next post is twelve, which would be growth of nine percent.
-
-Reading the memoir carries an obligation. Its first part closes the account of the diet, and its last paragraph opens an account with the reader:
-
-{{Blockquote|You probably feel like you know me a bit better now. But I don't know you any better. So if you read this, you're now obligated to tell me a deep, dark secret. I await.|source=Sands, ''Memoir of a reformed picky eater''<ref name="memoir" />}}
-
-Secrets are received at the [[Jasperpedia:Personal appeal|usual address]].
+Jasperpedia covers the author's work. For the author's opinions, and for lunch, readers are referred to the source.
 
 == References ==
 {{reflist}}
 {{Navbox Jasper Sands}}
 [[Category:Spoonerisms]]
-[[Category:Substacks seeking a twelfth subscriber]]

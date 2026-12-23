@@ -1,0 +1,56 @@
+{{Short description|Five jobs and an opening}}
+{{pp-semi}}
+{{Hatnote|This article is about the past. For the future, see [[Jasperpedia:Personal appeal]].}}
+The '''career of [[Jasper Sands]]''' consists of five jobs in computing, six research groups and one [[Vacant|vacancy]].<ref name="cv">{{cite web |last=Sands |first=Jasper |title=Curriculum vitae |url=https://jaspersands.com/assets/jaspersands_cv.pdf |website=jaspersands.com |format=PDF |access-date=23 December 2026}}</ref> The jobs run from teaching children to code to simulating physics for an AI company. The vacancy opens in July 2027.
+
+{{Living figure|timeline}}
+
+== Jobs ==
+=== Smack Technologies (2026) ===
+Sands spent the summer of 2026 as an AI intern at Smack Technologies, building the physics and sensor simulation that sits underneath the company's AI. The simulation supplies the material that the AI learns from. Sands also compared open-weight models on speed, intelligence and how much they could do at once, and by the end the material came out 64 times faster.
+
+The last piece was to check the simulator against an answer it had not produced itself. The error from one simplification turned out to be at most 0.55%, and the simplification was kept on purpose.
+
+=== Highnote (2024) ===
+Highnote issues payment cards, and would like to know if anybody has broken in. Sands designed and ran the system that watches for it, which read more than a terabyte of logs a day, and wrote more than 100 detections for things that should not be happening. Some are rules. Some are models that know what normal looks like.
+
+=== Mindtrip (2023) ===
+Before Sands arrived at Mindtrip, a travel startup, engineers corrected mistakes in the data by typing directly into the live database. Sands built panels that did this for them, and took away the typing. It saved about 250 hours a month, and an unknown number of apologies.
+
+=== Bugcrowd (2020) ===
+Security researchers around the world send Bugcrowd descriptions of holes they have found in other people's software. Sands read them, worked out which holes were real, and told the owners.
+
+=== Sparkiverse (2020) ===
+Sands taught elementary school students to program. When COVID closed the classroom, class moved to Zoom and a few custom Minecraft servers. There is no record of a complaint.
+
+== Research groups ==
+{| class="wikitable stack"
+|+ Research positions<ref name="cv" />
+! scope="col" | Dates !! scope="col" | Group !! scope="col" class="with" | With !! scope="col" | Subject
+|-
+| Sep&nbsp;2024&nbsp;– May&nbsp;2025 || Foster Care Policy Database, WashU || || Taught LLaMA-3 to answer questions about foster-care rules, using about 50,000 policy documents<ref name="foster">{{cite web |title=fosterTuning |url=https://github.com/Jaspersands/fosterTuning |website=GitHub |access-date=23 December 2026}}</ref>
+|-
+| Sep&nbsp;2024&nbsp;– Jun&nbsp;2025 || Computer Vision & AI Lab, WashU || Umar Iqbal || Pipelines that parsed billions of forum posts for studies of whole populations
+|-
+| May&nbsp;2025&nbsp;– Dec&nbsp;2025 || CRIS Lab, Columbia || Venkat Venkatasubramanian || Turned questions about medicines, asked in plain English, into facts that can be used to check a protein structure
+|-
+| Sep&nbsp;2025&nbsp;– Dec&nbsp;2025 || Desdr, Columbia || Eugene Wu || Estimated crop losses for insurance in places where there is very little history<ref name="desdr">{{cite web |title=Desdr |url=https://columbia-desdr.github.io/ |publisher=Columbia University |access-date=23 December 2026}}</ref>
+|-
+| Sep&nbsp;2025&nbsp;– Jun&nbsp;2026 || Cidon Systems Research Lab, Columbia || Asaf Cidon || Spam and phishing detection, with Barracuda Networks
+|-
+| Sep&nbsp;2026&nbsp;– May&nbsp;2027 || Diraq and UNSW Sydney || Nard Dumoulin Stuyck, Henry Yuen || [[Charge-stability map|Thesis]]
+|}
+
+== Teaching ==
+Sands has been a teaching assistant for Intro to Quantum Computing at Columbia, and for Parallel & Concurrent Programming and Reverse Engineering & Malware Analysis at WashU. The two at WashU cover doing many things at once and finding out who did.
+
+Sands also ran the [[quantum algorithms reading group]], and tutored math and reading with St. Louis Tutor Me.
+
+== Vacancy ==
+The position from July 2027 is full time, in quantum computing or AI research. [[Jasperpedia:Personal appeal|Applications from employers are open.]]
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Employment]]
+[[Category:People available from July 2027]]

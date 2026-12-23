@@ -3,7 +3,8 @@
 window.Figures = (() => {
   'use strict';
   let api, $, $$, el, esc, icon;
-  const make = {};
+  const make = {},
+    root = document.documentElement;
   const clock = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   const spell = n => 'none one two three four five six seven eight nine ten'.split(' ')[n] || String(n);
   // how far along a slider is, for the blue part of its track
@@ -107,7 +108,9 @@ window.Figures = (() => {
     );
     if (log.length) $('.fig-log ol', f).innerHTML = log.slice(0, 4).map(entry).join('');
     $('figcaption', f).innerHTML =
-      '<b>Figure 1.</b> A patch of surface code with 49 qubits (dots) and 48 checks (tiles). Select a qubit to break it, or draw along a row. This is the only part of Jasperpedia that readers can damage.';
+      f.dataset.front
+        ? 'A <a href="#surface-code">surface code</a>: 49 qubits (dots) and 48 checks (tiles). Select a qubit to break it, or draw along a row. <a href="#user-syndromebot">SyndromeBot</a>, a real decoder, will put it back.'
+        : '<b>Figure 1.</b> A patch of surface code with 49 qubits (dots) and 48 checks (tiles). Select a qubit to break it, or draw along a row. This is the only part of Jasperpedia that readers can damage.';
     const status = $('.fig-status', side),
       now = $('[data-now]', side),
       say = (html, bad) => {
@@ -777,6 +780,593 @@ window.Figures = (() => {
     svg.addEventListener('blur', () => show(-1));
   };
 
+  /* ---------- the threshold: three sizes of patch ---------- */
+  make.threshold = f => {
+    const P = [2, 2.5, 2.8, 3, 3.3, 3.6, 4, 5],
+      svg = $('.chart', f),
+      stage = $('.fig-stage', f),
+      cursor = $('.cursor', svg),
+      Y = ['t3', 't5', 't7'].map(c => $$('circle.' + c, svg).map(n => 10 ** ((232 - n.getAttribute('cy')) / 140))),
+      x = p => 46 + ((p - 2) / 3) * 326;
+    const tip = el('<div class="chart-tip" hidden></div>');
+    stage.style.position = 'relative';
+    stage.append(tip);
+    let on = -1;
+    const show = i => {
+      on = i;
+      tip.hidden = i < 0;
+      cursor.innerHTML = i < 0 ? '' : `<line x1="${x(P[i])}" x2="${x(P[i])}" y1="24" y2="232"/>`;
+      if (i < 0) return;
+      const v = Y.map(r => r[i]),
+        best = v.indexOf(Math.min(...v));
+      tip.innerHTML =
+        `<b>${P[i]}% noise</b>` +
+        ['3 × 3', '5 × 5', '7 × 7']
+          .map(
+            (n, k) =>
+              `<br><span class="key t${3 + 2 * k}"></span>${n} lost ${v[k] < 10 ? v[k].toFixed(1) : Math.round(v[k])}%${k === best ? ' (best)' : ''}`
+          )
+          .join('');
+      const s = svg.getBoundingClientRect(),
+        b = stage.getBoundingClientRect(),
+        px = (x(P[i]) * s.width) / 392;
+      tip.style.left = Math.max(0, px + tip.offsetWidth + 16 < b.width ? px + 12 : px - tip.offsetWidth - 12) + 'px';
+      tip.style.top = s.top - b.top + ((i < 4 ? 14 : 118) * s.width) / 392 + 'px';
+    };
+    const at = e => {
+      const r = svg.getBoundingClientRect(),
+        q = 2 + ((((e.clientX - r.left) / r.width) * 392 - 46) / 326) * 3;
+      return P.reduce((b, p, i) => (Math.abs(p - q) < Math.abs(P[b] - q) ? i : b), 0);
+    };
+    svg.addEventListener('pointermove', e => show(at(e)));
+    svg.addEventListener('pointerdown', e => show(at(e)));
+    svg.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse') show(-1);
+    });
+    svg.tabIndex = 0;
+    svg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show(Math.min(P.length - 1, on + 1));
+      else if (e.key === 'ArrowLeft') show(Math.max(0, on - 1));
+      else return;
+      e.preventDefault();
+    });
+    svg.addEventListener('blur', () => show(-1));
+  };
+
+  /* ---------- the gross code: every check and its six wires ---------- */
+  make.gross = f => {
+    const W = 24,
+      H = 12,
+      svg = $('svg.gross', f),
+      wire = $('.wire', svg),
+      ends = $('.g-ends', svg),
+      tiles = $$('.tile', svg),
+      dots = $$('.qubit', svg);
+    const checks = f.dataset.wires.split(',').map(r => r.split(' ').map(Number)), // type, place, six qubits
+      checkAt = new Map(checks.map((c, i) => [c[1], i])),
+      dotAt = new Map(dots.map(d => [+d.getAttribute('cx') + W * d.getAttribute('cy'), d])),
+      heard = new Map([...dotAt.keys()].map(q => [q, checks.filter(c => c.indexOf(q, 2) > 0)]));
+    const broken = new Set();
+    let here = checks[54][1],
+      timer = 0;
+    const side = el(
+      '<div class="fig-side"><p class="fig-readout" role="status"></p><div class="row"><button class="btn" type="button" data-do="ten">Break ten qubits</button><button class="btn" type="button" data-do="clear">Repair everything</button></div></div>'
+    );
+    $('.fig-stage', f).after(side);
+    f.classList.add('live');
+    const read = $('.fig-readout', side);
+    const wires = (from, to) => {
+      const x = from % W,
+        y = Math.floor(from / W);
+      let d = '',
+        near = 0;
+      for (const q of to) {
+        let dx = (q % W) - x,
+          dy = Math.floor(q / W) - y;
+        dx -= W * Math.round(dx / W);
+        dy -= H * Math.round(dy / H);
+        if (Math.abs(dx) + Math.abs(dy) === 1) near++;
+        const X = x + dx,
+          Y = y + dy;
+        for (const ox of X < 0 ? [0, W] : X >= W ? [0, -W] : [0])
+          for (const oy of Y < 0 ? [0, H] : Y >= H ? [0, -H] : [0]) d += `M${x + ox} ${y + oy}l${dx} ${dy}`;
+      }
+      wire.setAttribute('d', d);
+      ends.innerHTML =
+        to.map(q => `<circle cx="${q % W}" cy="${Math.floor(q / W)}" r=".32"/>`).join('') +
+        `<circle class="hub" cx="${x}" cy="${y}" r=".32"/>`;
+      return near;
+    };
+    const paint = () => {
+      let lit = 0;
+      checks.forEach((c, i) => {
+        const on = c[0] === 1 && c.slice(2).filter(q => broken.has(q)).length % 2 === 1;
+        tiles[i].classList.toggle('lit', on);
+        lit += on;
+      });
+      for (const [q, d] of dotAt) d.classList.toggle('out', broken.has(q));
+      return lit;
+    };
+    const look = (n, quiet) => {
+      here = n;
+      if (checkAt.has(n)) {
+        const c = checks[checkAt.get(n)];
+        wires(n, c.slice(2));
+        if (!quiet)
+          read.innerHTML = `This check listens to six qubits. Four are next door. The other two are up the road.`;
+      } else {
+        wires(
+          n,
+          heard.get(n).map(c => c[1])
+        );
+        if (!quiet) read.innerHTML = `This qubit is watched by six checks, three of each color.`;
+      }
+      return n;
+    };
+    const tell = lit => {
+      const n = broken.size;
+      read.innerHTML = !n
+        ? 'Everything is in order. No checks are lit.'
+        : n === 1
+          ? 'One broken qubit, three lit checks. In a surface code there would be two at most, and they could be joined with a line.'
+          : `${cap(spell(n))} broken qubits, ${lit ? `${spell(lit)} lit checks` : 'and not one lit check. That is the dangerous kind'}.${lit && lit < 3 * n ? ' Some of the evidence has canceled out.' : ''}`;
+    };
+    const flip = q => {
+      broken.has(q) ? broken.delete(q) : broken.add(q);
+      look(q, true);
+      tell(paint());
+    };
+    const place = e => {
+      const r = svg.getBoundingClientRect(),
+        k = r.width / (W + 0.4),
+        x = Math.round((e.clientX - r.left) / k - 0.7),
+        y = Math.round((e.clientY - r.top) / k - 0.7);
+      return Math.max(0, Math.min(W - 1, x)) + W * Math.max(0, Math.min(H - 1, y));
+    };
+    const rest = () => {
+      clearInterval(timer);
+      timer = 0;
+    };
+    svg.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      rest();
+      const n = place(e);
+      if (n !== here) look(n);
+    });
+    svg.addEventListener('click', e => {
+      rest();
+      const n = place(e);
+      dotAt.has(n) ? flip(n) : look(n);
+    });
+    svg.setAttribute('role', 'group');
+    svg.setAttribute(
+      'aria-label',
+      'The gross code. Use the arrow keys to move between qubits and checks and see how they are wired, and Enter to break a qubit.'
+    );
+    svg.tabIndex = 0;
+    svg.addEventListener('keydown', e => {
+      const x = here % W,
+        y = Math.floor(here / W),
+        go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (go) look(((x + go[0] + W) % W) + W * ((y + go[1] + H) % H));
+      else if ((e.key === 'Enter' || e.key === ' ') && dotAt.has(here)) flip(here);
+      else return;
+      rest();
+      e.preventDefault();
+    });
+    side.addEventListener('click', e => {
+      const b = e.target.closest('[data-do]');
+      if (!b) return;
+      rest();
+      broken.clear();
+      if (b.dataset.do === 'ten') {
+        const all = [...dotAt.keys()];
+        while (broken.size < 10) broken.add(all[Math.floor(Math.random() * all.length)]);
+      }
+      tell(paint());
+    });
+    look(here);
+    // until somebody touches it, the figure walks through the checks by itself
+    if (!api.calm.matches)
+      timer = setInterval(() => {
+        if (!svg.isConnected || document.hidden || !svg.getClientRects().length) return;
+        const r = svg.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) look(checks[Math.floor(Math.random() * checks.length)][1]);
+      }, 1700);
+  };
+
+  /* ---------- surprise: a model that has read only this encyclopedia ---------- */
+  make.surprise = async f => {
+    const plain = t =>
+      t
+        .replace(/\[\w+\]/g, '')
+        .replace(/[‘’]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[\u2013\u2212\u2014]/g, '-')
+        .replace(/[^\x20-\x7e]+/g, ' ')
+        .replace(/ +/g, ' ');
+    const ORDER = 5,
+      SIZE = 95, // every character on a keyboard
+      seen = new Map(),
+      sentences = [];
+    let read = '';
+    for (const p of $$('#content article:not(.is-special) .body p, #content article:not(.is-special) .body li, #content article:not(.is-special) .body td')) {
+      if (p.closest('.fig, .navbox, .reflist, .ambox, .is-main')) continue;
+      const t = plain(p.textContent).trim();
+      if (t.length < 3) continue;
+      read += t + ' ';
+      if (p.tagName === 'P')
+        for (const m of t.matchAll(/(?<=^|\. )[A-Z][^.?!]{44,92}\./g)) if (!/["()]/.test(m[0])) sentences.push(m[0]);
+    }
+    for (let i = 0; i < read.length; i++)
+      for (let k = 0; k <= ORDER && k <= i; k++) {
+        const c = read.slice(i - k, i);
+        let e = seen.get(c);
+        if (!e) seen.set(c, (e = { n: 0, m: new Map() }));
+        e.n++;
+        e.m.set(read[i], (e.m.get(read[i]) || 0) + 1);
+        if (i % 9000 === 0 && k === 0) await new Promise(r => setTimeout(r));
+      }
+    // how likely the model thinks a letter is, given the letters before it: long memories first, shorter ones where those run out
+    const chance = (before, c) => {
+      let p = 1 / SIZE;
+      for (let k = 0; k <= ORDER && k <= before.length; k++) {
+        const e = seen.get(before.slice(before.length - k));
+        if (!e) break;
+        p = ((e.m.get(c) || 0) + e.m.size * p) / (e.n + e.m.size);
+      }
+      return p;
+    };
+    const next = before => {
+      let k = Math.min(ORDER, before.length),
+        e;
+      while (!(e = seen.get(before.slice(before.length - k)))) k--;
+      if (e.m.size === 1 && k > 2 && Math.random() < 0.3) e = seen.get(before.slice(before.length - k + 1)) || e;
+      let r = Math.random() * e.n;
+      for (const [c, n] of e.m) if ((r -= n) <= 0) return c;
+      return ' ';
+    };
+    const stage = $('.fig-stage', f);
+    f.classList.add('live');
+    stage.innerHTML = `<label class="sur-label" for="sur-text">Write something</label><textarea id="sur-text" rows="2" maxlength="180" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row"><button class="btn" type="button" data-s="wiki">A sentence from Jasperpedia</button><button class="btn" type="button" data-s="alice">A sentence from <i>Alice</i></button><button class="btn" type="button" data-s="cat">A cat on the keyboard</button><button class="btn go" type="button" data-s="on">Let it carry on</button></div>
+      <p class="sur-letters" aria-hidden="true"></p>
+      <div class="sur-bars" role="status"></div>`;
+    $('figcaption', f).innerHTML =
+      `<b>Figure 1.</b> The bluer the letter, the bigger the surprise, and the more it costs to store. The model learned to guess letters from the ${Math.round(read.length / 1000)},000 characters of Jasperpedia, a moment ago, on this device. It has never read anything else, and it shows.`;
+    const box = $('textarea', stage),
+      out = $('.sur-letters', stage),
+      bars = $('.sur-bars', stage);
+    let timer = 0,
+      own = false;
+    const draw = () => {
+      const t = plain(box.value);
+      let bits = 0;
+      const marks = [...t]
+        .map((c, i) => {
+          const b = -Math.log2(chance(t.slice(Math.max(0, i - ORDER), i), c));
+          bits += b;
+          return `${i && t[i - 1] === ' ' ? '</b><b>' : ''}<span${b > 5.4 ? ' class="hi"' : ''} style="--b:${Math.min(1, b / 9).toFixed(2)}">${esc(c)}</span>`;
+        })
+        .join('');
+      out.innerHTML = `<b>${marks}</b>`;
+      box.style.height = 'auto';
+      box.style.height = Math.max(64, box.scrollHeight + 2) + 'px';
+      const n = t.length,
+        full = n * 8,
+        small = Math.ceil(bits),
+        k = full / Math.max(1, small);
+      bars.innerHTML = n
+        ? `<p><span>Written out</span><i style="width:100%"></i><b>${full.toLocaleString('en-US')} bits</b></p><p><span>As surprises</span><i class="s" style="width:${Math.min(100, 100 / k)}%"></i><b>${small.toLocaleString('en-US')} bits</b></p><p class="sur-sum">${k >= 1.05 ? `${k.toFixed(1)} times smaller.` : 'No smaller at all.'} ${own ? 'It finds its own writing easy to guess.' : k > 5.5 ? 'It has read this before.' : k > 2.4 ? 'It has a rough idea of English.' : k > 1.4 ? 'It is not sure what this is about.' : 'It did not see that coming.'}</p>`
+        : '<p class="sur-sum">Nothing to store. This is the best case.</p>';
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+    };
+    const carry = () => {
+      stop();
+      own = true;
+      if (box.value.length > 110) box.value = '';
+      let left = 150;
+      const step = () => {
+        const c = next(plain(box.value).slice(-ORDER));
+        box.value += c;
+        left--;
+        if (left <= 0 || box.value.length >= 178 || (c === '.' && left < 110)) {
+          stop();
+          return false;
+        }
+        return true;
+      };
+      if (api.calm.matches) while (step());
+      else
+        timer = setInterval(() => {
+          step();
+          draw();
+        }, 45);
+      draw();
+    };
+    box.addEventListener('input', () => {
+      own = false;
+      stop();
+      draw();
+    });
+    let turn = 0;
+    stage.addEventListener('click', e => {
+      const b = e.target.closest('[data-s]');
+      if (!b) return;
+      stop();
+      const s = b.dataset.s;
+      if (s === 'on') return carry();
+      own = false;
+      box.value =
+        s === 'wiki'
+          ? sentences[Math.floor(Math.random() * sentences.length)]
+          : s === 'alice'
+            ? ['Alice was beginning to get very tired of sitting by her sister on the bank.', 'So she was considering in her own mind, as well as she could, for the hot day made her feel very sleepy.', 'Down, down, down. Would the fall never come to an end?'][turn++ % 3]
+            : Array.from({ length: 34 }, () => 'asdfghjkl;qwertyuiop[]zxcvbnm,./0987654321'[Math.floor(Math.random() * 42)]).join('');
+      draw();
+    });
+    box.value = 'Jasper Sands is a computer scientist, and so is the cat.';
+    draw();
+  };
+
+  /* ---------- a tree in hyperbolic space, to be pushed around ---------- */
+  make.disk = f => {
+    const L = 1.25, // length of a branch
+      DEEP = 8;
+    // a view of the disk is a pair of complex numbers (a, b): z goes to (az + b) / (b*z + a*)
+    const mul = (p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0]],
+      con = p => [p[0], -p[1]],
+      add = (p, q) => [p[0] + q[0], p[1] + q[1]];
+    const then = (A, B) => [
+      add(mul(A[0], B[0]), mul(A[1], con(B[1]))),
+      add(mul(A[0], B[1]), mul(A[1], con(B[0])))
+    ];
+    const put = (M, x, y) => {
+      const n = add(mul(M[0], [x, y]), M[1]),
+        d = add(mul(con(M[1]), [x, y]), con(M[0])),
+        k = d[0] * d[0] + d[1] * d[1],
+        r = mul(n, con(d));
+      return [r[0] / k, r[1] / k];
+    };
+    const back = M => [con(M[0]), [-M[1][0], -M[1][1]]];
+    const turn = g => [
+      [Math.cos(g / 2), Math.sin(g / 2)],
+      [0, 0]
+    ];
+    const slide = (x, y) => {
+      const k = 1 / Math.sqrt(1 - x * x - y * y);
+      return [
+        [k, 0],
+        [x * k, y * k]
+      ];
+    };
+    const steps = [0, 1, 2].map(k =>
+      then(then(turn((2 * Math.PI * k) / 3), slide(Math.tanh(L / 2), 0)), turn(Math.PI))
+    );
+    const spokes = [0, 1, 2].map(k =>
+      [0, 0.35, 0.7, 1].map(u => {
+        const r = Math.tanh((u * L) / 2),
+          g = (2 * Math.PI * k) / 3;
+        return [r * Math.cos(g), r * Math.sin(g)];
+      })
+    );
+    const HUE = [218, 8, 42],
+      canvas = el(
+        '<canvas width="600" height="600" tabindex="0" role="img" aria-label="A round window on a tree that never ends. Drag it, or use the arrow keys, to move."></canvas>'
+      ),
+      g = canvas.getContext('2d');
+    if (!g) return;
+    $('.disk', f).replaceChildren(canvas);
+    f.classList.add('live');
+    const side = $('.fig-side', f);
+    side.innerHTML =
+      '<p class="fig-readout" role="status"></p><div class="row"><button class="btn" type="button">Back to the start</button></div>';
+    const read = $('.fig-readout', side);
+    let view = turn(Math.PI / 2),
+      path = [], // the turns taken from the start to the fork nearest the middle
+      goal = -1, // the branch it is walking along, if any
+      own = false,
+      frame = 0,
+      last = 0,
+      said = -1,
+      held = null;
+    const hue = () => path.reduce((h, k, i) => (i ? h + (k === 1 ? 9 : -9) : HUE[k]), 0);
+    // keep the fork nearest the middle as the root, so that the tree never runs out
+    const settle = () => {
+      for (let guard = 0; guard < 40; guard++) {
+        const at = M => {
+          const [x, y] = put(M, 0, 0);
+          return x * x + y * y;
+        };
+        const now = at(view),
+          up = path.length ? then(view, back(steps[path[path.length - 1]])) : null;
+        if (up && at(up) < now - 1e-9) {
+          view = up;
+          path.pop();
+          continue;
+        }
+        const k = (path.length ? [1, 2] : [0, 1, 2]).find(k => at(then(view, steps[k])) < now - 1e-9);
+        if (k === undefined) break;
+        view = then(view, steps[k]);
+        path.push(k);
+      }
+      const n = Math.sqrt(view[0][0] ** 2 + view[0][1] ** 2 - view[1][0] ** 2 - view[1][1] ** 2);
+      view = view.map(p => [p[0] / n, p[1] / n]);
+    };
+    const css = n => getComputedStyle(f).getPropertyValue(n).trim();
+    const draw = () => {
+      const w = canvas.width,
+        R = w / 2 - 4,
+        dark = css('--bg') !== '#fff';
+      g.setTransform(1, 0, 0, 1, w / 2, w / 2);
+      g.clearRect(-w, -w, 2 * w, 2 * w);
+      g.fillStyle = css('--bg');
+      g.beginPath();
+      g.arc(0, 0, R, 0, 7);
+      g.fill();
+      g.save();
+      g.clip();
+      g.lineCap = 'round';
+      const edge = (M, k, h) => {
+        const p = spokes[k].map(z => put(M, z[0], z[1])),
+          m = p[2],
+          s = 1 - m[0] * m[0] - m[1] * m[1];
+        if (s < 0.012) return;
+        g.strokeStyle = `hsl(${h} ${dark ? 68 : 62}% ${dark ? 66 : 46}%)`;
+        g.lineWidth = Math.max(0.7, R * 0.05 * s);
+        g.beginPath();
+        g.moveTo(p[0][0] * R, p[0][1] * R);
+        for (let i = 1; i < 4; i++) g.lineTo(p[i][0] * R, p[i][1] * R);
+        g.stroke();
+      };
+      const grow = (M, d, h, from) => {
+        for (const k of [0, 1, 2]) {
+          if (k === from) continue;
+          const nh = h === null ? HUE[k] : h + (k === 1 ? 9 : -9);
+          edge(M, k, nh);
+          if (d < DEEP) grow(then(M, steps[k]), d + 1, nh, 0);
+        }
+      };
+      grow(view, 0, path.length ? hue() : null, path.length ? 0 : -1);
+      // and back the way we came
+      let M = view;
+      for (let i = path.length - 1; i >= 0 && i > path.length - 2 - DEEP; i--) {
+        edge(M, 0, i ? path.slice(0, i + 1).reduce((h, k, j) => (j ? h + (k === 1 ? 9 : -9) : HUE[k]), 0) : HUE[path[0]]);
+        const k = path[i],
+          P = then(M, back(steps[k])),
+          h = i ? path.slice(0, i).reduce((h, q, j) => (j ? h + (q === 1 ? 9 : -9) : HUE[q]), 0) : null;
+        for (const o of i ? [1, 2] : [0, 1, 2])
+          if (o !== k) {
+            const nh = h === null ? HUE[o] : h + (o === 1 ? 9 : -9);
+            edge(P, o, nh);
+            if (path.length - i < DEEP) grow(then(P, steps[o]), path.length - i + 1, nh, 0);
+          }
+        M = P;
+      }
+      g.restore();
+      // home, if it is in sight
+      let H = view;
+      for (let i = path.length - 1; i >= 0; i--) H = then(H, back(steps[path[i]]));
+      const [hx, hy] = put(H, 0, 0),
+        hs = 1 - hx * hx - hy * hy;
+      if (hs > 0.02) {
+        g.fillStyle = css('--text');
+        g.beginPath();
+        g.arc(hx * R, hy * R, Math.max(2, R * 0.045 * hs), 0, 7);
+        g.fill();
+      }
+      g.strokeStyle = css('--line');
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(0, 0, R, 0, 7);
+      g.stroke();
+      const n = path.length;
+      if (n !== said) {
+        said = n;
+        read.innerHTML = !n
+          ? 'Drag the tree. Every branch is the same length, and each one splits in two. They only look smaller toward the edge.'
+          : `You are ${n < 11 ? spell(n) : n} ${n === 1 ? 'branch' : 'branches'} from the start. There ${n < 3 ? 'are' : 'were'} ${(3 * 2 ** (n - 1)).toLocaleString('en-US')} places like this one to end up.`;
+      }
+    };
+    // Slide the view. Between the branches there is nothing at all, so it is never let far from a fork.
+    const move = (dx, dy) => {
+      const r = Math.hypot(dx, dy);
+      if (r > 0.5) (dx *= 0.5 / r), (dy *= 0.5 / r);
+      view = then(slide(dx, dy), view);
+      const n = path.length;
+      settle();
+      if (n !== path.length) goal = -1;
+    };
+    // pushed into empty space, it follows the nearest branch instead
+    const leash = () => {
+      for (let i = 0; i < 8 && Math.hypot(...put(view, 0, 0)) > 0.42; i++) {
+        const near = (path.length ? [1, 2] : [0, 1, 2])
+          .map(k => put(then(view, steps[k]), 0, 0))
+          .concat(path.length ? [put(then(view, back(steps[path[path.length - 1]])), 0, 0)] : [])
+          .sort((a, b) => Math.hypot(...a) - Math.hypot(...b))[0];
+        move(-near[0] * 0.3, -near[1] * 0.3);
+      }
+    };
+    const visible = () => {
+      const r = canvas.getBoundingClientRect();
+      return canvas.isConnected && r.width > 0 && r.bottom > 0 && r.top < innerHeight && !document.hidden;
+    };
+    const tick = t => {
+      const dt = Math.min(0.05, (t - last) / 1000 || 0.016);
+      last = t;
+      frame = 0;
+      if (held || !canvas.isConnected) return;
+      const [x, y] = put(goal < 0 ? view : then(view, steps[goal]), 0, 0),
+        r = Math.hypot(x, y);
+      if (own && r < 0.002) return;
+      if (visible()) {
+        if (!own && r < 0.1) goal = path.length ? 1 + Math.floor(Math.random() * 2) : Math.floor(Math.random() * 3);
+        else {
+          const k = own ? 1 - Math.exp(-6 * dt) : Math.min(1, (0.34 * dt) / r);
+          move(-x * k, -y * k);
+        }
+        draw();
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      if (!frame) (last = performance.now()), (frame = requestAnimationFrame(tick));
+    };
+    const spot = e => {
+      const r = canvas.getBoundingClientRect(),
+        x = ((e.clientX - r.left) / r.width) * 2 - 1,
+        y = ((e.clientY - r.top) / r.height) * 2 - 1,
+        n = Math.hypot(x, y);
+      return n > 0.92 ? [(x * 0.92) / n, (y * 0.92) / n] : [x, y];
+    };
+    canvas.addEventListener('pointerdown', e => {
+      own = true;
+      goal = -1;
+      held = spot(e);
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!held) return;
+      const to = spot(e);
+      // put the point under the finger where the finger now is
+      view = then(then(slide(...to), slide(-held[0], -held[1])), view);
+      held = to;
+      settle();
+      leash();
+      draw();
+    });
+    const drop = () => {
+      if (!held) return;
+      held = null;
+      run();
+    };
+    canvas.addEventListener('pointerup', drop);
+    canvas.addEventListener('pointercancel', drop);
+    canvas.addEventListener('keydown', e => {
+      const go = { ArrowLeft: [0.34, 0], ArrowRight: [-0.34, 0], ArrowUp: [0, 0.34], ArrowDown: [0, -0.34] }[e.key];
+      if (!go) return;
+      e.preventDefault();
+      own = true;
+      goal = -1;
+      move(...go);
+      leash();
+      draw();
+    });
+    $('.btn', side).onclick = () => {
+      own = true;
+      goal = -1;
+      path = [];
+      view = turn(Math.PI / 2);
+      draw();
+    };
+    new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-color'] });
+    draw();
+    if (!api.calm.matches) run();
+  };
+
   /* ---------- counting stripes, against a neural network ---------- */
   const FIRST = {
     n: 5,
@@ -1008,7 +1598,7 @@ window.Figures = (() => {
     job: 'Thank you. This is the largest of the amounts available.',
     interview: 'Thank you. You have already done the background reading.',
     question: 'Thank you. An answer will be attempted.',
-    secret: 'Thank you. You and Jasper are now even.'
+    correction: 'Thank you. An error has been detected, and may even be corrected.'
   };
   make.appeal = f => {
     const to = $('.give-to', f),
@@ -1040,18 +1630,6 @@ window.Figures = (() => {
           console.info(`Figure ${n} stays still: ${e.message}`);
         });
     }
-    $$('.turn-slot:empty', node).forEach(s => {
-      const b = el('<button class="btn" type="button">Turn the page around</button>'),
-        cell = s.closest('td'),
-        note = $('.infobox-caption', cell),
-        first = note.innerHTML;
-      s.append(b);
-      b.onclick = () => {
-        const on = $('img', cell).classList.toggle('turned');
-        b.textContent = on ? 'Turn it back' : 'Turn the page around';
-        note.innerHTML = on ? 'The report, turned around. The result is still not on it.' : first;
-      };
-    });
   }
   return { start };
 })();

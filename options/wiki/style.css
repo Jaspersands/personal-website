@@ -46,6 +46,9 @@
   --z-lit: #d73333;
   --s1: #3366cc;
   --s2: #c4572e;
+  --t3: #94b0e8;
+  --t5: #4b78d4;
+  --t7: #173a86;
   --good: #14866d;
   --gold: #8a6d00;
   --drawing: none;
@@ -106,6 +109,9 @@
     --z-lit: #f0635c;
     --s1: #6d95ea;
     --s2: #d9794a;
+    --t3: #3c5fae;
+    --t5: #7ea0ee;
+    --t7: #d5e1ff;
     --good: #3fbf9f;
     --gold: #c9a227;
     --drawing: invert(1) hue-rotate(180deg);
@@ -162,6 +168,9 @@
   --z-lit: #f0635c;
   --s1: #6d95ea;
   --s2: #d9794a;
+  --t3: #3c5fae;
+  --t5: #7ea0ee;
+  --t7: #d5e1ff;
   --good: #3fbf9f;
   --gold: #c9a227;
   --drawing: invert(1) hue-rotate(180deg);
@@ -3466,68 +3475,327 @@ input[type="range"]::-moz-range-thumb {
   margin: 6px 0 4px;
 }
 
-/* timeline of the diet */
+/* career timeline */
 .tl {
-  position: relative;
+  --name: 11.5em;
+  font-size: 14px;
+  line-height: 1.2;
 }
 
-.tl-head {
+.tl-head,
+.tl-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  font-size: 13.5px;
-  line-height: 1.3;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: var(--name) minmax(0, 1fr);
+  align-items: center;
 }
 
-.tl-head span {
-  padding: 0 2px 6px 6px;
+.tl-years {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-years span {
+  padding: 0 0 5px 4px;
 }
 
 .tl-row {
-  position: relative;
-  height: 50px;
-  background: repeating-linear-gradient(to right, var(--line-2) 0 1px, transparent 1px 25%);
+  height: 25px;
 }
 
 .tl-name {
-  position: absolute;
-  left: 6px;
-  top: 5px;
-  font-size: 14px;
-  line-height: 1.2;
-  background: var(--mat);
-  padding: 0 4px 0 0;
+  padding-right: 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tl-track {
+  position: relative;
+  height: 100%;
+  background: repeating-linear-gradient(to right, var(--line-2) 0 1px, transparent 1px 12.5%);
 }
 
 .tl-row i {
   position: absolute;
-  top: 26px;
+  top: 5px;
   height: 15px;
+  min-width: 5px;
   background: var(--c);
 }
 
-.tl .c1 {
-  --c: #b9813f;
-}
-
-.tl .c2 {
-  --c: #b3261c;
-}
-
-.tl .c3 {
-  --c: #e0a021;
-}
-
-.tl .c4 {
-  --c: #2f8f3a;
-}
-
-.tl .c5 {
+.tl .c1,
+.key.c1 {
   --c: #3366cc;
 }
 
-.tl .fade {
-  background: linear-gradient(to right, var(--c) 45%, transparent);
+.tl .c2,
+.key.c2 {
+  --c: #2f8f5b;
+}
+
+.tl .c3,
+.key.c3 {
+  --c: #c4572e;
+}
+
+.tl .c4,
+.key.c4 {
+  --c: transparent;
+  border: 1.5px dashed var(--new);
+}
+
+.key.c1,
+.key.c2,
+.key.c3,
+.key.c4 {
+  background: var(--c);
+  height: 12px;
+  border-radius: 0;
+}
+
+@media (max-width: 560px) {
+  .tl {
+    --name: 7.4em;
+    font-size: 13px;
+  }
+
+  .tl-name {
+    white-space: normal;
+    line-height: 1.05;
+    font-size: 12.5px;
+  }
+
+  .tl-years {
+    font-size: 12px;
+  }
+
+  .tl-years span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  .tl-row {
+    height: 31px;
+  }
+
+  .tl-row i {
+    top: 8px;
+  }
+}
+
+/* threshold chart */
+.fig-thr {
+  max-width: 560px;
+}
+
+.chart path.t3,
+.chart path.t5,
+.chart path.t7 {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.chart .t3,
+.key.t3 {
+  --c: var(--t3);
+}
+
+.chart .t5,
+.key.t5 {
+  --c: var(--t5);
+}
+
+.chart .t7,
+.key.t7 {
+  --c: var(--t7);
+}
+
+.chart path.t3,
+.chart path.t5,
+.chart path.t7 {
+  stroke: var(--c);
+}
+
+.chart circle.t3,
+.chart circle.t5,
+.chart circle.t7 {
+  fill: var(--c);
+}
+
+.key.t3,
+.key.t5,
+.key.t7 {
+  background: var(--c);
+}
+
+/* gross code */
+.fig-gross {
+  max-width: 860px;
+}
+
+.fig-gross .fig-stage svg {
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.fig-gross .tile {
+  stroke: var(--bg);
+  stroke-width: 0.06;
+}
+
+.gross .qubit {
+  fill: var(--text);
+}
+
+.gross .qubit.out {
+  fill: var(--new);
+  stroke: var(--new);
+  stroke-width: 0.26;
+}
+
+.gross .wire {
+  fill: none;
+  stroke: var(--s1);
+  stroke-width: 0.13;
+  stroke-linecap: round;
+}
+
+.gross .g-ends circle {
+  fill: none;
+  stroke: var(--s1);
+  stroke-width: 0.12;
+}
+
+.gross .g-ends .hub {
+  fill: var(--s1);
+}
+
+.gross .wire,
+.gross .g-ends {
+  pointer-events: none;
+}
+
+/* surprise */
+.fig-surprise {
+  max-width: 720px;
+}
+
+.sur-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.fig-surprise textarea {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.4 var(--sans);
+  resize: vertical;
+}
+
+.sur-letters {
+  margin: 14px 0 12px !important;
+  font: 700 19px/1.75 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.sur-letters b {
+  display: inline-block;
+}
+
+.sur-letters span {
+  display: inline-block;
+  min-width: 0.66em;
+  margin: 0 1px 2px 0;
+  text-align: center;
+  white-space: pre;
+  background: rgb(51 102 204 / var(--b));
+  box-shadow: inset 0 0 0 1px var(--line-3);
+}
+
+.sur-letters .hi {
+  color: #fff;
+}
+
+.sur-bars p {
+  display: grid;
+  grid-template-columns: 7.4em minmax(0, 1fr) 5.4em;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+  font-size: max(0.92em, 14.5px);
+}
+
+.sur-bars i {
+  height: 14px;
+  background: var(--line);
+  transition: width 0.25s;
+}
+
+.sur-bars i.s {
+  background: var(--s1);
+}
+
+.sur-bars b {
+  font-variant-numeric: tabular-nums;
+}
+
+.sur-bars .sur-sum {
+  display: block;
+  margin-top: 8px;
+}
+
+/* hyperbolic disk */
+.fig-disk {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 4px 24px;
+  align-items: center;
+  max-width: 760px;
+}
+
+.fig-disk figcaption {
+  grid-column: 1 / -1;
+}
+
+.disk canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.disk canvas:active {
+  cursor: grabbing;
+}
+
+.disk .rim {
+  fill: var(--bg);
+  stroke: var(--line);
+}
+
+@media (max-width: 560px) {
+  .fig-disk {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* the figure on the main page */
+.mp-body .fig {
+  margin: 4px auto 2px;
+  border: 0;
+  background: none;
+  padding: 4px 0;
 }
 
 /* thesis map */

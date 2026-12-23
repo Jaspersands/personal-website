@@ -28,7 +28,7 @@ One step of "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" 
 
 == See also ==
 * [[Breakthrough]]
-* [[Hamster maze trial]]
+* [[Noise-aware adiabatic ansatz]], one that got its own article
 
 == References ==
 {{reflist}}

@@ -1,20 +1,23 @@
 {{Short description|Front page of Jasperpedia}}
 {{pp-semi}}
 {{Main Page banner|text='''Welcome to Jasperpedia''', the encyclopedia of one person, which anybody can read and one person can edit.}}
+{{Main Page box|purple|title=Today's featured figure (please vandalize it)|
+{{Living figure|patchmain}}
+}}
 {{Main Page column|left|
 {{Main Page box|green|title=From today's featured article|
-[[File:kid-ketchup.jpg|border|link=Diet of Jasper Sands|alt=Jasper as a small child at a table with a plate of apple and banana and a plate that holds only ketchup]]
-The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: Bread, Ketchup, Pizza, Sour Patch and Vacuum. For most of its history it was narrow. Every lunch in middle school and high school was pizza, and tubs of peanut butter were packed for a trip to France. In college Sands started trying everything, and later trained for triathlon on as much as 8,000 calories a day. The table of foods lists nineteen, among them apple in ketchup and banana in ketchup. ([[Diet of Jasper Sands|'''Full article...''']])
+{{Living figure|ftthumb}}
+'''[[ft-algorithms]]''' runs Shor's algorithm and some small chemistry on a simulated quantum computer that keeps breaking. [[Jasper Sands]] ran 316 simulated experiments to find out how often the basic operations fail, and then ran whole algorithms on a machine that fails that often. On a small machine the answer is noise. On a large enough one it comes out as well as if nothing had ever gone wrong. The biggest number it has been given to factor is 143, and it was right about that. ([[ft-algorithms|'''Full article...''']])
 
-{{Main Page more|Recently featured: [[Surface code]] · [[Hamster maze trial]] · [[Cycling tours of Jasper Sands]]}}
+{{Main Page more|Recently featured: [[Surface code]] · [[Charge-stability map]] · [[Cycling tours of Jasper Sands]]}}
 }}
 {{Main Page box|green|title=Did you know ...|
-* ... that '''[[Jasper Sands]]''' had not tried rice before college?
 * ... that a '''[[surface code]]''' can tell that something has gone wrong, but not what?
-* ... that a '''[[hamster maze trial|hamster]]''' was once timed looking for broccoli, and that nobody knows how long it took?
-* ... that a simulated quantum computer has been asked to factor '''[[143 (number)|143]]''', and that the answer was the one everybody expected?
 * ... that '''[[Q-Search]]''' has kept a list of 966 ideas that do not work, so that other people can fail at something new?
+* ... that the '''[[gross code]]''' is named after the number 144?
+* ... that '''[[Compression with a language model|a language model]]''' can make ''Alice in Wonderland'' 39 times smaller, possibly because it has read it?
 * ... that in 2025 '''[[Cycling tours of Jasper Sands#Jasper to Banff (2025)|Jasper left Jasper]]''' by bicycle?
+* ... that a '''[[quantum algorithms reading group|reading group]]''' at Columbia finished what it was reading?
 {{Main Page more|[[Special:Random|Random article]] · [[Special:AllPages|All articles]]}}
 }}
 }}
@@ -22,9 +25,9 @@ The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: B
 {{Main Page box|blue|title=In the news|
 {{Living figure|starthumb}}
 * Muhammad Imran and Jasper Sands '''[[Polynomial sequences and hidden subgroups in nilpotent groups|post a paper]]''' with an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. It is right every time. ([https://arxiv.org/abs/2612.21838 arXiv])
-* '''[[Sasper Jands]]''' publishes "[[Humanity was never the goal]]", an essay of about 8,500 words, and sets a target of twelve subscribers.
 * '''[[Q-Search]]''' rules out its 966th idea for a new quantum speedup.
 * In Sydney, a neural network learns to '''[[Charge-stability map|count stripes]]'''.
+* '''[[WhatTheDuck]]''' wins the State Street and Classiq challenge at MIT's quantum hackathon.
 {{Main Page more|'''Ongoing:''' [[Charge-stability map#Thesis|Thesis]] · [[Breakthrough|Search for a breakthrough]]<br />'''Recent deaths:''' [[Q-Search#Results|966 ideas]]<br />'''Upcoming:''' [[Jasperpedia:Personal appeal|Full-time work (July 2027)]]}}
 }}
 {{Main Page box|blue|title=On this day|
@@ -37,10 +40,10 @@ The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: B
 {{Main Page box|plain|title=Other areas of Jasperpedia|
 * '''[[Talk:Jasper Sands|Talk page]]''': the place for disagreements, such as whether to delete the number 143.
 * '''[[Jasper Sands (Simple English)|Simple English edition]]''': the same person in shorter sentences. One article.
-* '''[[Jasperpedia:About|About Jasperpedia]]''': the policies, including the official position on ketchup.
+* '''[[Jasperpedia:About|About Jasperpedia]]''': the policies, including the one that requires a conflict of interest.
 * '''[[Jasperpedia:Personal appeal|Personal appeal]]''': how to hire the subject.
 }}
 {{Main Page box|plain|title=Jasperpedia's sister projects|
-Jasperpedia is about Jasper Sands, who also runs a range of [[QWordle and other web applications|other projects]]:
+Jasperpedia is about Jasper Sands, who also runs a range of other projects:
 {{Sister projects}}
 }}

@@ -1,0 +1,32 @@
+{{Short description|Bacterial DNA in curved space}}
+{{pp-semi}}
+{{Infobox study
+| name = HyperAMR
+| authors = John C. Papciak, [[Jasper Sands]]
+| year = 2025
+| subject = Antibiotic resistance
+| data = 254,497 pieces of DNA
+| species = 25
+| curvature = Negative
+| pdf = [https://jaspersands.com/assets/hyperamr_paper.pdf Write-up]
+}}
+'''HyperAMR''' is a program that looks at a piece of bacterial DNA and says which antibiotics it is likely to resist. It was made by John C. Papciak and [[Jasper Sands]] in 2025.<ref name="hyperamr">{{cite web |last=Sands |first=Jasper |last2=Papciak |first2=John C. |date=2025 |title=HyperAMR |url=https://jaspersands.com/assets/hyperamr_paper.pdf |website=jaspersands.com |format=PDF}}</ref> It keeps what it has learned in hyperbolic space, where there is more room.
+
+== Why curved space ==
+Bacteria come in a family tree, and so do resistance genes. Trees are awkward to draw on flat paper. Every branch splits, the splits split, and within a few steps there is nowhere left to put them.
+
+In hyperbolic space the amount of room grows as fast as a tree does, so every twig gets its own place. Figure 1 is a window onto it.
+
+{{Living figure|disk}}
+
+== Results ==
+The program was trained on 254,497 pieces of DNA from 25 species of bacteria, covering 13 classes of antibiotic, and compared with the same program in ordinary flat space. The curved one did as well or better on the main score.<ref name="hyperamr" />{{efn|Macro-averaged area under the precision-recall curve. The best was 0.442.}}
+
+== Notes ==
+{{notelist}}
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Machine learning]]
+[[Category:Negative curvature]]

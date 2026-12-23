@@ -43,7 +43,7 @@
       ? null
       : /^fig-/.test(img)
         ? {
-            src: `img/${{ 'fig-star': 'star', 'fig-patch': 'patch', 'fig-ft': 'ft', 'fig-cross': 'crosses', 'fig-swap': 'sasper-jands', 'fig-qwordle': 'qwordle', 'fig-143': 'number-143' }[img]}.svg`,
+            src: `img/${{ 'fig-star': 'star', 'fig-patch': 'patch', 'fig-ft': 'ft', 'fig-cross': 'crosses', 'fig-swap': 'sasper-jands', 'fig-qwordle': 'qwordle', 'fig-143': 'number-143', 'fig-gross': 'gross', 'fig-disk': 'disk', 'fig-surprise': 'surprise' }[img]}.svg`,
             white: true,
             drawing: true
           }
@@ -390,7 +390,7 @@
         )
     );
   const ownerOf = id => document.getElementById(id)?.closest('.article')?.id;
-  const PIZZA = /pizza/gi;
+  const ERRORS = /\b(errors?|mistakes?|wrong|fail(s|ed|ure)?|broken?)\b/gi;
   const pages = {
     source(id) {
       const a = byId.get(id);
@@ -475,11 +475,11 @@
       if (!a) return null;
       const t = textOf($('.body', a.node)),
         n = wordCount(t),
-        pizza = (t.match(PIZZA) || []).length;
+        errors = (t.match(ERRORS) || []).length;
       const row = (k, v) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`;
       return make(
         `Information for “${esc(a.title)}”`,
-        `<table class="wikitable"><tbody>${row('Length', n.toLocaleString('en-US') + ' words')}${row('Reading time', n < 230 ? 'Under a minute' : `About ${Math.round(n / 230)} minute${Math.round(n / 230) > 1 ? 's' : ''}`)}${row('References', $$('.reflist:not(.notes) > li', a.node).length)}${row('Pictures', $$('.body img', a.node).length)}${row('Pages that link here', `<a href="#special-all-pages" data-route="links-${id}">${inLinks(id).length}</a>`)}${row('Redirects to this page', Object.values(redirects).filter(v => ownerOf(v) === id).length)}${row('Mentions of pizza', pizza)}${row('Who can edit', 'Jasper')}${row('Number of page watchers', 'Not counted')}</tbody></table>`,
+        `<table class="wikitable"><tbody>${row('Length', n.toLocaleString('en-US') + ' words')}${row('Reading time', n < 230 ? 'Under a minute' : `About ${Math.round(n / 230)} minute${Math.round(n / 230) > 1 ? 's' : ''}`)}${row('References', $$('.reflist:not(.notes) > li', a.node).length)}${row('Pictures', $$('.body img', a.node).length)}${row('Pages that link here', `<a href="#special-all-pages" data-route="links-${id}">${inLinks(id).length}</a>`)}${row('Redirects to this page', Object.values(redirects).filter(v => ownerOf(v) === id).length)}${row('Mentions of something going wrong', errors)}${row('Who can edit', 'Jasper')}${row('Number of page watchers', 'Not counted')}</tbody></table>`,
         a
       );
     },
@@ -557,7 +557,7 @@
         entries.push({ title: n.dataset.full, id: n.id, desc: 'This page does not exist', missing: true });
     return entries;
   }
-  const START = ['jasper-sands', 'polynomial-sequences', 'diet', 'surface-code', 'cycling-tours', 'appeal'];
+  const START = ['jasper-sands', 'polynomial-sequences', 'surface-code', 'ft-algorithms', 'career', 'appeal'];
   const clean = s =>
     s
       .normalize('NFD')
@@ -747,7 +747,7 @@
                 `<div class="hit"><h2><a href="#${h.e.id}">${esc(h.e.title)}</a></h2><p>${snippet(h.e.text, h.terms)}</p><p class="where">${wordCount(h.e.text).toLocaleString('en-US')} words</p></div>`
             )
             .join('')
-        : `<p>Did you mean: <a href="#${redirects.Pizza}">pizza</a>?</p><p>${near ? `Or possibly <a href="#${near.id}">${esc(near.title)}</a>.` : 'Jasperpedia covers one person, and does so in full. If it is not here, it has not happened to Jasper Sands.'}</p>`);
+        : `<p>Did you mean: <a href="#${redirects.Qubit}">qubit</a>?</p><p>${near ? `Or possibly <a href="#${near.id}">${esc(near.title)}</a>.` : 'Jasperpedia covers one person, and does so in full. If it is not here, it has not happened to Jasper Sands.'}</p>`);
     const page = make('Search results', `<div class="results">${body}</div>`);
     page.dataset.title = q + ' - Search results';
     return page;

@@ -1,0 +1,37 @@
+{{Short description|Error-correcting code with 144 qubits}}
+{{pp-semi}}
+{{Hatnote|For the number before it, see [[143 (number)]].}}
+The '''gross code''' is an error-correcting code for quantum computers, published by researchers at IBM in 2024. It keeps twelve good qubits in 144 mediocre ones. A gross is twelve dozen, and there is nothing else wrong with it. [[Jasper Sands]]'s simulator [[stabilizer-qec]] runs it.<ref name="qec-code">{{cite web |last=Sands |first=Jasper |title=quantum-simulator-qec |url=https://github.com/Jaspersands/quantum-simulator-qec |website=GitHub |access-date=23 December 2026}}</ref>
+
+{{Living figure|gross}}
+
+== Comparison with the surface code ==
+In a [[surface code]] every check sits between qubits that are next to each other, and one patch keeps one qubit. In the gross code each check is joined to six qubits. Four are next door and two are not. In return the code stores twelve qubits for the price of not very many.
+
+{| class="wikitable"
+|+ Two ways to keep twelve qubits safe{{efn|Both rows are at code distance 12, and count data qubits only. Each code needs about as many again for its checks.}}
+! scope="col" | Code !! scope="col" class="num" | Good qubits !! scope="col" class="num" | Mediocre qubits !! scope="col" | Wiring
+|-
+! scope="row" | Surface code, twelve patches
+| 12 || 1,728 || Neighbors only
+|-
+! scope="row" | Gross code
+| 12 || 144 || Long
+|}
+The surface code needs 1,728, which is twelve gross and is known as a great gross. The difficulty with the gross code is that somebody has to build the wires.
+
+== Decoding ==
+Lit checks in a surface code can be joined up in pairs, and there are fast programs for that. In the gross code one error lights three checks at once, so pairing does not work. stabilizer-qec uses a decoder called BP+OSD instead, in which the qubits and the checks pass each other their best guesses until everybody agrees or somebody has to be overruled.<ref name="qec-code" />
+
+== See also ==
+* [[143 (number)]]
+* [[Talk:Jasper Sands#Is 143 notable?|How this article came to exist]]
+
+== Notes ==
+{{notelist}}
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Quantum error correction]]
+[[Category:Articles written to make a point]]

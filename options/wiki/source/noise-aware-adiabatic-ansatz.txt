@@ -1,0 +1,42 @@
+{{Short description|A correction that was exact, and did not help}}
+{{pp-semi}}
+{{Infobox study
+| name = Noise-aware adiabatic ansatz
+| authors = Kate Bonner, [[Jasper Sands]]
+| qubits = 4
+| recipes = 8
+| winner = One without the correction
+| pdf = [https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf Write-up]
+| code = [https://github.com/Jaspersands/digitized-adiabatic-tfim GitHub]
+}}
+The '''noise-aware adiabatic ansatz''' is a study by Kate Bonner and [[Jasper Sands]] of a correction that is exact on paper and turned out to be a net loss.<ref name="adiabatic">{{cite web |last=Sands |first=Jasper |last2=Bonner |first2=Kate |title=Noise-aware adiabatic ansatz |url=https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf |website=jaspersands.com |format=PDF}}</ref> It is one of the better examples on Jasperpedia of a thing being right and not helping.
+
+== Background ==
+One way to get a quantum computer into the state you want is to start it in an easy one and change the settings slowly. Slowly is the important part. Go too fast and the machine is knocked off course.
+
+There is a known correction for going too fast. In a perfect machine it works exactly. It also needs more operations, and in a real machine every operation is another chance for something to go wrong.
+
+== Experiment ==
+Bonner and Sands tried eight recipes, four with the correction and four without, on a simulator that had been given the noise of a real IBM chip (Heron r2). Each recipe was tried at nine lengths, and the lowest energy won.
+
+{| class="wikitable"
+|+ Closest each kind of recipe came to the right energy (−4.7588)<ref name="adiabatic" />
+! scope="col" | Order of operations !! scope="col" class="num" | Without correction !! scope="col" class="num" | With correction
+|-
+! scope="row" | Simple (Lie–Trotter)
+| −4.625 || −4.541
+|-
+! scope="row" | Symmetric (Suzuki–Trotter)
+| −4.645 || −4.532
+|}
+
+With the correction the best run was two steps long, and longer ones came out worse. Without it the best was four or five. The correction takes nine of the noisiest operations per step where the plain recipe takes three, and those cost more than it saved.
+
+== Legacy ==
+The result is a short argument for checking things on a noisy machine before believing them, which is also the idea behind [[ft-algorithms]].
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Quantum computing]]
+[[Category:Things that work on paper]]

@@ -1,0 +1,16 @@
+{{Short description|Group that finished what it was reading}}
+{{pp-semi}}
+The '''quantum algorithms reading group''' met every week at Columbia University from September 2025 to June 2026 and was run by [[Jasper Sands]].<ref name="cv">{{cite web |last=Sands |first=Jasper |title=Curriculum vitae |url=https://jaspersands.com/assets/jaspersands_cv.pdf |website=jaspersands.com |format=PDF |access-date=23 December 2026}}</ref> It read Andrew Childs's lecture notes on quantum algorithms from the beginning to the end, all 33 chapters, checking each topic with a simulation. Faculty and PhD students came to give talks.
+
+The notes cover, among other things, the hidden subgroup problem. In December 2026 Sands and Muhammad Imran posted [[Polynomial sequences and hidden subgroups in nilpotent groups|a paper about it]].
+
+== Significance ==
+Most reading groups do not finish.{{citation needed|date=June 2026}}
+
+{{Stub|This article about a reading group is a stub. It is short because the group finished.}}
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Quantum computing]]
+[[Category:Things that were finished]]

@@ -20,8 +20,7 @@
 The same result can be obtained by dividing 143 by 11. The quantum method is considered more promising for larger numbers.
 
 == In mathematics ==
-<!-- Do not add "it is also a number of cookies". There is no source. -->
-143 is the sum of three consecutive primes (43 + 47 + 53) and also of seven consecutive primes (11 + 13 + 17 + 19 + 23 + 29 + 31). It is one less than 144, which is a square and a Fibonacci number, and which does not have an article.
+143 is the sum of three consecutive primes (43 + 47 + 53) and also of seven consecutive primes (11 + 13 + 17 + 19 + 23 + 29 + 31). It is one less than 144, which is a square, a Fibonacci number and a [[gross code|gross]].
 
 == References ==
 {{reflist}}
