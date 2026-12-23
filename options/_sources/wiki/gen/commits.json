@@ -1,0 +1,542 @@
+[
+{
+"id": "4b4a5df",
+"date": "2026-12-14 07:48",
+"message": "Say full-time roles from July 2027"
+},
+{
+"id": "7d07777",
+"date": "2026-12-01 00:33",
+"message": "Site review: mobile menu, papers section, clearer Q-Search, SEO, cleanup"
+},
+{
+"id": "179e1f8",
+"date": "2026-10-30 17:44",
+"message": "Link ftalgo on PyPI and its Zenodo DOI (#2)"
+},
+{
+"id": "e0dffe4",
+"date": "2026-10-30 14:51",
+"message": "Lead with stabilizer-qec and ft-algorithms; one CV; readable hero links (#1)"
+},
+{
+"id": "656223e",
+"date": "2026-09-21 04:31",
+"message": "Revert Smack blurb to the \"built\" wording"
+},
+{
+"id": "df6d3d9",
+"date": "2026-09-21 10:41",
+"message": "Merge fix/review-2026-09-19: review fixes and retire surface-code band demo"
+},
+{
+"id": "6b0b0e1",
+"date": "2026-09-21 09:37",
+"message": "Remove browser surface-code band demo; consolidate explanation under WASM QEC Simulator"
+},
+{
+"id": "d178b37",
+"date": "2026-09-19 17:08",
+"message": "Review fixes: phone hero layout, fallback and reduced-motion states, fabric pause, band orientation"
+},
+{
+"id": "0714fce",
+"date": "2026-09-18 18:18",
+"message": "Light theme by default on both pages; keep the hero caption's arrow with its link"
+},
+{
+"id": "14e87dc",
+"date": "2026-09-18 18:12",
+"message": "Content: rings photo restored, one-line bike tour, tighter Smack and fuller Highnote/Mindtrip, LLM compression panel"
+},
+{
+"id": "36674ca",
+"date": "2026-09-18 17:51",
+"message": "Merge origin/main: résumé/CV rebuild, Q-Search panel, LLM compression page"
+},
+{
+"id": "bd2a9da",
+"date": "2026-09-18 12:22",
+"message": "Merge fix/review: adversarial review fixes"
+},
+{
+"id": "8d0ba90",
+"date": "2026-09-18 12:21",
+"message": "Review fixes: visible hero errors after the opener, distance limits, merge reset, band-demo boundary edges, model blob checks"
+},
+{
+"id": "28cf4a4",
+"date": "2026-09-18 06:22",
+"message": "Review fixes: patch count from the layout, dead updateCaption removed, .nojekyll, versioned script URLs"
+},
+{
+"id": "2a36151",
+"date": "2026-09-17 21:19",
+"message": "Merge fix/post-merge-cleanup: dead code, offline fallback, faster inference"
+},
+{
+"id": "c39fc25",
+"date": "2026-09-17 21:19",
+"message": "Post-merge cleanup: drop hero.js, lazy offline wasm fallback, 3.5x faster inference"
+},
+{
+"id": "d130934",
+"date": "2026-09-17 21:15",
+"message": "Merge feature/surface-code-hero: live surface-code hero and the thesis CSM demo"
+},
+{
+"id": "503f24e",
+"date": "2026-09-17 20:49",
+"message": "Mark the CSM readout plan complete"
+},
+{
+"id": "36265e4",
+"date": "2026-09-17 20:48",
+"message": "CSM demo: stagger crowded region labels; restore the stage after a model load"
+},
+{
+"id": "c357e84",
+"date": "2026-09-17 20:45",
+"message": "Ship the trained CSM models, held-out metrics, and the PyTorch golden fixture"
+},
+{
+"id": "461aca8",
+"date": "2026-09-17 13:03",
+"message": "CSM demo: a failed model switch reverts and reports instead of rejecting unhandled"
+},
+{
+"id": "40be500",
+"date": "2026-09-17 13:03",
+"message": "CSM demo: run the classical counter with the knobs tuned by eval.py"
+},
+{
+"id": "066b837",
+"date": "2026-09-17 13:02",
+"message": "Decode: anisotropic snapping corridor (|dx| + 0.35|dy| < 20 px)"
+},
+{
+"id": "6694edf",
+"date": "2026-09-17 13:00",
+"message": "Document the ml/ pipeline"
+},
+{
+"id": "3d915eb",
+"date": "2026-09-17 12:59",
+"message": "Add the held-out evaluation script; record actual parameter counts in the spec"
+},
+{
+"id": "42e4b2c",
+"date": "2026-09-17 12:58",
+"message": "Replace the auto-tuner with the isolated-mode CSM readout demo under the thesis"
+},
+{
+"id": "1f2100b",
+"date": "2026-09-17 12:51",
+"message": "Add the browser CSM generator and heatmap decoder with tests"
+},
+{
+"id": "e42da7f",
+"date": "2026-09-17 12:49",
+"message": "Add csm-nn.js, a dependency-free CNN inference engine, and the weight exporter"
+},
+{
+"id": "b7b3a20",
+"date": "2026-09-17 12:45",
+"message": "Add heatmap decoding, the classical column-profile counter, and training"
+},
+{
+"id": "e7512eb",
+"date": "2026-09-17 12:41",
+"message": "Add the synthetic isolated-mode CSM generator (after arXiv:2607.20871 App. I)"
+},
+{
+"id": "71c7d86",
+"date": "2026-09-17 12:38",
+"message": "Plan the isolated-mode CSM readout demo"
+},
+{
+"id": "250735e",
+"date": "2026-09-17 12:37",
+"message": "Spec the isolated-mode charge-state readout demo (thesis section)"
+},
+{
+"id": "b9fb9a2",
+"date": "2026-09-17 11:07",
+"message": "Hero: drop the zoom row, replay button and hotkey list"
+},
+{
+"id": "e6ec424",
+"date": "2026-09-17 10:30",
+"message": "Review and fix the auto-tuner and surface-code hero"
+},
+{
+"id": "f80235f",
+"date": "2026-09-16 02:17",
+"message": "Mark the D+E example plan complete"
+},
+{
+"id": "636fdcf",
+"date": "2026-09-16 02:17",
+"message": "Fabric: do not start the scheduler while the document is hidden"
+},
+{
+"id": "2a6c5db",
+"date": "2026-09-16 02:17",
+"message": "Example page: phone hero puts the lattice band above the text; cache-bust the stylesheet"
+},
+{
+"id": "43cf9df",
+"date": "2026-09-16 02:15",
+"message": "Add the double-dot auto-tuner view; verify the cell after re-centring"
+},
+{
+"id": "20cb2df",
+"date": "2026-09-15 22:17",
+"message": "Fabric: expose the debug handle before the static early return"
+},
+{
+"id": "515ad01",
+"date": "2026-09-15 22:16",
+"message": "Add the fabric: live surface-code patches that zoom out on scroll"
+},
+{
+"id": "c4cd7e5",
+"date": "2026-09-15 22:09",
+"message": "Add the D+E example page skeleton"
+},
+{
+"id": "948d53f",
+"date": "2026-09-15 22:07",
+"message": "Add fabric-math: layout, scroll-to-scale mapping, camera, neighbours"
+},
+{
+"id": "0bd5ac2",
+"date": "2026-09-15 22:07",
+"message": "Add the double-dot auto-tuner state machine"
+},
+{
+"id": "aa1ed3f",
+"date": "2026-09-15 22:04",
+"message": "Add the change-point detector for charge-sensor traces"
+},
+{
+"id": "051c4b3",
+"date": "2026-09-15 22:03",
+"message": "Add the double-dot constant-interaction model and charge sensor"
+},
+{
+"id": "8597189",
+"date": "2026-09-15 22:02",
+"message": "Add sessions.js: independent QEC sessions for the fabric"
+},
+{
+"id": "9e49158",
+"date": "2026-09-15 22:01",
+"message": "Add the implementation plan for the D+E example page"
+},
+{
+"id": "46be516",
+"date": "2026-09-15 22:00",
+"message": "Adjust the D+E example spec to share the A+ branch and reuse engine.js"
+},
+{
+"id": "df895fb",
+"date": "2026-09-15 21:40",
+"message": "Spec the D+E example page and vendor the QEC engine wasm"
+},
+{
+"id": "88a8735",
+"date": "2026-09-15 14:26",
+"message": "Add signature name typing opener, interactive distance control d=5..41, and idle bursts"
+},
+{
+"id": "9220a1c",
+"date": "2026-09-15 13:26",
+"message": "Support file:// protocol via wasm-data.js fallback, increase lattice contrast, and seed initial errors"
+},
+{
+"id": "4bcd6a1",
+"date": "2026-09-15 12:51",
+"message": "Implement Living Surface Code Hero (A+) with live WebAssembly MWPM and A++ variant"
+},
+{
+"id": "7043aa3",
+"date": "2026-09-15 12:37",
+"message": "Spec the living surface code hero (A+) and whole-page variant (A++)"
+},
+{
+"id": "7d9ea09",
+"date": "2026-09-15 12:08",
+"message": "Implement Living Surface Code hero (Plan A) and Minimal Bloch Sphere hero (Plan C)"
+},
+{
+"id": "3914c68",
+"date": "2026-09-15 01:17",
+"message": "Rebuild the CV from source, and bring the résumé and site in line"
+},
+{
+"id": "420792f",
+"date": "2026-08-24 21:27",
+"message": "Stamp the résumé cache key from the source hash, not by hand"
+},
+{
+"id": "3f62e7f",
+"date": "2026-08-24 21:14",
+"message": "Cache-bust the résumé link so visitors get the new file today"
+},
+{
+"id": "010c3ea",
+"date": "2026-08-24 20:54",
+"message": "Host the compression project at jaspersands.com/llmcompression"
+},
+{
+"id": "fb9bf88",
+"date": "2026-08-24 20:40",
+"message": "Resolve every finding from the adversarial pass"
+},
+{
+"id": "22b472b",
+"date": "2026-08-24 19:51",
+"message": "Fix a scrambled PDF text layer that hid every bullet from parsers"
+},
+{
+"id": "c9d9f9c",
+"date": "2026-08-24 19:43",
+"message": "Raise the two elements that were still under body size"
+},
+{
+"id": "b7f7bec",
+"date": "2026-08-24 16:27",
+"message": "Thesis ends June 2027; say what the expert comparison is"
+},
+{
+"id": "900cf81",
+"date": "2026-08-24 16:11",
+"message": "Lead Research with the Diraq thesis; drop Desdr"
+},
+{
+"id": "12cd8dd",
+"date": "2026-08-24 15:57",
+"message": "AI Intern at Smack; three thresholds; say what the report is"
+},
+{
+"id": "cee33ba",
+"date": "2026-08-24 15:19",
+"message": "Correct the graph direction; drop the individual bug fix"
+},
+{
+"id": "5e42431",
+"date": "2026-08-24 14:56",
+"message": "One workstream per Smack bullet; fold the quantum skills to two rows"
+},
+{
+"id": "6e80618",
+"date": "2026-08-23 04:59",
+"message": "Split the quantum skills by kind; strip the threshold line to its result"
+},
+{
+"id": "b8adeba",
+"date": "2026-08-22 22:31",
+"message": "Make the skills rows flow full width; link everything; Desdr back"
+},
+{
+"id": "87faa14",
+"date": "2026-08-22 21:52",
+"message": "Rebalance Smack across all four workstreams; restore Mindtrip"
+},
+{
+"id": "2165f81",
+"date": "2026-08-22 04:23",
+"message": "Take the body to 10pt; Smack to three lines"
+},
+{
+"id": "9b61cc6",
+"date": "2026-08-22 04:11",
+"message": "Add the validation study to the résumé and the site"
+},
+{
+"id": "c779e9e",
+"date": "2026-08-21 20:46",
+"message": "Reclaim two orphaned lines, take the body up to 9.5pt"
+},
+{
+"id": "b877d83",
+"date": "2026-08-21 20:29",
+"message": "Drop Bugcrowd and the CV lab, spend the room on bigger type"
+},
+{
+"id": "f3da12d",
+"date": "2026-08-21 20:05",
+"message": "Generalise the Smack bullets, put VQE and QAOA back"
+},
+{
+"id": "f18be22",
+"date": "2026-08-21 19:48",
+"message": "Give Smack two bullets, cut the quantum skills row to two lines"
+},
+{
+"id": "194e83a",
+"date": "2026-08-21 18:54",
+"message": "Compress the Q-Search entry to two single-line bullets"
+},
+{
+"id": "b005e88",
+"date": "2026-08-21 18:50",
+"message": "Replace the Q-Search screenshot with a themed proof-gate panel"
+},
+{
+"id": "826236c",
+"date": "2026-08-21 18:38",
+"message": "Reframe Q-Search, cut the adiabatic entry, restore languages"
+},
+{
+"id": "424bbf5",
+"date": "2026-08-21 16:23",
+"message": "Give every project a bullet, add the QEC and hardware tooling"
+},
+{
+"id": "80e55cc",
+"date": "2026-08-21 13:31",
+"message": "Apply Jasper's corrections and drop unbacked skills"
+},
+{
+"id": "04dd884",
+"date": "2026-08-21 00:40",
+"message": "Rebuild the résumé around the quantum work, from a versioned source"
+},
+{
+"id": "a583e15",
+"date": "2026-08-20 20:00",
+"message": "Link the Adiabatic card to a clean public repo"
+},
+{
+"id": "bbad816",
+"date": "2026-08-20 13:06",
+"message": "Label the LLM compression PDF a write-up, not a paper"
+},
+{
+"id": "ca81c50",
+"date": "2026-08-20 12:09",
+"message": "Fix a broken link, heading levels, and the work ordering"
+},
+{
+"id": "aee01a5",
+"date": "2026-08-20 10:21",
+"message": "Sharpen the threshold numbers with larger codes and more shots"
+},
+{
+"id": "64fb835",
+"date": "2026-08-20 01:03",
+"message": "Re-measure the threshold with exact MWPM and sanity-check it"
+},
+{
+"id": "61e2ca1",
+"date": "2026-08-19 21:49",
+"message": "Replace threshold plot with real data measured from the simulator"
+},
+{
+"id": "b17e7c9",
+"date": "2026-08-18 11:27",
+"message": "Drop drafts/ from gitignore now that the folder is removed"
+},
+{
+"id": "7860b78",
+"date": "2026-08-18 11:26",
+"message": "Replace threshold plot with the QEC dashboard; add other-work line"
+},
+{
+"id": "e639e5e",
+"date": "2026-08-18 11:15",
+"message": "Remove AI-generated placeholder images"
+},
+{
+"id": "f5326b9",
+"date": "2026-08-17 21:13",
+"message": "Rebuild site: content-first redesign with interactive quantum demos"
+},
+{
+"id": "13b710b",
+"date": "2026-06-25 08:35",
+"message": "Scope WashU campus photo margin to washu-photo-wrapper to fix triathlon photo spacing"
+},
+{
+"id": "7059f40",
+"date": "2026-06-24 16:48",
+"message": "Increase washu-photo desktop margin-top to 52rem to align it next to WashU card"
+},
+{
+"id": "c05dd68",
+"date": "2026-06-24 16:41",
+"message": "Add responsive margin-top of 30rem to washu-photo-wrapper to push it next to WashU card on desktop"
+},
+{
+"id": "409c332",
+"date": "2026-06-24 16:36",
+"message": "Reposition Columbia MS Thesis Research to the top of Columbia's card and remove 'physically'"
+},
+{
+"id": "d7c24cd",
+"date": "2026-06-24 16:34",
+"message": "Relocate Columbia MS Thesis Research to the Education section under Columbia University"
+},
+{
+"id": "a7f4b38",
+"date": "2026-06-24 16:31",
+"message": "Add Columbia MS Thesis Research, change Lego builds to Legos, and remove Training from Lake Placid Ironman"
+},
+{
+"id": "10b65c9",
+"date": "2026-06-24 16:18",
+"message": "Update portfolio projects, screenshots, presentation PDFs, and strip NNDL first page"
+},
+{
+"id": "29098be",
+"date": "2026-06-23 21:36",
+"message": "style: reduce hero height and section top padding"
+},
+{
+"id": "11f87d4",
+"date": "2026-06-23 20:24",
+"message": "Update CNAME"
+},
+{
+"id": "590f574",
+"date": "2026-06-23 20:16",
+"message": "Create CNAME"
+},
+{
+"id": "3083f07",
+"date": "2026-06-23 20:16",
+"message": "Delete CNAME"
+},
+{
+"id": "8b673d0",
+"date": "2026-06-23 20:14",
+"message": "Create CNAME"
+},
+{
+"id": "0f7b3ad",
+"date": "2026-06-23 20:11",
+"message": "Delete CNAME"
+},
+{
+"id": "49a65f5",
+"date": "2026-06-23 20:09",
+"message": "Create CNAME"
+},
+{
+"id": "c02c827",
+"date": "2026-06-23 20:08",
+"message": "Delete CNAME"
+},
+{
+"id": "fdddec9",
+"date": "2026-06-23 19:55",
+"message": "Create CNAME"
+},
+{
+"id": "3fad93f",
+"date": "2026-06-23 19:37",
+"message": "Initial commit of custom website"
+}
+]

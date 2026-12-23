@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper’s camera roll</title>
+<meta name="theme-color" content="#f3ef2b">
+<meta name="claude:search" content="Jasper Sands's personal website as a camera roll: a full-bleed wall of real snapshots, screenshots and live toys, with captions. Photos of bike tours, gymnastics and a long history of picky eating sit next to a quantum error correction demo, a new paper, a thesis on silicon qubits, side projects, essays, jobs and contact details. Tap any picture and it opens large with the story next to it.">
+<meta name="description" content="Jasper Sands: quantum computers and food, mostly, in the form of a camera roll.">
+<meta property="og:title" content="Jasper Sands">
+<meta property="og:description" content="Quantum computers and food, mostly, in the form of a camera roll.">
+<meta property="og:image" content="https://jaspersands.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f3ef2b' d='M0 0h40v40H0z'/%3E%3Cpath fill='%231f6fd0' d='M44 0h20v40H44z'/%3E%3Cpath fill='%23d3202a' d='M0 44h20v20H0z'/%3E%3Cpath fill='%23ff9ec4' d='M24 44h40v20H24z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<nav class="tabs" aria-label="Show">
+  <button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="work" aria-pressed="false">Work</button><button type="button" data-f="food" aria-pressed="false">Food</button><button type="button" data-f="outside" aria-pressed="false">Outside</button><button type="button" data-f="words" aria-pressed="false">Words</button><button type="button" data-f="small" aria-pressed="false">Small me</button>
+  <span class="zoom"><button type="button" id="smaller" aria-label="Smaller pictures">−</button><button type="button" id="bigger" aria-label="Bigger pictures">+</button></span>
+</nav>
+<main id="wall">
+<ul class="wall">
+<li class="hi"><h1>Jasper Sands</h1><p>I work on quantum computers and I used to be an extremely picky eater. Both of those are covered below. Everything opens.</p><p class="job">I’m a master’s student at Columbia and I’ll need a job from July 2027: <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">résumé</a>, <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a>, <a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p></li>
+@@WALL@@</ul>
+<ul id="spares" hidden>
+@@SPARE@@</ul>
+</main>
+<div class="views" id="views">
+@@VIEWS@@<div class="keys"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button><button type="button" id="pause" hidden>Pause</button><a href="#wall" id="close">Back to the wall</a></div>
+</div>
+<script src="toys.js"></script>
+<script src="main.js"></script>
+<script>window.wallReady || document.documentElement.classList.remove('js')</script>
+</body>
+</html>

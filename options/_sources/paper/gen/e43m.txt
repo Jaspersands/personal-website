@@ -1,0 +1,32 @@
+<<<<
+  const BODY = 10.91;                                                      // body type in points
+
+  /* ---------------------------------------------------------------- the shape of the page */
+
+  function shapeOf(w, h) {
+====
+  const BODY = 10.91, LEAD = 13.55;                                        // body type and leading in points
+
+  /* ---------------------------------------------------------------- the shape of the page */
+
+  /** One point in pixels, such that the lines of the text are a whole number of pixels apart. Safari cuts off the
+   *  fraction, and on an ordinary screen the other browsers have to space such lines unevenly. */
+  const unit = pixels => Math.ceil(pixels / LEAD * 1e5) / 1e5;
+
+  function shapeOf(w, h) {
+>>>>
+<<<<
+    const whole = Math.min((h - 2 * gap) / 792, 19 / BODY), tight = Math.min(whole, (h - 2 * gap - bar) / 792);
+    for (const u of [whole, tight]) {
+      const two = make(u, true);
+      if (u * BODY >= 15.5 && w >= 2 * 612 * u + 3 * gap && (two.docked || u === tight)) return two;
+    }
+    return make((w < 1400 ? 17 : w < 1600 ? 17.5 : 18.5) / BODY, false);
+====
+    const whole = Math.min((h - 2 * gap) / 792, unit(23)), tight = Math.min(whole, (h - 2 * gap - bar) / 792);
+    for (const most of [whole, tight]) {
+      const u = unit(Math.floor(LEAD * most)), two = make(u, true);
+      if (u * BODY >= 15.5 && w >= 2 * 612 * u + 3 * gap && (two.docked || most === tight)) return two;
+    }
+    return make(unit(w < 1400 ? 21 : w < 1600 ? 22 : 23), false);
+>>>>

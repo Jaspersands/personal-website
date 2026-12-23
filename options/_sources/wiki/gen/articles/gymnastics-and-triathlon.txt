@@ -1,0 +1,46 @@
+{{Short description|The two sporting careers of Jasper Sands}}
+{{pp-semi}}
+{{Hatnote|For bicycle rides that were not races, see [[Cycling tours of Jasper Sands]].}}
+{{Infobox sportsperson
+| name = Jasper Sands
+| image = rings-tall.jpg
+| alt = Jasper held up on the still rings in a maroon singlet, arms straight and legs split, against a dark arena
+| caption = Still rings, collegiate meet
+| header_gymnastics = Gymnastics
+| years_active = 12
+| clubs = Stanford Boys Gymnastics<br />WashU (captain)
+| ankles = 0
+| header_triathlon = Triathlon
+| image2 = oceanside.jpg
+| alt2 = Jasper, arms thrown wide and grinning, running up a red and black finish carpet between crowds
+| caption2 = Oceanside 70.3, 2025. The arms were not required.
+| best_703 = 5:18 (Oceanside, 2025)
+| fuel = 4,000 to 8,000 calories a day
+}}
+[[Jasper Sands]] was a gymnast for twelve years and then became a triathlete.<ref:site> The two careers are usually treated together because of the ankles.
+
+== Gymnastics ==
+Sands trained with Stanford Boys Gymnastics and later captained the club team at [[Washington University in St. Louis|WashU]].<ref:site> The photographic record consists of the still rings, an event in which the feet do not touch anything until the end.
+
+Sands's own summary is brief: "After twelve years as a gymnast, both my ankles had been destroyed."<ref:memoir>
+
+== Triathlon ==
+{| class="wikitable"
+|+ Results<ref:site>
+! scope="col" | Year !! scope="col" | Race !! scope="col" | Result
+|-
+| 2025 || Oceanside Ironman 70.3 || 5:18
+|-
+| 2025 || Lake Placid Ironman || Cut short by a stress fracture
+|}
+A triathlon consists of a swim, a bicycle ride and a run. Sands had [[Cycling tours of Jasper Sands|prepared for the second]] at some length. The number 70.3 is the total distance in miles.
+
+== Swimming ==
+Sands also takes long swims in the ocean, for fun. "It's definitely the least stimulating thing I do", Sands has written, meaning it as praise.<ref:humanity>
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Still rings gymnasts]]
+[[Category:Triathletes]]
+[[Category:Ankles]]

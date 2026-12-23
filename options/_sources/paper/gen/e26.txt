@@ -1,0 +1,4 @@
+<<<<
+html:not(.sheets) .gallery .row { gap: 14px; }
+====
+>>>>

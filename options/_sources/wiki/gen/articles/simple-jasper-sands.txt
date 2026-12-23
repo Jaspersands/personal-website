@@ -1,0 +1,29 @@
+{{Short description|A person who works on computers}}
+{{DISPLAYTITLE:Jasper Sands}}
+[[File:portrait.jpg|thumb|upright|alt=Jasper Sands smiling at the camera in a navy sweater|This is Jasper.]]
+'''Jasper Sands''' is a person. Jasper works on [[Surface code|quantum computers]].
+
+A quantum computer is a new kind of computer. It is very good at a few things. It is very bad at remembering things. It makes mistakes all the time. You cannot look at it to see if it made a mistake, because looking breaks it.
+
+== Work ==
+Jasper writes programs that help. The computer keeps one thing in many places at once. Then it checks the places against each other. If something changed, a light comes on. The light does not say what changed. The program has to guess. If it guesses right, nobody ever knows there was a problem. If it guesses wrong, that is bad.
+
+Jasper wrote a [https://arxiv.org/abs/2612.21838 paper] with Muhammad Imran. It is about finding a hidden pattern. It is right every time.
+
+Jasper also keeps a list of 966 ideas that do not work. This is useful. Now nobody has to try them again.
+
+Jasper goes to school at Columbia University. This year Jasper is in Australia, teaching a computer to count stripes.
+
+== Food ==
+Jasper used to eat very few foods. One was pizza. Jasper put ketchup on many things, even bananas. In college Jasper tried more foods. It went well.
+
+== Bicycles ==
+Jasper has gone about 6,200 miles on a bicycle. That is far.
+
+== Job ==
+Jasper would like a job. It can start in July 2027. It should be about quantum computers or AI. You can write to Jasper at [mailto:jaspersands02@gmail.com jaspersands02@gmail.com].
+
+== Other pages ==
+* [[Jasper Sands]] (harder)
+{{DEFAULTSORT:Sands, Jasper}}
+[[Category:Articles with short sentences]]

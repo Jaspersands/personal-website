@@ -1,0 +1,10 @@
+<<<<
+<b>Live.</b> A synthetic charge-stability map. Each dark line is one electron. Count them,
+====
+<b>Live.</b> Synthetic charge-stability map. Each dark line is one electron. Count them,
+>>>>
+<<<<
+<span class="lab">Figure A.9:</span> Three specimens, collected in New York.</figcaption>
+====
+<span class="lab">Figure A.9:</span> Three specimens, New York.</figcaption>
+>>>>

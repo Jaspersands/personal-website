@@ -1,0 +1,5 @@
+<<<<
+<b>Data availability.</b> The code behind <a class="r" href="#apparatus">
+====
+<b>Data availability.</b> The code for <a class="r" href="#apparatus">
+>>>>

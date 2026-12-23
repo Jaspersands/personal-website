@@ -1,0 +1,13 @@
+from press import *
+P=Press('pan',420)
+P.tone('cheese',dict(y=.8,r=.04),shade=dict(y=1,r=.28),s1=.45)
+P.tone('mozz',dict(y=.28),shade=dict(y=.7,r=.10),s1=.45,hi=dict(y=0),h=1.3)
+P.tone('sauce',dict(y=1,r=.78),shade=dict(y=1,r=.95,k=.12),s1=.45)
+P.tone('crust',dict(y=.9,r=.40),shade=dict(y=1,r=.55,kd=.25),s1=.50,deep=dict(y=1,r=.66,kd=.45),s2=.30,hi=dict(y=.6,r=.14),h=.55)
+P.tone('pep',dict(y=1,r=1),shade=dict(y=1,r=1,k=.35),s1=.40)
+P.tone('char',dict(y=1,r=1,k=.45),hi=dict(y=1,r=.85),h=1.0)
+P.tone('oil',dict(y=1,r=.60),shade=dict(y=1,r=.8),s1=.42)
+P.tone('burnt',dict(k=.85),hi=dict(k=.35),h=.9)
+P.tone('burnt2',dict(k=1),hi=dict(k=.2),h=1.0)
+P.contour(w=1.1,thick=1.3,merge=[('cheese','mozz','sauce'),('burnt','burnt2')])
+P.svg('out_pan.svg',shadow=.55)

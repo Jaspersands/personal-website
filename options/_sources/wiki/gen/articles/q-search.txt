@@ -1,0 +1,41 @@
+{{Short description|Search for quantum speedups, so far without one}}
+{{pp-semi}}
+{{Infobox season
+| name = Q-Search
+| subtitle = Season to 12 November 2026
+| record = 0–966
+| experiments = 796
+| open = 24 proof debts
+| verdict = "No breakthrough yet"
+| manager = [[Jasper Sands]]
+| website = [https://qsearch.jaspersands.com/ qsearch.jaspersands.com]
+| repository = [https://github.com/Jaspersands/qsearch GitHub]
+}}
+'''Q-Search''' is an open, AI-assisted search for new quantum speedups, run by [[Jasper Sands]].<ref:qsearch> Quantum computers beat ordinary ones at a few things, such as factoring. Q-Search looks for more of those things and writes down every idea that fails, with the reason, so that nobody has to fail the same way twice.
+
+As of 12 November 2026 it had run 796 experiments and ruled out 966 ideas. No speedup is claimed.
+
+== Results ==
+{{Living figure|crosses}}
+
+A further 24 proof debts were still open on that date. No repayment schedule is given.
+
+== Publication of failure ==
+Searches of this kind usually report what they found. Q-Search reports what it did not find, in full, and is therefore a good deal longer.<ref:qsearch-code>
+
+== Relation to the paper ==
+One step of "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" was inspired by a manuscript that Q-Search produced. The paper does not rely on anything in that manuscript, and its authors have not verified the manuscript's claims.<ref:paper>
+
+== See also ==
+* [[Breakthrough]]
+* [[Hamster maze trial]]
+
+== References ==
+{{reflist}}
+
+== External links ==
+* [https://qsearch.jaspersands.com/ Official website]
+* [https://github.com/Jaspersands/qsearch Source code] on GitHub
+{{Navbox Jasper Sands}}
+[[Category:Quantum algorithms]]
+[[Category:Lists of things that did not work]]

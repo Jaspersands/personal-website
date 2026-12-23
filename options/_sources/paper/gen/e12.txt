@@ -1,0 +1,12 @@
+<<<<
+    let current = null;
+    const line = innerHeight * .4;
+====
+    let current = null;
+    const end = scrollY + innerHeight > root.scrollHeight - 4, line = innerHeight * (end ? 1 : .4);
+>>>>
+<<<<
+      const n = sheets.findIndex(s => s.getBoundingClientRect().bottom > line);
+====
+      const n = sheets.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * .4);
+>>>>

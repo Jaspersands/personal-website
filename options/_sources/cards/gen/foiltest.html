@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:8px;background:#FF8FBC;display:grid;grid-template-columns:repeat(6,230px);gap:8px;font:12px sans-serif}.s{width:230px;height:322px;border-radius:5px;overflow:hidden}.s img{width:100%;height:100%;display:block}</style>
+<script src="/home/user/personal-website/options/cards/foil.js"></script><body><script>
+const f=Foil.create();const kinds=(new URLSearchParams(location.search).get('k')||'gold,lattice,dots,streaks,ice,crack').split(',');
+const tilts=[[0,0],[.35,.1],[-.3,.35],[.1,-.4]];
+for(const t of tilts)for(const k of kinds){const s=document.createElement('div');s.className='s';document.body.append(s);const h=document.createElement('div');h.style.cssText='width:350px;height:490px;position:absolute;left:-999px';document.body.append(h);f.show(k,h);f.draw(...t);const i=new Image();i.src=f.canvas.toDataURL('image/png');s.append(i);h.remove()}
+</script>

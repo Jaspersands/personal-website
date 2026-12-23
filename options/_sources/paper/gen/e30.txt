@@ -1,0 +1,10 @@
+<<<<
+<span class="m"><i>F</i> = <i>L</i> ∪ <i>H</i>,&emsp;<i>L</i> ∩ <i>H</i> = ∅.</span>
+====
+<span class="m"><i>F</i> = <i>L</i> <span class="bin">∪</span> <i>H</i>,&emsp;<i>L</i> <span class="bin">∩</span> <i>H</i> = ∅.</span>
+>>>>
+<<<<
+<span class="m">1<sup>2</sup> + 2<sup>2</sup> = 5 ≡ 0&emsp;(mod 5),</span>
+====
+<span class="m">1<sup>2</sup> <span class="bin">+</span> 2<sup>2</sup> = 5 ≡ 0&emsp;(mod 5),</span>
+>>>>

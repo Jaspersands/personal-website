@@ -1,0 +1,5 @@
+<<<<
+<span class="t">Prior appointments <i>jobs, labs, teaching</i></span>
+====
+<span class="t">Prior appointments <i>jobs, labs</i></span>
+>>>>

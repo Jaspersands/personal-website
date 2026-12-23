@@ -1,0 +1,20 @@
+<<<<
+@font-face { font-family: "LM Caps"; src: url("fonts/caps10.woff2") format("woff2"); font-display: swap; }
+====
+>>>>
+<<<<
+.toc .t { outline: 1px solid var(--link); outline-offset: 1px; }
+.toc .t i { font-size: .92em; }
+.toc .t { font-weight: 700; }
+.toc .t i { font-weight: 400; }
+====
+.toc .t { font-weight: 700; outline: 1px solid var(--link); outline-offset: 1px; }
+.toc .t i { font-size: .92em; font-weight: 400; white-space: nowrap; }
+>>>>
+<<<<
+.docked .toc .t { outline: none; font-weight: 400 !important; }
+.docked .toc .t i { margin-left: .3em; font-style: normal; font-size: 13px; color: #d5d8da; }
+====
+.docked .toc .t { outline: none; font-weight: 400; }
+.docked .toc .t i { font-style: normal; font-size: 13px; color: #d5d8da; }
+>>>>

@@ -1,0 +1,15 @@
+js window.end = n => { const s = document.getElementById('page-' + n).getBoundingClientRect(); scrollBy({top: s.bottom - innerHeight + 4, behavior: 'instant'}); }
+wait 1500
+js end(2)
+wait 700
+shot 02
+js end(3)
+wait 700
+shot 03
+js end(12)
+wait 700
+shot 12
+js end(13)
+wait 700
+shot 13
+js const u = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')); return [...document.querySelectorAll('.sheet')].map((s, i) => { const r = s.getBoundingClientRect(); const foot = s.querySelector('.notes'); const flow = [...s.querySelectorAll('.text > *')]; const bottoms = [...s.querySelectorAll('p, li, figure, pre, h2, h3, table')].filter(e => !e.closest('.notes, .stamp') && e.getClientRects().length).map(e => e.getBoundingClientRect().bottom); const last = Math.max(...bottoms); return (i + 1) + ': ' + ((last - r.top) / u).toFixed(0) + (foot ? ' notes from ' + ((foot.getBoundingClientRect().top - r.top) / u).toFixed(0) : ''); }).join(' | ')

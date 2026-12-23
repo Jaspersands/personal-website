@@ -1,0 +1,15 @@
+<<<<
+Field work <i>bikes, rings, triathlon</i>
+====
+Field work <i>bikes, rings, triathlon</i>
+>>>>
+<<<<
+Prior appointments <i>jobs, labs</i>
+====
+Prior appointments <i>jobs</i>
+>>>>
+<<<<
+About the author <i>school, clubs</i>
+====
+About the author <i>school</i>
+>>>>

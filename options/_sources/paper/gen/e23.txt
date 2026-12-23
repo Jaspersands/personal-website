@@ -1,0 +1,5 @@
+<<<<
+      url: el.matches('.tt, .doi')
+====
+      url: el.matches('.tt, .doi, .act')                                  // broken like an address: between words, never inside one
+>>>>

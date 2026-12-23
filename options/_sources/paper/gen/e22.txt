@@ -1,0 +1,6 @@
+<<<<
+.act { white-space: nowrap; }
+.choose { display: flex;
+====
+.choose { display: flex;
+>>>>

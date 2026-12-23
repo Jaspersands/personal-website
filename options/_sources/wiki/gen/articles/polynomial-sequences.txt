@@ -1,0 +1,71 @@
+{{Short description|2026 paper on quantum algorithms by Imran and Sands}}
+{{pp-semi}}
+{{Technical|This article may be too technical for most readers to understand. A [[Jasper Sands (Simple English)|simpler version]] exists.|date=December 2026}}
+{{Infobox paper
+| name = Polynomial sequences and hidden subgroups in nilpotent groups
+| authors = Muhammad Imran<br />[[Jasper Sands]]
+| date = 14 December 2026
+| pages = 28
+| field = Quantum algorithms
+| arxiv = [https://arxiv.org/abs/2612.21838 2612.21838]
+| pdf = [https://arxiv.org/pdf/2612.21838 arxiv.org/pdf/2612.21838]
+| chance = 1
+}}
+'''"Polynomial sequences and hidden subgroups in nilpotent groups"''' is a paper by Muhammad Imran, of Universitas Indonesia and the University of Birmingham, and [[Jasper Sands]], of Columbia University. It was [https://arxiv.org/abs/2612.21838 posted to arXiv] on 14 December 2026.<ref:paper> It gives an exact polynomial-time quantum algorithm for the hidden subgroup problem in nilpotent groups of any fixed class.
+
+"Exact" means that the algorithm returns the right answer with probability one. Quantum algorithms are more often right most of the time.
+
+== Background ==
+Shor's algorithm factors numbers by finding a hidden repeating pattern. The general form of this task is called the hidden subgroup problem. Shor's method works when order does not matter, that is, when {{math|''a''}} then {{math|''b''}} is the same as {{math|''b''}} then {{math|''a''}}.
+
+Often order does matter. Socks and shoes are the usual example. A '''nilpotent group''' is a mild case of this. Swapping two things does some damage, and swapping things with the damage does some more, but after a fixed number of steps, called the ''class'', there is no damage left.
+
+An earlier exact algorithm, by Imran and Ivanyos, needed the primes that divide the size of the group to stay below a fixed bound. In the new one they may be as large as anybody likes, provided that somebody says what they are.<ref:paper>
+
+== The trouble with labels ==
+Every copy of the quantum state that the algorithm works with carries an unwanted label, which is a number counted modulo a prime {{math|''p''}}. The way to get rid of labels is to combine several copies so that their labels add up to zero.
+
+If a copy can only be used or not used, this gets expensive. Suppose every label is 1 and the counting is modulo 5. The only way to reach zero is 1 + 1 + 1 + 1 + 1, which takes five copies. If the prime has three hundred digits, so does the number of copies.
+
+== Changing the group ==
+The paper moves the problem to a bigger group, made of polynomial sequences in the old one. There a copy can also be ''stretched'': the sequence {{math|''u''(''n'')}} becomes {{math|''u''(''θn'')}}. As Figure 1 shows, stretching visits the same values in a different order, so the secret stays where it was. The label, however, is multiplied by a power of {{math|''θ''}}.<ref:paper>
+
+{{Living figure|star}}
+
+In the example, stretching a copy by 2 multiplies its label by 4. Then {{math|1<sup>2</sup> + 2<sup>2</sup> {{=}} 5}}, which is zero, and two copies are enough. For the Heisenberg group, with every label equal to 1, the earlier exact method needs {{math|''p''}} copies at each of its two steps. The new one needs at most three.<ref:paper>
+
+{{Living figure|zero}}
+
+{| class="wikitable"
+|+ Copies needed to make zero out of ones
+! scope="col" class="num" | Prime !! scope="col" class="num" | Adding ones !! scope="col" class="num" | With squares !! scope="col" | How
+|-
+| 3 || 3 || 3 || 1<sup>2</sup> + 1<sup>2</sup> + 1<sup>2</sup> =&nbsp;3
+|-
+| 5 || 5 || 2 || 1<sup>2</sup> + 2<sup>2</sup> =&nbsp;5
+|-
+| 7 || 7 || 3 || 1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> =&nbsp;2&nbsp;×&nbsp;7
+|-
+| 11 || 11 || 3 || 1<sup>2</sup> + 1<sup>2</sup> + 3<sup>2</sup> =&nbsp;11
+|-
+| 13 || 13 || 2 || 2<sup>2</sup> + 3<sup>2</sup> =&nbsp;13
+|-
+| 101 || 101 || 2 || 1<sup>2</sup> + 10<sup>2</sup> =&nbsp;101
+|}
+
+== What it does not do ==
+The result concerns nilpotent groups of fixed class. It does not solve the problem for every group, and it does not break any cryptography. It does not factor anything either: the primes that divide the size of the group have to be supplied by whoever is asking.
+
+== Relation to Q-Search ==
+One step was inspired by a manuscript produced by [[Q-Search]], Sands's AI-driven search for quantum speedups. The paper does not rely on anything in that manuscript, and the authors have not verified its claims. The paper cites it and says so.<ref:paper>
+
+== Reception ==
+<!-- The paper came out on 14 December. Give people a minute. -->
+{{Empty section|'''This section is empty.''' You can help by [https://arxiv.org/abs/2612.21838 reading the paper].|date=December 2026}}
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:2026 papers]]
+[[Category:Quantum algorithms]]
+[[Category:Things that are right every time]]

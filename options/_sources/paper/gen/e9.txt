@@ -1,0 +1,31 @@
+<<<<
+    // sheets are all the same shape at any size, so once they are cut only --u has to change
+    if (!same) {
+      if (shape.sheets) cutSheets(); else setColumn();
+      afterLayout();
+    }
+====
+    // sheets are all the same shape at any size, so once they are cut only --u has to change
+    if (!same) {
+      try { if (shape.sheets) cutSheets(); else setColumn(); } catch (err) { console.warn('Typesetter:', err); plain(); }
+      afterLayout();
+    }
+>>>>
+<<<<
+  function setColumn() {
+    gather();
+====
+  /** If the typesetter trips, the browser sets the same words in one ordinary column. */
+  function plain() {
+    gather();
+    paper.classList.remove('galley', 'spread');
+    root.classList.remove('sheets', 'docked');
+    root.classList.add('column');
+    shape = { sheets: false, u: 17 / BODY };
+    root.style.setProperty('--u', shape.u.toFixed(5) + 'px');
+    Figures.redraw();
+  }
+
+  function setColumn() {
+    gather();
+>>>>

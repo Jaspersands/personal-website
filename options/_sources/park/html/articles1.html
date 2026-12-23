@@ -1,0 +1,217 @@
+      <article id="mount-nilpotent" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Mount Nilpotent</h3>
+          <p>{{grade:double}} Most difficult</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Elevation</dt><dd>2,612 m</dd></div>
+          <div><dt>Length</dt><dd>28 pages</dd></div>
+          <div><dt>First climbed</dt><dd>14 December 2026</dd></div>
+          <div><dt>By</dt><dd>M. Imran and J. Sands</dd></div>
+        </dl>
+        {{profile:mount-nilpotent}}
+        <p>The newest summit in the park and the highest. It is a paper, <a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">“Polynomial sequences and hidden subgroups in nilpotent groups”</a>, by Muhammad Imran (Universitas Indonesia and the University of Birmingham) and Jasper Sands (Columbia). The surveyed height is 2,612.21838 m, which is also its number on arXiv.</p>
+        <p>On most trails you may turn left and then right, or right and then left, and arrive at the same bench. Shor’s algorithm, the well-known route, factors numbers on terrain of that kind. This route crosses terrain where the order of the turns matters, up to a point. The terrain is called nilpotent groups of fixed class, a name that has never drawn crowds.</p>
+        <p>The result is an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. Exact means it gives the right answer with probability one.</p>
+        <h4>The loop at the top</h4>
+        <p>Every copy of the quantum state carries a number you don’t want, counted around a ring of <i>p</i> posts, and you need a few copies whose numbers cancel to zero. Say every number is 1. Adding ones takes <i>p</i> copies. The paper swaps the problem for a bigger one where a copy may be stretched. A stretched copy visits the same posts in a different order, and stretching by 2 multiplies its number by 4.</p>
+        <div class="toy" id="loops"></div>
+        <p>For the Heisenberg group with every number equal to 1, the earlier exact method needs <i>p</i> copies at each of its two steps. This one needs at most three.</p>
+        <p class="fine">A faint path leads down to <a href="#q-search-junction">Q-Search Junction</a>. One step of the paper was inspired by a manuscript produced by Jasper’s AI-driven <span class="whole">Q-Search</span> project. The paper does not rely on anything in that manuscript, and the authors have not verified its claims. The path is not maintained.</p>
+        <ul class="links">
+          <li><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">The paper on arXiv, 2612.21838</a></li>
+          <li><a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">The paper as a PDF</a></li>
+        </ul>
+      </article>
+
+      <article id="surface-code-flats" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Surface Code Flats</h3>
+          <p>{{grade:green}} Easiest</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Length</dt><dd>27.5 million shots</dd></div>
+          <div><dt>Maximum grade</dt><dd>3.2%</dd></div>
+        </dl>
+        <p>A checkered plain, kept this way on purpose. The corners are qubits, which make mistakes constantly. The tiles are checks. A tile notices when one of its corners flips. It can’t tell which one.</p>
+        <p>Walk a hiker in from the west and watch what the tiles notice. Then call the ranger, who sees only the lit tiles and has to work out the rest.</p>
+        <div class="toy" id="patch"></div>
+        <p>The ranger is the decoder from <b>stabilizer-qec</b>, running in this page. Jasper wrote it in Rust, along with the simulator around it. To check both, they took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments, 27.5 million shots, and rebuilt every one. It matches bit for bit.</p>
+        <p>In a simple model of the noise the line is at about 3.2%. Below it, a bigger field protects you better. Above it, a bigger field is just more places to break.</p>
+        {{profile:surface-code-flats}}
+        <ul class="links">
+          <li><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">The simulator</a></li>
+          <li><a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code on GitHub</a></li>
+          <li><a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a></li>
+          <li><a href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">Python package</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI 10.5281/zenodo.23212075</a></li>
+        </ul>
+      </article>
+
+      <article id="shors-pass" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Shor’s Pass</h3>
+          <p>{{grade:blue}} More difficult</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Elevation</dt><dd>143 m</dd></div>
+          <div><dt>Length</dt><dd>316 experiments</dd></div>
+        </dl>
+        {{profile:shors-pass}}
+        <p>The pass goes between two hills, Eleven and Thirteen. It is 143 m high, which is 11 × 13, and also the biggest number sent across here so far.</p>
+        <p>A quantum computer has to run an algorithm and fix its own mistakes at the same time. For <b>ft-algorithms</b>, Jasper ran 316 simulated experiments to learn how often the basic operations fail, built a pretend machine out of those numbers, and sent Shor’s algorithm across it one fault at a time. The same machine runs phase estimation for three small molecules: H₂, HeH⁺ and LiH.</p>
+        <figure class="chart" id="odds">
+          <figcaption><b>Odds of getting over.</b> Share of runs that land on a right answer when factoring 35, at 0.1% noise. A larger code distance means more protection.</figcaption>
+        </figure>
+        <p>It also reproduces a published estimate. Gidney’s 2025 paper needs code distance 25 to break a 2,048-bit key, under that paper’s noise projection. So does this. With the error rates measured in those simulations, one shot would need distance 27 to 29.</p>
+        <ul class="links">
+          <li><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Project site</a></li>
+          <li><a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code on GitHub</a></li>
+          <li><a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a></li>
+          <li><a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">Python package, ftalgo</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI 10.5281/zenodo.23792569</a></li>
+        </ul>
+      </article>
+
+      <article id="q-search-junction" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Q-Search Junction</h3>
+          <p>{{grade:closed}} All trails closed</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Closed trails</dt><dd>966</dd></div>
+          <div><dt>Open trails</dt><dd>0</dd></div>
+          <div><dt>Experiments</dt><dd>796</dd></div>
+          <div><dt>Sinkholes</dt><dd>24</dd></div>
+        </dl>
+        <p>There are a few known places where a quantum computer outruns an ordinary one. <b>Q-Search</b> is an open, AI-assisted search for others. Each trail is surveyed to its end, closed, and posted with the reason, so that the next party can skip it.</p>
+        <p>Each idea is a trail from this signpost, and each one stops at an ×. The mapmaker has drawn them all.</p>
+        <p><button type="button" class="button" data-closed aria-pressed="false">Show all 966 closed trails</button></p>
+        <p>The 24 sinkholes to the west are proof debts: steps somebody still has to prove. Walk around them.</p>
+        <p>Conditions as of 12 November 2026: “No breakthrough yet.” No speedup is claimed.</p>
+        <ul class="links">
+          <li><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Q-Search, with the reasons</a></li>
+          <li><a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">Code on GitHub</a></li>
+        </ul>
+      </article>
+
+      <article id="quantum-dot-overlook" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Quantum Dot Overlook</h3>
+          <p>{{grade:blue}} More difficult</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Season</dt><dd>Sep 2026 to May 2027</dd></div>
+          <div><dt>Where</dt><dd>Diraq and UNSW Sydney</dd></div>
+        </dl>
+        <p>The two round ponds below are the Dots. This is Jasper’s thesis: automating the measurement of silicon spin qubits with machine learning. It is supervised by Dr. Nard Dumoulin Stuyck (Diraq/UNSW) with Dr. Henry Yuen (Columbia).</p>
+        <p>A silicon qubit has to be found before it can be used. People do that by staring at grainy pictures and counting the stripes, one for each electron. The viewer below lets you try, and then a small neural network has a go. It is Jasper’s own small copy of one by Vallabhapurapu and others, whose work the thesis continues.</p>
+        <div class="toy" id="viewer"></div>
+        <p>Every picture in the viewer is synthetic. On 2,000 synthetic maps it had never seen, the network counted the lines exactly 99.65% of the time. An old-fashioned line counter, tuned for the job, gets 75.4%.</p>
+        {{profile:quantum-dot-overlook}}
+        <ul class="links">
+          <li><a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">The work it continues: Vallabhapurapu et al., arXiv 2607.20871</a></li>
+        </ul>
+      </article>
+
+      <article id="duck-pond" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Duck Pond</h3>
+          <p>{{grade:green}} Easiest</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Overall winner</dt><dd>State Street × Classiq challenge, 2026</dd></div>
+          <div><dt>Also</dt><dd>NVIDIA Ecosystem Award</dd></div>
+        </dl>
+        {{profile:duck-pond}}
+        <p><b>WhatTheDuck</b> won that challenge at iQuHACK, MIT’s quantum hackathon, by estimating how much money a bank could lose on a bad day. The name has not been changed for this map.</p>
+        <p>To be ten times more accurate, ordinary sampling has to do about a hundred times the work. This method needs about ten, and in the team’s simulations it came close to that. Jasper wrote the GPU state preparation, the threshold oracle and the bisection search, in CUDA-Q.</p>
+        <p>The win also qualified the team for the NYU Abu Dhabi hackathon in 2027. Other sightings in 2026: Audience Favorite at the Harmoniqs Quantum Design Hackathon, and Runner-Up at the Qualcomm Snapdragon Hackathon.</p>
+        <p class="fine">The pond has been duck-shaped since the last ice age. It is a coincidence.</p>
+        <ul class="links">
+          <li><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code on GitHub</a></li>
+          <li><a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">The slides</a></li>
+        </ul>
+      </article>
+
+      <article id="compression-canyon" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Compression Canyon</h3>
+          <p>{{grade:black}} Most difficult</p>
+        </header>
+        <dl class="facts">
+          <div><dt>Narrows by</dt><dd>5 to 16 times</dd></div>
+          <div><dt>At the tightest</dt><dd>39 times</dd></div>
+          <div><dt>Walking pace</dt><dd>Very slow</dd></div>
+        </dl>
+        {{profile:compression-canyon}}
+        <p>Text goes in at the top. A language model guesses each next word, and only the surprises have to be carried, so it comes out 5 to 16 times smaller. Nothing is lost: at the far end you get the same text back. That beats gzip and zstd on size. On speed, gzip is home and dry before this one has tied its boots.</p>
+        <p>With Mike Azure, 2025.</p>
+        <ul class="links">
+          <li><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">The write-up (PDF)</a></li>
+          <li><a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code on GitHub</a></li>
+        </ul>
+      </article>
+
+      <article id="adiabatic-shortcut" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Adiabatic Shortcut</h3>
+          <p>{{grade:black}} Most difficult</p>
+        </header>
+        {{profile:adiabatic}}
+        <p>Some quantum calculations only work if they are taken slowly. This is a correction for taking them fast, and on paper it is exact. In a simulator given the noise of a real chip, IBM’s Heron r2, it turned out to be a net loss. A few runs on the chip itself came out about even with 4 qubits and slightly ahead with 8.</p>
+        <p>The shortcut marked here leaves the summit trail, crosses the ice and comes back to it. It is {{shortcut}} km longer than the trail it is a shortcut for.</p>
+        <p>With Kate Bonner.</p>
+        <ul class="links">
+          <li><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">The write-up (PDF)</a></li>
+          <li><a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code on GitHub</a></li>
+        </ul>
+      </article>
+
+      <article id="hyperbolic-basin" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">Hyperbolic Basin</h3>
+          <p>{{grade:black}} Most difficult</p>
+        </header>
+        {{profile:hyperbolic-basin}}
+        <p><b>HyperAMR</b> puts bits of bacterial DNA and antibiotic-resistance labels in a shared hyperbolic space. Hyperbolic ground gets roomier the farther out you walk, so the basin holds more than it appears to from the road.</p>
+        <p>With John C. Papciak, 2025.</p>
+        <ul class="links">
+          <li><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">The write-up (PDF)</a></li>
+        </ul>
+      </article>
+
+      <article id="the-arcade" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">The Arcade</h3>
+          <p>{{grade:green}} Easiest</p>
+        </header>
+        <p>Six sandstone fins, one for each thing made for fun.</p>
+        <dl class="list">
+          <dt><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></dt>
+          <dd>Wordle, but the word is a five-gate quantum circuit. Six guesses, a new circuit every day, three levels of difficulty.</dd>
+          <dt><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></dt>
+          <dd>Fits the best Formula 1 fantasy team it can under the budget cap. The method is called the knapsack problem, so it feels at home here.</dd>
+          <dt><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></dt>
+          <dd>More climbing. Rebuilt from Marek Šulik’s site of the same name.</dd>
+          <dt><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></dt>
+          <dd>Reads a screenshot of your Crossplay board and suggests moves. Rangers will not take sides.</dd>
+          <dt>ASLingo</dt>
+          <dd>A sign-language learning app, made for a class by a team of three in fall 2024. Its README says “FIRST PLACE BABY!!!!”</dd>
+          <dt>QubitYield</dt>
+          <dd>Estimates what a better quantum processor would be worth in dollars. The data is fictional and the results are simulated. Built at Columbia’s Lab-to-Market Quantum &amp; AI hackathon, November 2026.</dd>
+        </dl>
+        {{profile:the-arcade}}
+      </article>
+
+      <article id="jaspers-cool-dirt" class="place">
+        <header class="sign">
+          <h3 tabindex="-1">JaspersCoolDirt</h3>
+          <p>{{grade:green}} Easiest</p>
+        </header>
+        <p>In September 2020 Jasper made a public code repository and called it JaspersCoolDirt. This is the dirt.</p>
+        <p>It is not the oldest. That one is from October 2017 and holds a single file, a README that is only its own name.</p>
+        <ul class="links">
+          <li><a href="https://github.com/Jaspersands" target="_blank" rel="noopener">Everything since, on GitHub</a></li>
+        </ul>
+      </article>

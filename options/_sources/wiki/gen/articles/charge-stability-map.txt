@@ -1,0 +1,43 @@
+{{Short description|Striped picture used to find electrons}}
+{{pp-semi}}
+{{Hatnote|Not to be confused with a map.}}
+A '''charge-stability map''' is a grainy, striped picture that shows how many electrons are sitting in a pair of quantum dots. Each stripe is one electron. Before a silicon qubit can be used somebody has to find it, which has meant looking at these pictures and counting the stripes by hand. Teaching a neural network to do the counting is the subject of [[Jasper Sands]]'s master's thesis.<ref:cv>
+
+{{Living figure|csm}}
+
+== Thesis ==
+{{Infobox thesis
+| name = Thesis
+| title = Automation of silicon spin qubit measurements using machine learning
+| author = [[Jasper Sands]]
+| degree = MS, Columbia University
+| written_at = Diraq and UNSW Sydney
+| supervisors = Nard Dumoulin Stuyck (Diraq/UNSW)<br />Henry Yuen (Columbia)
+| period = Sep 2026 – May 2027
+| status = Being written
+}}
+The thesis is being written in Sydney, Australia, at Diraq and UNSW Sydney. It continues work by Vallabhapurapu and others, who used two small neural networks: one looks at the picture and decides whether it can be read at all, and the other counts the stripes.<ref:vallabhapurapu>
+
+== Accuracy ==
+The network in Figure 1 is Sands's small copy of theirs. It was trained on synthetic maps only, which is to say that no electrons were involved. The older method was tuned before the comparison, and when it is wrong it is usually close.
+
+{| class="wikitable"
+|+ Stripes counted correctly on 2,000 synthetic maps held back from training
+! scope="col" | Method !! scope="col" class="num" | Exactly right !! scope="col" class="num" | Wrong
+|-
+! scope="row" | Neural network
+| 99.65% || 7&nbsp;maps
+|-
+! scope="row" | Older line-counting method
+| 75.4% || 492&nbsp;maps
+|}
+People can also do it. They are slower and ask for breaks.{{citation needed|date=December 2026}}
+
+== See also ==
+* [[Surface code]], which is what the qubits are for once they have been found
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Quantum computing]]
+[[Category:Stripes]]

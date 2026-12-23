@@ -1,0 +1,8 @@
+<<<<
+  function fontOf(el) {
+====
+  /** New letters have arrived, so every width has to be measured again. */
+  function forget() { widths.clear(); currentFont = ctx.font = '10px serif'; }
+
+  function fontOf(el) {
+>>>>

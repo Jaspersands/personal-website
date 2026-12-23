@@ -1,0 +1,6 @@
+<<<<
+.m sup { margin-left: .04em; }
+====
+.m sup { margin-left: .04em; }
+.bin { margin: 0 -.055em; }                                          /* 4mu beside + and ∪, 5mu beside = */
+>>>>

@@ -1,0 +1,49 @@
+js window.tap = q => { const e = document.querySelector(q); const b = e.getBoundingClientRect(), o = {bubbles: true, cancelable: true, composed: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2}; const p = {...o, pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0}; e.dispatchEvent(new PointerEvent('pointerdown', {...p, buttons: 1})); e.dispatchEvent(new PointerEvent('pointerup', p)); e.dispatchEvent(new MouseEvent('click', {...o, detail: 1, view: window})); }; window.at = (q, f) => { const r = document.querySelector(q).getBoundingClientRect(); scrollBy({top: r.top - innerHeight * f, behavior: 'instant'}); }
+js at('.abs a.c[href="#ref-2"]', .4)
+wait 300
+js tap('.abs a.c[href="#ref-2"]')
+wait 500
+shot 0card
+js tap('#card [data-close]')
+js at('#mark-1', .3)
+wait 300
+js tap('#mark-1')
+wait 400
+shot 1note
+js at('#patch', .08)
+wait 2500
+js tap('[data-q="12"]'); for (const q of [10, 11, 12]) tap(`[data-q="${q}"]`)
+wait 300
+js tap('#patch-decode')
+wait 1300
+shot 2patch
+js at('#stars', .08)
+wait 300
+js tap('#stars a[data-p="101"]')
+wait 1500
+shot 3stars
+js at('#plot', .08)
+wait 400
+js const p = document.querySelectorAll('#plot .dot')[3].getBoundingClientRect(), s = document.querySelector('#plot svg'); s.dispatchEvent(new MouseEvent('click', {bubbles: true, detail: 1, clientX: p.x + p.width / 2, clientY: p.y + p.height / 2}))
+wait 400
+shot 4plot
+js at('#map', .08)
+wait 6000
+js tap('#map-count')
+wait 4000
+shot 5map
+js at('a.undef', .4)
+wait 300
+js tap('a.undef')
+wait 500
+shot 6undef
+js tap('#card a[href="#photo-7"]')
+wait 800
+shot 7photo
+js tap('#contents-button')
+wait 600
+shot 8contents
+js tap('#outline a[href="#future-work"]')
+wait 600
+shot 9future
+js return {over: document.documentElement.scrollWidth - innerWidth, map: document.getElementById('map-status').textContent, patch: document.getElementById('patch-status').textContent}

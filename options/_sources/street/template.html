@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper’s new street</title>
+<meta name="claude:search" content="@@SEARCH@@">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30h48v30z' fill='%23ffd23f' stroke='%231b1b24' stroke-width='5'/%3E%3Cpath d='M3 32 32 6l29 26z' fill='%23ff4f2e' stroke='%231b1b24' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="street.css">
+</head>
+<body>
+<header>
+  <div class="hello">
+  <h1>@@COUNT@@ places your website could live</h1>
+  <p class="lead" id="lead">@@LEAD@@</p>
+  </div>
+  <div class="street" style="--n:@@N@@">
+    <ol>
+@@STREET@@
+    </ol>
+    <div class="road" aria-hidden="true"><svg class="bike" viewBox="0 0 96 64" stroke="#1b1b24" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"><circle cx="18" cy="48" r="13" fill="#fff"/><circle cx="74" cy="48" r="13" fill="#fff"/><path d="M18 48 32 28h30l12 20M32 28l12 20 18-20M62 28l-3-8h8" stroke="#e4362c"/><rect x="4" y="26" width="20" height="17" rx="4" fill="#ff4f2e"/><rect x="8" y="16" width="16" height="9" rx="4" fill="#2a7de1"/><path d="M33 24 46 8l14 13" stroke="#ffe83d" stroke-width="9"/><path d="M34 25l14 8-5 14" stroke="#1b1b24" stroke-width="6"/><circle cx="52" cy="6" r="6" fill="#f3b48c"/><path d="M45 5a8 7 0 0 1 15-1z" fill="#fff"/></svg></div>
+  </div>
+</header>
+<main>
+<p class="still"><button type="button" id="still" aria-pressed="false" hidden>Pause the previews</button></p>
+@@LISTINGS@@
+</main>
+<script src="street.js"></script>
+</body>
+</html>

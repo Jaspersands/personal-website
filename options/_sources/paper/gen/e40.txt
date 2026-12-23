@@ -1,0 +1,5 @@
+<<<<
+the old way needs <span class="m"><i>p</i></span>&nbsp;copies and this way never needs more than three (<a class="r" href="#figure-2">Figure&nbsp;2</a>).</p>
+====
+the earlier method needs <span class="m"><i>p</i></span>&nbsp;copies at each of its two steps and this one at most three (<a class="r" href="#figure-2">Figure&nbsp;2</a>).</p>
+>>>>

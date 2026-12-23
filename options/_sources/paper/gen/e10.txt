@@ -1,0 +1,19 @@
+<<<<
+    if (w < 1000) return { sheets: false, u: 17 / BODY };
+    const outlineWidth = 262, gap = 14;
+    const spread = w >= 1860 && h >= 980;                                  // two sheets, when both fit whole
+    const u = (spread ? (w >= 2300 ? 17.5 : 16) : w < 1400 ? 17 : w < 1600 ? 17.5 : 18.5) / BODY;
+    const width = spread ? 2 * 612 * u + gap : 612 * u;
+    return { sheets: true, spread, u, docked: w >= width + outlineWidth + 36 };
+====
+    if (w < 1000) return { sheets: false, u: 17 / BODY };
+    const gap = 14, outlineWidth = 262, bar = 47;
+    const make = (u, spread) => ({ sheets: true, spread, u, docked: w >= (spread ? 2 * 612 * u + gap : 612 * u) + outlineWidth + 36 });
+    // two sheets side by side, but only if both fit whole: nobody wants to scroll back up to start the second one
+    const whole = Math.min((h - 2 * gap) / 792, 19 / BODY), tight = Math.min(whole, (h - 2 * gap - bar) / 792);
+    for (const u of [whole, tight]) {
+      const two = make(u, true);
+      if (u * BODY >= 15.5 && w >= 2 * 612 * u + 3 * gap && (two.docked || u === tight)) return two;
+    }
+    return make((w < 1400 ? 17 : w < 1600 ? 17.5 : 18.5) / BODY, false);
+>>>>

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@zxing/library": "^0.21.3",
+    "pngjs": "^7.0.0"
+  }
+}

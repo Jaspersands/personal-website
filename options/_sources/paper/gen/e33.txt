@@ -1,0 +1,5 @@
+<<<<
+<p>The author works on decoding (<a class="r" href="#stabilizer-qec">Section&nbsp;3.1</a>), and on what
+====
+<p>The author works on decoding, and on what
+>>>>

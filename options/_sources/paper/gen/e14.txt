@@ -1,0 +1,5 @@
+<<<<
+LaTeX Warning: Citation ‘vegetables’ ${page ? `on page ${page} ` : ''}undefined
+====
+LaTeX Warning: Citation \`vegetables' ${page ? `on page ${page} ` : ''}undefined
+>>>>

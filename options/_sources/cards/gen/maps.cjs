@@ -1,0 +1,3 @@
+const G=require('/tmp/claude-0/s/409494755769/scratchpad/kit/csm/csm-gen.js');const fs=require('fs');
+const picks=[];for(let s=1;s<6000&&picks.length<30;s++){const r=G.makeRng(s);const m=G.generate(r,'clean');const L=m.label.lines;if(m.label.n<5)continue;const len=L.reduce((a,l)=>a+l.ys-l.ye,0)/L.length;const span=L[L.length-1].xs-L[0].xs;if(len<74||span<84)continue;picks.push([s,m.label.n,Math.round(len),Math.round(span)]);const b=Buffer.alloc(128*128);m.img.forEach((v,i)=>b[i]=Math.max(0,Math.min(255,v*255)));fs.writeFileSync(`map${picks.length-1}.pgm`,Buffer.concat([Buffer.from('P5 128 128 255\n'),b]));}
+console.log(picks.map((p,i)=>i+':'+p.join('/')).join('  '));

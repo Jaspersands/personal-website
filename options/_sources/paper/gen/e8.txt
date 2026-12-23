@@ -1,0 +1,7 @@
+<<<<
+.spread { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 14px; }
+.spread .sheet { margin: 0; }
+====
+.spread:not(.galley) { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 14px; }
+.spread .sheet { margin: 0; }
+>>>>

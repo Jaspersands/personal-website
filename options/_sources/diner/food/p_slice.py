@@ -1,0 +1,11 @@
+from press import *
+P=Press('slice',400)
+P.tone('cheese',dict(y=.8),shade=dict(y=1,r=.22),s1=.5,deep=dict(y=1,r=.42),s2=.30,hi=dict(y=.18),h=1.25)
+P.tone('tan',dict(y=1,r=.36),shade=dict(y=1,r=.55),s1=.45)
+P.tone('crust',dict(y=.85,r=.30),shade=dict(y=1,r=.42,kd=.22),s1=.52,deep=dict(y=1,r=.55,kd=.42),s2=.33,hi=dict(y=.5,r=.1),h=.55)
+P.tone('dough',dict(y=.7,r=.2),shade=dict(y=.9,r=.4),s1=.4)
+P.tone('pep',dict(y=1,r=1),shade=dict(y=1,r=1,k=.35),s1=.42)
+P.tone('char',dict(y=1,r=1,k=.45),hi=dict(y=1,r=.85),h=1.0)
+P.tone('oil',dict(y=1,r=.62),shade=dict(y=1,r=.85),s1=.46)
+P.contour(w=1.3,thick=1.6,merge=[('cheese','tan','dough'),('crust',)],skip=())
+P.svg('out_slice.svg',shadow=.55)

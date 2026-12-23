@@ -1,0 +1,2 @@
+wait 1500
+js const tidy = s => s.replace(/\u00ad/g, "").replace(/\s+/g, " ").trim(); return [...document.querySelectorAll(".sheet")].slice(12).map((s, i) => { const flow = [...s.querySelectorAll(".flow > *")].map(e => e.matches("ul, ol, .bib, .gallery, .enum, .itemize") ? e.firstElementChild : e); return (i + 13) + ": " + tidy(flow[0].textContent).slice(0, 26) + " ~ " + tidy(flow[flow.length - 1].textContent).slice(-18); }).join(" ## ");

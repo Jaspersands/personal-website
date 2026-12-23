@@ -1,0 +1,7 @@
+<<<<
+          item.lh = parseFloat(getComputedStyle(part).lineHeight);
+          item.lines = Math.max(1, Math.round(r.height / item.lh));
+====
+          item.lines = Math.max(1, Math.round(r.height / parseFloat(getComputedStyle(part).lineHeight)));
+          item.lh = r.height / item.lines;                                 // as set, not as asked for: Safari drops the fraction
+>>>>

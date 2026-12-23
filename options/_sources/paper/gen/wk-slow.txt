@@ -1,0 +1,14 @@
+wait 200
+shot 0early
+js window.breaks = () => [...document.querySelectorAll('#paper .bk')].filter(b => b.getClientRects().length || b.parentElement.getClientRects().length).length
+wait 4500
+shot 1later
+js const m = document.getElementById('mark-1'); scrollBy({top: m.getBoundingClientRect().top - 200, behavior: 'instant'})
+wait 500
+js const q = document.getElementById('mark-1'), b = q.getBoundingClientRect(), o = {bubbles: true, cancelable: true, clientX: b.x + 3, clientY: b.y + 3, detail: 1, view: window}; q.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, pointerType: 'touch'})); q.dispatchEvent(new MouseEvent('click', o))
+wait 500
+shot 2note
+js scrollTo({top: 9000, behavior: 'instant'})
+wait 600
+shot 3middle
+js return {breaks: breaks(), h: document.documentElement.scrollHeight, over: document.documentElement.scrollWidth - innerWidth, faces: [...document.fonts].filter(f => f.status === 'loaded').length}

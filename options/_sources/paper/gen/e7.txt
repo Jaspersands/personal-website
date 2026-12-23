@@ -1,0 +1,14 @@
+<<<<
+      whole: s.whiteSpace === 'nowrap' && !el.matches('.tt'),
+      url: el.matches('.tt')
+====
+      whole: s.whiteSpace === 'nowrap' && !el.matches('.tt'),
+      url: el.matches('.tt, .doi')
+>>>>
+<<<<
+        // (an address may also be cut after a stop or a slash, as \url does, and never hyphenated)
+        const parts = token.match(url ? /.+?[./](?=\w)|.+$/g : /.+?[a-z0-9][-–](?=\w)|.+$/gi);
+====
+        // (an address may be cut after a stop or a slash, as \url does it, and is never hyphenated)
+        const parts = token.match(url ? /.+?(?:\/|[a-z]\.)(?=\w)|.+$/g : /.+?[a-z0-9][-–](?=\w)|.+$/gi);
+>>>>

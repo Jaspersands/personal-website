@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Jasperpedia, the encyclopedia of one person.
+
+     Each article is an <article> further down, marked with a comment. Its id is its address: #surface-code, #diet.
+     To change what an article says, change the words there. What "View source" shows is a separate copy,
+     source/<id>.txt, so change that too if you want the two to agree.
+
+     style.css   how it looks, light and dark, computer and phone
+     main.js     what makes it a wiki: pages, search, previews, footnotes, contents, appearance, history
+     figures.js  the figures that move
+     data/       the real commits behind View history
+     qec/, csm/  Jasper's own decoder and neural network, loaded only when a figure needs them -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper Sands - Jasperpedia</title>
+<meta name="claude:search" content="Jasperpedia, a small working encyclopedia about one person: Jasper Sands, who works on quantum error correction and used to dip everything in ketchup. Read and search the articles, break a surface code and watch a real decoder repair it, follow every reference to its source, and find out how to hire the subject from July 2027. It looks like an online encyclopedia: white page, blue links, infobox, footnotes, talk page, light and dark.">
+<meta name="description" content="The encyclopedia of one person. Articles on Jasper Sands, quantum error correction, hidden subgroups, 6,200 miles of cycling, and ketchup.">
+<link rel="icon" href="img/icon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.500 2.500 29.500 27.500'%3E%3CclipPath id='c'%3E%3Cpath d='M3 19C2 12 7 5.500 15 4.500C23 3.500 29.500 8 30 15C30.500 22 25 27.500 17 28C9 28.500 4 25.500 3 19Z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23c63b2b' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23a3231c' d='M-2 14.500C8 8.500 20 13 34 6V34H-2Z'/%3E%3Cpath fill='%237d1512' d='M-2 27C8 21 22 26 34 19V34H-2Z'/%3E%3Cpath fill='%23e9d3ac' d='M-2 20.500C8 14.500 21 19.500 34 12.500V16.500C22 23 9 18.500 -2 24.500Z'/%3E%3Cpath fill='%232a1714' d='M-2 24.500C9 18.500 22 23 34 16.500V18.500C22 25 9 20.500 -2 26.500Z'/%3E%3Cpath fill='%23d08a3c' d='M-2 13.500C8 7.500 20 12 34 5V7.500C21 14.500 9 10.500 -2 16.500Z'/%3E%3C/g%3E%3Cpath fill='%23fff' fill-opacity='.6' d='M8 10.500C10 7.600 13.500 6.600 17 6.700C14 8 11 9.300 9.300 11.600Z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="Jasperpedia">
+<meta property="og:description" content="The encyclopedia of one person.">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Marks that scripts run, and hides the page for a moment if the address asks for another article than the first.
+  document.documentElement.classList.add('js');
+  if (location.hash.length > 1) document.documentElement.classList.add('booting');
+  try { var look = JSON.parse(localStorage.getItem('jasperpedia-look') || '{}'); for (var k in look) document.documentElement.dataset[k] = look[k]; } catch (e) {}
+</script>
+</head>
+<body>
+<svg class="symbols" width="0" height="0" aria-hidden="true" focusable="false">
+%%SYMBOLS%%
+</svg>
+<a class="skip" href="#jasper-sands">Jump to the article</a>
+
+<header class="site-header">
+  <div class="header-in">
+    <button class="icon-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{{icon:menu}}<span class="sr">Main menu</span></button>
+    <a class="logo" href="#main-page" aria-label="Jasperpedia, the encyclopedia of one person. Main Page">
+      <img src="img/stone-small.webp" width="192" height="159" alt="">
+      <span class="logo-text"><svg class="wordmark" viewBox="0 0 309 62" aria-hidden="true"><use href="#wordmark"></use></svg><span class="logo-tag" aria-hidden="true">The encyclopedia of one person</span></span>
+    </a>
+    <button class="bar-search" type="button">{{icon:search}}<span>Search Jasperpedia</span></button>
+    <form class="search" id="search" role="search" action="#special-search">
+      <div class="search-box">{{icon:search}}<input id="search-input" type="search" name="search" placeholder="Search Jasperpedia" aria-label="Search Jasperpedia" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-list"><button class="search-close" type="button" hidden>{{icon:close}}<span class="sr">Close search</span></button></div><button class="search-go" type="submit">Search</button>
+      <div class="search-list" id="search-list" role="listbox" aria-label="Suggestions" hidden></div>
+    </form>
+    <button class="icon-btn" id="search-btn" type="button" aria-expanded="false" aria-controls="search">{{icon:search}}<span class="sr">Search</span></button>
+    <nav class="personal" aria-label="Personal tools"><a href="#appeal">Hire</a><a href="#special-login">Create account</a><a href="#special-login">Log in</a></nav>
+    <button class="icon-btn" id="look-btn" type="button" aria-expanded="false" aria-controls="look">{{icon:glasses}}<span class="sr">Appearance</span></button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main menu">
+  <div class="menu-group"><p class="menu-title">Navigation</p><ul>
+    <li><a href="#main-page">Main Page</a></li>
+    <li><a href="#special-all-pages">All pages</a></li>
+    <li><a href="#special-all-pages" data-route="special-random">Random article</a></li>
+    <li><a href="#special-recent-changes">Recent changes</a></li>
+    <li><a href="#about">About Jasperpedia</a></li>
+  </ul></div>
+  <div class="menu-group"><p class="menu-title">In a hurry</p><ul>
+    <li><a href="#jasper-sands">Jasper Sands</a></li>
+    <li><a href="#polynomial-sequences">The paper</a></li>
+    <li><a href="#stabilizer-qec">stabilizer-qec</a></li>
+    <li><a href="#ft-algorithms">ft-algorithms</a></li>
+    <li><a href="#q-search">Q-Search</a></li>
+    <li><a href="#whattheduck">WhatTheDuck</a></li>
+    <li><a href="#charge-stability-map">Thesis</a></li>
+    <li><a href="#jasper-sands-career">Career</a></li>
+    <li><a href="#sasper-jands">Substack</a></li>
+    <li><a href="#diet">Food</a></li>
+  </ul></div>
+  <div class="menu-group"><p class="menu-title">Hiring</p><ul>
+    <li><a href="#appeal">Personal appeal</a></li>
+    <li><a class="ext" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a class="ext" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a></li>
+    <li><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></li>
+  </ul></div>
+</nav>
+
+<div class="layout">
+<main id="content">
+%%ARTICLES%%
+</main>
+
+<aside class="look" id="look" aria-label="Appearance">
+  <div class="look-head"><p class="look-title">Appearance</p><button type="button" class="look-hide">hide</button></div>
+  <fieldset><legend>Text</legend>
+    <label><input type="radio" name="text" value="small"> Small</label>
+    <label><input type="radio" name="text" value="standard" checked> Standard</label>
+    <label><input type="radio" name="text" value="large"> Large</label>
+  </fieldset>
+  <fieldset class="look-width"><legend>Width</legend>
+    <label><input type="radio" name="width" value="standard" checked> Standard</label>
+    <label><input type="radio" name="width" value="wide"> Wide</label>
+    <p class="look-full">The article is as wide as this window allows.</p>
+  </fieldset>
+  <fieldset><legend>Color</legend>
+    <label><input type="radio" name="color" value="auto" checked> Automatic</label>
+    <label><input type="radio" name="color" value="light"> Light</label>
+    <label><input type="radio" name="color" value="dark"> Dark</label>
+  </fieldset>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <a class="last-edited" href="#history-jasper-sands">{{icon:clock}}<span>Last edited on 14 December 2026</span>{{icon:chevron}}</a>
+  <div class="footer-in">
+    <p class="edited">This page was last edited on 14 December 2026, at 07:48.</p>
+    <p>Quotations are Jasper Sands’s own, word for word. Jasperpedia is not affiliated with Wikipedia or the Wikimedia Foundation, who have standards.</p>
+    <ul class="footer-links">
+      <li><a href="#about">About Jasperpedia</a></li>
+      <li><a href="#about-disclaimer">Disclaimer</a></li>
+      <li><a href="#appeal">Contact</a></li>
+      <li><a class="ext" href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a class="ext" href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a class="ext" href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></li>
+      <li><a class="ext" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+      <li><a class="ext" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a></li>
+      <li><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="application/json" id="redirects">%%REDIRECTS%%</script>
+<script src="figures.js" defer></script>
+<script src="main.js" defer></script>
+<script src="../back.js" data-n="2" data-spot="bottom right"></script>
+</body>
+</html>

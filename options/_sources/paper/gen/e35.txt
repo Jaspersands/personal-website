@@ -1,0 +1,5 @@
+<<<<
+Noise-aware adiabatic ansatz. 2026. <a
+====
+Noise-aware adiabatic ansatz. <a
+>>>>

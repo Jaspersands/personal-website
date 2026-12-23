@@ -1,0 +1,6 @@
+<<<<
+   Latin Modern, the outline version of Computer Modern. LaTeX does not scale one font: each size has its own drawing. */
+====
+   Latin Modern, the outline version of Computer Modern (fonts/LICENSE.txt). LaTeX does not scale one font: each
+   size has its own drawing. */
+>>>>

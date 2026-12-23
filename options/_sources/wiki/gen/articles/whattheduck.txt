@@ -1,0 +1,45 @@
+{{Short description|Winner of a challenge at iQuHACK 2026}}
+{{pp-semi}}
+{{Infobox competition
+| name = WhatTheDuck
+| event = iQuHACK 2026, at MIT
+| challenge = State Street × Classiq
+| result = Overall winner of the challenge
+| also = NVIDIA Ecosystem Award
+| subject = How much a bank could lose
+| written_in = CUDA-Q
+| ducks = None found
+| code = [https://github.com/ShayManor/WhatTheDuck GitHub]
+| slides = [https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf PDF]
+}}
+'''WhatTheDuck''' is a program that uses a quantum algorithm to estimate how much money a bank could lose on a bad day. It was the overall winner of the State Street and Classiq challenge at iQuHACK 2026, MIT's quantum hackathon, and also won the NVIDIA Ecosystem Award.<ref:duck> [[Jasper Sands]] was a member of the team. The name is real.
+
+== Method ==
+[[File:cheesecake.jpg|thumb|alt=A deadpan selfie of Jasper in a black T-shirt that reads Silicon Valley Bank 2023 Risk Management Team, standing next to a cheesecake on a stove|Sands in a T-shirt that reads "Silicon Valley Bank 2023 Risk Management Team", with an unrelated cheesecake]]
+Banks measure the size of a bad day with a figure called Value at Risk. The usual way to compute it is to simulate a great many days and look at the worst ones. To get the error down to {{math|''ε''}} this takes about {{math|1/''ε''<sup>2</sup>}} samples. A quantum technique called amplitude estimation needs about {{math|1/''ε''}}. The team built it, and in simulation it came close to that.<ref:duck-slides>
+
+{| class="wikitable"
+|+ If the counts were exactly 1/ε² and 1/ε
+! scope="col" class="num" | Error {{math|''ε''}} !! scope="col" class="num" | Ordinary samples !! scope="col" class="num" | Quantum queries
+|-
+| 0.1 || 100 || 10
+|-
+| 0.01 || 10,000 || 100
+|-
+| 0.001 || 1,000,000 || 1,000
+|}
+
+Sands wrote the preparation of the quantum state on the GPU, the threshold oracle, which recognizes a bad day, and the bisection search, which finds out how bad.
+
+== Aftermath ==
+The win also qualified the team for the NYU Abu Dhabi hackathon in 2027. The sources do not explain the name.
+
+== See also ==
+* [[Jasper Sands#Hackathons|Other hackathons]]
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Hackathon projects]]
+[[Category:Banking]]
+[[Category:Things that are not ducks]]

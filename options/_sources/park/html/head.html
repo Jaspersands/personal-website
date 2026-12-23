@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper, not the park</title>
+<meta name="claude:search" content="The free fold-out map and brochure for Jasper Sands, who is not a national park. A large shaded relief map of an invented park where every place is something true: a paper is the newest summit, projects are trails, universities are campgrounds, jobs are ranger stations. Drag and zoom the map, tap places, walk on a surface code, count electrons through a coin viewer, and show all 966 closed trails. Black band, Helvetica, cartography in the style of old park folders.">
+<meta name="description" content="Jasper Sands helps quantum computers remember things. A brochure and relief map of a person: projects as trails, a new paper as the summit, 6,200 miles of bicycle tours as the road.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23a9c98a' d='M0 9h32v23H0z'/%3E%3Cpath fill='%238cc0d6' d='M0 27c8-3 12 2 18 0s9-2 14-1v6H0z'/%3E%3Cpath fill='%23e9dcb8' d='M3 26L16 11l13 15z'/%3E%3Cpath fill='%234a5578' d='M16 11l13 15H18l-4-6 3-4z'/%3E%3Cpath fill='%23fff' d='M16 11l-4 4.6 2.5-.4 1.5 2 1.2-2.2 2.4.4z'/%3E%3Cpath d='M0 0h32v9H0z'/%3E%3Cpath fill='%23fff' d='M4 3.5h11v2.2H4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&amp;family=Tinos:ital@1&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Pictograms, drawn for this park. -->
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+{{icons}}
+<symbol id="i-here" viewBox="0 0 24 24"><path d="M12 1.5l3 7.2 7.8.6-5.9 5.1 1.8 7.6-6.7-4.1L5.3 22l1.8-7.6L1.2 9.3 9 8.7z"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#index">Skip the map, go to the index of places</a>
+
+<header class="band" id="top">
+  <h1>Jasper Sands</h1>
+  <p>Not a national park<br>Sydney, Australia until May 2027</p>
+  <p>Quantum computers, long bicycle rides, plain chicken</p>
+</header>
+<nav class="bar" aria-label="Parts of the brochure">
+  <a href="#map">Map</a>
+  <a href="#index">Index</a>
+  <a href="#about">About</a>
+  <a href="#paper">Paper</a>
+  <a class="roomy" href="#things-to-do">Projects</a>
+  <a href="#journal">Writing</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section class="map" id="map" aria-labelledby="map-h">
+    <h2 class="vh" id="map-h">Map</h2>
+    <div class="view" id="view" role="group" aria-label="Map of the park. Arrow keys move it, plus and minus zoom.">
+      <div class="sheet" id="sheet">
+        <img class="relief" src="img/map.webp" width="2400" height="1500" fetchpriority="high" alt="Shaded relief map of an invented park. A glaciated range runs across the north, a long blue lake and a harbor lie in the middle, a checkered plain in the east, red canyons in the south-east and a croissant-shaped island in the sea to the south-west.">
+        <div class="tiles" id="tiles"></div>
+        <svg class="lines" id="lines" viewBox="0 0 2400 1500" aria-hidden="true"></svg>
+        <svg class="names" viewBox="0 0 2400 1500" aria-hidden="true">
+          <defs>
+            <path id="n-range" d="M226 742C350 690 450 650 540 612S750 520 862 444"/>
+            <path id="n-vikings" d="M1200 236C1290 214 1380 170 1480 104"/>
+            <path id="n-lake" d="M1140 665C1210 618 1290 575 1420 480"/>
+            <path id="n-river" d="M1040 712C996 764 950 824 943 920"/>
+            <path id="n-lossless" d="M1772 1448C1806 1384 1850 1340 1882 1284S1934 1204 1968 1180"/>
+            <path id="n-ice" d="M676 492C708 512 730 550 742 612"/>
+            <path id="n-harbor" d="M850 1100C900 1090 960 1088 1030 1078"/>
+            <path id="n-strait" d="M229 1229C274 1289 334 1296 394 1254"/>
+            <path id="n-coast" d="M30 1310C120 1332 230 1332 330 1310"/>
+            <path id="n-coast2" d="M30 1360C120 1382 230 1382 330 1360"/>
+            <path id="n-coast3" d="M30 1410C120 1432 230 1432 330 1410"/>
+          </defs>
+          <text class="range"><textPath href="#n-range" startOffset="50%">Mediocre Range</textPath></text>
+          <text class="range minor"><textPath href="#n-vikings" startOffset="50%">Vikings Ridge</textPath></text>
+          <text class="water big"><textPath href="#n-lake" startOffset="50%">Lake Placid</textPath></text>
+          <text class="water"><textPath href="#n-river" startOffset="50%">Placid R.</textPath></text>
+          <text class="water"><textPath href="#n-lossless" startOffset="50%">Lossless River</textPath></text>
+          <text class="water small near"><textPath href="#n-ice" startOffset="50%">Adiabatic Glacier</textPath></text>
+          <text class="water small"><textPath href="#n-harbor" startOffset="50%">Thesis Harbor</textPath></text>
+          <text class="water small"><textPath href="#n-strait" startOffset="50%">Peanut Butter Strait</textPath></text>
+          <text class="water sea"><textPath href="#n-coast" startOffset="50%">Least</textPath></text>
+          <text class="water sea"><textPath href="#n-coast2" startOffset="50%">Stimulating</textPath></text>
+          <text class="water sea"><textPath href="#n-coast3" startOffset="50%">Ocean</textPath></text>
+          <text class="land" x="2110" y="1384">Oat Bran Dunes</text>
+          <text class="land" x="1640" y="1250">Keto Wave</text>
+          <text class="land" x="2210" y="830">Lego Buttes</text>
+          <g class="spots">
+            <g class="spot" style="--x:576px;--y:490px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l">Computer Science <tspan>2,579 m</tspan></text></g>
+            <g class="spot" style="--x:652px;--y:413px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l">Math <tspan>2,518 m</tspan></text></g>
+            <g class="spot" style="--x:465px;--y:551px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l">Physics <tspan>2,535 m</tspan></text></g>
+            <g class="spot" style="--x:2191px;--y:85px"><path d="M-5 4L0-5 5 4Z"/><text x="0" y="-10" class="c">Good Star Wars Sequel, unclimbed <tspan>2,200 m</tspan></text></g>
+            <g class="spot" style="--x:1316px;--y:1158px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l">Eleven <tspan>735 m</tspan></text></g>
+            <g class="spot" style="--x:1490px;--y:1140px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r">Thirteen <tspan>941 m</tspan></text></g>
+            <g class="spot" style="--x:775px;--y:386px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l"><tspan>2,498</tspan></text></g>
+            <g class="spot" style="--x:1167px;--y:184px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l"><tspan>2,488</tspan></text></g>
+            <g class="spot" style="--x:975px;--y:238px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,455</tspan></text></g>
+            <g class="spot" style="--x:1275px;--y:152px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,301</tspan></text></g>
+            <g class="spot" style="--x:1442px;--y:68px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,273</tspan></text></g>
+            <g class="spot" style="--x:568px;--y:264px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,220</tspan></text></g>
+            <g class="spot" style="--x:1547px;--y:37px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,162</tspan></text></g>
+            <g class="spot" style="--x:1088px;--y:253px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,153</tspan></text></g>
+            <g class="spot" style="--x:395px;--y:56px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,105</tspan></text></g>
+            <g class="spot" style="--x:2099px;--y:145px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l"><tspan>2,048</tspan></text></g>
+            <g class="spot" style="--x:2301px;--y:58px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,030</tspan></text></g>
+            <g class="spot" style="--x:1396px;--y:157px"><path d="M-5 4L0-5 5 4Z"/><text x="9" y="4" class="r"><tspan>2,032</tspan></text></g>
+            <g class="spot" style="--x:1965px;--y:224px"><path d="M-5 4L0-5 5 4Z"/><text x="-9" y="4" class="l"><tspan>1,945</tspan></text></g>
+          </g>
+          <g class="miles">
+            <text x="120" y="806">1,500 mi</text><text x="1199" y="60">3,200 mi</text><text x="1890" y="932">1,000 mi</text><text x="1352" y="1036">500 mi</text>
+          </g>
+          <g class="numbers" id="numbers"></g>
+        </svg>
+      </div>
+      <canvas class="dead" id="dead" aria-hidden="true"></canvas>
+      <div class="labels" id="labels">
+        <p class="onsea" style="--x:552;--y:1252"><b>This is a map of Jasper, who helps quantum computers remember things.</b> Jasper is a master’s student at Columbia, writing a thesis in Sydney until May 2027. The projects are trails, the summit is a new paper, the campgrounds are universities and the red road is about 6,200 miles of bicycle tours.</p>
+{{pins}}
+      </div>
+      <div class="edge edge-x" id="edge-x" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+      <div class="edge edge-y" id="edge-y" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+      <div class="tools">
+        <button type="button" class="unfold" id="unfold" aria-pressed="false">Explore map</button>
+        <button type="button" class="zoom" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="zoom" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="notice" id="notice" hidden><p id="notice-text" aria-live="polite"></p> <button type="button" data-closed-off>Hide them</button></div>
+      <div class="corner" aria-hidden="true"><svg class="north" viewBox="0 0 24 46"><path d="M12 1L21 31 12 25 3 31Z"/><text x="12" y="44">North</text></svg><div class="scale" id="scale"></div></div>
+    </div>
+    <section class="panel" id="panel" aria-label="Place details">
+      <button type="button" class="close" id="close">Close</button>

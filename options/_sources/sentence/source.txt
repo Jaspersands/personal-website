@@ -1,0 +1,100 @@
+Hi, I’m ⟦Jasper¦me¦{{IMG:portrait}}Sands, if you need it for a form;
+  I’m a ⟦master’s student¦columbia¦in ⟦computer science¦laptop¦{{IMG:kid-laptop}}“I was getting ready for our technological future from a young age”⟧,
+    on the quantum computing track, until May 2027;
+    I also ran the ⟦quantum algorithms reading group¦reading-group¦we finished all 33 chapters of Andrew Childs’ notes⟧,
+    helped teach Intro to Quantum Computing,
+    and before that did four years of computer science and economics at ⟦WashU¦washu¦in St. Louis, with a spring in Copenhagen;
+      I was a teaching assistant there too, for parallel programming and for taking malware apart⟧⟧
+  at Columbia, spending the year in Sydney on my ⟦thesis¦thesis¦at Diraq and UNSW with Dr. Nard Dumoulin Stuyck, and with Dr. Henry Yuen back at Columbia;
+    before you can use a silicon qubit you have to find it, which means staring at grainy pictures and ⟦counting stripes¦stripes¦{{MAP}}⟧, one per electron,
+    and I’m teaching a neural network to do the staring⟧,
+  and so far I’ve had ⟦five jobs¦jobs¦⟦Smack Technologies¦smack¦AI intern, summer 2026;
+      I built the physics and sensor simulations under their AI and made corpus generation 64 times faster⟧,
+    ⟦Highnote¦highnote¦summer 2024;
+      I built the security monitoring for a company that issues payment cards, which is over a terabyte of logs a day and more than a hundred alarms⟧,
+    ⟦Mindtrip¦mindtrip¦summer 2023;
+      I built the tools that stopped engineers from editing the live database by hand, which saved about 250 hours a month and an unknown number of heart rates⟧,
+    ⟦Bugcrowd¦bugcrowd¦summer 2020;
+      I read bug reports from hackers all over the world and worked out which ones were real⟧
+    and ⟦Sparkiverse¦sparkiverse¦2020;
+      I taught kids to code, and when COVID hit, class moved into Minecraft⟧⟧,
+  ⟦five labs¦labs¦catching phishing emails with Dr. Asaf Cidon, <<estimating crop losses|https://columbia-desdr.github.io/>> with Dr. Eugene Wu,
+    and getting protein models to make fewer things up with Dr. Venkat Venkatasubramanian, all at Columbia;
+    and before that, at WashU, <<teaching a language model|https://github.com/Jaspersands/fosterTuning>> to answer questions about foster-care rules from about 50,000 documents,
+    and parsing billions of forum posts with Dr. Umar Iqbal⟧
+  and ⟦a few hackathon prizes¦hackathons¦overall winner of the State Street and Classiq challenge at MIT’s iQuHACK 2026, plus NVIDIA’s award,
+    with ⟦WhatTheDuck¦whattheduck¦yes, that’s its real name;
+      it estimates how much money a bank could lose on a bad day, and it’s quantum, so ten times the precision costs about ten times the work and not a hundred;
+      here’s <<the code|https://github.com/ShayManor/WhatTheDuck>> and <<the slides|https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf>>⟧;
+    also audience favorite at Harmoniqs and runner-up at Qualcomm⟧,
+  and when nobody’s looking I make ⟦silly little websites¦side-projects¦<<QWordle|https://qwordle.jaspersands.com>>, which is Wordle except the word is a quantum circuit;
+    <<an F1 fantasy helper|https://f1.jaspersands.com>> with no favorite driver;
+    <<the same thing for the Tour de France|https://tdf.jaspersands.com>>, with more climbing, rebuilt from Marek Šulik’s;
+    <<CrossplayAI|https://crossplay.jaspersands.com>>, which looks at your board and suggests a move, and whether that’s cheating is between you and your opponent;
+    and a sign-language app called ASLingo, whose README says “FIRST PLACE BABY!!!!”⟧⟧,
+and I ⟦help quantum computers remember things¦quantum¦they’re brilliant at a few things and
+  ⟦terrible at remembering¦memory¦qubits make mistakes constantly, and you can’t look at them to check, because looking ruins them,
+    so you spread one good qubit over ⟦a grid of mediocre ones¦grid¦{{PATCH}}⟧, put little checks between the neighbors,
+    and work out from the checks what must have gone wrong, which is called decoding⟧,
+  so I wrote ⟦a simulator that catches their mistakes¦stabilizer-qec¦stabilizer-qec, in Rust;
+    to test it I took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments,
+    which is ⟦27.5 million shots¦shots¦a shot is one run of the experiment, so this is checking someone’s homework 27.5 million times⟧,
+    worked out which checks had lit up in every one, and got Google’s own answer, bit for bit;
+    it also found that below ⟦about 3.2% noise¦threshold¦that’s the threshold, 3.2% with exact matching and 2.7% with Union-Find, in a simple model of the noise, if you’re keeping score⟧
+    a bigger grid protects you better, and above that a bigger grid is just more places to break;
+    here’s <<the site|https://qcompiler.jaspersands.com/>>, <<the report|https://qcompiler.jaspersands.com/report/report.html>>
+    and <<the code|https://github.com/Jaspersands/quantum-simulator-qec>>⟧,
+  ⟦another that runs algorithms¦ft-algorithms¦ft-algorithms;
+    I ran 316 simulated experiments to learn how often the basic operations fail, built a pretend machine out of the answers, and ran Shor’s algorithm on it one fault at a time;
+    the biggest number I’ve given it is ⟦143¦factored¦it’s 11 × 13, you’re welcome⟧, and it only works if ⟦the~grid is big enough¦distance¦{{DIST}}⟧;
+    here’s <<the site|https://ft.jaspersands.com/>>, <<the report|https://ft.jaspersands.com/report/report.html>>
+    and <<the code|https://github.com/Jaspersands/ft-algorithms>>⟧
+  while the mistakes are still happening,
+  and ⟦a search for new tricks¦q-search¦Q-Search, which looks for new quantum speedups with some help from AI and writes down why each idea fails,
+    so nobody has to fail the same way twice; the score is ⟦966~ideas¦ideas¦{{IDEAS}}⟧ ruled out, 0 breakthroughs;
+    here’s <<the site|https://qsearch.jaspersands.com/>> and <<the code|https://github.com/Jaspersands/qsearch>>⟧,
+  plus ⟦some smaller things¦small-things¦with Mike Azure, a way to shrink text
+    by <<saving only the words a language model didn’t see coming|https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf>>,
+    which makes it 5 to 16 times smaller and is so slow that you should keep using gzip;
+    with Kate Bonner, a correction that was perfect on paper
+    and <<made things worse|https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf>> once we simulated it with a real IBM chip’s noise;
+    with John C. Papciak, <<bacterial DNA in hyperbolic space|https://jaspersands.com/assets/hyperamr_paper.pdf>>;
+    and talks on <<matrix product states|https://jaspersands.com/assets/mps_presentation.pdf>>
+    and <<quantum signal processing|https://jaspersands.com/assets/qsvt_presentation.pdf>>⟧⟧,
+⟦have a new paper~out¦paper¦<<Polynomial sequences and hidden subgroups in nilpotent groups|https://arxiv.org/abs/2612.21838>>, with Muhammad Imran, December 2026;
+  it’s ⟦a quantum algorithm¦exact¦the long name is an exact polynomial-time quantum algorithm for the hidden subgroup problem in nilpotent groups of any fixed class⟧
+  for finding a hidden pattern in a family of problems where ⟦order matters¦order¦Shor’s algorithm can factor numbers because, in that problem, a then b is the same as b then a;
+    in a nilpotent group of fixed class it isn’t, but the difference fades to nothing after a fixed number of steps, so there’s still something to hold on to⟧, up to a point;
+  it’s right every single time, and thanks to ⟦a trick¦trick¦{{TRICK}}⟧ the primes you feed it can be as big as you like;
+  one step was inspired by a manuscript that Q-Search, my own AI search, wrote;
+  we don’t rely on that manuscript and haven’t verified it, so it got a citation and a raised eyebrow⟧,
+⟦ride bicycles too~far¦bikes¦that’s me, the quantum computers stay home;
+  it’s about 6,200 miles so far, over ⟦four trips¦trips¦Amsterdam to Barcelona, 1,500 miles, 2018, and Savannah to Los Angeles, 3,200 miles, 2019,
+    ⟦both fueled by candy¦candy¦{{IMG:sour-patch}}“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella bagels”⟧;
+    the Montana Rockies, 1,000 miles, 2021;
+    and ⟦Jasper to Banff¦banff¦{{IMG:bike-icefields}}no relation⟧, 500 miles, 2025⟧,
+  with the tent, the food, the tools and the water all on the bike;
+  there were also ⟦twelve years of gymnastics¦gymnastics¦{{IMG:rings}}Stanford Boys Gymnastics, then captain of the WashU club,
+    by the end of which “both my ankles had been destroyed”⟧,
+  and lately there’s ⟦triathlon¦triathlon¦{{IMG:oceanside}}Oceanside 70.3 in 5 hours 18 minutes, with Lake Placid up next, until a stress fracture had other ideas,
+    plus some long ocean swims, “definitely the least stimulating thing I do”⟧⟧,
+⟦used to dip EVERYTHING in ketchup¦food¦{{IMG:kid-ketchup}}“including the apples and bananas you see in the background”;
+  I had pizza for ⟦every single lunch¦pizza¦{{IMG:kid-first-pizza}}“I wish I had receipts for this”⟧ in middle school and high school,
+  my chicken could “NOT be touching other foods”, and I’d only try something new for ⟦a bribe¦bribe¦Legos, iPad time or dessert⟧;
+  then I went to college and “became a vacuum”, which came in handy
+  once training took ⟦4,000 to 8,000 calories a day¦calories¦“At any dinner I was at, there were no leftovers”⟧,
+  and I even made ⟦a cheesecake¦cheesecake¦{{IMG:cheesecake}}“Cheesecake used to be a very scary thing to see on my plate”⟧;
+  my review of being a picky eater was “2.5/10, would not recommend”, later cut to 1.5⟧,
+and ⟦write about~it¦writing¦on <<Substack|https://sasperjands.substack.com>>, at an address that says sasperjands and isn’t a typo, for “my eleven loyal subscribers”;
+  so far there’s ⟦one~about what comes after people¦humanity¦<<Humanity was never the goal|https://sasperjands.substack.com/p/humanity-was-never-the-goal>>, December 2026;
+    it’s evolution, AI, and why I don’t think we get to be in charge forever, and in it my brain is “roughly 50% Star Wars quotes”⟧,
+  ⟦one~about food¦memoir¦<<Memoir of a reformed picky eater|https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater>>, September 2026;
+    how I went from eating almost nothing to eating everything on the table, including yours⟧
+  and ⟦one~that’s only photos of the food¦bonus¦<<Bonus food photos for all my super fans|https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans>>, also September 2026;
+    the evidence⟧⟧,
+so ⟦say~hello¦hello¦<<jaspersands02@gmail.com|mailto:jaspersands02@gmail.com>> is best;
+  I’m also on <<GitHub|https://github.com/Jaspersands>> and <<LinkedIn|https://www.linkedin.com/in/jaspersands>>,
+  and if you’re hiring there’s a <<résumé|https://jaspersands.com/assets/jaspersands_resume.pdf>> and a longer <<CV|https://jaspersands.com/assets/jaspersands_cv.pdf>>,
+  because from ⟦July 2027¦job¦when the thesis is done and I’m still on “a student’s salary ($0)”⟧ I’d like a full-time job in quantum computing or AI research;
+  I’ll also talk about the Vikings, Lego, Harry Potter or Formula 1;
+  and “if you read this, you’re now obligated to tell me a deep, dark secret”⟧{{STOP}}

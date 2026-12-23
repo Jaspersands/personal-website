@@ -1,0 +1,48 @@
+{{Short description|Topics referred to by the same term}}
+{{pp-semi}}
+'''Jasper''' most often refers to:
+* [[Jasperpedia:About#Logo|Jasper]], an opaque stone, usually red
+* [[Jasper Sands]], a computer scientist, usually hungry
+
+'''Jasper''' may also refer to:
+
+== Stone ==
+[[File:stone.webp|thumb|class=stone|alt=A polished oval pebble of red jasper with cream, ochre and black bands|A polished red jasper, which is also the Jasperpedia logo]]
+* Jasper, an opaque variety of chalcedony, colored red by iron
+* [[Jasperpedia:About#Logo|The Jasperpedia logo]], a drawing of one
+
+== Places ==
+* Jasper, Alberta, a town in the Canadian Rockies
+* Jasper National Park, which surrounds the town. Sands [[Cycling tours of Jasper Sands#Jasper to Banff (2025)|cycled out of it]] in 2025.
+
+== People ==
+* Jasper (given name), a first name
+* [[Jasper Sands]], this one
+
+== Other uses ==
+* [[Jasperpedia:About|Jasperpedia]], this
+* [[Sasper Jands]], a spoonerism
+
+== Comparison ==
+{| class="wikitable"
+|+ Distinguishing features
+! scope="col" | Feature !! scope="col" | Jasper (stone) !! scope="col" | Jasper (national park) !! scope="col" | [[Jasper Sands]]
+|-
+! scope="row" | Opaque
+| {{Yes}} || {{Partial|In places}} || {{Yes}}
+|-
+! scope="row" | Mohs hardness
+| 6.5 to 7 || Varies || Not tested
+|-
+! scope="row" | Can be cycled out of
+| {{No}} || {{Yes|Yes (2025)}} || {{No}}
+|-
+! scope="row" | Has dipped a banana in ketchup
+| {{No}} || {{No}} || {{Yes}}
+|-
+! scope="row" | Looking for work
+| {{No}} || {{No}} || {{Yes|[[Jasperpedia:Personal appeal|From July 2027]]}}
+|}
+{{Disambiguation}}
+[[Category:Disambiguation pages]]
+[[Category:Jaspers]]

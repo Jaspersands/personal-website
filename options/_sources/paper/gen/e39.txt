@@ -1,0 +1,114 @@
+<<<<
+    host: null, session: null, busy: 0, bit: 0, flipped: new Set(), ring: new Set(),
+
+    async start(host) {
+      this.host = host;
+      const engine = await QEC.load('qec/stabilizer_qec.wasm');
+      this.session = QECSessions.create(engine.rawExports, 5);
+      this.flip(12, true);
+      this.draw();
+    },
+====
+    host: null, session: null, busy: 0, bit: 0, flipped: new Set(), ring: new Set(), asked: '', lost: false,
+
+    async start(host) {
+      this.host = host;
+      try {
+        const engine = await QEC.load('qec/stabilizer_qec.wasm');
+        this.session = QECSessions.create(engine.rawExports, 5);
+      } catch (err) {
+        this.lost = true;
+        say('patch', 'The decoder could not be fetched, so this figure is only a picture.');
+        throw err;
+      }
+      this.flip(12, true);
+      this.draw();
+      if (this.asked) this[this.asked]();
+    },
+
+    /** Somebody pressed a button before the decoder had arrived. The picture shows the same qubit flipped, so do it then. */
+    later(what) {
+      this.asked = what;
+      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
+      say('patch', 'The decoder is still on its way.');
+    },
+>>>>
+<<<<
+    clear() {
+      if (!this.session) return;
+      this.session.clear();
+====
+    clear() {
+      if (!this.session) return this.later('clear');
+      this.session.clear();
+>>>>
+<<<<
+    decode() {
+      if (!this.session || performance.now() < this.busy) return;
+====
+    decode() {
+      if (!this.session) return this.later('decode');
+      if (performance.now() < this.busy) return;
+>>>>
+<<<<
+    host: null, csm: null, current: null, lines: null, read: 0, right: 0, old: 0, busy: false,
+
+    async start(host) {
+      this.host = host;
+      this.draw();
+      for (const src of ['csm/csm-gen.js', 'csm/csm-decode.js', 'csm/csm-client.js']) {
+        await new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+      }
+      this.csm = await CSM.create('csm/');
+      do this.next(true); while (!(this.truth > 1 && this.truth < 6));       // the first one should be worth counting
+    },
+
+    next(quiet) {
+      if (!this.csm || this.busy) return;
+====
+    host: null, csm: null, current: null, lines: null, read: 0, right: 0, old: 0, busy: false, asked: false, lost: false,
+
+    async start(host) {
+      this.host = host;
+      this.draw();
+      try {
+        for (const src of ['csm/csm-gen.js', 'csm/csm-decode.js', 'csm/csm-client.js']) {
+          await new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.append(s); });
+        }
+        this.csm = await CSM.create('csm/');
+      } catch (err) {
+        this.lost = true;
+        say('map', 'The network could not be fetched, so this figure is only a picture.');
+        throw err;
+      }
+      do this.next(true); while (!(this.truth > 1 && this.truth < 6));       // the first one should be worth counting
+      if (this.asked) say('map', this.score('The network has arrived, with a new map.'));
+    },
+
+    later() {
+      this.asked = true;
+      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
+      say('map', this.score('The network is still on its way.'));
+    },
+
+    next(quiet) {
+      if (!this.csm) return this.later();
+      if (this.busy) return;
+>>>>
+<<<<
+      if (!this.current || this.busy) return;
+      if (this.lines) return say('map', this.score('This one has been counted.'));
+      this.busy = true;
+      const r = await this.csm.count(this.current), truth = this.truth;
+      this.busy = false;
+      this.lines = r.lines;
+====
+      if (!this.current) return this.later();
+      if (this.busy) return;
+      if (this.lines) return say('map', this.score('This one has been counted.'));
+      this.busy = true;
+      const slow = setTimeout(() => say('map', this.score('The network is counting.')), 400), truth = this.truth;
+      let r;
+      try { r = await this.csm.count(this.current); } catch { return say('map', this.score('The network lost count.')); } finally { clearTimeout(slow); this.busy = false; }
+      this.lines = r.lines;
+>>>>

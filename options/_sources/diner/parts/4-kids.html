@@ -1,0 +1,59 @@
+
+<!-- ───────────── the paper placemat ───────────── -->
+<section class="mat" id="kids" aria-labelledby="kids-h">
+<div class="mat__paper">
+  <header class="mat__head"><h2 id="kids-h">Kids’ menu</h2><p class="mat__sub full">The mains again in easier words, and four puzzles. For ages nine and under, and anyone who skipped a paragraph.</p><noscript><p class="mat__sub">The mains again in easier words. There are four puzzles too, but they run on JavaScript, and yours is off.</p></noscript><p class="mat__hint sauce">Tap a drawing to color it in. Nobody’s checking the lines.</p></header>
+
+  <div class="kidfood">
+    <div class="item"><button type="button" class="colorin sauce" data-color="pan"><img src="food/line-pan.svg" width="246" height="224" loading="lazy" alt=""><span class="vh">Color in the pizza</span></button><h3>The pizza</h3><p>Somebody keeps flipping the pepperoni, and you’re not allowed to look, because looking breaks the pizza. So you ask the neighbors what they noticed. That’s how you look after a quantum computer.</p></div>
+    <div class="item"><button type="button" class="colorin sauce" data-color="waffle"><img src="food/line-waffle.svg" width="246" height="223" loading="lazy" alt=""><span class="vh">Color in the waffle</span></button><h3>The waffle</h3><p>Which two numbers multiply to make 143? <span class="full">The answer is on the waffle. For really big numbers there is no waffle, so you’d need a quantum computer.</span><span class="plain">11 and 13. For really big numbers you’d need a quantum computer.</span> I built a pretend one to see how good a real one has to be.</p></div>
+    <div class="item"><button type="button" class="colorin sauce" data-color="toast"><img src="food/line-toast.svg" width="246" height="201" loading="lazy" alt=""><span class="vh">Color in the toast</span></button><h3>The toast</h3><p>A computer that has ideas, checks them, and writes down why each one was wrong. It’s been wrong 966 times. It isn’t sad about it.</p></div>
+    <div class="item"><button type="button" class="colorin sauce" data-color="duck"><img src="food/line-duck.svg" width="246" height="199" loading="lazy" alt=""><span class="vh">Color in the duck</span></button><h3>The duck</h3><p>How much money could a bank lose on a really bad day? The duck knows. We showed how a quantum computer could work it out in fewer tries, and won a prize.</p></div>
+    <div class="item"><button type="button" class="colorin sauce" data-color="bacon"><img src="food/line-bacon.svg" width="246" height="201" loading="lazy" alt=""><span class="vh">Color in the bacon</span></button><h3>The bacon</h3><p>Electrons are much too small to see, but you can make a picture where every electron is a stripe. I’m teaching a computer to count the stripes.</p></div>
+  </div>
+
+  <section class="puzzle puzzle--dots sauce" id="dots" aria-labelledby="dots-h">
+    <h3 id="dots-h">1. Connect the dots</h3>
+    <p>Start at the top. Pick a number and count by it, joining the dots as you go. Count by 1 and you get a ring. Count by 2 and you get a star. They’re the same dots, in a different order.</p>
+    <div class="dots__stage"><canvas id="dots-c" width="640" height="640" role="img" aria-label="A ring of dots to join with crayon"></canvas></div>
+    <div class="dots__controls">
+      <div class="dots__p" role="group" aria-label="How many dots"><span>Dots</span><button type="button" data-p="5" aria-pressed="true">5</button><button type="button" data-p="7" aria-pressed="false">7</button><button type="button" data-p="11" aria-pressed="false">11</button><button type="button" data-p="13" aria-pressed="false">13</button></div>
+      <div class="dots__t" role="group" aria-label="Count by"><span>Count by</span><span id="dots-steps"></span></div>
+    </div>
+    <p class="dots__score" id="dots-score"></p>
+    <p>Now the hard part. Every star you draw moves the penny. Counting by 1 moves it 1 dot, by 2 moves it 4, by 3 moves it 9. Get it back to the top in as few stars as you can.</p>
+    <p class="puzzle__truth">That’s the trick in <a href="#fresh">the paper</a>. If you can only count by 1 you need as many stars as there are dots. If you’re allowed to skip, two or three will do, however many dots there are.</p>
+    <button type="button" class="wipe" id="dots-clear">New sheet</button>
+  </section>
+
+  <section class="puzzle puzzle--pep sauce" id="pepperoni" aria-labelledby="pep-h">
+    <h3 id="pep-h">2. Which pepperoni did it?</h3>
+    <p>Somebody flipped a pepperoni. You can’t tell by looking. But each light watches the pepperoni at its corners, and comes on when an odd number of them have been flipped. Tap the one you think did it and I’ll flip it back.</p>
+    <div class="pep__stage" id="pep-stage"></div>
+    <p class="pep__say" id="pep-say" aria-live="polite">Warming up the oven.</p>
+    <p class="pep__buttons"><button type="button" id="pep-new">New pizza</button> <button type="button" id="pep-help">Ask the decoder</button></p>
+    <p class="puzzle__truth">The decoder is the real one from <a href="#stabilizer-qec">stabilizer-qec</a>, running in your browser. This is its whole job, all day.</p>
+  </section>
+
+  <section class="puzzle puzzle--bacon sauce" id="bacon" aria-labelledby="bacon-h">
+    <h3 id="bacon-h">3. Count the bacon</h3>
+    <p>How many dark stripes run up and down? Each one is an electron. Sideways bands, long scratches and fuzz don’t count.</p>
+    <div class="bacon__stage"><canvas id="bacon-c" width="512" height="512" role="img" aria-label="A grainy picture with stripes in it"></canvas><button type="button" id="bacon-go">Put some bacon on<small>(loads two small neural networks)</small></button></div>
+    <div class="bacon__guess" id="bacon-guess" role="group" aria-label="Your count" hidden></div>
+    <p class="bacon__say" id="bacon-say" aria-live="polite"></p>
+    <p class="puzzle__truth">The network is my small copy of one by <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu and others</a>, whose work <a href="#thesis">my thesis</a> continues. The bacon is synthetic: every picture is made up by a computer.</p>
+  </section>
+
+  <section class="puzzle puzzle--words sauce" id="words" aria-labelledby="words-h">
+    <h3 id="words-h">4. Find the words</h3>
+    <p>Tap the first letter of a word, then the last. They run across, down and on the slant. Each one is true.</p>
+    <div class="words__stage"><div id="words-grid" role="grid" aria-label="Word search"></div></div>
+    <ul id="words-list" class="words__list"></ul>
+    <p class="words__say" id="words-say" aria-live="polite"></p>
+  </section>
+
+  <div class="answers sauce"><button type="button" id="answers" aria-expanded="false" aria-controls="answers-text">Answers <span class="nb">(turn the placemat over)</span></button><p id="answers-text">1. Five dots: count by 1, then by 2. Seven: 1, 2, 3. Eleven: 1, 1, 3. Thirteen: 2, 3. &nbsp; 2. Whichever one touches every light. &nbsp; 3. The computer will tell you, whether you ask or not. &nbsp; 4. KETCHUP is down the right-hand side. It’s always been there.</p></div>
+  <p class="plain">There is a paper placemat here with crayons and puzzles. It is very colorful and things are touching, so it has been taken away.</p>
+</div>
+  <img class="mat__crayons sauce" src="table/crayons.webp" width="860" height="597" loading="lazy" alt="">
+</section>

@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style><body><canvas id="c"></canvas><script>window.PACK_KEEP=1</script><script src="/home/user/personal-website/options/cards/pack.js"></script><script>
+const m=new URLSearchParams(location.search).get('m');const c=document.getElementById('c');
+(async()=>{const p=await Pack.create(c,'/home/user/personal-website/options/cards/img/pack-');const gl=c.getContext('webgl');
+const base={rx:.03,ry:.02,rz:0,lx:.03,ly:0,body:[0,0,0],strip:null,f:0};
+if(m==='strip'){c.style.cssText='width:1100px;height:900px';p.size(1100,900,{x:60,y:420,w:820},1);p.frame(Object.assign(base,{body:null,strip:[-.18,-.1,.16,0],f:1.12,torn:1,rx:.22}));}
+else{c.style.cssText='width:860px;height:1342px';p.size(860,1342,{x:20,y:31.4,w:820},1);if(m==='open')Object.assign(base,{f:1,torn:1});if(m==='lip'){gl.frontFace(gl.CW);Object.assign(base,{f:1,torn:1});}p.frame(base);}
+document.title='ok'})();</script>

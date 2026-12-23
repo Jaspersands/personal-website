@@ -1,0 +1,6 @@
+<<<<
+.sheets #paper { max-width: none; padding: 14px 0; }
+====
+.sheets #paper { max-width: none; padding: 14px 0; }
+.sheets:not(.docked) #paper { padding-bottom: 61px; }
+>>>>

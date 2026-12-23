@@ -1,0 +1,5 @@
+<<<<
+.docked .toc .t i { display: none; }
+====
+.docked .toc .t i { margin-left: .3em; font-style: normal; font-size: 13px; color: #d5d8da; }
+>>>>

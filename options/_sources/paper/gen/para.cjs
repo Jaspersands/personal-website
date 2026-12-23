@@ -1,0 +1,1 @@
+module.exports = async ({ page, crop, o }) => { await page.evaluate(() => document.getElementById('equation-1').scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(500); await crop(`para-${o.w}.png`); };

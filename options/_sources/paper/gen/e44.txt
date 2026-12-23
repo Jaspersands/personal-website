@@ -1,0 +1,35 @@
+<<<<
+and a network that counts electrons (<a class="r" href="#apparatus">
+====
+and a small copy of a network (<a class="r" href="#apparatus">
+>>>>
+<<<<
+The instrument was calibrated in two ways. It agrees with Stim
+====
+The instrument was calibrated in two ways. The matching decoder agrees with Stim
+>>>>
+<<<<
+<p><a class="r" href="#figure-4">Figure&nbsp;4</a> is a compact reimplementation, trained on synthetic maps only.
+====
+<p>The network in <a class="r" href="#figure-4">Figure&nbsp;4</a> is the author’s small copy of theirs, trained on synthetic maps only.
+>>>>
+<<<<
+An old-fashioned line counter gets 75.4%.</p>
+====
+An old-fashioned line counter, after tuning, gets 75.4%.</p>
+>>>>
+<<<<
+tabindex="0">ask the network</a> or <a
+====
+tabindex="0">ask the network</a> (a small copy of&nbsp;[<a class="c" href="#ref-5">5</a>]) or <a
+>>>>
+<<<<
+<p>In particular, the author likes vegetables&nbsp;[
+====
+<p>This includes vegetables&nbsp;[
+>>>>
+<<<<
+Lego, Harry Potter, Formula&nbsp;1 or Star Wars is read
+====
+Lego, Harry Potter or Formula&nbsp;1 is read
+>>>>

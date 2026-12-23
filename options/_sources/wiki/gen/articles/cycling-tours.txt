@@ -1,0 +1,47 @@
+{{Short description|Four long rides with a tent}}
+{{pp-semi}}
+{{Infobox tours
+| name = Cycling tours of Jasper Sands
+| image = bike-icefields-tall.jpg
+| alt = Jasper from behind on a loaded touring bike in a neon yellow shirt, riding toward a turquoise lake and glaciated mountains
+| caption = Jasper leaving Jasper (Icefields Parkway, 2025)
+| tours = 4
+| distance = {{convert|6200|mi}}
+| years = 2018, 2019, 2021, 2025
+| support = None
+| cargo = Tent, food, tools, water
+| fuel = Sour Patch Kids, Nutella bagels
+}}
+The '''cycling tours of [[Jasper Sands]]''' are four self-supported bicycle tours made between 2018 and 2025, with a combined distance of about {{convert|6200|mi}}.<ref:site>{{circular reference}} Self-supported means that the tent, the food, the tools and the water all travel on the bike, along with Sands.
+
+== List of tours ==
+{{Living figure|miles}}
+
+The sources give only the end points.<ref:site> Everything between Amsterdam and Barcelona is unreferenced, and has been removed.
+
+=== Amsterdam to Barcelona (2018) ===
+The first tour took place while Sands was in high school. It is one of the two "cross-continental bike trips" mentioned in Sands's memoir.<ref:memoir>
+
+=== Savannah to Los Angeles (2019) ===
+The longest tour began near one ocean and ended near another. The bicycle could not have been ridden much farther in that direction.
+
+=== Montana (2021) ===
+The third tour took place in the Montana Rockies. It is the only one with no recorded destination.
+
+=== Jasper to Banff (2025) ===
+The most recent tour ran from Jasper, Alberta, to Banff. It is the only one in which the rider and the starting point have the same name, and remains a source of confusion on the [[Jasper|disambiguation page]].
+
+== Fuel ==
+"During two cross-continental bike trips in high school," Sands has written, "I lived entirely on Sour Patch Kids and Nutella bagels."<ref:memoir> The two trips come to 4,700 miles, which makes this the longest distance known to have been covered on that combination.{{original research inline|date=September 2026}}
+
+== See also ==
+* [[Diet of Jasper Sands#Sour Patch|The Sour Patch period]]
+* [[Gymnastics and triathlon]]
+* [[Jasper]]
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Long-distance cycling]]
+[[Category:People who have left Jasper by bicycle]]
+[[Category:Articles with only two ends]]

@@ -1,0 +1,35 @@
+<<<<
+Security monitoring. Over a terabyte of logs a day, over 100 alarms.
+====
+Security monitoring for a company that issues payment cards. Over a terabyte of logs a day, more than 100 alarms.
+>>>>
+<<<<
+Internal tools that saved about 250 engineering hours a month.
+====
+Internal tools for an AI travel startup. They saved about 250 engineering hours a month.
+>>>>
+<<<<
+Read bug reports and worked out which ones were real.
+====
+Read bug reports from hackers all over the world and worked out which ones were real.
+>>>>
+<<<<
+Readers can break a live surface code, plot data, race a neural network at counting electrons, and preview any citation. Black on white,
+====
+Readers can break a live surface code, read values off a plot, count electrons alongside a neural network, and preview any citation. Black on white,
+>>>>
+<<<<
+ <em>Humanity was never the goal</em>&nbsp;[<a class="c" href="#ref-9">9</a>] is about evolution, AI, and what comes after people.
+====
+ <a class="u" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener"><em>Humanity was never the goal</em></a>&nbsp;[<a class="c" href="#ref-9">9</a>] is about evolution, AI, and what comes after people.
+>>>>
+<<<<
+<em>Memoir of a reformed picky eater</em>&nbsp;[<a class="c" href="#ref-7">7</a>] covers the material
+====
+<a class="u" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener"><em>Memoir of a reformed picky eater</em></a>&nbsp;[<a class="c" href="#ref-7">7</a>] covers the material
+>>>>
+<<<<
+<em>Bonus food photos for all my super fans</em>&nbsp;[<a class="c" href="#ref-8">8</a>] is the evidence.
+====
+<a class="u" href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener"><em>Bonus food photos for all my super fans</em></a>&nbsp;[<a class="c" href="#ref-8">8</a>] is the evidence.
+>>>>

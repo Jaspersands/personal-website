@@ -8,7 +8,7 @@
 :root[data-theme="dark"] { color-scheme: dark; --ink: #f4f1ff; --page: #17182b; --sky: #252a5e; --grass: #1f6b4b; --road: #0d0e1b; --soft: #c3c3da; --go: #ffd23f; --edge: #05060f; --cloud: #3b427f; --pen: #f4f1ff; --no: #fff; }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; } html.here { scroll-behavior: smooth; }     /* .here comes once the page has arrived, so coming back out of a house doesn't ride past the whole street */
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.125rem/1.5 "Shantell Sans", "Comic Neue", "Segoe Print", system-ui, sans-serif; }
 a { color: inherit; }
 :focus-visible { outline: 4px solid #1f35ff; outline-offset: 4px; border-radius: 6px; }
@@ -20,7 +20,7 @@ h1 { margin: 0; font-size: clamp(2.3rem, 5.6vw, 4.6rem); font-weight: 800; line-
 .lead { margin: 1rem 0 0; max-width: calc(44rem + var(--side) * 2); font-size: clamp(1.125rem, 1.5vw, 1.3rem); font-weight: 500; }
 
 @media (min-width: 1000px) {
-  .hello { display: grid; grid-template-columns: auto minmax(0, 34rem); gap: 0 clamp(2rem, 6vw, 6rem); align-items: end; padding-inline: var(--side); }
+  .hello { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); gap: 0 clamp(2rem, 6vw, 6rem); align-items: end; padding-inline: var(--side); }
   .hello h1, .hello .lead { padding: 0; } .hello .lead { max-width: none; margin: 0 0 .4rem; }
 }
 .street { margin-top: clamp(1.5rem, 3.5vw, 3rem); }
@@ -65,8 +65,8 @@ main { position: relative; padding: clamp(3.5rem, 6vw, 5.5rem) var(--side) 4rem;
 
 @media (max-width: 860px) {
   .listing { grid-template-columns: minmax(0, 1fr); }
-  .shots { order: 1; } .words { order: 2; } .top { order: 0; grid-template-columns: 5.5rem 1fr; }
-  .words p:first-child { margin-top: 0; }
+  .top { order: 0; grid-template-columns: 5.5rem 1fr; } .shots { order: 1; } .words { display: contents; } .words .do { order: 2; margin: 0; } .words p { order: 3; margin: 0; }     /* the way in comes right after the picture */
+  .listing { row-gap: 1.1rem; }
 }
 @media (min-width: 861px) { .listing { grid-template-rows: auto 1fr; } .shots { grid-column: 2; grid-row: 1 / span 2; } }
 @media (max-width: 760px) {
@@ -80,4 +80,4 @@ main { position: relative; padding: clamp(3.5rem, 6vw, 5.5rem) var(--side) 4rem;
   .shots .p { position: relative; z-index: 1; grid-area: 1 / 1; width: 100%; border-radius: 20px; } .shots .d { grid-area: 1 / 1 / 2 / 3; justify-self: end; width: 118%; max-width: none; margin-right: -50%; margin-bottom: 12%; opacity: 1; }
   .road { height: 3rem; } .road .bike { width: 4.2rem; bottom: .35rem; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .road .bike { animation: none; transform: translateX(12vw); } .street a > svg, .go, .keep { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html.here { scroll-behavior: auto; } .road .bike { animation: none; transform: translateX(12vw); } .street a > svg, .go, .keep { transition: none; } }

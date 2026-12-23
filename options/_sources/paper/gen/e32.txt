@@ -1,0 +1,10 @@
+<<<<
+<p>The author works on decoding, and on what a quantum computer is good for (<a class="r" href="#main-result">Section&nbsp;2</a>),
+====
+<p>The author works on decoding (<a class="r" href="#stabilizer-qec">Section&nbsp;3.1</a>), and on what a quantum computer is good for (<a class="r" href="#main-result">Section&nbsp;2</a>),
+>>>>
+<<<<
+aria-label="Footnote 1">1</a></sup> are as follows.</p>
+====
+aria-label="Footnote 1">1</a></sup> follow.</p>
+>>>>

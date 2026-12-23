@@ -1,0 +1,5 @@
+<<<<
+  return { hyphenate, setParagraphs, restore, paginate };
+====
+  return { hyphenate, setParagraphs, restore, paginate, forget };
+>>>>

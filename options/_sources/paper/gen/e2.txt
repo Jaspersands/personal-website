@@ -1,0 +1,5 @@
+<<<<
+      svg.addEventListener('focusin', e => { const p = this.points.find(q => q.g === e.target.closest('.dot')); if (p) this.pick(p); });
+====
+      for (const p of this.points) p.g.addEventListener('focus', () => this.pick(p));
+>>>>

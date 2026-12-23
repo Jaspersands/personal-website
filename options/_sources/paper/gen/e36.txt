@@ -1,0 +1,58 @@
+<<<<
+  let shape = null, sheets = [];
+
+  function layout(next = shapeOf(root.clientWidth, innerHeight)) {
+    closeCard();
+    const anchor = topmost();
+    const same = shape && shape.sheets && next.sheets;
+    shape = next;
+====
+  let shape = { sheets: false, u: 17 / BODY }, sheets = [];                // before the first setting: the browser's own column
+  const ready = () => root.classList.contains('ready');
+
+  function layout(next = shapeOf(root.clientWidth, innerHeight), afresh = false) {
+    closeCard();
+    const anchor = topmost();
+    const same = !afresh && shape.sheets && next.sheets;
+    if (afresh) TeX.forget();
+    shape = next;
+>>>>
+<<<<
+    const content = preview(link);
+    if (!content) { closeCard(); return false; }
+====
+    const content = ready() && preview(link);
+    if (!content) { closeCard(); return false; }
+>>>>
+<<<<
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    // a footnote
+====
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || !ready()) return;
+    // a footnote
+>>>>
+<<<<
+    if (!shape || scrollY < 200) return null;
+====
+    if (!ready() || scrollY < 200) return null;
+>>>>
+<<<<
+    wait = setTimeout(() => {
+      const next = shapeOf(root.clientWidth, innerHeight);
+====
+    wait = setTimeout(() => {
+      if (!ready()) return;
+      const next = shapeOf(root.clientWidth, innerHeight);
+>>>>
+<<<<
+  const faces = ['400 17px "LM 10"', 'italic 400 17px "LM 10"', '700 17px "LM 10"', '400 17px "LM 9"', '400 17px "LM 8"', '700 17px "LM 12"', '400 17px "LM Math"', '400 17px "LM Symbols"', '400 17px "LM Mono"', '400 17px "LM 12"'];
+  Promise.race([Promise.all(faces.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]).then(start, start);
+====
+  const faces = ['400 17px "LM 10"', 'italic 400 17px "LM 10"', '700 17px "LM 10"', '400 17px "LM 9"', 'italic 400 17px "LM 9"', '700 17px "LM 9"', '400 17px "LM 8"', '400 17px "LM 12"', '700 17px "LM 12"', '400 17px "LM 17"', '400 17px "LM Math"', '400 17px "LM Symbols"', '400 17px "LM Mono"'];
+  const arrived = Promise.allSettled(faces.map(f => document.fonts.load(f)));
+  Promise.race([arrived, new Promise(r => setTimeout(r, 1500))]).then(start);
+  // on a slow line the paper is first set in a stand-in, and again when the real letters come
+  arrived.then(() => { if (ready()) layout(undefined, true); });
+>>>>

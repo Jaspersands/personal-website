@@ -1,0 +1,44 @@
+{{Short description|Shor's algorithm on a computer that keeps breaking}}
+{{pp-semi}}
+{{Infobox software
+| name = ft-algorithms
+| developer = [[Jasper Sands]]
+| other_names = ftalgo (on PyPI)
+| genre = Fault-tolerance simulator
+| experiments = 316
+| largest = [[143 (number)|143]]
+| website = [https://ft.jaspersands.com/ ft.jaspersands.com]
+| repository = [https://github.com/Jaspersands/ft-algorithms GitHub]
+| package = [https://pypi.org/project/ftalgo/ PyPI]
+| doi = [https://doi.org/10.5281/zenodo.23792569 10.5281/zenodo.23792569]
+}}
+'''ft-algorithms''' is a program by [[Jasper Sands]] that runs algorithms on a simulated quantum computer which is busy fixing its own mistakes.<ref:ft-site> It is used to find out how good the fixing has to be before the answer comes out right.
+
+== Method ==
+Sands first ran 316 simulated experiments on [[stabilizer-qec]] to learn how often the basic operations of an error-corrected machine fail. A pretend machine was built out of those numbers, complete with the factories that supply its magic states. Algorithms are then run on it one fault at a time.<ref:ft-report>
+
+The algorithms are Shor's algorithm, for numbers up to [[143 (number)|143]], and phase estimation for three small molecules (H<sub>2</sub>, HeH<sup>+</sup> and LiH). 143 is 11 × 13. This result had been obtained previously by other methods.
+
+== Results ==
+Figure 1 shows how often the machine lands on a right answer when factoring 35, as the [[surface code]] protecting it is made larger. A perfect machine manages 0.79, because Shor's algorithm involves some luck.<ref:ft-report>
+
+{{Living figure|ftchart}}
+
+At distance 9 the machine is almost always wrong. At distance 17, given cultivated magic states, it does as well as if nothing were breaking.
+
+== Larger numbers ==
+The model has been checked against two published estimates for machines that do not exist yet. It gives the same code distance, 25, as Craig Gidney's 2025 estimate for breaking RSA-2048 when it is run with that paper's assumptions about noise, and the same distance, 31, as Lee and others for the molecule FeMoco. With the error rates Sands measured in simulation, a single RSA-2048 run would need a distance of 27 to 29.<ref:ft-report>
+
+No RSA key has been harmed.
+
+== References ==
+{{reflist}}
+
+== External links ==
+* [https://ft.jaspersands.com/ Official website] and [https://ft.jaspersands.com/report/report.html report]
+* [https://github.com/Jaspersands/ft-algorithms Source code] on GitHub
+* [https://pypi.org/project/ftalgo/ ftalgo] on PyPI
+* [https://doi.org/10.5281/zenodo.23792569 Archived release] on Zenodo
+{{Navbox Jasper Sands}}
+[[Category:Quantum error correction]]
+[[Category:Factoring of numbers already factored]]

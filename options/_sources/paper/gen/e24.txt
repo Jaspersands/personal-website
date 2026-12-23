@@ -1,0 +1,5 @@
+<<<<
+      return `${lead} Score after ${n ? n : 'no'} ${n === 1 ? 'map' : 'maps'}: ${this.right} to ${this.old}.`;
+====
+      return `${lead} Score after ${n ? n : 'no'} ${n === 1 ? 'map' : 'maps'}: ${this.right}\u00a0to\u00a0${this.old}.`;
+>>>>

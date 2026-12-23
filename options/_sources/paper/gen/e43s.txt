@@ -1,0 +1,28 @@
+<<<<
+html:not(.sheets) #paper { --lead: 14.7; padding-top: 30px; }
+====
+/* the leadings here come to whole pixels: 23 for the text, 21 for the abstract, 20 and 19 for smaller type */
+html:not(.sheets) #paper { --lead: 14.761; padding-top: 30px; }
+>>>>
+<<<<
+html:not(.sheets) .abs { line-height: calc(var(--u) * 13.2); }
+====
+html:not(.sheets) .abs { line-height: calc(var(--u) * 13.478); }
+html:not(.sheets) .gallery figcaption { line-height: calc(var(--u) * 12.836); }
+html:not(.sheets) pre { line-height: calc(var(--u) * 12.194); }
+>>>>
+<<<<
+html:not(.sheets) .bt { width: 100%; font-size: calc(var(--u) * 9.4); line-height: calc(var(--u) * 11.9); }
+====
+html:not(.sheets) .bt { width: 100%; font-size: calc(var(--u) * 9.4); line-height: calc(var(--u) * 12.194); }
+>>>>
+<<<<
+html:not(.sheets) .fn, html:not(.sheets) .bio p { font-size: calc(var(--u) * 9.3); line-height: calc(var(--u) * 12.4); }
+====
+html:not(.sheets) .fn, html:not(.sheets) .bio p { font-size: calc(var(--u) * 9.3); line-height: calc(var(--u) * 12.194); }
+>>>>
+<<<<
+font: calc(var(--u) * 9.3) / calc(var(--u) * 12.4) var(--small); font-style: normal; text-align: left; text-indent: 0; }
+====
+font: calc(var(--u) * 9.3) / calc(var(--u) * 12.194) var(--small); font-style: normal; text-align: left; text-indent: 0; }
+>>>>

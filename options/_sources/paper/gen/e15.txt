@@ -1,0 +1,6 @@
+<<<<
+    photographs: 'pho-to-graphs', unaided: 'un-aided', bicycle: 'bi-cy-cle', decoder: 'de-coder', decoders: 'de-coders'
+====
+    photographs: 'pho-to-graphs', unaided: 'un-aided', bicycle: 'bi-cy-cle', decoder: 'de-coder', decoders: 'de-coders',
+    section: 'section', sections: 'sections', appendix: 'appendix', theorem: 'theorem', corollary: 'corollary'
+>>>>

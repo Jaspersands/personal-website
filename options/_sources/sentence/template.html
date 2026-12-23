@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper Sands</title>
+<meta name="claude:search" content="Jasper Sands’s personal website written as a single sentence. Highlighted phrases unfold into parentheses, which hold more highlighted phrases, until the whole site is on screen: a new paper on hidden subgroups in nilpotent groups, quantum error correction, a thesis on silicon qubits, bike tours, a picky-eating past, essays and contact details. Black Concrete Roman type on white with yellow, pink, green and blue highlighter.">
+<meta name="description" content="Jasper Sands, in one sentence. It unfolds.">
+<meta property="og:title" content="Jasper Sands">
+<meta property="og:description" content="One sentence. It unfolds.">
+<meta property="og:image" content="img/card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M3 15 61 9l-1 43-57 4z' fill='%23ffe83d'/%3E%3Cpath d='M27 10c-9 13-9 31 0 44M37 10c9 13 9 31 0 44' fill='none' stroke='%23111' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/concrete.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js first'</script>
+</head>
+<body>
+<h1 class="sr">Jasper Sands, in one sentence</h1>
+
+<main>
+<p id="s">@@SENTENCE@@</p>
+</main>
+
+<div class="bar" id="bar">
+  <nav class="index" id="index" aria-label="Index" hidden>
+    <p>Straight to
+      <a href="#paper">the paper</a>, <a href="#thesis">the thesis</a>, <a class="nb" href="#stabilizer-qec">stabilizer-qec</a>, <a class="nb" href="#ft-algorithms">ft-algorithms</a>,
+      <a class="nb" href="#q-search">Q-Search</a>, <a href="#whattheduck">WhatTheDuck</a>, <a href="#hackathons">hackathons</a>, <a href="#side-projects">side projects</a>,
+      <a href="#columbia">school</a>, <a href="#jobs">jobs</a>, <a href="#labs">labs</a>, <a href="#bikes">bikes</a>, <a href="#gymnastics">gymnastics</a>,
+      <a href="#triathlon">triathlon</a>, <a href="#food">the ketchup photo</a>, <a href="#cheesecake">the cheesecake</a>, <a href="#writing">essays</a>, <a class="x" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">my résumé</a>,
+      <a class="x" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">my CV</a> or <a href="#hello">my email address</a>.
+    </p>
+  </nav>
+  <div class="row">
+    <p class="count" id="count" role="status"><span class="long">This sentence is the whole website. </span>Tap the yellow and it grows.</p>
+    <button type="button" id="index-btn" aria-expanded="false" aria-controls="index">(index)</button>
+    <button type="button" id="all">(unfold it all)</button>
+  </div>
+</div>
+<script src="main.js" onerror="document.documentElement.className = ''"></script>
+</body>
+</html>

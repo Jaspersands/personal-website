@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#FF8FBC;display:flex;flex-wrap:wrap}canvas{display:block;width:440px;height:660px}</style><body><script src="/home/user/personal-website/options/cards/pack.js"></script><script>
+const q=new URLSearchParams(location.search);window.PACK_KEEP=1;
+const S={a:[['g11',{f:0}],['g12',{f:0}],['g1',{f:0}],['g11',{f:0,ry:.16,rx:-.08,lx:.12}]],b:[['g11',{f:.3}],['g11',{f:.62,ry:.05}],['g11',{f:.95,rx:.05}],['g11',{f:1,torn:1,strip:[.25,.35,.5]}]]}[q.get('s')||'a'];
+(async()=>{for(const [g,o] of S){const c=document.createElement('canvas');document.body.appendChild(c);const p=await Pack.create(c,'/tmp/claude-0/s/409494755769/scratchpad/kit/tmp/cards/gen/'+g+'-');p.size(440,660,{x:50,y:64,w:340},2);p.frame(Object.assign({rx:0,ry:0,rz:-.02,lx:0,ly:0,body:[0,0,0],strip:[0,0,0]},o));}})();</script>

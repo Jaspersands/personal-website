@@ -1,0 +1,6 @@
+<<<<
+.docked .toc a[aria-current] { background: #3b3e41; }
+====
+.docked .toc a[aria-current] { background: #3b3e41; }
+.docked .toc a:hover :is(b, i, .pg) { color: #fff; }
+>>>>

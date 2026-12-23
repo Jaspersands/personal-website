@@ -32,8 +32,10 @@
   /* fetched whole and played from memory: some hosts can't serve a film in slices, and iPhones insist on slices */
   const load = v => v.ready || (v.ready = fetch(v.dataset.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { v.src = URL.createObjectURL(b.type.startsWith('video') ? b : new Blob([b], { type: 'video/mp4' })); }).catch(() => { v.removeAttribute('data-src'); }));
   const play = v => load(v).then(() => { if (v.src && !still && seen.has(v) && !document.hidden) v.play().catch(() => {}); });
-  const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target); if (!still) play(e.target); } else { seen.delete(e.target); e.target.pause(); } }), { threshold: .3 });
+  const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target); setTimeout(() => { if (!still && seen.has(e.target)) play(e.target); }, 350); }     // a preview you only ride past isn't worth fetching
+    else { seen.delete(e.target); e.target.pause(); } }), { threshold: .3 });
   clips.forEach(v => eye.observe(v));
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('here'), 400));
   const say = () => { button.textContent = still ? 'Play the previews' : 'Pause the previews'; };
   button.hidden = false; button.removeAttribute('aria-pressed'); say();
   button.addEventListener('click', () => { still = !still; say(); clips.forEach(v => still ? v.pause() : seen.has(v) && play(v)); });

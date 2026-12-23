@@ -1,0 +1,5 @@
+<<<<
+Then <span class="m"><i>x</i> ∈ {cheese pizza, pepperoni pizza}</span>.</em></p></div>
+====
+Then <span class="m"><i>x</i> ∈ {cheese pizza,</span> <span class="m">pepperoni pizza}</span>.</em></p></div>
+>>>>

@@ -1,0 +1,7 @@
+<<<<
+    const content = preview(link);
+    if (!content) return false;
+====
+    const content = preview(link);
+    if (!content) { closeCard(); return false; }
+>>>>

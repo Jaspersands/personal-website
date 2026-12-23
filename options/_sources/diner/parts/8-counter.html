@@ -1,0 +1,78 @@
+
+<!-- ───────────── the near edge of the table: always in reach ───────────── -->
+<div class="counter" id="counter">
+  <div class="chrome" aria-hidden="true"></div>
+  <div class="counter__top">
+    <button type="button" class="pad" id="pad" aria-haspopup="dialog"><span class="pad__sheet" aria-hidden="true"><span class="pad__head">Guest check</span><span class="pad__lines" id="pad-lines"></span></span><span class="pad__label">Your check<span class="pad__count" id="pad-count"></span></span></button>
+    <p class="noise noise--counter"><button type="button" role="switch" aria-checked="false" data-noise>Kitchen noise<span class="mini" aria-hidden="true"></span></button></p>
+    <nav class="counter__links" aria-label="Sections"><a href="#top">Front</a><a href="#fresh">Fresh</a><a href="#mains">Mains</a><a href="#sides">Sides</a><a href="#kids">Kids</a><a href="#dessert">Dessert</a><a href="#off-menu">Off the menu</a><a href="#cook">The cook</a><a href="#regulars">Regulars</a><a href="#hire">Hire me</a></nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-haspopup="dialog">Menu</button>
+    <button type="button" class="napkin" id="napkin" hidden><img src="table/napkin.webp" width="200" height="200" alt=""><span>Wipe</span></button>
+    <button type="button" class="bottle" id="bottle" aria-pressed="false"><span class="bottle__lie" aria-hidden="true"></span><span class="bottle__label">Ketchup</span></button>
+  </div>
+</div>
+
+<!-- the ketchup you are holding, and where it lands -->
+<div class="catcher" id="catcher" hidden tabindex="0" role="application" aria-label="Holding the ketchup. Arrow keys aim, space squirts, Escape puts it back."></div>
+<div class="held" id="held" hidden aria-hidden="true"><img src="table/bottle-v.webp" width="150" height="440" alt=""></div>
+<div class="holding" id="holding" hidden><p>“I used to dip EVERYTHING in ketchup”</p><button type="button" id="put-back">Put it back</button></div>
+<p class="vh" id="announce" aria-live="polite"></p>
+
+<!-- the jump list -->
+<dialog class="jump" id="jump" aria-labelledby="jump-h">
+  <div class="jump__in">
+    <h2 id="jump-h">What’ll it be?</h2>
+    <ul class="jump__list">
+      <li><a href="#top"><span>Front cover</span><i></i><b>who I am</b></a></li>
+      <li><a href="#fresh"><span>Fresh this month</span><i></i><b>the paper</b></a></li>
+      <li><a href="#mains"><span>Mains</span><i></i><b>the big projects</b></a></li>
+      <li><a href="#sides"><span>Sides</span><i></i><b>the small ones</b></a></li>
+      <li><a href="#kids"><span>Kids’ placemat</span><i></i><b>four puzzles</b></a></li>
+      <li><a href="#dessert"><span>Dessert</span><i></i><b>the Substack</b></a></li>
+      <li><a href="#story"><span>The house story</span><i></i><b>picky eating</b></a></li>
+      <li><a href="#off-menu"><span>Off the menu</span><i></i><b>bikes, rings, triathlon</b></a></li>
+      <li><a href="#cook"><span>The cook</span><i></i><b>jobs and school</b></a></li>
+      <li><a href="#regulars"><span>Wall of regulars</span><i></i><b>photos</b></a></li>
+      <li><a href="#hire"><span>Hire the cook</span><i></i><b>from July 2027</b></a></li>
+    </ul>
+    <p class="jump__links"><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a> <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a> <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a> <a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p class="jump__sound"><button type="button" role="switch" aria-checked="false" id="picky2">I’m a picky eater<span class="mini" aria-hidden="true"></span></button> <button type="button" role="switch" aria-checked="false" data-noise>Kitchen noise<span class="mini" aria-hidden="true"></span></button></p>
+    <button type="button" class="close" data-close>Close</button>
+  </div>
+</dialog>
+
+<!-- the guest check, both sides -->
+<dialog class="checkbox" id="check" aria-labelledby="check-h">
+  <div class="check" id="check-paper">
+    <div class="check__front" id="check-front">
+      <div class="check__top"><h2 id="check-h">Guest check</h2><span class="check__no" aria-hidden="true">Nº 2612.21838</span></div>
+      <dl class="check__row"><div><dt>Table</dt><dd class="pen" data-pen="1"></dd></div><div><dt>Guests</dt><dd class="pen" data-pen="1"></dd></div><div><dt>Server</dt><dd class="pen" data-pen="ME"></dd></div></dl>
+      <ol class="check__lines" id="check-lines"></ol>
+      <div class="check__sum" id="check-sum"></div>
+      <div class="check__order" id="check-order" hidden></div>
+      <div class="check__buttons"><button type="button" id="order-up" class="big">Order up</button><button type="button" id="turn-over">Turn it over</button><button type="button" id="tear">Tear it up</button></div>
+    </div>
+    <div class="check__back" id="check-back" hidden>
+      <p class="check__secret">“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</p>
+      <p><a href="mailto:jaspersands02@gmail.com?subject=A%20deep%2C%20dark%20secret">jaspersands02@gmail.com</a></p>
+      <div class="check__buttons"><button type="button" id="turn-back">Turn it back</button></div>
+    </div>
+    <button type="button" class="close" data-close>Close</button>
+  </div>
+</dialog>
+
+<!-- a regular, closer up -->
+<dialog class="closer" id="closer" aria-label="Photo"><figure><img alt="" width="800" height="800" id="closer-img"><figcaption><span id="closer-cap"></span><small id="closer-more" hidden></small></figcaption></figure><div class="closer__nav"><button type="button" id="closer-prev">Previous</button><button type="button" data-close>Close</button><button type="button" id="closer-next">Next</button></div></dialog>
+
+<!-- wrong turn -->
+<div class="lost" id="lost" role="status" hidden><p><b>86’d.</b> We’re out of <span id="lost-what">that</span>. Everything we do have is on the menu.</p><button type="button" id="lost-ok">Fine</button></div>
+
+<script src="js/pen.js"></script>
+<script src="js/ketchup.js"></script>
+<script src="js/check.js"></script>
+<script src="js/picky.js"></script>
+<script src="js/placemat.js" defer></script>
+<script src="js/main.js"></script>
+<script src="../back.js" data-n="5"></script>
+</body>
+</html>

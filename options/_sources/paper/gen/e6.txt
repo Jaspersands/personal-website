@@ -1,0 +1,20 @@
+<<<<
+.history td, .history th { padding-right: calc(var(--u) * 12); padding-left: 0; }
+====
+.history td, .history th { padding-right: calc(var(--u) * 12); padding-left: 0; }
+.history th, .history td:not(:last-child) { white-space: nowrap; }
+>>>>
+<<<<
+@media (max-width: 700px) {
+  .itemize, .enum { padding-left: 1.7em; }
+====
+@media (min-width: 701px) {
+  /* a tablet has a margin for the stamp, and is too wide to be filled with a face */
+  .column .stamp { left: -32px; font-size: 22px; }
+  .column #figure-5 img { width: 72% !important; }
+  .column #figure-6 img, .column #figure-9 img, .column .gallery .row #photo-9 { width: 60% !important; }
+}
+
+@media (max-width: 700px) {
+  .itemize, .enum { padding-left: 1.7em; }
+>>>>

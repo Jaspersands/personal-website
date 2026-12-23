@@ -1,0 +1,35 @@
+<<<<
+With Kate Bonner we studied a correction for noisy adiabatic simulation that is exact on paper&nbsp;[<a class="c" href="#ref-6">6</a>]. In a simulation
+====
+An adiabatic computation is supposed to go slowly. With Kate Bonner we studied a correction for going too fast, which is exact on paper&nbsp;[<a class="c" href="#ref-6">6</a>]. In a simulation
+>>>>
+<<<<
+was the overall winner at iQuHACK&nbsp;2026, MIT’s quantum hackathon, and took the NVIDIA Ecosystem Award as well.
+====
+won the State Street and Classiq challenge at iQuHACK&nbsp;2026, MIT’s quantum hackathon, and took the NVIDIA Ecosystem Award as well.
+>>>>
+<<<<
+needs about <span class="m">1/<i>ε</i></span>, and the measurements agreed.
+====
+needs about <span class="m">1/<i>ε</i></span>, and the team’s simulations came close to that.
+>>>>
+<<<<
+<td>The same, with more climbing.</td>
+====
+<td>The same, with more climbing. Rebuilt from Marek Šulik’s.</td>
+>>>>
+<<<<
+about foster-care rules from over 50,000 policy documents.
+====
+about foster-care rules across about 50,000 policy documents.
+>>>>
+<<<<
+<td>A page whose README is only its own name.</td>
+====
+<td>One file, a README that is only its own name.</td>
+>>>>
+<<<<
+Winning entry, MIT iQuHACK&nbsp;2026, State Street and Classiq challenge.
+====
+Winning entry, State Street and Classiq challenge, MIT iQuHACK&nbsp;2026.
+>>>>

@@ -1,0 +1,7 @@
+<<<<
+.spread:not(.galley) { display: grid;
+====
+.sheets .text [id] { scroll-margin-top: calc(var(--u) * 24); }        /* a jump lands with some air above it */
+.sheet { scroll-margin-top: 14px; }
+.spread:not(.galley) { display: grid;
+>>>>
