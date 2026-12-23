@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cooldown: Jasper Sands</title>
-<meta name="claude:search" content="Jasper Sands's personal website, arranged inside a dilution refrigerator, the golden machine quantum computers are kept in. Scroll down and it gets colder: bikes and pizza at 300 kelvin, jobs at 50, the thesis at 1, a chip you can warm up until its error correction fails at 0.01, and a new paper at absolute zero. Drag to turn the machine. Real-time 3D gold and copper on flat colors that follow the temperature.">
-<meta name="description" content="Jasper Sands works on the mistakes quantum computers make. This is the refrigerator they make them in: 300 K at the top, colder as you scroll, bikes and pizza first.">
+<meta name="claude:search" content="Jasper Sands's personal website, arranged inside a dilution refrigerator, the golden machine quantum computers are kept in. Scroll down and it gets colder: jobs at 50 kelvin, a hackathon duck floating on liquid helium at 4, the thesis at 1, Shor’s algorithm at 0.1, a chip you can warm up until its error correction fails at 0.01, and a new paper at absolute zero. Drag to turn the machine. Real-time 3D gold and copper, hung in air that rains, snows and turns to liquid as the temperature drops.">
+<meta name="description" content="Jasper Sands works on the mistakes quantum computers make. This is the refrigerator they make them in: 300 K at the top, colder as you scroll, with the new paper at absolute zero.">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#F9C49B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232530AE'/%3E%3Cg stroke='%23E8EDFF' stroke-width='1.3'%3E%3Cpath d='M8.5 5v7M23.500 5v7M10.500 13v6M21.500 13v6'/%3E%3C/g%3E%3Cpath d='M16 5v21' stroke='%23E4312B' stroke-width='1.6'/%3E%3Cg fill='%23F2C255'%3E%3Crect x='4' y='4' width='24' height='3.200' rx='1'/%3E%3Crect x='6.500' y='11.200' width='19' height='3' rx='1'/%3E%3Crect x='8.800' y='18' width='14.400' height='3' rx='1'/%3E%3Crect x='12.500' y='23' width='7' height='6' rx='1.500'/%3E%3C/g%3E%3C/svg%3E">
@@ -23,18 +23,33 @@
   <canvas id="gl"></canvas>
 </div>
 
+<!-- things you pass on the way down, each at its own temperature -->
+<div id="far" aria-hidden="true">
+  <figure data-k="277" data-x="l" data-w="150"><svg viewBox="0 0 150 230"><g fill="#fff" stroke="#17164A" stroke-width="3" stroke-linejoin="round"><path d="M26 214v10M124 214v10"/><rect x="14" y="8" width="122" height="208" rx="13"/><path d="M14 78h122" fill="none"/><path d="M29 40v24M29 92v44" stroke-width="6" stroke-linecap="round"/></g><rect x="66" y="98" width="44" height="54" fill="#FBE3A0" stroke="#17164A" stroke-width="2" transform="rotate(-4 88 125)"/><path d="M76 116l22-2M77 126l16-1M78 136l20-2" stroke="#17164A" stroke-width="2"/><circle cx="88" cy="99" r="5" fill="#E4312B"/></svg><figcaption><b>277 K</b> A fridge.</figcaption></figure>
+  <figure data-k="184" data-x="r" data-w="230"><svg viewBox="0 0 260 150"><path d="M0 128c40-22 74 2 112-8s70-20 148 6v24H0z" fill="#fff"/><g stroke="#17164A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M70 121V78l46-24 46 24v43z" fill="#E77F4E"/><path d="M58 84l58-31 58 31" fill="none" stroke-width="5"/><path d="M104 121V94h24v27z" fill="#17164A"/><path d="M200 126V26" fill="none"/><path d="M200 28c18-7 24 7 42 0v24c-18 7-24-7-42 0z" fill="#fff"/><path d="M140 88h12v12h-12zM80 88h12v12H80z" fill="#FBE3A0"/></g></svg><figcaption><b>184 K</b> The coldest day measured on Earth. Vostok, Antarctica, 1983.</figcaption></figure>
+  <figure data-at="jobs" data-x="behind" data-w="520"><svg viewBox="0 0 520 520"><circle cx="260" cy="260" r="252" fill="#E9BE83"/><path d="M12 220C60 130 170 190 262 150S440 60 494 176A252 252 0 0 0 40 137 252 252 0 0 0 12 220z" fill="#D9A469"/><path d="M12 300c70 70 118 30 168 74s120 128 226 90A252 252 0 0 1 12 300z" fill="#C98D58"/><path d="M300 420c-92-44-152-104-146-170 6-60 84-76 128-24 40-56 122-46 132 16 12 70-44 132-114 178z" fill="#FFF6DF"/><g fill="#C98D58" opacity=".55"><circle cx="112" cy="250" r="17"/><circle cx="82" cy="300" r="9"/><circle cx="430" cy="210" r="12"/><circle cx="452" cy="318" r="20"/><circle cx="200" cy="112" r="13"/><circle cx="386" cy="112" r="9"/></g></svg><figcaption><b>Pluto</b></figcaption></figure>
+  <figure data-k="20" data-x="r" data-w="150"><svg viewBox="0 0 150 300"><g stroke="#17164A" stroke-width="3" stroke-linejoin="round"><path d="M52 236L24 262v-46l28-34zM98 236l28 26v-46L98 182z" fill="#E4312B"/><path d="M75 8c26 30 30 70 30 112v104H45V120C45 78 49 38 75 8z" fill="#fff"/><path d="M50 62h50" /><circle cx="75" cy="98" r="13" fill="#A6B1EE"/><path d="M45 146h60M45 200h60" fill="none"/><path d="M58 224h34l6 16H52z" fill="#17164A"/></g><path d="M56 244c4 30 12 34 19 52 7-18 15-22 19-52z" fill="#fff" opacity=".85"/></svg><figcaption><b>20 K</b> Liquid hydrogen. Rockets run on it.</figcaption></figure>
+  <figure data-k="7.2" data-x="l" data-w="220"><svg viewBox="0 0 220 170"><g class="hover"><g stroke="#17164A" stroke-width="3" stroke-linejoin="round"><path d="M74 40h36v30H74z" fill="#E4312B"/><path d="M110 40h36v30h-36z" fill="#fff"/></g><path d="M84 48v14M84 48l9 14V48" stroke="#fff" stroke-width="2.500" fill="none"/><path d="M133 49c-8-3-11 3-5 6s6 9-5 6" stroke="#17164A" stroke-width="2.500" fill="none"/></g><path d="M56 104c10-22 98-22 108 0M74 92c10-12 62-12 72 0" fill="none" stroke="#17164A" stroke-width="1.500" stroke-dasharray="3 6"/><path d="M30 116h160l-14 30c-10 12-122 12-132 0z" fill="#8D93A8" stroke="#17164A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="110" cy="116" rx="80" ry="12" fill="#B9BECD" stroke="#17164A" stroke-width="3"/></svg><figcaption><b>7.2 K</b> Lead becomes a superconductor. Magnets float over it.</figcaption></figure>
+  <figure data-k="2.5" data-x="l" data-w="120"><figcaption><b>2.7 K</b> Outer space.</figcaption></figure>
+  <figure data-at="thesis" data-x="behind" data-w="640"><svg viewBox="0 0 640 520"><defs><radialGradient id="neb" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g transform="rotate(-24 320 260)"><path d="M320 260C400 200 480 60 640 40c-30 120-30 320 0 440-160-20-240-160-320-220z" fill="url(#neb)"/><path d="M320 260C240 200 160 60 0 40c30 120 30 320 0 440 160-20 240-160 320-220z" fill="url(#neb)"/><ellipse cx="320" cy="260" rx="60" ry="120" fill="url(#neb)"/><circle cx="320" cy="260" r="9" fill="#fff"/></g></svg><figcaption><b>1 K</b> The Boomerang Nebula, the coldest place found in nature. From here down, somebody had to build it.</figcaption></figure>
+  <figure data-at="algorithms" data-x="r" data-w="150"><svg viewBox="0 0 190 200"><g stroke="#17164A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 168h146l-14 18H36z" fill="#17164A"/><path d="M40 150h110l8 18H32z" fill="#F2C255"/><path d="M48 132h94l8 18H40z" fill="#F2C255"/><path d="M58 128c-20-44-14-84 18-110l74 62c-6 36-44 54-92 48z" fill="#fff"/><path d="M76 18c-4 40 28 70 74 62" fill="#A6B1EE"/><path d="M76 18c26-6 78 36 74 62" fill="none"/><path d="M106 60l30-34M136 26h.1" fill="none"/></g><circle cx="138" cy="24" r="6" fill="#E4312B"/></svg><figcaption><b>100 mK</b> The Planck telescope’s detectors. Also a dilution fridge, but in orbit.</figcaption></figure>
+  <figure data-k="3.8e-11" data-x="r" data-w="110" class="pale"><svg viewBox="0 0 110 260"><g stroke="#F1F6FF" stroke-width="2.500" stroke-linejoin="round" fill="none"><path d="M42 244V46L55 8l13 38v198z"/><path d="M42 46h26M42 244h26"/><path d="M8 244h94" stroke-linecap="round"/><path d="M8 244v-34h34"/></g><circle cx="55" cy="150" r="5" fill="#FFC64A"/><path d="M55 92v44" stroke="#FFC64A" stroke-width="2" stroke-dasharray="2 6"/></svg><figcaption><b>38 pK</b> The coldest anything has been. Dropped down a tower in Bremen, for two seconds.</figcaption></figure>
+</div>
+
 <header id="bar">
   <a class="new" href="#paper">New paper</a>
   <a class="name" href="#hello">Jasper Sands</a>
   <button id="open-index" type="button" aria-haspopup="dialog">Index</button>
 </header>
 
+<button id="afloat" type="button" aria-label="A rubber duck, floating on the liquid helium. Press it."><svg viewBox="0 0 96 80" aria-hidden="true"><g stroke="#17164A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 42c6 6 14 6 24 2 8-3 12-8 12-14a17 17 0 1 1 30 10c10 6 12 28-6 32-14 4-34 4-46 0C10 68 6 54 10 42z" fill="#FFC93C"/><path d="M75 25c8-3 14 0 17 4-4 5-11 7-18 5z" fill="#F08A24"/><path d="M34 52c6 9 20 10 28 1" fill="none"/></g><circle cx="65" cy="23" r="3" fill="#17164A"/></svg></button>
+
 <nav id="ladder" aria-label="Go to a temperature">
   <span class="scale" aria-hidden="true"><i class="bead"></i><output class="now">300 K</output></span>
   <ol>
     <li style="--at:0"><a href="#hello"><b>300 K</b> <span>Hello</span></a></li>
     <li style="--at:.174"><a href="#jobs"><b>50 K</b> <span>Jobs</span></a></li>
-    <li style="--at:.419"><a href="#columbia"><b>4 K</b> <span>Columbia, writing</span></a></li>
+    <li style="--at:.419"><a href="#columbia"><b>4 K</b> <span>Columbia, a duck</span></a></li>
     <li style="--at:.553"><a href="#thesis"><b>1 K</b> <span>Thesis</span></a></li>
     <li style="--at:.777"><a href="#algorithms"><b>100 mK</b> <span>Algorithms</span></a></li>
     <li style="--at:1"><a href="#qubits"><b>10 mK</b> <span>Error correction</span></a></li>
@@ -53,9 +68,20 @@
     <h2 class="num still">300&nbsp;K</h2>
     <p class="feel">Room temperature.</p>
     <p class="big">Hi, I’m Jasper, and this is a refrigerator. It keeps quantum computers at a hundredth of a degree above absolute zero, and they make mistakes anyway. I work on the mistakes.</p>
-    <p>Every plate is colder than the one above it. I’ve filed myself the same way: bikes and pizza up here where it’s warm, the math at the bottom.</p>
-    <p><a class="drop" href="#paper">Drop to the new paper, at the very bottom</a></p>
-    <p class="hint"><span class="for-mouse">Scroll to sink. Drag the fridge to turn it.</span><span class="for-touch">Scroll to sink. Swipe the fridge sideways to turn it.</span></p>
+    <nav class="rig floors" aria-label="Choose a floor" data-plate="0"><i class="socket" aria-hidden="true"></i>
+      <p class="rig-name">Going down</p>
+      <ol>
+        <li><a href="#paper"><b>0&nbsp;K</b> <span>The new paper</span></a></li>
+        <li><a href="#qubits"><b>10&nbsp;mK</b> <span>stabilizer-qec</span></a></li>
+        <li><a href="#algorithms"><b>100&nbsp;mK</b> <span>ft-algorithms</span></a></li>
+        <li><a href="#q-search"><b>100&nbsp;mK</b> <span>Q-Search</span></a></li>
+        <li><a href="#thesis"><b>1&nbsp;K</b> <span>Thesis</span></a></li>
+        <li><a href="#duck"><b>4&nbsp;K</b> <span>WhatTheDuck</span></a></li>
+        <li><a href="#jobs"><b>50&nbsp;K</b> <span>Jobs</span></a></li>
+        <li><a href="#contact"><b>300&nbsp;K</b> <span>Contact</span></a></li>
+      </ol>
+    </nav>
+    <p class="hint"><span class="for-mouse">Or scroll, and sink. Drag the fridge to turn it.</span><span class="for-touch">Or scroll, and sink. Swipe the fridge sideways to turn it.</span></p>
   </div>
 
   <div class="column" data-stop="near">
@@ -64,72 +90,37 @@
       <p>I’m a master’s student at Columbia, in Sydney this year for the thesis: a neural network that reads measurements of silicon qubits. It’s down at 1&nbsp;K.</p>
     </div>
     <p>I’m also looking for a job from July 2027: full time, quantum computing or AI research. There’s a <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">résumé</a>.</p>
-    <p>None of the rest of this floor is quantum. It’s just warm.</p>
+    <p>Those hundred specks are the air: 78 nitrogen, 21 oxygen and one argon. They slow down as you sink, and then they start to rain.</p>
 
-    <h3>Bikes</h3>
+    <h3>Off the clock</h3>
+    <p>None of this floor is quantum. It’s just warm.</p>
     <figure class="hang wide" style="--lean:-.8deg">
       <picture><source media="(max-width: 1099px)" srcset="photos/bike-tall.webp" width="860" height="1008"><img src="photos/bike.webp" width="1120" height="759" loading="lazy" alt="A loaded touring bike seen from behind, with Jasper on it in neon yellow. The road drops toward a turquoise lake and mountains with ice on them."></picture>
       <figcaption>Icefields Parkway, 2025. The ice is the coldest thing on this floor.</figcaption>
     </figure>
-    <p>Self-supported, meaning the tent, food, tools and water are also on the bike.</p>
-    <table class="miles">
-      <caption class="sr">Bike tours</caption>
-      <tbody>
-        <tr><th scope="row">Amsterdam to Barcelona</th><td>2018</td><td>1,500 mi</td></tr>
-        <tr><th scope="row">Savannah to Los Angeles</th><td>2019</td><td>3,200 mi</td></tr>
-        <tr><th scope="row">Montana Rockies</th><td>2021</td><td>1,000 mi</td></tr>
-        <tr><th scope="row">Jasper to Banff</th><td>2025</td><td>500 mi</td></tr>
-        <tr class="sum"><th scope="row">Altogether, about</th><td></td><td>6,200 mi</td></tr>
-      </tbody>
-    </table>
-    <div class="pair">
-      <blockquote>“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella bagels.”</blockquote>
-      <figure class="hang" style="--lean:1.4deg">
-        <img src="photos/sour-patch.webp" width="640" height="770" loading="lazy" alt="Jasper with both arms around a red Sour Patch Kid statue that comes up to the shoulder. Eyes closed.">
-        <figcaption>“My one true love”</figcaption>
-      </figure>
+    <div class="rig" id="odo" data-plate="0"><i class="socket" aria-hidden="true"></i>
+      <p class="rig-name">Miles, with the tent on the bike</p>
+      <table class="miles">
+        <caption class="sr">Bike tours</caption>
+        <tbody>
+          <tr data-mi="1500"><th scope="row">Amsterdam to Barcelona</th><td>2018</td><td>1,500</td></tr>
+          <tr data-mi="3200"><th scope="row">Savannah to Los Angeles</th><td>2019</td><td>3,200</td></tr>
+          <tr data-mi="1000"><th scope="row">Montana Rockies</th><td>2021</td><td>1,000</td></tr>
+          <tr data-mi="500"><th scope="row">Jasper to Banff</th><td>2025</td><td>500</td></tr>
+          <tr class="sum" data-mi="6200"><th scope="row">Altogether, about</th><td></td><td>6,200</td></tr>
+        </tbody>
+      </table>
     </div>
-
-    <h3>Rings</h3>
-    <div class="pair flip">
+    <div class="plates">
       <figure class="hang" style="--lean:-1.2deg">
         <img src="photos/rings.webp" width="640" height="742" loading="lazy" alt="Jasper held up by two rings in a dark arena, arms straight, legs apart, not moving.">
-        <figcaption>Still rings, college meet. The name is an instruction.</figcaption>
+        <figcaption>Still rings, college meet. The name is an instruction. Twelve years of gymnastics, starting at Stanford Boys and ending as captain of WashU’s club team.</figcaption>
       </figure>
-      <div>
-        <p>First Stanford Boys Gymnastics. Then WashU’s club team, as captain.</p>
-        <blockquote>“After twelve years as a gymnast, both my ankles had been destroyed.”</blockquote>
-      </div>
-    </div>
-
-    <h3>Triathlon</h3>
-    <figure class="hang wide" style="--lean:.7deg">
-      <img src="photos/oceanside.webp" width="960" height="503" loading="lazy" alt="Jasper on a red and black carpet, arms flung out, with a crowd behind the barrier.">
-      <figcaption>Oceanside 70.3. This is mile 70.3.</figcaption>
-    </figure>
-    <p>5 hours 18 minutes, swim and bike included. Lake Placid, an Ironman the same year (2025), was cut short by a stress fracture. Also long ocean swims: “It’s definitely the least stimulating thing I do.”</p>
-
-    <h3>Eating</h3>
-    <p>“I know all the foods I like, and anything I don’t like, I hate.” That was the policy until college, where I started trying everything. “I became a vacuum. Especially of pizza.”</p>
-    <div class="plates">
-      <figure class="hang" style="--lean:1.1deg">
-        <img src="photos/ketchup.webp" width="700" height="627" loading="lazy" alt="Jasper as a small kid with two plates. One is apple and banana. The other is ketchup.">
-        <figcaption>“I used to dip EVERYTHING in ketchup, including the apples and bananas you see in the background…”</figcaption>
-      </figure>
-      <figure class="hang" style="--lean:-1.5deg">
-        <img src="photos/lettuce.webp" width="600" height="854" loading="lazy" alt="Jasper behind a burrito bowl that is mostly lettuce, not enjoying it yet.">
-        <figcaption>My first Chipotle order with an ingredient other than steak. The ingredient is lettuce.</figcaption>
-      </figure>
-      <figure class="hang" style="--lean:-.6deg">
-        <img src="photos/five-groups.webp" width="900" height="639" loading="lazy" alt="Chicken, broccoli, an apple, a banana and chocolate milk on a takeout tray. Two fists hold a knife and fork at the ready.">
-        <figcaption>“All five food groups: chicken, broccoli, apple, banana, chocolate milk”</figcaption>
-      </figure>
-      <figure class="hang" style="--lean:1.3deg">
-        <img src="photos/cheesecake.webp" width="900" height="675" loading="lazy" alt="Jasper, no expression, beside a cheesecake on a stove.">
-        <figcaption>“I’m so proud of this cheesecake I made. Cheesecake used to be a very scary thing to see on my plate.”</figcaption>
+      <figure class="hang low" style="--lean:1deg">
+        <img src="photos/oceanside.webp" width="960" height="503" loading="lazy" alt="Jasper on a red and black carpet, arms flung out, with a crowd behind the barrier.">
+        <figcaption>Oceanside 70.3, in 5 hours 18 minutes. This is mile 70.3. Lake Placid, an Ironman the same year (2025), was cut short by a stress fracture.</figcaption>
       </figure>
     </div>
-    <p>“I rate being a picky eater 2.5/10, would not recommend.” The full account is on my Substack: <a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a>.</p>
   </div>
 </section>
 
@@ -138,6 +129,7 @@
   <div class="fall"><div class="readout"><h2 class="num" id="h-jobs">50&nbsp;K</h2><p class="feel">About as cold as Pluto.</p></div></div>
   <div class="column">
     <h3>Jobs, none of them refrigerated</h3>
+    <div class="rig patch" id="patch" data-plate="1"><i class="socket" aria-hidden="true"></i>
     <ul class="jobs">
       <li><h4>Smack Technologies</h4><span>AI intern, 2026</span><p>Simulated physics and sensors for an AI to use. Generating the data corpus got 64 times faster.</p></li>
       <li><h4>Highnote</h4><span>Cybersecurity engineer intern, 2024</span><p>Built a payment card company’s security alarms. They read over a terabyte of logs a day. More than 100 things set them off.</p></li>
@@ -145,6 +137,7 @@
       <li><h4>Bugcrowd</h4><span>Application security, 2020</span><p>Hackers all over the world sent in bugs. Some were bugs. I&nbsp;checked.</p></li>
       <li><h4>Sparkiverse</h4><span>Programming instructor, 2020</span><p>Taught children to program. From COVID on, in Minecraft.</p></li>
     </ul>
+    </div>
     <figure class="hang wide" style="--lean:.5deg">
       <img src="photos/laptop.webp" width="900" height="675" loading="lazy" alt="Jasper as a small kid, hands on a large black laptop. Racing-car T-shirt. A handwritten page about timing a hamster lies in front.">
       <figcaption>“I was getting ready for our technological future from a young age”</figcaption>
@@ -178,9 +171,22 @@
       </tbody>
     </table>
 
-    <h3>WhatTheDuck</h3>
+    <h3 id="duck">WhatTheDuck</h3>
     <p>Banks like to know how much a bad day could cost. We estimated it with a quantum algorithm, which won State Street and Classiq’s challenge at iQuHACK 2026, MIT’s quantum hackathon, and NVIDIA’s award. The duck is not explained.</p>
-    <p>Twice the precision normally takes four times the samples. In our simulations it took about twice as many. Mine: state preparation on the GPU, the threshold oracle, the bisection search.</p>
+    <div class="rig" id="square" data-plate="2"><i class="socket" aria-hidden="true"></i>
+      <p class="rig-name">What a good guess costs</p>
+      <div class="two">
+        <canvas width="480" height="480" role="img" aria-label="A square of dots with its top row in red. The whole square is the number of ordinary samples. The top row is the number of quantum ones."></canvas>
+        <div>
+          <label class="heat" for="fine"><span>Be right to</span><output for="fine">1 part in 24</output></label>
+          <input type="range" id="fine" min="3" max="64" value="24">
+          <p class="cost"><b data-n="all">576</b> ordinary samples<br><small>the whole square</small></p>
+          <p class="cost red"><b data-n="row">24</b> quantum ones<br><small>the top row</small></p>
+        </div>
+      </div>
+      <p class="hint">If the counts were exactly the square and its side. In our simulations they came close.</p>
+    </div>
+    <p>My parts: state preparation on the GPU, the threshold oracle, the bisection search.</p>
     <p class="links"><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a><a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">Slides</a></p>
 
     <h3>Other prizes, and an entry</h3>
@@ -193,7 +199,7 @@
       </tbody>
     </table>
 
-    <h3>Not research</h3>
+    <h3>Not research, but online</h3>
     <dl class="fun">
       <dt><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></dt><dd>Wordle without the letters. Guess a circuit of five quantum gates in six tries. One a day.</dd>
       <dt><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></dt><dd>Every driver has a price. This works out who to buy under the budget cap.</dd>
@@ -202,23 +208,18 @@
       <dt>ASLingo</dt><dd>Teaches sign language. Made for a class, by three of us. From the README: FIRST&nbsp;PLACE&nbsp;BABY!!!!</dd>
     </dl>
 
-    <h3>Writing</h3>
-    <p>On <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a>, for “my eleven loyal subscribers.”</p>
-    <dl class="fun posts">
-      <dt><a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a></dt><dd>An essay. Evolution made people, and nothing says it was finished. AI comes up. Filed at 4&nbsp;K for tone.</dd>
-      <dt><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></dt><dd>The eating from 300&nbsp;K, in full.</dd>
-      <dt><a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></dt><dd>The same, in pictures.</dd>
-    </dl>
+    <p>There’s also a <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a>. Three posts so far.</p>
   </div>
 </section>
 
 <!-- 1 K -->
 <section id="thesis" class="level" data-kelvin="1" aria-labelledby="h-thesis">
-  <div class="fall"><div class="readout"><h2 class="num" id="h-thesis">1&nbsp;K</h2><p class="feel">Silicon spin qubits have been run at about this temperature.</p></div></div>
+  <div class="fall"><div class="readout"><h2 class="num" id="h-thesis">1&nbsp;K</h2><p class="feel">The helium has stopped boiling. Stir it: nothing slows it down again.</p></div></div>
   <div class="column">
     <h3>The thesis</h3>
     <p>Every bright stripe in this picture is one electron. Before a silicon qubit is any use, somebody has to count them. My thesis is that a neural network can be the somebody. I’m writing it in Sydney, at Diraq and UNSW.</p>
-    <div class="map" id="map">
+    <div class="rig map" id="map" data-plate="3"><i class="socket" aria-hidden="true"></i>
+      <p class="rig-name">Electron counter</p>
       <canvas width="512" height="512" role="img" aria-label="A grainy square picture with a few bright, nearly vertical stripes. Each stripe is one electron."></canvas>
       <p class="verdict" aria-live="polite"><b>One moment.</b> <span>The network is about a megabyte.</span></p>
       <p class="buttons"><button type="button" data-do="new">Measure another</button><button type="button" data-do="bump">Bump it</button></p>
@@ -237,12 +238,13 @@
 
 <!-- 100 mK -->
 <section id="algorithms" class="level" data-kelvin="0.1" aria-labelledby="h-algorithms">
-  <div class="fall"><div class="readout"><h2 class="num" id="h-algorithms">100&nbsp;mK</h2><p class="feel">A tenth of a degree above absolute zero.</p></div></div>
+  <div class="fall"><div class="readout"><h2 class="num" id="h-algorithms">100&nbsp;mK</h2><p class="feel">A tenth of a degree. This cold, an atom is mostly wave.</p></div></div>
   <div class="column">
     <h3>ft-algorithms</h3>
     <p>A pretend quantum computer that keeps breaking and keeps going. 316 simulated experiments set how often its basic operations fail.</p>
     <p>It runs Shor’s factoring algorithm. The biggest number so far is 143, which is 11&nbsp;×&nbsp;13. This&nbsp;was&nbsp;known.</p>
-    <figure class="chart" id="chart">
+    <figure class="rig chart" id="chart" data-plate="4"><i class="socket" aria-hidden="true"></i>
+      <p class="rig-name">Factoring 35, over and over</p>
       <svg viewBox="0 0 400 262" role="img" aria-labelledby="chart-t"><title id="chart-t">Share of runs that land on a right answer, by code distance. With cultivated magic states it climbs from 0.006 at distance 9 to 0.79 at distance 19, level with a noiseless machine. With injected ones it levels off near 0.61.</title>
         <g class="axis"><path d="M34 30H392" class="ideal"/><path d="M34 222H392"/><path d="M34 126H392" class="faint"/></g>
         <g class="tick"><text x="26" y="34.500" text-anchor="end">0.79</text><text x="26" y="130.500" text-anchor="end">0.4</text><text x="26" y="226.500" text-anchor="end">0</text>
@@ -257,21 +259,50 @@
         <g class="probe" aria-hidden="true"><path d="M0 24V222"/></g>
       </svg>
       <figcaption>How often a run on 35 lands on a right answer. Error correction increases to the right. The two lines are two ways of making magic states, the expensive ingredient. <span class="read" aria-hidden="true"></span></figcaption>
+      <div class="shor" hidden>
+        <label class="heat" for="dist"><span>Error correction</span><output for="dist">distance 13</output></label>
+        <input type="range" id="dist" min="0" max="5" step="1" value="2">
+        <p class="buttons"><button type="button" id="hundred">Run it 100 times</button></p>
+        <div class="lamps" aria-hidden="true"></div>
+        <p class="score" role="status">Each lamp is one run of Shor’s algorithm.</p>
+      </div>
       <details><summary>The numbers</summary><table><thead><tr><th scope="col">Distance</th><th scope="col">Cultivated</th><th scope="col">Injected</th></tr></thead><tbody><tr><th scope="row">9</th><td>0.006</td><td>0.003</td></tr><tr><th scope="row">11</th><td>0.288</td><td>0.222</td></tr><tr><th scope="row">13</th><td>0.703</td><td>0.549</td></tr><tr><th scope="row">15</th><td>0.775</td><td>0.607</td></tr><tr><th scope="row">17</th><td>0.794</td><td>0.612</td></tr><tr><th scope="row">19</th><td>0.790</td><td>not run</td></tr></tbody></table><p>N = 35, 0.1% noise. A noiseless run gets 0.79. The error rates of the magic states are from published designs.</p></details>
     </figure>
     <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Site</a><a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a><a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a><a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a><a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI</a></p>
 
-    <h3>Q-Search</h3>
-    <figure class="tally">
+    <h3 id="q-search">Q-Search</h3>
+    <p>An AI-assisted search for new things quantum computers do faster. Failures are kept, with reasons. 796&nbsp;experiments by 12&nbsp;November&nbsp;2026.</p>
+    <figure class="rig tally" id="tally" data-plate="4"><i class="socket" aria-hidden="true"></i>
+      <p class="rig-name">Ideas so far</p>
       <svg viewBox="0 0 420 230" role="img" aria-label="966 small crosses in 23 rows of 42, one for every idea that failed."><defs><pattern id="x" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M2.600 2.600L7.400 7.400M7.400 2.600L2.600 7.400"/></pattern></defs><rect width="420" height="230" fill="url(#x)"/></svg>
       <figcaption><span><b>966</b> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2L8 8M8 2L2 8"/></svg>ideas ruled out</span><span><b>0</b> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8.400 5A3.400 3.400 0 1 1 1.600 5A3.400 3.400 0 1 1 8.400 5"/></svg>breakthroughs</span></figcaption>
+      <p class="buttons" hidden><button type="button" id="recheck">Check them all again</button></p>
+      <p class="score" role="status" hidden>Point at one.</p>
     </figure>
-    <p>An AI-assisted search for new things quantum computers do faster. Failures are kept, with reasons. 796&nbsp;experiments by 12&nbsp;November&nbsp;2026.</p>
     <p class="links"><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Site</a><a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">Code</a></p>
+
+    <h3 id="press-h">Making text smaller, slowly</h3>
+    <p>If a language model would have guessed the next word, you don’t have to store it. With Mike Azure, 2025.</p>
+    <div class="rig" id="press" data-plate="4"><i class="socket" aria-hidden="true"></i>
+      <p class="rig-name">Text press</p>
+      <table class="did">
+        <caption class="sr">How much smaller, on average, and how long a megabyte takes</caption>
+        <thead class="sr"><tr><th scope="col">With</th><th scope="col">Smaller by</th><th scope="col">A megabyte takes</th></tr></thead>
+        <tbody>
+          <tr data-x="2.82" data-t=".1"><th scope="row">gzip</th><td>2.8 times</td><td>under a tenth of a second</td></tr>
+          <tr data-x="3.05" data-t=".25"><th scope="row">zstd</th><td>3.1 times</td><td>a third of a second</td></tr>
+          <tr data-x="5.05" data-t="1.6"><th scope="row">GPT-2</th><td>5.1 times</td><td>about 4 minutes</td></tr>
+          <tr data-x="7.92" data-t="3.4"><th scope="row">Qwen3, 0.6B</th><td>7.9 times</td><td>about 45 minutes</td></tr>
+          <tr data-x="8.68" data-t="3.8"><th scope="row">Qwen3, 1.7B</th><td>8.7 times</td><td>about 55 minutes</td></tr>
+          <tr data-x="10.07" data-t="3"><th scope="row">Llama 3.2, 1B</th><td>10.1 times</td><td>about half an hour</td></tr>
+          <tr data-x="15.87" data-t="4.6"><th scope="row">Llama 3.2, 3B</th><td>15.9 times</td><td>over an hour</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="links"><a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Write-up</a></p>
 
     <h3>Smaller experiments</h3>
     <dl class="fun">
-      <dt>Making text smaller, slowly</dt><dd>Store only the words a language model wouldn’t have guessed. 5 to 16 times smaller. Gzip does worse, and finishes first. With Mike Azure. <span class="links"><a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Write-up</a></span></dd>
       <dt>A correction that made things worse</dt><dd>For quantum simulations run in a hurry. Exact on paper. In a simulator given a real IBM chip’s noise, a net loss. With Kate Bonner. <span class="links"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Write-up</a><a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></span></dd>
       <dt>HyperAMR</dt><dd>Bits of bacterial DNA and labels for antibiotic resistance, on one map. The map is hyperbolic. With John&nbsp;C.&nbsp;Papciak. <span class="links"><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">Write-up</a></span></dd>
       <dt>Slides from two talks</dt><dd><span class="links"><a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">Matrix product states</a><a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">Quantum signal processing</a></span></dd>
@@ -298,8 +329,8 @@
       <p class="status" aria-live="off"><b class="count">0</b> <span class="msg">rounds survived</span></p>
       <label class="heat" for="heat"><span>Warm it up</span><output id="heat-out" for="heat">1 in 50 qubits flips each round</output></label>
       <input type="range" id="heat" min="0" max="100" value="22" aria-describedby="heat-out">
-      <p class="buttons"><button type="button" id="run" aria-pressed="false">Run</button><button type="button" id="repair">Repair</button><button type="button" id="wipe">Clear</button></p>
-      <p class="hint">Tap a dot to flip it. Three in a row get fixed. Try four, from the left edge.</p>
+      <p class="buttons"><button type="button" id="run" aria-pressed="false">Run</button><button type="button" id="repair">Repair</button><button type="button" id="wipe">Clear</button><button type="button" id="ray">Cosmic ray</button></p>
+      <p class="hint">Tap a dot to flip it. Three in a row get fixed. Try four, from the left edge. Cosmic rays are real, and they really do this.</p>
       <p class="sr" id="toy-say" aria-live="polite"></p>
     </div>
     <p>The decoder is real. It’s running in your browser.</p>
@@ -312,6 +343,8 @@
     <h3>stabilizer-qec</h3>
     <p>My simulator of quantum computers that fix their mistakes. In Rust, decoders included.</p>
     <p>I gave it raw measurements from Google’s Willow and Sycamore chips. It worked out which checks had lit.</p>
+    <div class="rig" id="google" data-plate="5"><i class="socket" aria-hidden="true"></i>
+    <p class="rig-name">Shots compared with Google</p>
     <table class="miles">
       <caption class="sr">The comparison with Google</caption>
       <tbody>
@@ -320,6 +353,7 @@
         <tr><th scope="row">Bits that differ from Google’s</th><td>0</td></tr>
       </tbody>
     </table>
+    </div>
     <p class="aside">Threshold: about 3.2%, in a simple model of the noise. Below it, a bigger grid helps. Above it, it hurts.</p>
     <p class="links"><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Site</a><a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code</a><a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a><a href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a><a href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI</a></p>
   </div>
@@ -357,7 +391,6 @@
     <p class="mail"><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p>
     <p class="links"><a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a><a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a><a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></p>
     <p>I keep well at room temperature. I’ll also talk about the Minnesota Vikings, Lego, Harry Potter or Formula 1.</p>
-    <blockquote class="secret">“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</blockquote>
   </div>
   <div id="parts">
     <h3>What the parts do</h3>
@@ -375,7 +408,6 @@
     <div class="part" data-part="can" data-at="qubits"><button type="button" aria-expanded="false">The can</button><p>Shields the chip from light and magnetic fields. Comes off further down.</p></div>
   </div>
   <footer class="column">
-    <p>“You are a new person every single second (this is my official position on anything I’ve said in the past).”</p>
     <p class="fine">The fridge is exactly 315,528 triangles. Dimensions are approximate. Do not attempt to cool anything with it. <a href="#hello">Go&nbsp;down&nbsp;again</a></p>
   </footer>
 </section>
@@ -384,11 +416,11 @@
 <dialog id="index" aria-label="Index">
   <form method="dialog"><button>Close</button></form>
   <ol>
-    <li style="--band:var(--k300)"><a href="#hello"><b>300 K</b><span>Hello, bikes, rings, triathlon, eating</span></a></li>
+    <li style="--band:var(--k300)"><a href="#hello"><b>300 K</b><span>Hello, bikes, rings, triathlon</span></a></li>
     <li style="--band:var(--k50)"><a href="#jobs"><b>50 K</b><span>Jobs and WashU</span></a></li>
-    <li style="--band:var(--k4)"><a href="#columbia"><b>4 K</b><span>Columbia, WhatTheDuck, writing, things that aren’t research</span></a></li>
+    <li style="--band:var(--k4)"><a href="#columbia"><b>4 K</b><span>Columbia, WhatTheDuck, web apps</span></a></li>
     <li style="--band:var(--k1)"><a href="#thesis"><b>1 K</b><span>Thesis: reading silicon qubits</span></a></li>
-    <li style="--band:var(--k01)"><a href="#algorithms"><b>100 mK</b><span>ft-algorithms, Q-Search, smaller experiments</span></a></li>
+    <li style="--band:var(--k01)"><a href="#algorithms"><b>100 mK</b><span>ft-algorithms, Q-Search, text press, smaller experiments</span></a></li>
     <li style="--band:var(--k001);--on:var(--pale)"><a href="#qubits"><b>10 mK</b><span>stabilizer-qec: error correction, live</span></a></li>
     <li style="--band:var(--k0);--on:var(--pale)"><a href="#paper"><b>0 K</b><span>The new paper</span></a></li>
     <li style="--band:var(--k300)"><a href="#contact"><b>300 K</b><span>Contact, résumé, CV</span></a></li>

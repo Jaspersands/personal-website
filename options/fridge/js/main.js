@@ -1,6 +1,9 @@
 /* main.js: scrolling, the camera, the thermometer and the parts. The words live in index.html. */
 import { LEVELS, kelvin, say, air, deep } from './scale.js';
 import { Flat } from './flat.js';
+import { World } from './world.js';
+import { PLATES } from './fridge.js';
+import './rack.js';
 
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const root = document.documentElement, main = $('main'), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
@@ -20,15 +23,16 @@ const falls = $$('.fall').map(f => {
 });
 /* Things you fall past, each with the stretch of temperatures where it's true (nitrogen freezes solid at 63 K, hydrogen at 14 K). */
 const uAt = K => Math.log(300 / K) / Math.log(3e4);
-const PASSING = [[273, 185, 'Water is ice by now.'], [77.3, 63.4, 'Nitrogen is liquid by now.'], [20.2, 14.1, 'Hydrogen is liquid by now.'], [2.7, 1.85, 'You are now colder than outer space.']].map(([hot, cold, text]) => ({ from: uAt(hot), to: uAt(cold), text }));
+const PASSING = [[273, 200, 'Water is ice by now.'], [90, 78.5, 'It’s raining oxygen.'], [77.3, 64.5, 'Now it’s raining nitrogen.'], [63, 54, 'The air has started to snow.'], [20.2, 14.1, 'Hydrogen is liquid by now.'], [2.7, 2.22, 'You are now colder than outer space.'], [2.16, 1.5, 'And the bubbles have stopped.'], [1e-3, 2e-5, 'Even the helium has nothing left to do.']].map(([hot, cold, text]) => ({ from: uAt(hot), to: uAt(cold), text }));
 
 /* ---------- layout: where the camera should be for every scroll position ---------- */
-let W = 0, H = 0, wide = false, keys = [], stops = {}, zone = {};
+let W = 0, H = 0, wide = false, keys = [], stops = {}, zone = {}, col = {}, liquid = 0, liftAt = 1e9;
+const far = $$('#far figure').map(e => ({ e, svg: $('svg', e), note: $('figcaption', e), K: +e.dataset.k, at: e.dataset.at, x: e.dataset.x, w: +e.dataset.w, s: 0 }));
 function measure() {
   W = root.clientWidth; wide = wideQuery.matches; const probe = el('div', { style: 'position:fixed;top:0;height:calc(100*var(--vh));visibility:hidden' }); document.body.append(probe); H = wide ? innerHeight : probe.offsetHeight; probe.remove();
   const y = scrollY, top = n => n.getBoundingClientRect().top + y, bottom = n => n.getBoundingClientRect().bottom + y;
   root.classList.toggle('labels', wide && W >= 1240); root.classList.toggle('wide', wide);
-  const col = $('.column:not(.first)').getBoundingClientRect(), edge = +getComputedStyle(root).getPropertyValue('--edge') || .52;
+  col = $('.column:not(.first)').getBoundingClientRect(); const edge = +getComputedStyle(root).getPropertyValue('--edge') || .52;
   if (wide) { const side = W >= 1240 ? clamp(W * .155, 196, 250) : 24, left = col.right + 34, half = (W - side - left) / 2; zone = { fx: (left + half) / W, half, px: left + half, right: W - side + 12, ch: H }; }
   else zone = { fx: .5, half: W / 2 - 4, px: W / 2, right: W, ch: Math.ceil(H * .64) };
   const S = (r, k = 1) => Math.min(zone.half / (r * 1.02) * k, zone.ch * .24), ch = zone.ch, fh = f => wide ? f : f * H / ch;     // fh: a fraction of the screen, as a fraction of the canvas
@@ -75,8 +79,19 @@ function measure() {
   key(mix(l0, l1, .30), .86, pose(-11.6, wide ? .5 : .27, -11, S(2.2), -.35, 16, { edge: E })); key(mix(l0, l1, .66), .22, pose(-3.6, wide ? .5 : .27, -3.4, S(2.95), .3, 16, { edge: E })); key(l1, 0, home, 'contact'); if (wide) key(1e7, 0, home); else { const end = root.scrollHeight - H; key(mix(l1, end, .45), 0, home); key(end, 0, keys[0]); key(1e7, 0, keys[0]); }
   for (let i = 1; i < keys.length; i++) keys[i].s = Math.max(keys[i].s, keys[i - 1].s + 1);
   for (const f of falls) f.arrive = stops[f.section.id];
+  liquid = top($('#columbia .column')) - 14; liftAt = l0; placeFar();
   placeRungs();
 }
+/* Things you pass on the way: each one crosses the screen where the thermometer reads its temperature. */
+function placeFar() {
+  for (const o of far) {
+    if (o.at) o.s = stops[o.at]; else { const u = uAt(o.K); let a = 0, b = stops.paper; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (poseAt(m).u < u) a = m; else b = m; } o.s = b; }
+    const k = wide ? clamp(W / 1440, .8, 1.25) : .62, w = o.w * k; o.k = k; o.h = o.svg ? w * o.svg.viewBox.baseVal.height / o.svg.viewBox.baseVal.width : 0; o.e.style.width = Math.max(w, wide ? 150 : 118) + 'px'; if (o.svg) o.svg.style.width = w + 'px';
+    o.X = o.x === 'behind' ? (wide ? zone.px - w * (o.at === 'jobs' ? .84 : .5) : W - w * .74) : o.x === 'r' ? (wide ? W - w - 34 * k : W - w - 18) : (wide ? col.right - w * .9 : W - Math.max(w, 118) - 18); o.nx = wide ? o.X : W - 150; o.ny = o.h + 10; o.note.hidden = !wide && !!o.at; if (o.at === 'jobs') { o.nx = o.X + w * .1; o.ny = o.h * .93; } if (o.at === 'thesis') { o.nx = W - 200; o.ny = o.h * .02; } o.f = o.x === 'behind' ? .5 : wide ? .8 : o.K < 1e-9 ? 1 : .66;
+  }
+}
+const notes = el('div', { id: 'notes' }); notes.ariaHidden = 'true'; for (const o of far) notes.append(o.note);
+function moveFar() { for (const o of far) { const y = (o.at ? (o.x === 'r' ? .15 : .5) : wide ? .66 : .84) * H - (s - o.s) * o.f - o.h / 2, on = y > -o.h - 200 && y < H + 60 && s < liftAt + H && (wide || o.K !== 184); if (on !== o.on) { o.on = on; o.e.style.visibility = o.note.style.visibility = on ? 'visible' : 'hidden'; } if (on) { o.e.style.transform = `translate(${o.X.toFixed(1)}px, ${y.toFixed(1)}px)`; o.note.style.transform = `translate(${o.nx.toFixed(1)}px, ${(y + o.ny).toFixed(1)}px)`; } } }
 /* Everything the camera needs at scroll position s. ease = false gives an even speed for long flights. */
 const BLEND = ['at', 'fx', 'fy', 'eye', 'yaw', 'dist', 'edge', 'soft', 'shell', 'star', 'u'];
 function poseAt(s, ease = true) {
@@ -87,7 +102,7 @@ function poseAt(s, ease = true) {
 const between = (p, q, t) => { const o = { ...p, scale: Math.exp(mix(Math.log(p.scale), Math.log(q.scale), t)), out: mix(p.out, q.out, t) }; for (const k of BLEND) o[k] = mix(p[k], q[k], t); return o; };
 
 /* ---------- state ---------- */
-let stage = null, chip = null, star = null, s = scrollY, vs = 0, yaw = 0, vyaw = 0, dragging = false, trip = null, last = 0, running = false, lastTouch = performance.now(), inkDeep = null, dirty = true, hidden = false;
+let world = null, stage = null, chip = null, star = null, s = scrollY, vs = 0, yaw = 0, vyaw = 0, dragging = false, trip = null, last = 0, running = false, lastTouch = performance.now(), inkDeep = null, dirty = true, hidden = false;
 const wake = () => { if (!running && !hidden) { running = true; last = 0; requestAnimationFrame(frame); } };
 export const touch = () => { dirty = true; wake(); };
 
@@ -103,7 +118,7 @@ function frame(t) {
   }
   if (!dragging) { yaw += vyaw * dt; vyaw *= Math.exp(-2.6 * dt); if (Math.abs(vs) > 60) yaw *= Math.exp(-2.2 * dt); if (Math.abs(vyaw) > .004) busy = true; else vyaw = 0; } else busy = true;
   let p = poseAt(s, !trip); if (trip) p = between(trip.start, between(p, trip.end, smoother((trip.t - .7) / .3)), smoother(trip.t * 3.2)); if (trip && !wide) p.edge = mix(p.edge, Math.max(p.edge, .57), smoother(Math.min(1, trip.t * 5, (1 - trip.t) * 5)));      /* no words on the way down, so the machine can stay tall */
-  show(p); if (swing(dt, p.u)) busy = true;
+  show(p); moveFar(); if (world && calm.matches) world.wake(); if (swing(dt, p.u)) busy = true;
   const idle = (t - lastTouch) / 1000, sway = calm.matches || p.u > .9 ? 0 : (1 - p.u) * .05 * Math.sin(t / 2600) * clamp((26 - idle) / 8); if (sway && idle < 26 && stage) busy = true;
   if (!stage) { flat.draw(poseFlat(p), W, H, zone.ch, wide); pin(p, 0); if (chip && chip.step(dt)) busy = true; }
   else {
@@ -119,7 +134,7 @@ function frame(t) {
 let quality = 1, slow = 0, timer = 0, blurry = false, rest = 0; const best = () => Math.min(2, devicePixelRatio || 1);
 function draw(p, sway, moving, dt) {
   if (moving) { slow = mix(slow, dt * 1000, .25); if (slow > 26 && quality > .35) { quality *= .86; slow = 17; } else if (slow < 13 && quality < 1) quality = Math.min(1, quality * 1.03); }
-  blurry = moving && quality < 1; const dpr = moving ? Math.max(.45, best() * quality) : best() * (quality < .5 ? .75 : 1); stage.size(W, zone.ch, dpr); const rgb = air(p.u); stage.air(rgb);
+  blurry = moving && quality < 1; const dpr = moving ? Math.max(.45, best() * quality) : best() * (quality < .5 ? .75 : 1); stage.size(W, zone.ch, dpr); const rgb = air(p.u); stage.clearing = wide; stage.air(rgb);
   stage.view({ yaw: p.yaw + yaw + sway, eye: p.eye, at: p.at, fx: p.fx, fy: p.fy, scale: p.scale, dist: p.dist }); stage.edge(wide ? 0 : p.edge * H / zone.ch, wide ? 0 : 54 / zone.ch, p.soft);
   stage.shell.position.y = -5.2 * p.shell; stage.shell.visible = p.shell < .98; if (star) star.group.visible = p.star > .001; stage.render(); pin(p, sway);
 }
@@ -128,10 +143,10 @@ function settle() { clearTimeout(timer); timer = setTimeout(() => { if (!running
 /* ---------- numbers, colours, ladder ---------- */
 /* Without WebGL the picture can't zoom as far in, so it keeps a calmer distance. */
 const poseFlat = p => p.star > .5 || p.shell > .5 ? p : { ...p, scale: Math.min(p.scale, wide ? 150 : 120) };
-const COLOUR = c => `rgb(${c.map(Math.round).join(' ')})`; let lastText = '', lastAir = '', here = -1, tinting = 0;
+const COLOUR = c => `rgb(${c.map(Math.round).join(' ')})`; let lastText = '', lastAir = '', here = -1, tinting = 0, pose = null;
 const tint = c => { $('meta[name=theme-color]').content = '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); };      // the browser's own bars take the temperature too, once it settles
 function show(p) {
-  const K = kelvin(p.u), text = say(K), a = COLOUR(air(p.u)), d = deep(p.u);
+  pose = p; const K = kelvin(p.u), text = say(K), a = COLOUR(air(p.u)), d = deep(p.u);
   if (a !== lastAir) { lastAir = a; airEl.style.backgroundColor = a; root.style.setProperty('--air', a); clearTimeout(tinting); tinting = setTimeout(tint, 140, air(p.u)); }
   if (d !== inkDeep) { inkDeep = d; root.style.setProperty('--ink', d ? 'var(--pale)' : 'var(--dark)'); }
   root.classList.toggle('past', s > H * .5 && s < stops.contact + H * 5);
@@ -172,7 +187,7 @@ function hush() { if (!open) return; quiet(); open.e.classList.remove('open'); o
 function pin(p, sway) {
   const labels = root.classList.contains('labels'), a = p.yaw + yaw + sway, sn = Math.sin(a), cs = Math.cos(a); let y0 = -1e9;
   const list = parts.map(o => { const A = ANCHOR[o.id], st = stops[o.at], nextStop = Object.values(stops).sort((x, y) => x - y).find(v => v > st + 2) ?? 1e9; if (!A) return null; const x = A[0] * cs + A[2] * sn, z = A[2] * cs - A[0] * sn, w = p.dist / (p.dist - z), X = p.fx * W + x * p.scale * w, Y = p.fy * zone.ch + ((p.at - p.eye) - (A[1] - p.eye) * w) * p.scale, limit = wide ? H - 60 : p.edge * H - 60;
-    const on = !trip && s >= st - (o.at === 'hello' ? 0 : 40) && s < nextStop - H * .5 && Y > 66 && Y < limit && z > -1.2 && X > 8 && X < W - 8 && p.shell < .01; return { o, X, Y, on }; }).filter(Boolean).sort((q, r) => q.Y - r.Y);
+    const on = !trip && s >= st - (o.at === 'hello' ? 0 : 40) && s < nextStop - H * (wide ? 1.3 : .5) && Y > 66 && Y < limit && z > -1.2 && X > 8 && X < W - 8 && p.shell < .01; return { o, X, Y, on }; }).filter(Boolean).sort((q, r) => q.Y - r.Y);
   for (const { o, X, Y, on } of list) {
     o.e.classList.toggle('show', on); o.g.classList.toggle('show', on && labels); if (!on) { if (open === o) hush(); continue; }
     if (!labels) { o.e.style.transform = `translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px)`; continue; }
@@ -182,8 +197,9 @@ function pin(p, sway) {
 }
 
 /* ---------- getting around ---------- */
+const spot = e => e.getBoundingClientRect().top + scrollY - H * (wide ? .14 : .42);        // a heading partway down a floor
 function flyTo(id, focus = true) {
-  const goal = stops[id] ?? 0, sec = document.getElementById(id), land = () => { scrollTo({ top: goal, behavior: 'instant' }); s = goal; vs = 0; try { if (location.hash !== '#' + id) { history.replaceState(null, '', '#' + id); } } catch {} if (focus && sec) { const h = $('h1, h2', sec); h.tabIndex = -1; h.focus({ preventScroll: true }); } touch(); };
+  const sec = document.getElementById(id), goal = stops[id] ?? spot(sec), land = () => { scrollTo({ top: goal, behavior: 'instant' }); s = goal; vs = 0; try { if (location.hash !== '#' + id) { history.replaceState(null, '', '#' + id); } } catch {} if (focus && sec) { const h = $('h1, h2', sec) || sec; h.tabIndex = -1; h.focus({ preventScroll: true }); } touch(); };
   hush(); if (calm.matches || Math.abs(goal - s) < H * .4) return land();
   /* Contact is at room temperature, so the way there and back is through the top of the machine and never through zero. */
   const from = s >= stops.contact - H && goal < stops.paper - 5 ? 0 : s, to = id === 'contact' && s < stops.paper - H ? 0 : goal, start = poseAt(s), end = poseAt(goal);
@@ -196,13 +212,13 @@ function flyTo(id, focus = true) {
 /* in a hurry: scroll or swipe during the flight and it lands */
 for (const n of ['wheel', 'touchstart']) addEventListener(n, () => { if (trip && trip.t > .15) trip.t = 1; }, { passive: true });
 document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.hash.slice(1); if (!(id in stops)) return; e.preventDefault(); if (sheet.open) sheet.close();
+  const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.hash.slice(1); if (!(id in stops) && !document.getElementById(id)?.closest('.level')) return; e.preventDefault(); if (sheet.open) sheet.close();
   if (id === 'hello' && s >= stops.contact - 5) { scrollTo({ top: 0, behavior: 'instant' }); s = 0; vs = 0; touch(); } else flyTo(id);
 });
 const sheet = $('#index'); $('#open-index').addEventListener('click', () => { $$('ol a', sheet).forEach((a, i) => i === here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); sheet.showModal(); });
 function arrive() {
   const id = location.hash.slice(1); if (!id) return; if (id in stops) { scrollTo({ top: stops[id], behavior: 'instant' }); s = stops[id]; vs = 0; }
-  else if ($('#' + CSS.escape(id))) return; else { const n = $('.first .feel'); let what = id; try { what = decodeURIComponent(id); } catch {} n.id = 'lost'; n.textContent = `“${what.slice(0, 24)}” isn’t a temperature I know. Here’s room temperature.`; scrollTo({ top: 0, behavior: 'instant' }); s = 0; vs = 0; }
+  else if ($('#' + CSS.escape(id))) { const e = document.getElementById(id); if (e.closest('.level')) { scrollTo({ top: spot(e), behavior: 'instant' }); s = scrollY; vs = 0; } } else { const n = $('.first .feel'); let what = id; try { what = decodeURIComponent(id); } catch {} n.id = 'lost'; n.textContent = `“${what.slice(0, 24)}” isn’t a temperature I know. Here’s room temperature.`; scrollTo({ top: 0, behavior: 'instant' }); s = 0; vs = 0; }
 }
 addEventListener('hashchange', () => { if (!trip) { arrive(); touch(); } });
 
@@ -220,15 +236,25 @@ document.addEventListener('visibilitychange', () => { hidden = document.hidden; 
 
 /* ---------- start ---------- */
 try { history.scrollRestoration = 'manual'; } catch {}
-measure(); arrive(); show(poseAt(s)); wake(); document.fonts?.ready.then(refit);
+measure(); arrive(); show(poseAt(s));
+/* the air, the snow, the helium and the cables */
+world = new World({
+  calm, surface: () => liquid, lift: () => liftAt, view: () => ({ s, u: pose.u, W, H, wide, col, edge: pose.edge * H }),
+  /* where the back of plate k is on the screen, so a cable can disappear behind it */
+  plate: k => { const q = PLATES[k], z = -q.r * .45, w = pose.dist / (pose.dist - z); return pose.star > .3 ? null : [pose.fx * W - q.r * .5 * pose.scale * w, pose.fy * zone.ch + ((pose.at - pose.eye) - (q.y - .1 - pose.eye) * w) * pose.scale]; },
+});
+document.body.append(notes); world.settle($$('#jobs .rig, #jobs .hang.wide img')); world.wire($$('.rig .socket').map(e => ({ el: e, plate: +e.parentElement.dataset.plate })));
+const duck = $('#afloat'); (function bob() { requestAnimationFrame(bob); if (!world.now || document.hidden) return; const y = world.level, on = y > -80 && y < H + 60 && s < liftAt; duck.classList.toggle('on', on); if (!on) return; const x = wide ? col.right - 34 : W - 66, a = world.ripple(x - 16), b = world.ripple(x + 16); duck.style.transform = `translate(${x}px, ${y + (a + b) / 2}px) rotate(${Math.atan2(b - a, 32).toFixed(3)}rad)`; })();
+duck.addEventListener('click', async () => { world.splash(col.right - 34, 420); duck.classList.remove('hop'); void duck.offsetWidth; duck.classList.add('hop'); try { (await import('./quack.js')).quack(); } catch {} });
+wake(); document.fonts?.ready.then(refit);
 const NUMBER = ['', 'one', 'two', 'three', 'four', 'five']; let steps = 4; $('#star-next').addEventListener('click', () => { const k = steps = steps % 5 + 1; star ? star.next() : flat.string(k); $('#star-say').textContent = k === 1 ? 'Eleven dots, counted one after another. No star at all.' : `Eleven dots, counting in steps of ${NUMBER[k]}.`; touch(); });
 /* For looking at one exact moment: cooldown.still(y) jumps there and draws it once, sharp. */
 const still = y => { scrollTo({ top: y, behavior: 'instant' }); s = scrollY; vs = vyaw = yaw = 0; lastTouch = -1e9; lastY = s; const p = poseAt(s); show(p); if (star) { star.step(9, p.star, true); star.step(9, p.star, true); } if (chip) { chip.step(9); } stage ? draw(p, 0, false) : flat.draw(poseFlat(p), W, H, zone.ch, wide); };
-window.cooldown = { still, get state() { return { s, yaw, quality, trip: !!trip, ready: !!stage, pose: poseAt(s) }; }, stops: () => stops, trip: () => trip, flyTo, toy: () => chip };
+window.cooldown = { still, at: y => poseAt(y).u, world: () => world, get state() { return { s, yaw, quality, trip: !!trip, ready: !!stage, pose: poseAt(s) }; }, stops: () => stops, trip: () => trip, flyTo, toy: () => chip };
 export { stops, dots, poseAt, zone, $, $$, el, calm, clamp, mix };
 
 const { PARTS } = await import('./fridge.js'); ANCHOR = PARTS; const { Toy } = await import('./toy.js');
-const toy = face => new Toy({ face, dots, touch, calm, project: (x, y) => { const p = poseAt(s), w = stage ? p.dist / (p.dist - .1) : 1, k = p.scale * w; return [p.fx * W + x * k, p.fy * zone.ch + ((p.at - p.eye) - (y - p.eye) * w) * p.scale, k]; }, near: () => { const p = poseAt(s); return p.shell > .995 && Math.abs(p.yaw) < .01 && s >= stops.chip - 2 && !trip; } });
+const toy = face => new Toy({ face, dots, touch, calm, strike: (x, y, hit) => world.strike(x, y, hit), project: (x, y) => { const p = poseAt(s), w = stage ? p.dist / (p.dist - .1) : 1, k = p.scale * w; return [p.fx * W + x * k, p.fy * zone.ch + ((p.at - p.eye) - (y - p.eye) * w) * p.scale, k]; }, near: () => { const p = poseAt(s); return p.shell > .995 && Math.abs(p.yaw) < .01 && s >= stops.chip - 2 && !trip; } });
 /* ao.txt is how much open air every corner of the machine can see, worked out ahead of time: one printable character each. Without it the shadows are just flatter. */
 const shade = () => fetch('ao.txt').then(r => r.ok ? r.text() : null).then(t => t && Uint8Array.from(t, c => (c.charCodeAt(0) - 32) * 255 / 94)).catch(() => null);
 try {

@@ -12,13 +12,13 @@ export const LEVELS = [
 const SPAN = Math.log(300 / .01);
 for (const l of LEVELS) if (l.u === undefined) l.u = Math.log(300 / l.K) / SPAN;
 
-export const kelvin = u => u <= 1 ? 300 * Math.exp(-Math.max(0, u) * SPAN) : u > 1.146 ? 0 : .01 * Math.pow(10, -8 * (u - 1) / .15);
+export const kelvin = u => u <= 1 ? 300 * Math.exp(-Math.max(0, u) * SPAN) : u > 1.146 ? 0 : .01 * Math.pow(10, -9 * (u - 1) / .15);
 const NB = '\u00a0';
-/* 187 K, 43.2 K, 3.21 K, 553 mK, 43.2 mK, then micro- and nanokelvin, then nothing. */
+/* 187 K, 43.2 K, 3.21 K, 553 mK, 43.2 mK, then micro-, nano- and picokelvin, then nothing. */
 export function say(K) {
   if (K <= 0) return '0' + NB + 'K';
   let v = K, unit = 'K';
-  if (K < .99995) { v = K * 1e3; unit = 'mK'; } if (K < .99995e-3) { v = K * 1e6; unit = 'µK'; } if (K < .99995e-6) { v = K * 1e9; unit = 'nK'; }
+  if (K < .99995) { v = K * 1e3; unit = 'mK'; } if (K < .99995e-3) { v = K * 1e6; unit = 'µK'; } if (K < .99995e-6) { v = K * 1e9; unit = 'nK'; } if (K < .99995e-9) { v = K * 1e12; unit = 'pK'; }
   return v.toFixed(v >= 99.95 ? 0 : v >= 9.995 ? 1 : 2) + NB + unit;
 }
 

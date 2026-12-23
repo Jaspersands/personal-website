@@ -25,7 +25,7 @@ export class Toy {
     this.dots.setAttribute('role', 'group'); this.dots.ariaLabel = 'The chip: 49 qubits. Arrow keys move, Enter flips.';
     this.dots.addEventListener('keydown', e => { const i = this.buttons.indexOf(e.target), m = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -D, ArrowDown: D }[e.key]; if (i < 0 || !m) return; e.preventDefault(); e.stopPropagation(); const j = i + m; if (j < 0 || j > 48 || (Math.abs(m) === 1 && Math.floor(i / D) !== Math.floor(j / D))) return; this.buttons[i].tabIndex = -1; this.buttons[j].tabIndex = 0; this.buttons[j].focus({ preventScroll: true }); });
     this.heat.addEventListener('input', () => this.warm()); this.runB.addEventListener('click', () => this.toggle()); $('#repair').addEventListener('click', () => this.repair()); $('#wipe').addEventListener('click', () => { this.stop(); this.wipe(); this.rounds = 0; this.tell('rounds survived'); });
-    if (this.calm.matches) this.runB.textContent = 'Run one round'; this.warm();
+    $('#ray').addEventListener('click', () => this.zap()); if (this.calm.matches) this.runB.textContent = 'Run one round'; this.warm();
   }
   async load() { if (this.loading) return this.loading; return this.loading = (async () => { const eng = await window.QEC.load('qec/stabilizer_qec.wasm'); this.s = window.QECSessions.create(eng.rawExports, D); this.kind = this.s.stabs.map(c => c.type); })().catch(e => { this.tell('The decoder didn’t load. Reload the page and it usually does.', 'Sorry'); console.warn(e); }); }
   get p() { return .005 * Math.pow(40, this.heat.value / 100); }
@@ -50,6 +50,11 @@ export class Toy {
   async tap(i) {
     await this.load(); if (!this.s) return; if (this.running) this.stop(); if (this.phase === 'lost') { this.phase = 'rest'; this.wipe(); } this.flip(i, 'X'); this.paint(); const n = this.err.reduce((a, b) => a + b, 0), lit = this.s.syndrome().reduce((a, b) => a + b, 0);
     this.tell(n && !lit ? (this.s.decode().logical ? 'checks lit. The good qubit is gone, and nothing noticed.' : 'checks lit. Those flips cancel out. Nothing is wrong.') : (lit === 1 ? 'check lit by ' : 'checks lit by ') + (n === 1 ? 'one flipped qubit' : n + ' flipped qubits'), lit); if (!n) this.tell('rounds survived', 0);
+  }
+  /* A cosmic ray hits a whole neighbourhood at once, which is not the kind of mistake the decoder plans for. */
+  async zap() {
+    await this.load(); if (!this.s) return; this.stop(); this.phase = 'rest'; this.wipe(); const c = QUBITS[D * (1 + Math.floor(Math.random() * 5)) + 1 + Math.floor(Math.random() * 5)], [X, Y] = this.project((c.x - 7) * UNIT, CHIP.y - (c.y - 7) * UNIT);
+    this.strike(X, Y, () => { let n = 0; QUBITS.forEach((q, i) => { const d = Math.hypot(q.x - c.x, q.y - c.y); if (d < 1 || (d < 4.6 && Math.random() < 1.05 - d / 5)) { this.flip(i, 'XYZ'[Math.floor(Math.random() * 3)]); n++; } }); this.paint(); this.tell('qubits hit at once. The decoder was expecting them one at a time. Try Repair.', n); });
   }
   async repair() {
     await this.load(); if (!this.s) return; this.stop(); const n = this.err.reduce((a, b) => a + b, 0); if (!n) { this.tell('qubits flipped. Flip one first.', 0); return; }

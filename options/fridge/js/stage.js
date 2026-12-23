@@ -43,7 +43,8 @@ export class Stage {
   size(w, h, dpr) { if (w === this.w && h === this.h && Math.abs(dpr - this.dpr) < .01) return; this.w = w; this.h = h; this.dpr = dpr; this.renderer.setPixelRatio(dpr); this.renderer.setSize(w, h, false); }
   /* On phones the picture ends partway down: melt it into the page at `bottom`, and keep clean air behind the header down to `top`. Fractions of the canvas, 0 for neither. */
   edge(bottom, top, soft = .16) { this.veil.visible = this.melt.visible = bottom > 0; this.eu.uEdges.value.set(1 - bottom, 1 - top, soft); }
-  air(rgb) { this.u.uBack.value.set(...rgb.map(c => c / 255)); this.u.uAir.value.set(...rgb.map(c => lin(c / 255))); this.clear = new THREE.Color().setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255); this.renderer.setClearColor(this.clear, 1); }
+  air(rgb) { this.u.uBack.value.set(...rgb.map(c => c / 255)); this.u.uAir.value.set(...rgb.map(c => lin(c / 255))); this.clear = new THREE.Color().setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255); this.backdrop(); }
+  backdrop() { this.clearing ? this.renderer.setClearColor(0, 0) : this.renderer.setClearColor(this.clear, 1); }
   /* A view camera: it never tilts, it only shifts its lens, so upright things stay upright.
      eye: camera height. at/fx/fy: world height `at` on the machine's axis lands at screen fraction (fx, fy). scale: pixels per unit at the axis. */
   view({ yaw = 0, eye = 0, at = eye, fx = .5, fy = .5, scale = 60, dist = 20 }) {
@@ -71,7 +72,7 @@ export class Stage {
       this.mirrorMesh.geometry = this.pieces[f.piece].geometry; this.rt.viewport.set(0, 256 * i, 1024, 256); this.rt.scissor.set(0, 256 * i, 1024, 256);
       r.setRenderTarget(this.rt); r.setClearColor(0, 0); r.clear(); r.render(this.mirrorScene, this.camera);
     }
-    r.setRenderTarget(null); r.setClearColor(this.clear, 1);
+    r.setRenderTarget(null); this.backdrop();
   }
   render() { if (this.mirrors) this.reflect(); this.renderer.clear(); this.renderer.render(this.scene, this.camera); }
 }
