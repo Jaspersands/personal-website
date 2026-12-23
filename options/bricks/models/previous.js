@@ -111,12 +111,12 @@
   } }]];
 
   const steps = [
-    { say: 'Six plinths, each one higher than the last.', bricks: [['plate 9x12', 'dark', 0, 0, 0], ['plate 9x12', 'dark', 9, 0, 0], ...[0, 1, 2, 3, 4, 5].flatMap(plinth)] },
+    { say: 'Six plinths, going up.', bricks: [['plate 9x12', 'dark', 0, 0, 0], ['plate 9x12', 'dark', 9, 0, 0], ...[0, 1, 2, 3, 4, 5].flatMap(plinth)] },
     { say: 'Sparkiverse, 2020. Taught kids to code.', bricks: on(0, laptop) },
-    { say: 'Bugcrowd, summer 2020. Some of the bugs were real.', bricks: on(1, bug) },
+    { say: 'Bugcrowd, summer 2020. Sorted security reports.', bricks: on(1, bug) },
     { say: 'Mindtrip, summer 2023. Tools for a travel startup.', bricks: on(2, suitcase) },
     { say: 'Highnote, summer 2024. Payment cards and more than 100 alarms.', bricks: on(3, card) },
-    { say: 'Smack Technologies, summer 2026. Sensors that do not exist, simulated properly.', bricks: on(4, dish) },
+    { say: 'Smack Technologies, summer 2026. Simulated sensors for their AI.', bricks: on(4, dish) },
     { say: 'One space left at the top. It is free from July 2027.', bricks: on(5, gap) }
   ];
   (root.Models = root.Models || {}).previous = { title: 'Previous builds', view: { yaw: 26, pitch: 27 }, steps };

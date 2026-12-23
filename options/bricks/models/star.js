@@ -26,14 +26,14 @@
   const top = () => [45, 135, 225, 315].map(a => rim(0, 7.45, 2, 'white', a, a + 90, 1, { kind: 'quarter' }));
   const P = 11;
   const steps = [
-    { say: 'Four quarters make a round.', bricks: base() },
-    { say: 'Four more on top, turned so the joins do not line up.', bricks: top() },
+    { say: 'Four quarters make the base.', bricks: base() },
+    { say: 'Four more on top, turned so the joins overlap.', bricks: top() },
     { say: 'Eleven pegs. Eleven because it is prime.', times: 11, bricks: Array.from({ length: P }, (_, i) => peg(i, P)) },
-    { say: 'Number them from zero.', all: true, bricks: Array.from({ length: P }, (_, i) => number(i, P)) },
-    { say: 'Now some string. Count in ones and join them up.', bricks: strings(P, 1).map(tagged(1)) },
-    { say: 'Count in twos. Same pegs, different order.', remove: ['string 1'], bricks: strings(P, 2).map(tagged(2)) },
-    { say: 'In threes. Nobody has moved a peg.', remove: ['string 2'], bricks: strings(P, 3).map(tagged(3)) },
-    { say: 'In fours. You still get to every peg, once.', remove: ['string 3'], bricks: strings(P, 4).map(tagged(4)) }
+    { say: 'Numbered from zero.', all: true, bricks: Array.from({ length: P }, (_, i) => number(i, P)) },
+    { say: 'String. Count in ones and join them up.', bricks: strings(P, 1).map(tagged(1)) },
+    { say: 'Count in twos: the same pegs in a different order.', remove: ['string 1'], bricks: strings(P, 2).map(tagged(2)) },
+    { say: 'In threes. Still every peg, once.', remove: ['string 2'], bricks: strings(P, 3).map(tagged(3)) },
+    { say: 'In fours. The paper leans on this: a new order, but nothing gets lost.', remove: ['string 3'], bricks: strings(P, 4).map(tagged(4)) }
   ];
   function tagged(k) { return b => { b[5].tag = 'string ' + k; return b; }; }
   (root.Models = root.Models || {}).star = { title: 'The star', view: { yaw: YAW, pitch: 52 }, steps, spot, peg, number, string, strings, base, top, R };

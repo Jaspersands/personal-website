@@ -20,7 +20,7 @@
   const ring = [...over, ...under.slice(0, -1).reverse()], dashes = [];
   { let left = 0, on = true, L = 0.5; const mx = 0, my = MID, out = ring.map(([x, y]) => { const d = Math.hypot(x - mx, y - my); return [x + (x - mx) / d * 0.36, y + (y - my) / d * 0.36]; }); let run = [out[0]];
     for (let i = 0; i < out.length; i++) { let a = out[i]; const b = out[(i + 1) % out.length]; for (;;) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), need = L - left; if (l < need) { left += l; run.push(b); break; } a = [a[0] + (b[0] - a[0]) * need / l, a[1] + (b[1] - a[1]) * need / l]; run.push(a); if (on) dashes.push(run); on = !on; run = [a]; left = 0; } } }
-  const line = ['custom', 'white', 0, 0, 0, { key: ' dashes', draw(m) { m.face([[-5, 8.4, 0.001], [-4.99, 8.4, 0.001], [-4.99, 8.41, 0.001]], 0, 0, null, true); for (const d of dashes) m.stroke(d.map(([x, y]) => [x, y, 0.004]), 0.2, 'magenta', [0, 0, 1]); } }];
+  const line = ['custom', 'white', 0, 0, 0, { key: ' dashes', draw(m) { m.face([[-5, 8.4, 0.001], [-4.99, 8.4, 0.001], [-4.99, 8.41, 0.001]], 0, 0, null, true); for (const d of dashes) m.stroke(d.map(([x, y]) => [x, y, 0.004]), 0.2, 'red', [0, 0, 1]); } }];
 
   const wall = [], ROWS = 14, HALF = 9, H0 = over[0][1];
   for (let y = 0; y < ROWS; y++) {

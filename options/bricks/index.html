@@ -3,141 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Some assembly required</title>
-<meta name="claude:search" content="Jasper Sands's personal website as a brick-building instruction booklet. You press Next and a touring bike, a pizza, a surface code, a golden fridge, a factory, a star and a duck go together brick by brick, with a page to read beside each one about the quantum computing research, projects, essays and jobs. Flat bright pages, huge step numbers, thin black outlines.">
-<meta name="description" content="Jasper Sands works on quantum error correction. This is the instruction booklet: seven bags of bricks, a new paper, a thesis in Sydney, three essays and 966 pieces that do not fit.">
+<title>Jasper Sands, in seven models</title>
+<meta name="claude:search" content="Jasper Sands's personal website as the instruction booklet of a grown-up brick set. You press Next and a surface code, a factory, a star, a golden fridge, a duck and a touring bike go together brick by brick, with a page to read beside each one about the quantum computing research, projects, paper, thesis and jobs. White pages, thin type, quiet colors.">
+<meta name="description" content="Jasper Sands works on quantum error correction. Seven brick models to build, one for each project: a simulator, Shor’s algorithm, a new paper, a thesis in Sydney, 966 spare parts, a hackathon duck and a touring bike.">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#55BFF2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2355BFF2'/%3E%3Cg stroke='%2317130F' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3.5 13.5 16 18.6V28L3.5 22.6z' fill='%23DE2B22'/%3E%3Cpath d='M28.500 13.500 16 18.600V28L28.500 22.600z' fill='%23B4131F'/%3E%3Cpath d='M16 8.400 28.500 13.500 16 18.600 3.500 13.500z' fill='%23F4513F'/%3E%3Cpath d='M6.700 11v2.300c0 1 1.600 1.800 3.500 1.800s3.500-.8 3.500-1.800V11M18.300 11v2.300c0 1 1.600 1.800 3.500 1.800s3.500-.8 3.500-1.800V11' fill='%23DE2B22'/%3E%3Cellipse cx='10.200' cy='11' rx='3.500' ry='1.800' fill='%23F4513F'/%3E%3Cellipse cx='21.800' cy='11' rx='3.500' ry='1.800' fill='%23F4513F'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#ECEAE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ECEAE4'/%3E%3Cg stroke='%2317130F' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3.5 13.5 16 18.6V28L3.5 22.6z' fill='%23DE2B22'/%3E%3Cpath d='M28.500 13.500 16 18.600V28L28.500 22.600z' fill='%23B4131F'/%3E%3Cpath d='M16 8.400 28.500 13.500 16 18.600 3.500 13.500z' fill='%23F4513F'/%3E%3Cpath d='M6.700 11v2.300c0 1 1.600 1.800 3.500 1.800s3.500-.8 3.500-1.800V11M18.300 11v2.300c0 1 1.600 1.800 3.500 1.800s3.500-.8 3.500-1.800V11' fill='%23DE2B22'/%3E%3Cellipse cx='10.200' cy='11' rx='3.500' ry='1.800' fill='%23F4513F'/%3E%3Cellipse cx='21.800' cy='11' rx='3.500' ry='1.800' fill='%23F4513F'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200..600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <main id="book">
 
-<!-- ================= the front of the box ================= -->
 <section class="spread cover now" id="cover">
   <div class="art" aria-hidden="true"><picture><source media="(min-width: 960px), (min-width: 640px) and (max-height: 520px)" srcset="pictures/plate-wide.svg" width="1060" height="900"><img class="plate" src="pictures/plate-tall.svg" alt="" width="1060" height="900"></picture></div>
   <div class="title">
     <h1>Jasper <span>Sands</span></h1>
-    <p class="sub">Some assembly required</p>
-    <p class="who">I help quantum computers remember things.</p>
+    <p class="sub">I work on quantum error correction.</p>
+    <p class="who">Seven projects, with instructions.</p>
     <a class="go" href="#contents"><span>Open the booklet</span></a>
   </div>
-  <nav class="toys" aria-label="The seven models on the box">
+  <nav class="toys" aria-label="The seven models">
     <a class="c-fridge" data-tag="My thesis" href="#thesis"><img src="pictures/cover-fridge.webp" width="854" height="737" alt="Golden fridge: my thesis"><i></i></a>
-    <a class="c-factory" data-tag="Shor’s algorithm" href="#factory"><img src="pictures/cover-factory.webp" width="1145" height="733" alt="Factory: Shor's algorithm on a machine that breaks"><i></i></a>
+    <a class="c-factory" data-tag="ft-algorithms" href="#factory"><img src="pictures/cover-factory.webp" width="1145" height="733" alt="Factory: Shor's algorithm on a machine that breaks"><i></i></a>
     <a class="c-bike" data-tag="6,200 miles" href="#bike"><img src="pictures/cover-bike.webp" width="830" height="510" alt="Touring bike: 6,200 miles"><i></i></a>
     <a class="c-star" data-tag="The new paper" href="#paper"><img src="pictures/cover-star.webp" width="709" height="371" alt="Star: the new paper"><i></i></a>
-    <a class="c-pizza" data-tag="Picky eating" href="#pizza"><img src="pictures/cover-pizza.webp" width="918" height="480" alt="Pepperoni pizza: the picky eater years"><i></i></a>
-    <a class="c-duck" data-tag="WhatTheDuck" href="#duck"><img src="pictures/cover-duck.webp" width="767" height="461" alt="A very good duck: WhatTheDuck and other hackathons"><i></i></a>
-    <a class="c-code" data-tag="Error correction" href="#surface-code"><img src="pictures/cover-code.webp" width="708" height="387" alt="Surface code: my error-correction simulator"><i></i></a>
+    <a class="c-wall" data-tag="Q-Search" href="#leftovers"><img src="pictures/cover-wall.webp" width="622" height="401" alt="A wall with an odd gap in it: Q-Search"><i></i></a>
+    <a class="c-duck" data-tag="WhatTheDuck" href="#duck"><img src="pictures/cover-duck.webp" width="767" height="461" alt="Duck: WhatTheDuck and other hackathons"><i></i></a>
+    <a class="c-code" data-tag="stabilizer-qec" href="#surface-code"><img src="pictures/cover-code.webp" width="708" height="387" alt="Surface code: my error-correction simulator"><i></i></a>
   </nav>
   <ul class="print">
     <li><a href="#paper" title="arXiv:2612.21838">Set 21838</a></li>
-    <li>7 bags</li>
+    <li>7 models</li>
     <li>1 builder</li>
-    <li><a href="#leftovers">Contains 966 pieces that do not fit</a></li>
+    <li><a href="#leftovers">966 spare parts</a></li>
   </ul>
 </section>
 
-<!-- ================= contents ================= -->
 <section class="spread flat" id="contents">
   <div class="build hello">
-    <h1>What’s in the box</h1>
+    <h1>Contents</h1>
     <figure class="portrait"><img src="pictures/portrait.webp" width="760" height="834" alt="Jasper smiling, in a navy sweater over a light blue collar"></figure>
-    <p class="hi">Hi, I’m Jasper. I work on quantum computers. Imagine building with bricks that change color by themselves. My job is finding out which ones did, without looking at them.</p>
+    <p class="hi">Hi, I’m Jasper. I work on quantum error correction. Imagine building with bricks that change color by themselves. My job is finding out which ones did, without looking at them.</p>
   </div>
   <ol class="index">
-    <li style="--c:#A6DC52"><a href="#bike"><i>1</i><img src="pictures/small-bike.webp" width="408" height="252" alt=""><span><b>Touring bike</b> Four tours, twelve years of gymnastics, one triathlon, nearly two</span></a></li>
-    <li style="--c:#86DDBB"><a href="#pizza"><i>2</i><img src="pictures/small-pizza.webp" width="391" height="252" alt=""><span><b>Pepperoni pizza</b> The picky eater years, and why any of this is bricks</span></a></li>
-    <li style="--c:#FF8A70"><a href="#surface-code"><i>3</i><img src="pictures/small-code.webp" width="329" height="252" alt=""><span><b>Surface code</b> What I work on, and <span class="nw">stabilizer-qec</span>, the simulator I wrote for it</span></a></li>
-    <li style="--c:#C6ABFF"><a href="#thesis"><i>4</i><img src="pictures/small-fridge.webp" width="238" height="252" alt=""><span><b>Golden fridge</b> My thesis: a neural network that reads silicon qubits</span></a></li>
-    <li style="--c:#FFD23F"><a href="#factory"><i>5</i><img src="pictures/small-factory.webp" width="288" height="252" alt=""><span><b>Factory</b> ft-algorithms: Shor’s algorithm on a machine that keeps breaking</span></a></li>
-    <li style="--c:#8FA6FF"><a href="#paper"><i>6</i><img src="pictures/small-star.webp" width="308" height="252" alt=""><span><b>Star</b> The new paper: a quantum algorithm that is right every time</span></a></li>
-    <li style="--c:#FF9FC6"><a href="#duck"><i>7</i><img src="pictures/small-duck.webp" width="420" height="238" alt=""><span><b>A very good duck</b> WhatTheDuck, other hackathons, things I made for fun</span></a></li>
-    <li style="--c:#FFAE3D"><a href="#leftovers"><i></i><img src="pictures/mini-odd.webp" width="217" height="192" alt=""><span><b>Leftover parts</b> Q-Search: 966 ideas that did not fit<span class="yours" hidden>, plus one piece of yours</span></span></a></li>
-    <li style="--c:#35C9BE"><a href="#previous-builds"><i></i><img src="pictures/small-previous.webp" width="300" height="252" alt=""><span><b>Previous builds</b> Jobs, research, teaching and school</span></a></li>
-    <li style="--c:#E2E84A"><a href="#notes"><i></i><img src="pictures/mini-typewriter.webp" width="439" height="385" alt=""><span><b>Notes from the designer</b> Three essays, on Substack</span></a></li>
-    <li style="--c:#55BFF2"><a href="#missing-a-piece"><i></i><img src="pictures/mini-gap.webp" width="381" height="243" alt=""><span><b>Missing a piece?</b> Looking for a job from July 2027. Email, résumé, CV, GitHub, LinkedIn</span></a></li>
+    <li><a href="#surface-code"><i>1</i><img src="pictures/small-code.webp" width="329" height="252" alt=""><span><b>Surface code</b> <span class="nw">stabilizer-qec</span>, my simulator for quantum error correction</span></a></li>
+    <li><a href="#factory"><i>2</i><img src="pictures/small-factory.webp" width="288" height="252" alt=""><span><b>Factory</b> ft-algorithms: Shor’s algorithm on a machine that keeps breaking</span></a></li>
+    <li><a href="#paper"><i>3</i><img src="pictures/small-star.webp" width="308" height="252" alt=""><span><b>Star</b> The new paper: a quantum algorithm that is right every time</span></a></li>
+    <li><a href="#thesis"><i>4</i><img src="pictures/small-fridge.webp" width="238" height="252" alt=""><span><b>Golden fridge</b> My thesis: a neural network that reads silicon qubits</span></a></li>
+    <li><a href="#leftovers"><i>5</i><img src="pictures/mini-odd.webp" width="217" height="192" alt=""><span><b>Spare parts</b> Q-Search: 966 ideas that did not fit<span class="yours" hidden>, plus one piece of yours</span></span></a></li>
+    <li><a href="#duck"><i>6</i><img src="pictures/small-duck.webp" width="420" height="238" alt=""><span><b>Duck</b> WhatTheDuck, other hackathons, things I made for fun</span></a></li>
+    <li><a href="#bike"><i>7</i><img src="pictures/small-bike.webp" width="408" height="252" alt=""><span><b>Touring bike</b> 6,200 miles, twelve years of gymnastics, one triathlon and most of another</span></a></li>
+    <li><a href="#previous-builds"><i></i><img src="pictures/small-previous.webp" width="300" height="252" alt=""><span><b>Experience</b> Jobs, research, school and write-ups</span></a></li>
+    <li><a href="#missing-a-piece"><i></i><img src="pictures/mini-gap.webp" width="381" height="243" alt=""><span><b>Contact</b> Looking for a job from July 2027</span></a></li>
   </ol>
   <div class="therest">
-    <p>I’m a master’s student at Columbia, writing my thesis (bag 4) in Sydney until May 2027. The first two bags are about me: long bike trips, twelve years of gymnastics, and a childhood of refusing dinner. The quantum computers start in bag 3.</p>
+    <p>I’m a master’s student in computer science at Columbia, writing my thesis in Sydney until May 2027, at Diraq and UNSW. Each model in this booklet is a project of mine, and each comes with a page to read. The last one is a bicycle.</p>
     <p><b>I’m available from July 2027, for a full-time job in quantum computing or AI research.</b> Write to <a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a>, or read <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">the résumé</a>.</p>
-    <p class="how live-only">Open a bag, press Build it, and keep pressing Next until it looks like the picture. Each one comes with a page to read, and you can skip straight to that.</p>
+    <p class="how live-only">Press Build it to put a model together, a step at a time.</p>
   </div>
 </section>
 
-<!-- ================= bag 1 ================= -->
-<section class="spread bag" id="bike" data-bag="1" data-model="bike" style="--page:#A6DC52;--read:#C9EC93">
+<section class="spread bag" id="surface-code" data-bag="1" data-model="code" style="--page:#E6EDF1">
   <div class="build">
-    <header class="top"><p class="bagno" aria-hidden="true">1</p><h1>Touring bike</h1></header>
-    <div class="room"><img class="still" src="pictures/still-bike.webp" width="815" height="504" alt="A red touring bike made of bricks, with four blue bags and a bagel on the rack, on a gray road next to a milestone that says 6,200" loading="lazy"></div>
-  </div>
-  <article class="read">
-    <h2>Four trips, about 6,200 miles</h2>
-    <p class="lead">Everything I needed was strapped to the bike: tent, food, tools and water.</p>
-    <figure class="tourbox">
-      <!--tours-->
-      <ol class="tours">
-        <li><p><b>Amsterdam to Barcelona</b> <span>2018</span> <span class="miles">1,500 miles</span></p><svg viewBox="-.06 0 15.12 1.5" style="width:47.07%" aria-hidden="true"><g fill="#F9821B" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/><rect x="3.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="4" height="1.2" fill="#F9821B" stroke="#17130F" stroke-width="0.085"/><g fill="#FFA24A" stroke="#17130F" stroke-width="0.085"><rect x="4.2" y="0.05" width=".6" height=".3"/><rect x="5.2" y="0.05" width=".6" height=".3"/><rect x="6.2" y="0.05" width=".6" height=".3"/><rect x="7.2" y="0.05" width=".6" height=".3"/></g><rect x="4" y="0.25" width="4" height="1.2" fill="#FFA24A" stroke="#17130F" stroke-width="0.085"/><g fill="#F9821B" stroke="#17130F" stroke-width="0.085"><rect x="8.2" y="0.05" width=".6" height=".3"/><rect x="9.2" y="0.05" width=".6" height=".3"/><rect x="10.2" y="0.05" width=".6" height=".3"/><rect x="11.2" y="0.05" width=".6" height=".3"/></g><rect x="8" y="0.25" width="4" height="1.2" fill="#F9821B" stroke="#17130F" stroke-width="0.085"/><g fill="#FFA24A" stroke="#17130F" stroke-width="0.085"><rect x="12.2" y="0.05" width=".6" height=".3"/><rect x="13.2" y="0.05" width=".6" height=".3"/><rect x="14.2" y="0.05" width=".6" height=".3"/></g><rect x="12" y="0.25" width="3" height="1.2" fill="#FFA24A" stroke="#17130F" stroke-width="0.085"/></svg></li>
-        <li><p><b>Savannah to Los Angeles</b> <span>2019</span> <span class="miles">3,200 miles</span></p><svg viewBox="-.06 0 32.12 1.5" style="width:100.00%" aria-hidden="true"><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/><rect x="3.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="4.2" y="0.05" width=".6" height=".3"/><rect x="5.2" y="0.05" width=".6" height=".3"/><rect x="6.2" y="0.05" width=".6" height=".3"/><rect x="7.2" y="0.05" width=".6" height=".3"/></g><rect x="4" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="8.2" y="0.05" width=".6" height=".3"/><rect x="9.2" y="0.05" width=".6" height=".3"/><rect x="10.2" y="0.05" width=".6" height=".3"/><rect x="11.2" y="0.05" width=".6" height=".3"/></g><rect x="8" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="12.2" y="0.05" width=".6" height=".3"/><rect x="13.2" y="0.05" width=".6" height=".3"/><rect x="14.2" y="0.05" width=".6" height=".3"/><rect x="15.2" y="0.05" width=".6" height=".3"/></g><rect x="12" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="16.2" y="0.05" width=".6" height=".3"/><rect x="17.2" y="0.05" width=".6" height=".3"/><rect x="18.2" y="0.05" width=".6" height=".3"/><rect x="19.2" y="0.05" width=".6" height=".3"/></g><rect x="16" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="20.2" y="0.05" width=".6" height=".3"/><rect x="21.2" y="0.05" width=".6" height=".3"/><rect x="22.2" y="0.05" width=".6" height=".3"/><rect x="23.2" y="0.05" width=".6" height=".3"/></g><rect x="20" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="24.2" y="0.05" width=".6" height=".3"/><rect x="25.2" y="0.05" width=".6" height=".3"/><rect x="26.2" y="0.05" width=".6" height=".3"/><rect x="27.2" y="0.05" width=".6" height=".3"/></g><rect x="24" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="28.2" y="0.05" width=".6" height=".3"/><rect x="29.2" y="0.05" width=".6" height=".3"/><rect x="30.2" y="0.05" width=".6" height=".3"/><rect x="31.2" y="0.05" width=".6" height=".3"/></g><rect x="28" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/></svg></li>
-        <li><p><b>The Montana Rockies</b> <span>2021</span> <span class="miles">1,000 miles</span></p><svg viewBox="-.06 0 10.12 1.5" style="width:31.51%" aria-hidden="true"><g fill="#1D62C6" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/><rect x="3.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="4" height="1.2" fill="#1D62C6" stroke="#17130F" stroke-width="0.085"/><g fill="#4384DE" stroke="#17130F" stroke-width="0.085"><rect x="4.2" y="0.05" width=".6" height=".3"/><rect x="5.2" y="0.05" width=".6" height=".3"/><rect x="6.2" y="0.05" width=".6" height=".3"/><rect x="7.2" y="0.05" width=".6" height=".3"/></g><rect x="4" y="0.25" width="4" height="1.2" fill="#4384DE" stroke="#17130F" stroke-width="0.085"/><g fill="#1D62C6" stroke="#17130F" stroke-width="0.085"><rect x="8.2" y="0.05" width=".6" height=".3"/><rect x="9.2" y="0.05" width=".6" height=".3"/></g><rect x="8" y="0.25" width="2" height="1.2" fill="#1D62C6" stroke="#17130F" stroke-width="0.085"/></svg></li>
-        <li><p><b>Jasper to Banff</b> <span>2025</span> <span class="miles">500 miles</span></p><svg viewBox="-.06 0 5.12 1.5" style="width:15.94%" aria-hidden="true"><g fill="#0F9D9B" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="3" height="1.2" fill="#0F9D9B" stroke="#17130F" stroke-width="0.085"/><g fill="#35B8B4" stroke="#17130F" stroke-width="0.085"><rect x="3.2" y="0.05" width=".6" height=".3"/><rect x="4.2" y="0.05" width=".6" height=".3"/></g><rect x="3" y="0.25" width="2" height="1.2" fill="#35B8B4" stroke="#17130F" stroke-width="0.085"/></svg></li>
-      </ol>
-      <!--/tours-->
-      <figcaption>One stud is 100 miles. Jasper, the town, is no relation.</figcaption>
-    </figure>
-    <figure class="wide">
-      <picture><source media="(max-width: 700px)" srcset="pictures/bike-icefields-tall.webp" width="860" height="1008"><img src="pictures/bike-icefields.webp" width="1400" height="938" alt="Jasper from behind on a loaded touring bike, in a neon yellow shirt with a red pack, riding a road that drops toward a turquoise lake and snowy peaks" loading="lazy"></picture>
-      <figcaption>“Icefields Parkway, Jasper to Banff”</figcaption>
-    </figure>
-    <blockquote>“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella bagels.”</blockquote>
-    <figure class="hug"><img src="pictures/sour-patch.webp" width="760" height="943" alt="Jasper, eyes closed, hugging a shoulder-high red Sour Patch Kid statue" loading="lazy"><figcaption>“My one true love”</figcaption></figure>
-    <h2>Before the bike, the rings</h2>
-    <figure class="wide"><img src="pictures/rings.webp" width="1200" height="795" alt="Jasper on the still rings in a maroon singlet, in a dark arena" loading="lazy"><figcaption>“Still rings, collegiate meet”</figcaption></figure>
-    <p>Twelve years of gymnastics: Stanford Boys Gymnastics, then captain of the club team at WashU. Rings are kind to your ankles right up to the last second.</p>
-    <blockquote>“After twelve years as a gymnast, both my ankles had been destroyed.”</blockquote>
-    <h2>After the bike, the triathlon</h2>
-    <p>Oceanside 70.3 in 5 hours 18 minutes, in 2025. Lake Placid, the same year, was cut short by a cracked part (stress fracture). I also go for long swims in the ocean.</p>
-    <blockquote>“It’s definitely the least stimulating thing I do.”</blockquote>
-  </article>
-</section>
-
-<!-- ================= bag 2 ================= -->
-<section class="spread bag" id="pizza" data-bag="2" data-model="pizza" style="--page:#86DDBB;--read:#B9EED9">
-  <div class="build">
-    <header class="top"><p class="bagno" aria-hidden="true">2</p><h1>Pepperoni pizza</h1></header>
-    <div class="room"><img class="still" src="pictures/still-pizza.webp" width="901" height="581" alt="A pepperoni pizza made of bricks on a red checked tablecloth, one slice pulled out with strings of cheese, and a bottle of ketchup" loading="lazy"></div>
-  </div>
-  <article class="read">
-    <h2>Why any of this is bricks</h2>
-    <p class="lead">When I was a kid I’d get Lego for trying one bite of something new. Or iPad time. Or dessert. So I’ve had one bite of a lot of things, and I like Lego.</p>
-    <blockquote>“I know all the foods I like, and anything I don’t like, I hate.”</blockquote>
-    <h2>How to build a person who eats</h2>
-    <ol class="eat">
-      <li><figure><img src="pictures/kid-bread.webp" width="568" height="881" alt="A baby in a blue sweater biting a bread roll bigger than a fist" loading="lazy"><figcaption>“Under one year old. Don’t worry. I’ve always loved bread”</figcaption></figure></li>
-      <li><figure><img src="pictures/kid-ketchup.webp" width="760" height="681" alt="A small kid with a plate of apple and banana and a second plate of ketchup" loading="lazy"><figcaption>“I used to dip EVERYTHING in ketchup, including the apples and bananas you see in the background…”</figcaption></figure></li>
-      <li><figure><img src="pictures/kid-first-pizza.webp" width="760" height="837" alt="A kid at a window table eating small triangles of pizza" loading="lazy"><figcaption>“First photo I can find of me eating pizza”</figcaption></figure><blockquote>“For every single lunch at my middle school and high school cafeteria, I had cheese or pepperoni pizza (my very, very favorite foods in the world). Without fail. I wish I had receipts for this”</blockquote></li>
-      <li><figure><img src="pictures/first-lettuce.webp" width="700" height="996" alt="Jasper, glum, holding a burrito bowl full of lettuce" loading="lazy"><figcaption>My first burrito bowl with anything in it besides steak. This is the face I made.</figcaption></figure></li>
-      <li><figure><img src="pictures/cheesecake.webp" width="1000" height="750" alt="A deadpan selfie of Jasper beside a homemade cheesecake on a stove" loading="lazy"><figcaption>“I’m so proud of this cheesecake I made. Cheesecake used to be a very scary thing to see on my plate.”</figcaption></figure></li>
-    </ol>
-    <p>Before college I had not tried rice. Or berries. In college I started trying everything, and then I trained for triathlons on 4,000 to 8,000 calories a day.</p>
-    <blockquote>“I love food, I’m so excited to eat tomorrow.”</blockquote>
-    <p>A roommate framed that one and hung it on the wall, and at graduation gave me a shirt with it on.</p>
-    <figure class="wide"><img src="pictures/five-food-groups.webp" width="1100" height="781" alt="A takeout tray of broccoli and chicken with an apple, a banana and chocolate milk; two hands hold a knife and fork upright" loading="lazy"><figcaption>“All five food groups: chicken, broccoli, apple, banana, chocolate milk”</figcaption></figure>
-    <p>The full story is <a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a>, and the evidence is in <a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a>.</p>
-    <blockquote class="score">“I rate being a picky eater 2.5/10, would not recommend.”</blockquote>
-  </article>
-</section>
-
-<!-- ================= bag 3 ================= -->
-<section class="spread bag" id="surface-code" data-bag="3" data-model="code" style="--page:#FF8A70;--read:#FFBBA9">
-  <div class="build">
-    <header class="top"><p class="bagno" aria-hidden="true">3</p><h1>Surface code</h1></header>
+    <header class="top"><p class="bagno" aria-hidden="true">1</p><h1>Surface code</h1></header>
     <div class="room"><img class="still" src="pictures/still-code.webp" width="775" height="593" alt="A checkerboard of blue and white tiles with a wavy navy edge, a yellow stud at every corner and an unlit lamp on every tile" loading="lazy"></div>
   </div>
   <article class="read">
@@ -145,7 +77,6 @@
     <p class="lead">Qubits flip over by themselves, and you can’t look to see whether they have, because looking spoils them. So you never rely on one. You build one good qubit out of a whole plate of bad ones, and you put tiles in between.</p>
     <p>The tiles are called checks. When a stud beside a tile flips, its lamp comes on. The tile can’t say which stud it was. Working that out from the lamps is called decoding. Turn back the wrong studs and all the lamps go off, the model looks perfect, and it’s the wrong model.</p>
     <p class="live-only">The brick board does this for real. Drag across a few yellow studs to flip them and watch which lamps come on. It’s only ever the ends, because two flips next to one check cancel out.</p>
-    <blockquote>“SEUs (stray cosmic rays flipping computer bits, funniest part of our&nbsp;universe)”</blockquote>
     <h2>stabilizer-qec</h2>
     <p>A simulator for quantum computers that correct their own errors, plus the decoders that read the lamps. I wrote it in Rust. <span class="live-only">The board up there runs on it. Press <b>Fix it</b> and you’re using one of the decoders.</span></p>
     <p>To test it I took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments and worked out, shot by shot, which lamps had come on. Then I compared that with Google’s own answer. Nothing was missing and nothing was left over.</p>
@@ -162,37 +93,14 @@
   </article>
 </section>
 
-<!-- ================= bag 4 ================= -->
-<section class="spread bag" id="thesis" data-bag="4" data-model="fridge" style="--page:#C6ABFF;--read:#DFCFFF">
+<section class="spread bag" id="factory" data-bag="2" data-model="factory" style="--page:#F1E9E3">
   <div class="build">
-    <header class="top"><p class="bagno" aria-hidden="true">4</p><h1>Golden fridge</h1></header>
-    <div class="room"><img class="still" src="pictures/still-fridge.webp" width="709" height="752" alt="A dilution refrigerator made of bricks: five gold plates hanging from a white frame, cables looped between them, and one small chip at the bottom" loading="lazy"></div>
-  </div>
-  <article class="read">
-    <h2>My thesis: the parts count</h2>
-    <p class="lead">A qubit in silicon starts out as a tiny box with a few electrons in it, and before you can use it you need to know how many. You count them in a grainy picture. One stripe, one electron. People do this by hand. My thesis, at Diraq and UNSW in Sydney, is about having a neural network do the counting.</p>
-    <section class="toybox" id="stripes" aria-labelledby="stripes-h">
-      <h3 id="stripes-h">You against the network</h3>
-      <p>Count the long upright stripes. One stripe is one electron, and some of them are faint.</p>
-      <div class="mapframe"><canvas id="map" width="512" height="512" role="img" aria-label="A made-up charge-stability map, drawn in small round studs"></canvas></div>
-      <p class="ask" id="map-ask" aria-live="polite">How many stripes?</p>
-      <div class="keys" id="map-keys" hidden></div>
-      <p class="credit">The maps are synthetic. The network is my small copy of one by Vallabhapurapu and colleagues.</p>
-    </section>
-    <p>My thesis carries on from <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">a paper by Vallabhapurapu and colleagues</a>, where two small networks read how many electrons sit in a pair of quantum dots. I trained a small copy of theirs on synthetic maps only. On 2,000 more that it had never seen, it got the number exactly right 99.65% of the time. An old-fashioned line counter gets 75.4%, and that’s after tuning it on the same maps. No real device was measured, or annoyed.</p>
-    <p>The thesis runs from September 2026 to May 2027, supervised by Dr. Nard Dumoulin Stuyck (Diraq and UNSW) with Dr. Henry Yuen (Columbia).</p>
-  </article>
-</section>
-
-<!-- ================= bag 5 ================= -->
-<section class="spread bag" id="factory" data-bag="5" data-model="factory" style="--page:#FFD23F;--read:#FFE68C">
-  <div class="build">
-    <header class="top"><p class="bagno" aria-hidden="true">5</p><h1>Factory</h1></header>
+    <header class="top"><p class="bagno" aria-hidden="true">2</p><h1>Factory</h1></header>
     <div class="room"><img class="still" src="pictures/still-factory.webp" width="807" height="705" alt="A red brick factory with a saw-tooth roof, a striped chimney, a sign that says 143, and a conveyor belt carrying magenta bricks to a crate" loading="lazy"></div>
   </div>
   <article class="read">
     <h2>Shor’s algorithm on a machine that keeps breaking</h2>
-    <p class="lead">Shor’s algorithm factors numbers. Here it runs in a factory where something is always going wrong. I ran 316 experiments on the simulator from <a href="#surface-code">bag 3</a> to learn how often the basic operations fail, built a pretend quantum computer that fails that often, and made it do the job anyway.</p>
+    <p class="lead">Shor’s algorithm factors numbers. Here it runs in a factory where something is always going wrong. I ran 316 experiments on the simulator from <a href="#surface-code">model 1</a> to learn how often the basic operations fail, built a pretend quantum computer that fails that often, and made it do the job anyway.</p>
     <p>The project is called ft-algorithms. The bricks on the conveyor are magic states, which is the real name for them. How often one comes out bad, I took from published designs.</p>
     <figure class="chart">
       <figcaption><b>Bigger codes, better odds.</b> Share of runs that land on a right answer for 35, with 0.1% noise.</figcaption>
@@ -220,10 +128,9 @@
   </article>
 </section>
 
-<!-- ================= bag 6 ================= -->
-<section class="spread bag" id="paper" data-bag="6" data-model="star" style="--page:#8FA6FF;--read:#C3CFFF">
+<section class="spread bag" id="paper" data-bag="3" data-model="star" style="--page:#E8EAF3">
   <div class="build">
-    <header class="top"><p class="bagno" aria-hidden="true">6</p><h1>Star</h1></header>
+    <header class="top"><p class="bagno" aria-hidden="true">3</p><h1>Star</h1></header>
     <div class="room"><img class="still" src="pictures/still-star.webp" width="885" height="725" alt="Eleven numbered pegs in a ring on a white disc, joined by teal string in steps of four so it makes a star" loading="lazy"></div>
   </div>
   <article class="read">
@@ -232,7 +139,7 @@
       <p>By Muhammad Imran and Jasper Sands. New, 14&nbsp;December 2026. 28 pages, <a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv:2612.21838</a> (<a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a>).</p>
     </header>
     <h3 class="like2">Right every single time</h3>
-    <p class="lead">Shor’s algorithm factors numbers by finding a pattern that repeats. It counts on the order of the steps not mattering, so that a then b gives you the same thing as b then a. Anyone who has put the roof on before the furniture knows that isn’t always so. Muhammad Imran and I wrote an algorithm for a family of problems where the order does matter, up to a point. (They’re called nilpotent groups of fixed class.) It’s exact, which means it gives the right answer with probability one.</p>
+    <p class="lead">Shor’s algorithm factors numbers by finding a pattern that repeats. It counts on the order of the steps not mattering, so that a then b gives you the same thing as b then a. That isn’t always so. Muhammad Imran and I wrote an algorithm for a family of problems where the order does matter, up to a point. (They’re called nilpotent groups of fixed class.) It’s exact, which means it gives the right answer with probability one.</p>
     <h3 class="like2">The trick, in bricks</h3>
     <p>Every copy of the quantum state comes with a number, and you need copies whose numbers add up to zero. Say every number is 1 and you’re counting mod 5, so 5 is zero and so is 10. One copy is one stud. Five studs, five copies.</p>
     <p>We move the whole problem onto a bigger baseplate (a bigger group), and there you’re allowed to stretch a copy. Stretch it by 2 and its 1 turns into a 4. By 3, and it’s a 9. So a stretched copy is a square brick.</p>
@@ -254,46 +161,38 @@
     <p>In the paper the pegs are the values of a polynomial sequence, u(n), and a stretched copy walks them as u(θn).</p>
     <h3 class="like2">The careful version</h3>
     <p>An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class, in polynomial time. Somebody has to hand you the primes that divide the size of the group, but they can be as large as you like. (In the earlier exact algorithm, by Imran and Ivanyos, they had to stay bounded.) It doesn’t do every group, and nobody’s passwords are in danger.</p>
-    <p>One step was inspired by a manuscript from <a href="#leftovers">Q-Search</a>, my AI search project (it’s in with the leftover parts). We haven’t verified its claims, and nothing in the paper is built on them.</p>
+    <p>One step was inspired by a manuscript from <a href="#leftovers">Q-Search</a>, my AI search project (model 5). We haven’t verified its claims, and nothing in the paper is built on them.</p>
   </article>
 </section>
 
-<!-- ================= bag 7 ================= -->
-<section class="spread bag" id="duck" data-bag="7" data-model="duck" style="--page:#FF9FC6;--read:#FFCBE0">
+<section class="spread bag" id="thesis" data-bag="4" data-model="fridge" style="--page:#F1EBDD">
   <div class="build">
-    <header class="top"><p class="bagno" aria-hidden="true">7</p><h1>A very good duck</h1></header>
-    <div class="room"><img class="still" src="pictures/still-duck.webp" width="901" height="511" alt="A round yellow duck in a red bow tie, floating on a blue brick pond with two lily pads" loading="lazy"></div>
+    <header class="top"><p class="bagno" aria-hidden="true">4</p><h1>Golden fridge</h1></header>
+    <div class="room"><img class="still" src="pictures/still-fridge.webp" width="709" height="752" alt="A dilution refrigerator made of bricks: five gold plates hanging from a white frame, cables looped between them, and one small chip at the bottom" loading="lazy"></div>
   </div>
   <article class="read">
-    <h2>WhatTheDuck</h2>
-    <p class="lead">It estimates how much money a bank could lose on a bad day. It won the State Street and Classiq challenge at iQuHACK 2026, MIT’s quantum hackathon, and NVIDIA’s award on top. The duck does none of the work.</p>
-    <p>The usual way is to simulate a lot of days. To get within ε you need about 1/ε² of them. With quantum amplitude estimation it’s about 1/ε, and our simulations came close to that. I wrote the GPU state preparation, the threshold oracle and the bisection search, in CUDA-Q. The win also got the team into the NYU Abu Dhabi hackathon in 2027.</p>
-    <ul class="links">
-      <li><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code on GitHub</a></li>
-      <li><a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">The slides</a></li>
-    </ul>
-    <h2>Other hackathons</h2>
-    <p>Audience Favorite at the Harmoniqs Quantum Design Hackathon, and <span class="nw">Runner-Up</span> at the Qualcomm Snapdragon Hackathon, both in 2026. QubitYield, from Columbia’s <span class="nw">Lab-to-Market</span> Quantum &amp; AI hackathon, puts a price on a better quantum processor. (Fictional data, simulated results.)</p>
-    <h2>Also in this bag</h2>
-    <ul class="minis">
-      <li><img src="pictures/mini-qwordle.webp" width="505" height="256" alt="" loading="lazy"><p><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a> Guess the quantum circuit. Five gates, six tries, and a new one every day.</p></li>
-      <li><img src="pictures/mini-racer.webp" width="440" height="222" alt="" loading="lazy"><p><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a> Builds a Formula 1 fantasy team that fits under the budget cap.</p></li>
-      <li><img src="pictures/mini-climb.webp" width="471" height="349" alt="" loading="lazy"><p><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a> Same instructions, two wheels. Rebuilt from Marek Šulik’s site.</p></li>
-      <li><img src="pictures/mini-tiles.webp" width="490" height="202" alt="" loading="lazy"><p><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a> Looks at a screenshot of your Crossplay board and suggests where the tiles go.</p></li>
-      <li><img src="pictures/mini-podium.webp" width="377" height="308" alt="" loading="lazy"><p><b>ASLingo</b> An app for learning sign language, made for a class by three of us in fall 2024. The README says “FIRST PLACE BABY!!!!”, in capitals.</p></li>
-      <li><img src="pictures/mini-dirt.webp" width="368" height="219" alt="" loading="lazy"><p><b>JaspersCoolDirt</b> A public repository of mine from September 2020. My oldest one, from October 2017, holds one file: a README that is only its own name.</p></li>
-    </ul>
+    <h2>My thesis: the parts count</h2>
+    <p class="lead">A qubit in silicon starts out as a tiny box with a few electrons in it, and before you can use it you need to know how many. You count them in a grainy picture. One stripe, one electron. People do this by hand. My thesis, at Diraq and UNSW in Sydney, is about having a neural network do the counting.</p>
+    <section class="toybox" id="stripes" aria-labelledby="stripes-h">
+      <h3 id="stripes-h">You against the network</h3>
+      <p>Count the long upright stripes. One stripe is one electron, and some of them are faint.</p>
+      <div class="mapframe"><canvas id="map" width="512" height="512" role="img" aria-label="A made-up charge-stability map, drawn in small round studs"></canvas></div>
+      <p class="ask" id="map-ask" aria-live="polite">How many stripes?</p>
+      <div class="keys" id="map-keys" hidden></div>
+      <p class="credit">The maps are synthetic. The network is my small copy of one by Vallabhapurapu and colleagues.</p>
+    </section>
+    <p>My thesis carries on from <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">a paper by Vallabhapurapu and colleagues</a>, where two small networks read how many electrons sit in a pair of quantum dots. I trained a small copy of theirs on synthetic maps only. On 2,000 more that it had never seen, it got the number exactly right 99.65% of the time. An old-fashioned line counter gets 75.4%, and that’s after tuning it on the same maps. No real device was measured.</p>
+    <p>The thesis runs from September 2026 to May 2027, supervised by Dr. Nard Dumoulin Stuyck (Diraq and UNSW) with Dr. Henry Yuen (Columbia).</p>
   </article>
 </section>
 
-<!-- ================= what was left in the box ================= -->
-<section class="spread bag" id="leftovers" data-heap="1" style="--page:#FFAE3D;--read:#FFD08B">
+<section class="spread bag" id="leftovers" data-bag="5" data-heap="1" style="--page:#EAEAE6">
   <div class="build">
-    <header class="top"><h1>Leftover parts: 966</h1><p class="normal">This is normal.</p></header>
+    <header class="top"><p class="bagno" aria-hidden="true">5</p><h1>Spare parts</h1></header>
     <div class="room"><img class="still" src="pictures/still-heap.webp" width="870" height="800" alt="A heap of odd bricks in every color, in front of a white wall. The wall has a hole in it, and the hole is a very strange shape" loading="lazy"></div>
   </div>
   <article class="read">
-    <h2>966 ideas, none of which worked</h2>
+    <h2>Q-Search: 966 ideas, none of which fit</h2>
     <p class="lead">There’s a short list of jobs where a quantum computer beats an ordinary one, like factoring. Q-Search tries to add to it, with a lot of help from AI. Every idea that doesn’t fit goes on the pile, with a note on why.</p>
     <dl class="score4">
       <div><dt>Ideas ruled out</dt><dd>966</dd></div>
@@ -301,8 +200,8 @@
       <div><dt>Proof debts still open</dt><dd>24</dd></div>
       <div><dt>Breakthroughs</dt><dd>0</dd></div>
     </dl>
-    <p>That was the count on 12&nbsp;November 2026. The official verdict on the site is “No breakthrough yet”. I’m not claiming a speedup. I’m claiming a very tidy pile.</p>
-    <p>The gap in the wall is waiting. Pick up any brick and try it. The ones you’ve tried turn gray, which is more or less how the project works.</p>
+    <p>That was the count on 12&nbsp;November 2026. The official verdict on the site is “No breakthrough yet”. So no speedup is being claimed here, only a tidy pile.</p>
+    <p>The gap in the wall is waiting. Pick up any brick and try it. The ones you’ve tried turn gray, which is how the project works too.</p>
     <ul class="links">
       <li><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Read the pile at qsearch.jaspersands.com</a></li>
       <li><a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">Code on GitHub</a></li>
@@ -310,10 +209,67 @@
   </article>
 </section>
 
-<!-- ================= jobs and school ================= -->
-<section class="spread bag" id="previous-builds" data-model="previous" style="--page:#35C9BE;--read:#9CE6DF">
+<section class="spread bag" id="duck" data-bag="6" data-model="duck" style="--page:#E4EFEE">
   <div class="build">
-    <header class="top"><h1>Previous builds</h1></header>
+    <header class="top"><p class="bagno" aria-hidden="true">6</p><h1>Duck</h1></header>
+    <div class="room"><img class="still" src="pictures/still-duck.webp" width="901" height="511" alt="A round yellow duck in a red bow tie, floating on a blue brick pond with two lily pads" loading="lazy"></div>
+  </div>
+  <article class="read">
+    <h2>WhatTheDuck</h2>
+    <p class="lead">It estimates how much money a bank could lose on a bad day. It won the State Street and Classiq challenge at iQuHACK 2026, MIT’s quantum hackathon, and NVIDIA’s award on top. The duck is only the name.</p>
+    <p>The usual way is to simulate a lot of days. To get within ε you need about 1/ε² of them. With quantum amplitude estimation it’s about 1/ε, and our simulations came close to that. I wrote the GPU state preparation, the threshold oracle and the bisection search, in CUDA-Q. The win also got the team into the NYU Abu Dhabi hackathon in 2027.</p>
+    <ul class="links">
+      <li><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code on GitHub</a></li>
+      <li><a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">The slides</a></li>
+    </ul>
+    <h2>Other hackathons</h2>
+    <p>Audience Favorite at the Harmoniqs Quantum Design Hackathon, and <span class="nw">Runner-Up</span> at the Qualcomm Snapdragon Hackathon, both in 2026. QubitYield, from Columbia’s <span class="nw">Lab-to-Market</span> Quantum &amp; AI hackathon, puts a price on a better quantum processor. (Fictional data, simulated results.)</p>
+    <h2>Things I made for fun</h2>
+    <ul class="minis">
+      <li><img src="pictures/mini-qwordle.webp" width="505" height="256" alt="" loading="lazy"><p><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a> Guess the quantum circuit. Five gates, six tries, and a new one every day.</p></li>
+      <li><img src="pictures/mini-racer.webp" width="440" height="222" alt="" loading="lazy"><p><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a> Builds a Formula 1 fantasy team that fits under the budget cap.</p></li>
+      <li><img src="pictures/mini-climb.webp" width="471" height="349" alt="" loading="lazy"><p><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a> The same idea on two wheels. Rebuilt from Marek Šulik’s site.</p></li>
+      <li><img src="pictures/mini-tiles.webp" width="490" height="202" alt="" loading="lazy"><p><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a> Looks at a screenshot of your Crossplay board and suggests where the tiles go.</p></li>
+      <li><img src="pictures/mini-podium.webp" width="377" height="308" alt="" loading="lazy"><p><b>ASLingo</b> An app for learning sign language, made for a class by three of us in fall 2024. It won first place.</p></li>
+    </ul>
+  </article>
+</section>
+
+<section class="spread bag" id="bike" data-bag="7" data-model="bike" style="--page:#E9EFE3">
+  <div class="build">
+    <header class="top"><p class="bagno" aria-hidden="true">7</p><h1>Touring bike</h1></header>
+    <div class="room"><img class="still" src="pictures/still-bike.webp" width="815" height="504" alt="A red touring bike made of bricks, with four blue bags and a bagel on the rack, on a gray road next to a milestone that says 6,200" loading="lazy"></div>
+  </div>
+  <article class="read">
+    <h2>Four trips, about 6,200 miles</h2>
+    <p class="lead">Everything I needed was strapped to the bike: tent, food, tools and water.</p>
+    <figure class="tourbox">
+      <!--tours-->
+      <ol class="tours">
+        <li><p><b>Amsterdam to Barcelona</b> <span>2018</span> <span class="miles">1,500 miles</span></p><svg viewBox="-.06 0 15.12 1.5" style="width:47.07%" aria-hidden="true"><g fill="#F9821B" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/><rect x="3.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="4" height="1.2" fill="#F9821B" stroke="#17130F" stroke-width="0.085"/><g fill="#FFA24A" stroke="#17130F" stroke-width="0.085"><rect x="4.2" y="0.05" width=".6" height=".3"/><rect x="5.2" y="0.05" width=".6" height=".3"/><rect x="6.2" y="0.05" width=".6" height=".3"/><rect x="7.2" y="0.05" width=".6" height=".3"/></g><rect x="4" y="0.25" width="4" height="1.2" fill="#FFA24A" stroke="#17130F" stroke-width="0.085"/><g fill="#F9821B" stroke="#17130F" stroke-width="0.085"><rect x="8.2" y="0.05" width=".6" height=".3"/><rect x="9.2" y="0.05" width=".6" height=".3"/><rect x="10.2" y="0.05" width=".6" height=".3"/><rect x="11.2" y="0.05" width=".6" height=".3"/></g><rect x="8" y="0.25" width="4" height="1.2" fill="#F9821B" stroke="#17130F" stroke-width="0.085"/><g fill="#FFA24A" stroke="#17130F" stroke-width="0.085"><rect x="12.2" y="0.05" width=".6" height=".3"/><rect x="13.2" y="0.05" width=".6" height=".3"/><rect x="14.2" y="0.05" width=".6" height=".3"/></g><rect x="12" y="0.25" width="3" height="1.2" fill="#FFA24A" stroke="#17130F" stroke-width="0.085"/></svg></li>
+        <li><p><b>Savannah to Los Angeles</b> <span>2019</span> <span class="miles">3,200 miles</span></p><svg viewBox="-.06 0 32.12 1.5" style="width:100.00%" aria-hidden="true"><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/><rect x="3.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="4.2" y="0.05" width=".6" height=".3"/><rect x="5.2" y="0.05" width=".6" height=".3"/><rect x="6.2" y="0.05" width=".6" height=".3"/><rect x="7.2" y="0.05" width=".6" height=".3"/></g><rect x="4" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="8.2" y="0.05" width=".6" height=".3"/><rect x="9.2" y="0.05" width=".6" height=".3"/><rect x="10.2" y="0.05" width=".6" height=".3"/><rect x="11.2" y="0.05" width=".6" height=".3"/></g><rect x="8" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="12.2" y="0.05" width=".6" height=".3"/><rect x="13.2" y="0.05" width=".6" height=".3"/><rect x="14.2" y="0.05" width=".6" height=".3"/><rect x="15.2" y="0.05" width=".6" height=".3"/></g><rect x="12" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="16.2" y="0.05" width=".6" height=".3"/><rect x="17.2" y="0.05" width=".6" height=".3"/><rect x="18.2" y="0.05" width=".6" height=".3"/><rect x="19.2" y="0.05" width=".6" height=".3"/></g><rect x="16" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="20.2" y="0.05" width=".6" height=".3"/><rect x="21.2" y="0.05" width=".6" height=".3"/><rect x="22.2" y="0.05" width=".6" height=".3"/><rect x="23.2" y="0.05" width=".6" height=".3"/></g><rect x="20" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/><g fill="#DE2B22" stroke="#17130F" stroke-width="0.085"><rect x="24.2" y="0.05" width=".6" height=".3"/><rect x="25.2" y="0.05" width=".6" height=".3"/><rect x="26.2" y="0.05" width=".6" height=".3"/><rect x="27.2" y="0.05" width=".6" height=".3"/></g><rect x="24" y="0.25" width="4" height="1.2" fill="#DE2B22" stroke="#17130F" stroke-width="0.085"/><g fill="#F2564C" stroke="#17130F" stroke-width="0.085"><rect x="28.2" y="0.05" width=".6" height=".3"/><rect x="29.2" y="0.05" width=".6" height=".3"/><rect x="30.2" y="0.05" width=".6" height=".3"/><rect x="31.2" y="0.05" width=".6" height=".3"/></g><rect x="28" y="0.25" width="4" height="1.2" fill="#F2564C" stroke="#17130F" stroke-width="0.085"/></svg></li>
+        <li><p><b>The Montana Rockies</b> <span>2021</span> <span class="miles">1,000 miles</span></p><svg viewBox="-.06 0 10.12 1.5" style="width:31.51%" aria-hidden="true"><g fill="#1D62C6" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/><rect x="3.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="4" height="1.2" fill="#1D62C6" stroke="#17130F" stroke-width="0.085"/><g fill="#4384DE" stroke="#17130F" stroke-width="0.085"><rect x="4.2" y="0.05" width=".6" height=".3"/><rect x="5.2" y="0.05" width=".6" height=".3"/><rect x="6.2" y="0.05" width=".6" height=".3"/><rect x="7.2" y="0.05" width=".6" height=".3"/></g><rect x="4" y="0.25" width="4" height="1.2" fill="#4384DE" stroke="#17130F" stroke-width="0.085"/><g fill="#1D62C6" stroke="#17130F" stroke-width="0.085"><rect x="8.2" y="0.05" width=".6" height=".3"/><rect x="9.2" y="0.05" width=".6" height=".3"/></g><rect x="8" y="0.25" width="2" height="1.2" fill="#1D62C6" stroke="#17130F" stroke-width="0.085"/></svg></li>
+        <li><p><b>Jasper to Banff</b> <span>2025</span> <span class="miles">500 miles</span></p><svg viewBox="-.06 0 5.12 1.5" style="width:15.94%" aria-hidden="true"><g fill="#0F9D9B" stroke="#17130F" stroke-width="0.085"><rect x="0.2" y="0.05" width=".6" height=".3"/><rect x="1.2" y="0.05" width=".6" height=".3"/><rect x="2.2" y="0.05" width=".6" height=".3"/></g><rect x="0" y="0.25" width="3" height="1.2" fill="#0F9D9B" stroke="#17130F" stroke-width="0.085"/><g fill="#35B8B4" stroke="#17130F" stroke-width="0.085"><rect x="3.2" y="0.05" width=".6" height=".3"/><rect x="4.2" y="0.05" width=".6" height=".3"/></g><rect x="3" y="0.25" width="2" height="1.2" fill="#35B8B4" stroke="#17130F" stroke-width="0.085"/></svg></li>
+      </ol>
+      <!--/tours-->
+      <figcaption>One stud is 100 miles. Jasper, the town, is no relation.</figcaption>
+    </figure>
+    <figure class="wide">
+      <picture><source media="(max-width: 700px)" srcset="pictures/bike-icefields-tall.webp" width="860" height="1008"><img src="pictures/bike-icefields.webp" width="1400" height="938" alt="Jasper from behind on a loaded touring bike, in a neon yellow shirt with a red pack, riding a road that drops toward a turquoise lake and snowy peaks" loading="lazy"></picture>
+      <figcaption>Icefields Parkway, on the way from Jasper to Banff</figcaption>
+    </figure>
+    <h2>Gymnastics</h2>
+    <figure class="wide"><img src="pictures/rings.webp" width="1200" height="795" alt="Jasper on the still rings in a maroon singlet, in a dark arena" loading="lazy"><figcaption>Still rings, at a college meet</figcaption></figure>
+    <p>Twelve years of gymnastics: Stanford Boys Gymnastics, then captain of the club team at WashU.</p>
+    <h2>Triathlon</h2>
+    <figure class="wide"><picture><source media="(max-width: 700px)" srcset="pictures/oceanside-tall.webp" width="470" height="528"><img src="pictures/oceanside.webp" width="1120" height="528" alt="Jasper with both arms thrown wide on a red and black finish carpet" loading="lazy"></picture><figcaption>The finish at Oceanside</figcaption></figure>
+    <p>Oceanside 70.3 in 5 hours 18 minutes, in 2025. Lake Placid, the same year, was cut short by a stress fracture. I also go for long swims in the ocean.</p>
+  </article>
+</section>
+
+<section class="spread bag" id="previous-builds" data-model="previous" style="--page:#EDE9EE">
+  <div class="build">
+    <header class="top"><h1>Experience</h1></header>
     <div class="room"><img class="still" src="pictures/still-previous.webp" width="818" height="687" alt="Six colored plinths going up like stairs, with a laptop, a ladybug, a suitcase, a payment card and a radar dish on them. The top one, marked 2027, holds only a question mark" loading="lazy"></div>
   </div>
   <article class="read">
@@ -322,8 +278,8 @@
       <div><dt><i>2026</i> Smack Technologies</dt><dd>AI intern, May to August. Physics and sensor simulation for their AI. Also got corpus generation to run 64 times faster. One shortcut in the simulator costs at most 0.55%, checked against an independent source.</dd></div>
       <div><dt><i>2024</i> Highnote</dt><dd>Cybersecurity engineer intern, May to July. Security monitoring for a company that issues payment cards: more than 100 alarms, wired to over a terabyte of logs a day.</dd></div>
       <div><dt><i>2023</i> Mindtrip</dt><dd>Software engineer intern, May to July. Engineers were editing the live database by hand. I built them the right tools, which saved about 250 hours a month.</dd></div>
-      <div><dt><i>2020</i> Bugcrowd</dt><dd>Associate application security engineer, May to July. Sorted security reports from all over the world into two piles, real and not.</dd></div>
-      <div><dt><i>2020</i> Sparkiverse</dt><dd>Programming instructor, January to July. Taught kids to code. When COVID hit, class moved to Zoom and our own Minecraft servers. Also bricks.</dd></div>
+      <div><dt><i>2020</i> Bugcrowd</dt><dd>Associate application security engineer, May to July. Security reports came in from all over the world, and I worked out which were real.</dd></div>
+      <div><dt><i>2020</i> Sparkiverse</dt><dd>Programming instructor, January to July. Taught kids to code. When COVID hit, class moved to Zoom and our own Minecraft servers.</dd></div>
     </dl>
     <p class="big">The top step is free from <b>July 2027</b>. <a href="#missing-a-piece">Do you have something that fits?</a></p>
     <h2>School</h2>
@@ -342,7 +298,7 @@
     </dl>
     <h2>Write-ups and talks</h2>
     <dl class="plain">
-      <div><dt><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Compression with a language model</a></dt><dd>With Mike Azure, 2025. Flat-packs text. A language model guesses each next word, so you only pack the ones it wouldn’t have guessed. 5 to 16 times smaller, and much slower to unpack than gzip. <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></dd></div>
+      <div><dt><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Compression with a language model</a></dt><dd>With Mike Azure, 2025. A language model guesses each next word, so you only pack the ones it wouldn’t have guessed. 5 to 16 times smaller, and much slower to unpack than gzip. <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></dd></div>
       <div><dt><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Noise-aware adiabatic ansatz</a></dt><dd>With Kate Bonner. We had a correction that fit perfectly on paper. In a simulator as noisy as a real IBM chip, it made things worse. <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></dd></div>
       <div><dt><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">HyperAMR</a></dt><dd>With John C. Papciak, 2025. Puts bits of bacterial DNA and antibiotic-resistance labels in the same hyperbolic space.</dd></div>
       <div><dt>Talks</dt><dd><a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">Matrix product states</a>, and <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">quantum signal processing via QSVT</a>.</dd></div>
@@ -353,66 +309,39 @@
   </article>
 </section>
 
-<!-- ================= essays ================= -->
-<section class="spread flat" id="notes" style="--page:#E2E84A;--read:#E2E84A">
-  <figure class="build photo"><img src="pictures/kid-laptop.webp" width="1500" height="1125" alt="A small kid in a racing-car T-shirt at a big black laptop, a handwritten sheet about a hamster experiment beside it" loading="lazy"><figcaption>“I was getting ready for our technological future from a young age”</figcaption></figure>
-  <article class="read">
-    <h1>Notes from the designer</h1>
-    <p class="lead">Grown-up sets come with an essay by whoever designed them. I have three, on <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a>. (It’s at sasperjands. Swap the first letters.)</p>
-    <div class="essay">
-      <h2><a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a></h2>
-      <p class="when">“Humans will have to get over humans”, 4&nbsp;December 2026</p>
-      <p>Evolution, AI, and what gets built after us. About 8,500 words and 25 footnotes.</p>
-      <blockquote>“This essay is, in a way, a very lossy backup of my brain. Please do not restore from it.”</blockquote>
-    </div>
-    <div class="essay">
-      <h2><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></h2>
-      <p class="when">“For people who want to learn a little too much about me”, 17&nbsp;September 2026</p>
-      <p>Bag 2, the long version.</p>
-      <blockquote>“One might go as far as to say I was the pickiest eater of all time”</blockquote>
-    </div>
-    <div class="essay">
-      <h2><a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></h2>
-      <p class="when">“An add on to Memoir of a reformed picky eater”, 17&nbsp;September 2026</p>
-      <p>Bag 2, photographed.</p>
-      <figure class="stack"><img src="pictures/frozen-pizzas.webp" width="760" height="866" alt="Jasper solemnly presenting a stack of three frozen pizzas in a shop" loading="lazy"><figcaption>“Katie’s found in NYC!”</figcaption></figure>
-    </div>
-    <p>The readership is “my eleven loyal subscribers”. There is a target.</p>
-    <blockquote>“subscriber goal for the <span class="nw">follow-up:</span> twelve”</blockquote>
-  </article>
-</section>
-
-<!-- ================= back cover ================= -->
-<section class="spread flat backcover" id="missing-a-piece" data-tab="#A9E0FA" style="--page:#55BFF2;--read:#DE2B22">
+<section class="spread flat backcover" id="missing-a-piece" style="--page:#ECEAE4">
   <div class="build service">
-    <h1>Missing a piece?</h1>
+    <h1>Contact</h1>
     <img class="gap" src="pictures/still-gap.webp" width="799" height="511" alt="A small wall of colored bricks with one brick missing in the middle" loading="lazy">
-    <p class="lead">From July 2027 I’m looking for a full-time job in quantum computing or AI research. If your team has a gap about this shape, write to me.</p>
+    <p class="lead">From July 2027 I’m looking for a full-time job in quantum computing or AI research. If your team has a gap about this shape, write to&nbsp;me.</p>
     <p class="mail"><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p>
     <ul class="links">
       <li><a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
       <li><a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a></li>
       <li><a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></li>
     </ul>
-    <p>The Columbia address is <a href="mailto:js6908@columbia.edu">js6908@columbia.edu</a>. Letters about Lego are answered first. The Vikings, Harry Potter and Formula 1 also do well.</p>
+    <p>The Columbia address is <a href="mailto:js6908@columbia.edu">js6908@columbia.edu</a>. I’m also happy to talk about the Vikings, Lego, Harry Potter or Formula 1.</p>
   </div>
-  <div class="read win">
-    <h2>Win!</h2>
-    <figure><picture><source media="(max-width: 700px)" srcset="pictures/oceanside-tall.webp" width="470" height="528"><img src="pictures/oceanside.webp" width="1120" height="528" alt="Jasper with both arms thrown wide on a red and black finish carpet" loading="lazy"></picture><figcaption>“Oceanside 70.3”</figcaption></figure>
-    <blockquote>“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</blockquote>
-    <p>Send it to <a href="mailto:jaspersands02@gmail.com?subject=A%20deep%2C%20dark%20secret">jaspersands02@gmail.com</a>. One entry per person. Secrets cannot be returned.</p>
-    <p class="last">“You are a new person every single second (this is my official position on anything I’ve said in the past).”</p>
+  <div class="read">
+    <h2>Skills</h2>
+    <dl class="plain">
+      <div><dt>Quantum</dt><dd>Qiskit, Cirq, PennyLane, CUDA-Q, Stim, PyMatching. Hamiltonian simulation, phase estimation, amplitude estimation, QSVT and block encoding. Surface and gross codes, matching and BP+OSD decoding, lattice surgery, magic states, resource estimation.</dd></div>
+      <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face, CUDA</dd></div>
+      <div><dt>Languages</dt><dd>Python, C++, Rust, C, Go, Java, TypeScript, MATLAB</dd></div>
+      <div><dt>Systems and tools</dt><dd>Linux, Git, Docker, AWS, GCP, Elasticsearch, PostgreSQL, LaTeX</dd></div>
+      <div><dt>Mathematics</dt><dd>Linear algebra, spectral graph theory, tensor networks, probability, optimization, quantum complexity</dd></div>
+    </dl>
+    <h2>Writing</h2>
+    <p>I also have a <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a>, with three posts so far.</p>
   </div>
 </section>
 
-<!-- ================= wrong turn ================= -->
-<section class="spread flat lost" id="lost" style="--page:#FFAE3D;--read:#FFCF8B" hidden>
+<section class="spread flat lost" id="lost" style="--page:#EAEAE6" hidden>
   <div class="build">
     <img src="pictures/mini-odd.webp" width="217" height="192" alt="An odd leftover brick" loading="lazy">
     <h1>This page is missing</h1>
-    <p class="lead">Check under the sofa. If it isn’t there, it’s in the vacuum cleaner.</p>
+    <p class="lead">There’s nothing at this address.</p>
     <p><a href="#contents">Back to the contents</a></p>
   </div>
 </section>

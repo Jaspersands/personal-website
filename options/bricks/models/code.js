@@ -49,13 +49,13 @@
   const inner = c => c.x > 0 && c.x < N && c.y > 0 && c.y < N;
 
   const steps = [
-    { say: 'A base with a wavy edge.', bricks: base },
-    { say: 'White tiles. Each one keeps an eye on its corners.', bricks: checks.filter(c => c.type === 'Z' && inner(c)).map(tile) },
-    { say: 'Blue tiles do the same job, for a different kind of mistake.', bricks: checks.filter(c => c.type === 'X' && inner(c)).map(tile) },
-    { say: 'Half moons round the outside.', bricks: checks.filter(c => !inner(c)).map(tile) },
-    { say: 'A warning light on every tile. Off, for now.', times: 48, bricks: checks.map(lamp) },
-    { say: 'The qubits. These are the bits worth protecting.', bricks: [...row(0), ...row(1), ...row(2), ...row(3)] },
-    { say: 'Forty-nine mediocre qubits, one good one.', bricks: [...row(4), ...row(5), ...row(6)] }
+    { say: 'The base. This is a distance-seven code, so it is seven studs by seven.', bricks: base },
+    { say: 'White tiles. Each one checks the studs at its corners for one kind of mistake.', bricks: checks.filter(c => c.type === 'Z' && inner(c)).map(tile) },
+    { say: 'Blue tiles check for the other kind.', bricks: checks.filter(c => c.type === 'X' && inner(c)).map(tile) },
+    { say: 'Half tiles finish the edges.', bricks: checks.filter(c => !inner(c)).map(tile) },
+    { say: 'A lamp on every tile. It lights when a check fails.', times: 48, bricks: checks.map(lamp) },
+    { say: 'The qubits go on the corners.', bricks: [...row(0), ...row(1), ...row(2), ...row(3)] },
+    { say: 'Forty-nine unreliable qubits, holding one reliable one.', bricks: [...row(4), ...row(5), ...row(6)] }
   ];
   (root.Models = root.Models || {}).code = { title: 'The surface code', view: { yaw: 24, pitch: 46 }, steps, checks, D };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

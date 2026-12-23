@@ -8,7 +8,7 @@
     return rounded(w, d, [!a && !b ? r : 0, a && !b ? r : 0, a && b ? r : 0, !a && b ? r : 0], x0, z0, 10);
   };
   const steps = [];
-  steps.push({ say: 'First, a pond. A duck without a pond is just a bird.', bricks: [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => ['outline', 'azure', 0, 0, 0, { pts: quarter(a, b), h: 2, fit: 0.32, key: ` pond ${a}${b}` }]) });
+  steps.push({ say: 'A pond.', bricks: [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => ['outline', 'azure', 0, 0, 0, { pts: quarter(a, b), h: 2, fit: 0.32, key: ` pond ${a}${b}` }]) });
 
   /* the duck sits with its middle at BX,BZ and looks towards +x */
   const BX = 7.4, BZ = 6.5, y0 = 0.8;
@@ -18,7 +18,7 @@
       m.face([[B[0], h, B[1]], [A[0], h, A[1]], [C[0], h, C[1]], [D[0], h, D[1]]], 0); m.face([[B[0], 0, B[1]], [A[0], 0, A[1]], [A[0], h, A[1]], [B[0], h, B[1]]], g); m.face([[C[0], 0, C[1]], [D[0], 0, D[1]], [D[0], h, D[1]], [C[0], h, C[1]]], g2); }
   } }];
   const pad = (x, z, r, a) => ['sector', 'green', x, 2, z, { r0: 0, r1: r, a0: a, a1: a + 318, h: 1 }];
-  steps.push({ say: 'Ripples, and somewhere for a frog to sit.', bricks: [ring(5.7, 4.5, 'foam'), ring(4.55, 3.35, 'water'), pad(2.2, 11.2, 1.25, 30), pad(4.7, 11.9, 0.8, 200), ['round 1x1', 'pink', 1.7, 3, 10.7]] });
+  steps.push({ say: 'Ripples, and a lily pad.', bricks: [ring(5.7, 4.5, 'foam'), ring(4.55, 3.35, 'water'), pad(2.2, 11.2, 1.25, 30), pad(4.7, 11.9, 0.8, 200), ['round 1x1', 'pink', 1.7, 3, 10.7]] });
 
   /* rounded lumps, in quarters: rx along x, rz along z, from y0 up by h; k > 1 is boxier than an egg */
   const lump = (id, x, y, z, rx, rz, h, q, { colour = Y, k = 1, down = false, tag = 'duck', from } = {}) => ['custom', colour, x, W(y), z, { tag, from, key: ` lump ${id} ${q} ${down}`, draw(m, { nextGroup }) {
@@ -32,11 +32,11 @@
   } }];
   const four = (...a) => { const o = a.pop(); return [0, 1, 2, 3].map(q => lump(...a, q, o)); };
 
-  steps.push({ say: 'The underneath. Nobody will see it again.', times: 4, bricks: [
+  steps.push({ say: 'The underside.', times: 4, bricks: [
     ...[0, 1].flatMap(a => [0, 1].map(b => ['outline', Y, 0, 3, 0, { tag: 'duck', pts: rounded(4.2, 2.9, [!a && !b ? 2.9 : 0, a && !b ? 2.9 : 0, a && b ? 2.9 : 0, !a && b ? 2.9 : 0], BX - 4.2 + a * 4.2, BZ - 2.9 + b * 2.9, 10), h: 3, key: ` hull ${a}${b}` }]))
   ] });
   steps.push({ say: 'Four big corners. Now it floats.', times: 4, bricks: four('body', BX, 2.4, BZ, [4.45, 4.7], 3.1, 2.25, { k: 1.16 }) });
-  steps.push({ say: 'Tail up. Morale is high.', bricks: [['custom', Y, BX - 3.0, W(2.75), BZ, { tag: 'duck', from: [-5, 2, 0], key: ' tail', draw(m) {
+  steps.push({ say: 'The tail.', bricks: [['custom', Y, BX - 3.0, W(2.75), BZ, { tag: 'duck', from: [-5, 2, 0], key: ' tail', draw(m) {
     const path = root.Parts.smoothPath([[0.6, 0, 0], [-0.4, 0.35, 0], [-1.35, 1.0, 0], [-1.95, 1.95, 0], [-2.2, 2.95, 0]], 5), n = path.length - 1;
     const T = new root.Parts.Shape(); T.tube(path, path.map((_, i) => 1.5 * Math.pow(1 - i / n * 0.985, 0.72)), { seg: 28 });
     for (const f of T.faces) m.faces.push({ ...f, v: f.v.map(([x, y, z]) => [x, y, z * 1.12]) });
@@ -49,16 +49,16 @@
     m.face(p.map(([x, y]) => [x, y, z1]), 0, 0, tris); m.face(p.map(([x, y]) => [x, y, z0]).reverse(), 0, 0, tris.map(k => k.map(i => n - 1 - i).reverse()));
     p.forEach((a, i) => { const b = p[(i + 1) % n]; m.face([[a[0], a[1], z1], [a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1]], a[2] && b[2] ? g : 0); });
   } }];
-  steps.push({ say: 'Two wings. They clip on from the sides.', bricks: [wing(1), wing(-1)] });
+  steps.push({ say: 'Two wings, from the sides.', bricks: [wing(1), wing(-1)] });
 
   const HX = BX + 2.35, HY = 4.35;
-  steps.push({ say: 'A neck, and the bottom half of a head.', bricks: [['round 4x4', Y, HX - 2, W(3.75), BZ - 2, { h: 1.5, r: 1.7, studs: false, tag: 'duck' }], ...four('chin', HX, HY + 1.45, BZ, 2.28, 2.2, 1.55, { down: true, k: 1.12 })] });
-  steps.push({ say: 'The top half. It is looking at you now.', times: 4, bricks: four('head', HX, HY + 1.45, BZ, 2.28, 2.2, 2.2, { k: 1.06 }) });
+  steps.push({ say: 'A neck, and half a head.', bricks: [['round 4x4', Y, HX - 2, W(3.75), BZ - 2, { h: 1.5, r: 1.7, studs: false, tag: 'duck' }], ...four('chin', HX, HY + 1.45, BZ, 2.28, 2.2, 1.55, { down: true, k: 1.12 })] });
+  steps.push({ say: 'The other half.', times: 4, bricks: four('head', HX, HY + 1.45, BZ, 2.28, 2.2, 2.2, { k: 1.06 }) });
   const eye = s => { const a = 38 * Math.PI / 180, x = HX + 2.28 * Math.cos(a) * 0.905, z = BZ + s * 2.2 * Math.sin(a) * 0.98; return ['custom', 'black', x, W(HY + 2.32), z, { tag: 'duck', rot: [0, s > 0 ? 52 : 128, 0], from: [3, 0, 4 * s], paint: 'white', key: ' eye', draw(m) {
     const T = new root.Parts.Shape(); T.lathe([[0, 0], [0.44, 0], [0.44, 0.16], [0.36, 0.24], [0, 0.26]], { seg: 24 }); T.lathe([[0.13, 0.25, 1], [0.13, 0.3, 1], [0, 0.3, 1]], { seg: 12, cx: 0.12, cz: -0.14 });
     for (const f of T.faces) m.faces.push({ ...f, v: f.v.map(([x, y, z]) => [x, -z, y - 0.11]) });
   } }]; };
-  steps.push({ say: 'Two eyes. Put them on straight, it matters.', bricks: [eye(1), eye(-1)] });
+  steps.push({ say: 'Two eyes.', bricks: [eye(1), eye(-1)] });
   const bill = (len, wide, h, y, id) => ['custom', 'orange', HX + 1.75, W(HY + y), BZ, { tag: 'duck', from: [6, 0, 0], key: ' bill' + id, draw(m, { nextGroup }) {
     const g = nextGroup(), g2 = nextGroup(), n = 24, p = [[0, wide * 0.72]];
     for (let i = 0; i <= n; i++) { const a = Math.PI / 2 - i / n * Math.PI; p.push([len - wide * 0.62 + wide * 0.62 * Math.pow(Math.max(0, Math.cos(a)), 0.8), wide * Math.sin(a) * (0.92 + 0.08 * Math.cos(a))]); }
@@ -76,6 +76,6 @@
     const a = p.map(q => v(t, q)), b = p.map(q => v(0, q)); m.face(s > 0 ? a.slice().reverse() : a); m.face(s > 0 ? b : b.slice().reverse());
     p.forEach((_, i) => { const j = (i + 1) % n, f = [a[i], a[j], b[j], b[i]]; m.face(s > 0 ? f : f.reverse()); });
   } }];
-  steps.push({ say: 'One bow tie. It is going to see a bank.', bricks: [bow(1), bow(-1), ['custom', 'darkred', HX + 1.62, W(HY - 0.62), BZ, { tag: 'duck', from: [6, 0, 0], key: ' knot', draw(m) { m.box(0, 0.28, -0.22, 0.5, 0.76, 0.22); } }]] });
+  steps.push({ say: 'And a bow tie, for meeting the bank.', bricks: [bow(1), bow(-1), ['custom', 'darkred', HX + 1.62, W(HY - 0.62), BZ, { tag: 'duck', from: [6, 0, 0], key: ' knot', draw(m) { m.box(0, 0.28, -0.22, 0.5, 0.76, 0.22); } }]] });
   (root.Models = root.Models || {}).duck = { title: 'A very good duck', view: { yaw: 40, pitch: 20 }, steps };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

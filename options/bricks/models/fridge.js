@@ -21,26 +21,26 @@
   const Y = [15.6, 13.2, 10.5, 8.3, 6.5, 4.8], R = [4.0, 3.55, 3.15, 2.75, 2.4, 2.05];
 
   const steps = [
-    { say: 'Two feet. It hangs, so it needs something to hang from.', bricks: [
+    { say: 'Two feet. The fridge hangs, so it needs a frame.', bricks: [
       ['brick 2x7', 'white', 0, 0, 0.5, { h: 2 }], ['brick 2x7', 'white', 12, 0, 0.5, { h: 2 }], ['slope 2x2', 'white', 0, 0, 7.5, { h: 2 }], ['slope 2x2', 'white', 12, 0, 7.5, { h: 2 }]
     ] },
-    { say: 'Two legs, taller than you think.', bricks: [0, 1, 2, 3].flatMap(i => [['brick 2x2', i % 2 ? 'pale' : 'white', 0, 2 + i * 9, 3, { h: 9 }], ['brick 2x2', i % 2 ? 'pale' : 'white', 12, 2 + i * 9, 3, { h: 9 }]]) },
+    { say: 'Two legs.', bricks: [0, 1, 2, 3].flatMap(i => [['brick 2x2', i % 2 ? 'pale' : 'white', 0, 2 + i * 9, 3, { h: 9 }], ['brick 2x2', i % 2 ? 'pale' : 'white', 12, 2 + i * 9, 3, { h: 9 }]]) },
     { say: 'A beam across the top.', bricks: [['brick 7x4', 'white', 0, 38, 2, { h: 3 }], ['brick 7x4', 'white', 7, 38, 2, { h: 3 }], ['tile 4x4', 'pale', 5, 41, 2]] },
-    { say: 'Pump, pipe, one red button. Do not press the button.', bricks: [
+    { say: 'Pump, pipe and one red button.', bricks: [
       ['round 2x2', 'dark', 6, 42, 3, { h: 3 }], ['round 2x2', 'silver', 6, 45, 3, { h: 2 }], ['round 1x1', 'dark', 3, 41, 3, { h: 3 }], ['round 1x1', 'dark', 11, 41, 3, { h: 3 }], ['round 1x1', 'red', 11, 41, 4, { h: 2, tag: 'button' }],
       ['hose', 'dark', 6.4, 44, 4, { path: [[0, 0, 0], [-1.2, 0.2, 0], [-2.4, 0.6, -0.3], [-2.9, -0.2, -0.5]], r: 0.16 }]
     ] },
-    { say: 'From here on, everything clicks in from below. First stage.', from: up, bricks: [...posts(3.1, Y[1] + 0.3, 15.2, 4, 45, 'silver', 0.12), can(-0.9, 0.2, Y[1], 15.2, 0.62, 'silver'), can(1.0, -0.4, Y[1], 15.2, 0.4, 'white'), disc(Y[1], R[1])] },
-    { say: 'Second stage. Colder.', from: up, bricks: [...posts(2.7, Y[2] + 0.3, Y[1], 4, 0, 'silver', 0.12), can(-0.9, 0.2, Y[2], Y[1], 0.5, 'silver'), can(1.0, -0.4, Y[2], Y[1], 0.3, 'white'), disc(Y[2], R[2])] },
-    { say: 'Third. Much colder.', from: up, bricks: [...posts(2.35, Y[3] + 0.3, Y[2], 4, 45, 'brass', 0.1), can(0.1, 0, Y[3] + 0.3, Y[2] - 0.5, 0.85, 'gold'), disc(Y[3], R[3])] },
-    { say: 'Fourth. Stop asking how cold.', from: up, bricks: [...posts(2.0, Y[4] + 0.3, Y[3], 4, 0, 'brass', 0.1), ...[0, 1, 2, 3].map(i => can(-0.2, 0.1, Y[4] + 0.42 + i * 0.32, Y[4] + 0.6 + i * 0.32, 0.8, i % 2 ? 'silver' : 'copper')), disc(Y[4], R[4])] },
-    { say: 'Last stage. Still not telling you.', from: up, bricks: [...posts(1.7, Y[5] + 0.3, Y[4], 4, 45, 'brass', 0.1), can(0.1, 0, Y[5] + 0.3, Y[4] - 0.25, 0.6, 'silver'), disc(Y[5], R[5])] },
+    { say: 'Everything from here clicks in from below. First stage: 50 kelvin.', from: up, bricks: [...posts(3.1, Y[1] + 0.3, 15.2, 4, 45, 'silver', 0.12), can(-0.9, 0.2, Y[1], 15.2, 0.62, 'silver'), can(1.0, -0.4, Y[1], 15.2, 0.4, 'white'), disc(Y[1], R[1])] },
+    { say: 'Second stage: 4 kelvin. Helium is liquid here.', from: up, bricks: [...posts(2.7, Y[2] + 0.3, Y[1], 4, 0, 'silver', 0.12), can(-0.9, 0.2, Y[2], Y[1], 0.5, 'silver'), can(1.0, -0.4, Y[2], Y[1], 0.3, 'white'), disc(Y[2], R[2])] },
+    { say: 'Third: about 1 kelvin.', from: up, bricks: [...posts(2.35, Y[3] + 0.3, Y[2], 4, 45, 'brass', 0.1), can(0.1, 0, Y[3] + 0.3, Y[2] - 0.5, 0.85, 'gold'), disc(Y[3], R[3])] },
+    { say: 'Fourth: a tenth of a kelvin.', from: up, bricks: [...posts(2.0, Y[4] + 0.3, Y[3], 4, 0, 'brass', 0.1), ...[0, 1, 2, 3].map(i => can(-0.2, 0.1, Y[4] + 0.42 + i * 0.32, Y[4] + 0.6 + i * 0.32, 0.8, i % 2 ? 'silver' : 'copper')), disc(Y[4], R[4])] },
+    { say: 'Last stage: a hundredth of a kelvin.', from: up, bricks: [...posts(1.7, Y[5] + 0.3, Y[4], 4, 45, 'brass', 0.1), can(0.1, 0, Y[5] + 0.3, Y[4] - 0.25, 0.6, 'silver'), disc(Y[5], R[5])] },
     { say: 'Cables. Each one gets a loop, for slack.', from: up, bricks: [
       ...loom(-60, 2.9, 3.2, Y[2] + 0.3, Y[1], 5, 'copper'), ...loom(-10, 2.7, 3.1, Y[2] + 0.3, Y[1], 4, 'gold'),
       ...loom(-75, 2.3, 2.6, Y[3] + 0.3, Y[2], 5, 'copper', 0.8), ...loom(-20, 2.2, 2.5, Y[3] + 0.3, Y[2], 4, 'gold', 0.8),
       ...loom(-60, 2.0, 2.3, Y[4] + 0.3, Y[3], 4, 'copper', 0.6), ...loom(-5, 1.9, 2.2, Y[4] + 0.3, Y[3], 4, 'gold', 0.6), ...loom(-80, 1.6, 1.9, Y[5] + 0.3, Y[4], 4, 'copper', 0.5), ...loom(-25, 1.6, 1.8, Y[5] + 0.3, Y[4], 3, 'gold', 0.5)
     ] },
-    { say: 'One chip. All of the above is for this.', from: up, bricks: [
+    { say: 'One chip. Everything above is here to keep it cold.', from: up, bricks: [
       ...posts(0.8, 3.5, Y[5], 4, 45, 'gold', 0.1), can(0, 0, 3.1, 3.5, 1.15, 'copper'),
       ['custom', 'darkgreen', X - 0.8, W(1.3), Z + 0.2, { from: up, paint: 'gold', key: ' chip', draw(m) {
         m.box(0, 0, 0, 1.6, 1.85, 0.14); m.box(0.35, 0.45, 0.14, 1.25, 1.35, 0.2, 1);

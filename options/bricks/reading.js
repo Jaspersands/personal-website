@@ -21,7 +21,7 @@
       }
     }
     paint(null);
-    function lines(list) { x.lineCap = 'round'; for (const pass of [[9, '#17130F'], [5, '#F5005E']]) { x.lineWidth = pass[0]; x.strokeStyle = pass[1]; for (const l of list) { x.beginPath(); x.moveTo(l.xs * 4, l.ys * 4); x.lineTo(l.xe * 4, l.ye * 4); x.stroke(); } } }
+    function lines(list) { x.lineCap = 'round'; for (const pass of [[9, '#17130F'], [5, '#E2231A']]) { x.lineWidth = pass[0]; x.strokeStyle = pass[1]; for (const l of list) { x.beginPath(); x.moveTo(l.xs * 4, l.ys * 4); x.lineTo(l.xe * 4, l.ye * 4); x.stroke(); } } }
     /* a new made-up map, scanned in row by row. The network stays at home until somebody makes a guess */
     function next(e) {
       do map = CSMGen.generate(rng, 'clean'); while (map.label.n < 2 || map.label.n > 9);
@@ -35,7 +35,7 @@
         if (!csm) { ask.textContent = 'Fetching the network. It’s about a megabyte.'; for (const f of ['csm-decode', 'csm-client']) await script('csm/' + f + '.js'); csm = await CSM.create('csm/'); }
         const r = await csm.count(map); paint(map.img); lines(r.lines); score.n++; if (you) score.you++; if (r.n === right) score.it++; if (r.classical === right) score.old++;
         said = `${you ? 'Right' : 'Not quite'}: ${s(right)}. You said ${g}, the network said ${r.n}, the old line counter said ${r.classical}.` + (score.n > 1 ? ` Score out of ${score.n}: you ${score.you}, network ${score.it}, old counter ${score.old}.` : '');
-      } catch (e) { said = `${you ? 'Right' : 'Not quite'}: ${s(right)}. The network did not load, so ${you ? 'you win' : 'nobody wins'}.`; }
+      } catch (e) { said = `${you ? 'Right' : 'Not quite'}: ${s(right)}. The network did not load, so there is nothing to compare.`; }
       ask.textContent = said; const b = button('Another', next); keys.replaceChildren(b); b.focus({ preventScroll: true }); busy = false;
     }
     const near = new IntersectionObserver(async es => { if (!es.some(e => e.isIntersecting)) return; near.disconnect(); try { await script('csm/csm-gen.js'); } catch (e) { return; } rng = CSMGen.makeRng((Date.now() & 0xffffff) ^ 0x5eed); next(); }, { rootMargin: '0px 0px -25% 0px' }); near.observe(cv);

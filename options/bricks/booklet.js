@@ -7,8 +7,8 @@
   const wide = matchMedia('(min-width: 960px), (min-width: 640px) and (max-height: 520px)');
 
   const PAGES = $$('.spread').filter(s => !s.classList.contains('lost')), IDS = PAGES.map(s => s.id), lost = $('#lost');
-  const SHORT = { cover: 'Cover', contents: 'Contents', leftovers: 'Leftovers', 'previous-builds': 'Jobs', notes: 'Essays', 'missing-a-piece': 'The end' };
-  const short = id => SHORT[id] || 'Bag ' + $('#' + id).dataset.bag;
+  const SHORT = { cover: 'Cover', contents: 'Contents', 'previous-builds': 'Experience', 'missing-a-piece': 'Contact' };
+  const short = id => SHORT[id] || 'Model ' + $('#' + id).dataset.bag;
   const title = s => { const h = $('h1', s) || $('h2', s); return h ? h.textContent : ''; };
 
   /* what has been built, kept on this machine only */
@@ -25,7 +25,7 @@
   const foot = el('div', 'foot'), say = el('p', 'say'), tools = el('div', 'tools'); say.setAttribute('aria-live', 'polite'); foot.append(say, tools);
   const sound = el('button', 'sound'); sound.type = 'button';
   const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arrow.setAttribute('class', 'arrow'); arrow.setAttribute('aria-hidden', 'true');
-  const spin = el('p', 'spin'); spin.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#17130F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17C12 9 32 9 36 17M36 17l1-8M36 17l-8-1.500M36 27C32 35 12 35 8 27M8 27l-1 8M8 27l8 1.500"/></svg><span>Drag to<br>turn it</span><small class="sr">Or hold Shift and press the left and right arrow keys.</small>';
+  const spin = el('p', 'spin'); spin.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#17130F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17C12 9 32 9 36 17M36 17l1-8M36 17l-8-1.500M36 27C32 35 12 35 8 27M8 27l-1 8M8 27l8 1.500"/></svg><span>Drag to<br>turn it</span><small class="sr">Or hold Shift and press the left and right arrow keys.</small>';
   const showSound = () => { sound.textContent = memory.sound ? 'Sound on' : 'Sound off'; sound.setAttribute('aria-pressed', memory.sound); };
   sound.addEventListener('click', () => { memory.sound = !memory.sound; Sound.set(memory.sound); keep(); showSound(); if (memory.sound) { Sound.click(2); setTimeout(() => Sound.click(1), 90); } });
   showSound();
@@ -68,7 +68,7 @@
     for (const g of seen) {
       const c = g.lo.map((x, j) => (x + g.hi[j]) / 2), l = Math.hypot(...g.from), d = g.from.map(x => x / l), half = g.lo.map((x, j) => (g.hi[j] - x) / 2 * Math.abs(d[j])).reduce((a, b) => a + b, 0);
       const a = stage.project(c.map((x, j) => x + d[j] * (half + 1.100))), b = stage.project(c.map((x, j) => x + d[j] * (half + 1.100) + d[j] * 3)), ang = Math.atan2(a[1] - b[1], a[0] - b[0]) * 180 / Math.PI, s = clamp(stage.goal.ppu / 15, 0.75, 1.700);
-      arrow.insertAdjacentHTML('beforeend', `<g transform="translate(${a[0]} ${a[1]}) rotate(${ang}) scale(${s})"><path d="M0 0-20-17V-7.500H-52V7.500H-20V17z" fill="#F5005E" stroke="#17130F" stroke-width="2.400" stroke-linejoin="round"/></g>`);
+      arrow.insertAdjacentHTML('beforeend', `<g transform="translate(${a[0]} ${a[1]}) rotate(${ang}) scale(${s})"><path d="M0 0-20-17V-7.500H-52V7.500H-20V17z" fill="#E2231A" stroke="#17130F" stroke-width="1.4" stroke-linejoin="round"/></g>`);
     }
     stage.eye = eye; arrow.style.transition = 'none'; arrow.style.opacity = 1; clearTimeout(point.t); point.t = setTimeout(() => { arrow.style.transition = 'opacity .35s'; arrow.style.opacity = 0; }, 1500);
   }
@@ -111,7 +111,7 @@
     setTimeout(() => { if (here !== page || tk !== job) return; stage.rest(0); build(1); }, wait);
   }
   function all() {
-    tidy(); raining = true; arrow.innerHTML = ''; const here = page; say.textContent = 'Stand back.'; parts.replaceChildren(); page.classList.add('raining');
+    tidy(); raining = true; arrow.innerHTML = ''; const here = page; say.textContent = 'Building.'; parts.replaceChildren(); page.classList.add('raining');
     const end = stage.rain(n => { if (here !== page || !raining) return; step = Math.max(step, n); stepno.textContent = step; count(); }); step = Math.max(step, 1);
     setTimeout(() => { if (here === page && raining) done(); }, end + 420);
   }
@@ -120,22 +120,22 @@
     if (stage) { if (!quiet) stage.finish(); stage.resize(); stage.rest(stage.N, false); }
     const news = !quiet && N && !memory.built.includes(page.id); if (news) { memory.built.push(page.id); keep(); mark(); }
     const toy = window.Toys && Toys[page.id]; say.textContent = '';
-    if (stage && toy) { say.textContent = quiet ? [N ? pieces() : '', toy.hello].join(' ').trim() : toy.done || toy.hello; stage.leave = toy.play(stage, { tools, say, button, el, page, script, quiet, spare: allBuilt() }) || null; if (news && page.dataset.bag && allBuilt()) leftOver(); }
+    if (stage && toy) { say.textContent = quiet ? [N ? pieces() : '', toy.hello].join(' ').trim() : toy.done || toy.hello; stage.leave = toy.play(stage, { tools, say, button, el, page, script, quiet, spare: allBuilt() }) || null; if (news && page.dataset.bag && page.dataset.model && allBuilt()) leftOver(); }
     else if (N) say.textContent = pieces();
     count(); label();
   }
   const pieces = () => `${stage.B.length} pieces, ${N} steps.`;
-  const BAGS = PAGES.filter(s => s.dataset.bag).map(s => s.id), allBuilt = () => BAGS.every(id => memory.built.includes(id));
+  const BAGS = PAGES.filter(s => s.dataset.bag && s.dataset.model).map(s => s.id), allBuilt = () => BAGS.every(id => memory.built.includes(id));
   const mark = () => { $$('.index a').forEach(a => a.classList.toggle('built', memory.built.includes(a.hash.slice(1)))); $('.yours').hidden = !allBuilt(); };
   /* finish the seventh bag and there is one piece left over. There always is. pile.js drops the same one on the heap */
   function leftOver() {
-    say.textContent = 'That’s all seven bags, and there’s one piece left over. There always is.';
-    const b = button('Put it with the others', () => to('leftovers')); b.classList.add('piece'); tools.append(b);
+    say.textContent = 'That was the last one, and there’s a piece left over. There always is.';
+    const b = button('Put it with the spares', () => to('leftovers')); b.classList.add('piece'); tools.append(b);
     b.prepend(stage.r.picture([['brick 2x1', 'red', 0, 0, 0]], 40, 32, Math.min(2, devicePixelRatio || 1) * 1.250, { ...LOOK, pad: 2, max: 14, ink: 1.200, shadow: 0 }));
   }
 
   /* ---------- pages ---------- */
-  const readVar = (s, v) => getComputedStyle(s).getPropertyValue(v).trim() || '#55BFF2';
+  const readVar = (s, v) => getComputedStyle(s).getPropertyValue(v).trim() || '#ECEAE4';
   async function open(id, first) {
     const to = id === '' ? $('#cover') : $('#' + CSS.escape(id)), s = to && to.classList.contains('spread') ? to : lost; if (s === page) return;
     const tk = ++turning, dir = page && IDS.indexOf(s.id) < IDS.indexOf(page.id) ? -1 : 1; raining = false;
@@ -152,7 +152,7 @@
     const b = $('.build', s); $('.top', b).after(desk); b.append(foot, arrow, sound, spin); $('span', spin).innerHTML = s.dataset.heap ? 'Give it<br>a stir' : 'Drag to<br>turn it'; say.textContent = ''; tools.textContent = '';
     if (!stage && !noGL) try { stage = new Stage(); stage.onflick = d => (d > 0 ? go : goBack)(); stage.onturn = () => { spin.classList.add('gone'); memory[page.dataset.heap ? 'stirred' : 'turned'] = 1; keep(); }; } catch (e) { noGL = true; }
     spin.classList.toggle('gone', !!memory.turned || !!s.dataset.heap || noGL); sound.hidden = noGL; if (stage) stage.oncalm = s.dataset.heap ? () => { if (!memory.stirred) spin.classList.remove('gone'); } : null;
-    if (noGL) { doc.classList.add('no-bricks'); say.textContent = 'The building part needs WebGL, and your browser would rather not. Here’s one I made earlier.'; mode = 'flat'; return; }
+    if (noGL) { doc.classList.add('no-bricks'); say.textContent = 'Building needs WebGL, which this browser has turned off. Here is the finished model.'; mode = 'flat'; return; }
     const name = s.dataset.model || 'heap'; await script('models/' + name + '.js'); if (s.dataset.heap) await script('pile.js'); if (tk !== turning) return;
     const model = Models[name]; s.style.setProperty('--digits', String(model.steps.length).length); N = s.dataset.heap ? 0 : model.steps.length; stage.again = () => { const n = mode === 'build' ? step : N; stage.set = null; stage.open(b, $('.room', b), model, n); if (mode !== 'build') done(true); };
     stage.open(b, $('.room', b), model, model.steps.length); s.classList.add('live'); done(true); if (s.dataset.heap) mode = 'flat';
@@ -204,11 +204,11 @@
   addEventListener('pointercancel', () => { sw = null; }, { passive: true });
 
   /* the foot of every reading page points at the next one */
-  PAGES.forEach((s, i) => { const r = $('.read', s), n = PAGES[i + 1]; if (!r || !n) return; const a = el('a', 'onward'); a.href = '#' + n.id; a.style.setProperty('--c', getComputedStyle(n).getPropertyValue('--page')); if (n.dataset.bag) a.append(el('i', '', n.dataset.bag)); const t = el('span'); t.append(el('small', '', n.dataset.bag ? 'Next bag' : 'Next page'), title(n)); a.append(t); r.append(a); });
+  PAGES.forEach((s, i) => { const r = $('.read', s), n = PAGES[i + 1]; if (!r || !n) return; const a = el('a', 'onward'); a.href = '#' + n.id; a.style.setProperty('--c', getComputedStyle(n).getPropertyValue('--page')); if (n.dataset.bag) a.append(el('i', '', n.dataset.bag)); const t = el('span'); t.append(el('small', '', n.dataset.bag ? 'Next model' : 'Next page'), title(n)); a.append(t); r.append(a); });
 
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(() => scrollTo(0, 0)));   // the browser went looking for the #name
   mark(); open(hash(), true);
   window.Booklet = { go, goBack, to, get state() { return { page: page && page.id, mode, step, N }; }, get stage() { return stage; } };
-  console.log('You found the instructions for the instructions. Every brick here is made of arrays: try Booklet.stage.model.steps[0].bricks');
+  console.log('Every brick here is an array. Try Booklet.stage.model.steps[0].bricks');
 })();

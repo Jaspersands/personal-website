@@ -206,7 +206,7 @@
       if (!gl) throw new Error('no webgl2');
       this.gl = gl; this.canvas = canvas; this.targets = {};
       this.view = { yaw: 35, pitch: 28, centre: [0, 0, 0], ppu: 20, ox: 0, oy: 0 };
-      this.hot = [0.96, 0, 0.37]; this.glow = 1; this.shadow = 1; this.ink = 1.25; this.dark = 0.26;
+      this.hot = [0.886, 0.137, 0.102]; this.glow = 1; this.shadow = 1; this.ink = 1.25; this.dark = 0.26;
       this.setup();
     }
     setup() {

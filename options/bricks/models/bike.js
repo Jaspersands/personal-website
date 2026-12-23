@@ -39,7 +39,7 @@
   }];
 
   const steps = [
-    { say: 'Start with the road. There is a lot of it.', bricks: [
+    { say: 'The road.', bricks: [
       ['plate 10x11', 'dark', 0, 0, 0], ['plate 10x11', 'dark', 10, 0, 0]
     ] },
     { say: 'Blacktop in the middle, grass at the edges.', bricks: [
@@ -49,12 +49,12 @@
     ] }
   ];
   const Y = 2;                                          // top of the road, in plates
-  steps.push({ say: 'Paint. Stay to the right of the yellow line.', bricks: [
+  steps.push({ say: 'Lane markings.', bricks: [
     ...[0.4, 4.4, 8.4, 12.4, 16.4].map(x => ['tile 3x1', 'yellow', x, Y, 3.4, { h: 0.12, key: ' paint3' }]).map(b => ['custom', 'yellow', b[2], Y, 3.5, { key: ' dash', tag: 'dash', draw(m) { m.box(0, 0, 0, 3, 0.05, 0.35); } }]),
     ['custom', 'white', 0, Y, 9.1, { key: ' edge', draw(m) { m.box(0, 0, 0, 10, 0.05, 0.35); } }], ['custom', 'white', 10, Y, 9.1, { key: ' edge', draw(m) { m.box(0, 0, 0, 10, 0.05, 0.35); } }],
     ['round 1x1', 'pink', 8, 2, 10], ['round 1x1', 'yellow', 14, 2, 10], ['round 1x1', 'white', 17, 2, 10]
   ] });
-  steps.push({ say: 'Two trees and a milestone.', bricks: [
+  steps.push({ say: 'Two trees and a milestone: 6,200 miles so far.', bricks: [
     ...pine(17.6, 0.9, 1.15), ...pine(14.8, 0.6, 0.85),
     ['custom', 'white', 0.9, Y, 10.1, { key: ' milestone', draw(m, { nextGroup }) {
       const g = nextGroup(), w = 3.3, h = 1.25, p = [[0, 0], [w, 0], [w, h]], n = 14, d = 0.75;
@@ -66,19 +66,19 @@
   ] });
 
   const wheel = x => [['tyre 6.5', 'black', ...at(x, 0), { r: 0.3, from: [-9, 0, 0] }], ['rim 5.4', 'silver', ...at(x, 0), { spokes: 16, from: [-9, 0, 0], tag: 'wheel' }]];
-  steps.push({ say: 'Two wheels. They roll in from the left.', from: [-9, 0, 0], bricks: [...wheel(0), ...wheel(FRONT[0])] });
+  steps.push({ say: 'Two wheels, from the left.', from: [-9, 0, 0], bricks: [...wheel(0), ...wheel(FRONT[0])] });
 
   const F = 'red';
   steps.push({ say: 'The front triangle.', bricks: [
     bar(F, BB, SEAT, 0.19), bar(F, [2.66, 3.95], [7.95, 4.35], 0.19), bar(F, BB, [8.12, 3.85], 0.22),
     bar(F, CROWN, HEAD, 0.29), ['custom', 'dark', ...at(BB[0], BB[1]), { key: ' bb', draw(m) { m.tube([[0, 0, -0.45], [0, 0, 0.45]], 0.34, { seg: 18 }); } }]
   ] });
-  steps.push({ say: 'Now the bits that go round the wheels.', bricks: [
+  steps.push({ say: 'Fork and stays, round the wheels.', bricks: [
     ...bothSides(s => bar(F, [BB[0], BB[1], 0.32 * s], [0, 0, 0.48 * s], 0.13, { kind: 'chain stay' })), ...bothSides(s => bar(F, [2.6, 3.8, 0.2 * s], [0, 0, 0.48 * s], 0.12, { kind: 'seat stay' })),
     ...bothSides(s => ['hose', F, ...at(CROWN[0], CROWN[1], 0.1 * s), { path: [[0, 0, 0], [0.18, -0.35, 0.3 * s], [0.75, -1.9, 0.38 * s], [FRONT[0] - CROWN[0], FRONT[1] - CROWN[1], 0.38 * s]], r: 0.14, kind: 'fork' }]),
     bar('dark', [BB[0] - 0.4, BB[1], -0.5], [BB[0] - 1.6, -3.22, -2.1], 0.1)
   ] });
-  steps.push({ say: 'Somewhere to sit, something to hold, something to push.', bricks: [
+  steps.push({ say: 'Saddle, handlebars, pedals.', bricks: [
     bar('silver', SEAT, [2.27, 5.35], 0.13),
     ['custom', 'cocoa', ...at(1.0, 5.35), { key: ' saddle', draw(m, { nextGroup }) {
       const g = nextGroup(), k = [[0, 0.72], [0.35, 0.78], [0.9, 0.6], [1.5, 0.3], [2.1, 0.2], [2.6, 0.16]], top = i => 0.42 - 0.1 * Math.sin(k[i][0] * 1.3);
@@ -95,13 +95,13 @@
     bar('silver', [BB[0], BB[1], 0.8], [BB[0] + 1.35, BB[1] - 0.85, 0.85], 0.12, { tag: 'crank', kind: 'crank arm' }), bar('silver', [BB[0], BB[1], -0.6], [BB[0] - 1.35, BB[1] + 0.85, -0.65], 0.12, { tag: 'crank', kind: 'crank arm' }),
     ['tile 1x1', 'black', ...at(BB[0] + 0.85, BB[1] - 1.02, 0.95), { h: 0.7, tag: 'pedal' }], ['tile 1x1', 'black', ...at(BB[0] - 1.85, BB[1] + 0.72, -1.75), { h: 0.7, tag: 'pedal' }]
   ] });
-  steps.push({ say: 'A rack, and four bags. Everything you own goes in these.', bricks: [
+  steps.push({ say: 'A rack and four bags. Everything you own goes in these.', bricks: [
     ...bothSides(s => bar('dark', [0.1, 0.1, 0.62 * s], [0.2, 3.7, 0.62 * s], 0.08)), ...bothSides(s => bar('dark', [0.1, 0.1, 0.62 * s], [-1.6, 3.7, 0.62 * s], 0.08)),
     ['tile 4x2', 'dark', ...at(-2.1, 3.66, -1), { h: 0.6 }],
     ...bag(-2, 0.1, 0.72, 3, 8.2, -1), ...bag(-2, 0.1, 0.72, 3, 8.2, 1), reflector(-1.55, 0.55, 1.72),
     ...bag(8.7, -1.35, 0.6, 2, 6, -1), ...bag(8.7, -1.35, 0.6, 2, 6, 1), reflector(9.25, -0.95, 1.6)
   ] });
-  steps.push({ say: 'Tent, food, water. Strap it all down.', bricks: [
+  steps.push({ say: 'Tent, food and water, strapped down.', bricks: [
     ['custom', 'silver', ...at(-1.05, 4.55), { paint: 'black', key: ' tent', draw(m) {
       m.tube([[0, 0, -1.9], [0, 0, 1.9]], 0.66, { seg: 26 }); for (const z of [-1.1, 1.1]) m.tube([[0, 0, z - 0.14], [0, 0, z + 0.14]], 0.7, { seg: 26, c: 1 });
       const s = []; for (let i = 0; i <= 30; i++) { const a = i / 30 * 12, r = 0.08 + i / 30 * 0.46; s.push([r * Math.cos(a), r * Math.sin(a), 1.91]); } m.stroke(s, 0.05, 'dark', [0, 0, 1]);
@@ -109,7 +109,7 @@
     ['tile 2x2', 'neon', ...at(-0.35, 3.9, -1), { h: 1.4 }], ['curve 2x1', 'orange', ...at(-0.35, 4.46, 0), { h: 2.4 }], ['curve 2x1', 'orange', ...at(-0.35, 4.46, -1), { h: 2.4, turn: 2 }],
     ['custom', 'sky', ...at(5.35, 1.0), { rot: [0, 0, -44], paint: 'white', key: ' bottle', draw(m) { m.lathe([[0, 0], [0.4, 0], [0.4, 1.35], [0.24, 1.6]], { seg: 20 }); m.lathe([[0.24, 1.6, 1], [0.24, 1.85, 1], [0, 1.85, 1]], { seg: 20 }); } }]
   ] });
-  steps.push({ say: 'One bagel. It is structural.', bricks: [
+  steps.push({ say: 'One bagel, for the road.', bricks: [
     ['hoop', 'crust', ...at(-1.02, 5.2, 0.1), { R: 0.46, r: 0.24, squash: 0.85, rot: [38, 20, 0] }]
   ] });
 

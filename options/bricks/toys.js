@@ -44,34 +44,6 @@
     }
   };
 
-  /* ---------- 2: the pizza. Eat it ---------- */
-  Toys.pizza = {
-    hello: 'You can also just eat it.', done: 'Dinner. Tap a slice.',
-    play(stage, { tools, say, button }) {
-      const slices = Array.from({ length: 8 }, (_, i) => tagged(stage, 'slice' + i)); let left = 8, busy = false;
-      const more = button('Order another', () => {
-        if (busy) return; busy = true; left = 8; more.remove(); let k = 0, end = 0; eat.disabled = false;
-        for (const b of stage.B) { const r = stage.at(b, stage.N); if (r.on && !b.s || b.tag === 'server') { stage.hinge(b, stage.set.info[b.i].mid); if (still.matches) { b.o = r.o; b.s = 1; b.q = [0, 0, 0, 1]; stage.write(b); } else if (b.tag !== 'server') end = Math.max(end, stage.drop(b, stage.N, k++ * 22, 9)); else { b.o = r.o; stage.write(b); } } }
-        say.textContent = 'Same again.'; setTimeout(() => { busy = false; for (const b of stage.B) stage.write(b, false); stage.ask(); }, end + 200); stage.ask();
-      });
-      function take(i) {
-        const s = slices[i]; if (!s.length || !s[0].s || busy) return; left--; if (left === 7) tools.append(more);
-        const c = [0, 1, 2].map(j => s.reduce((t, b) => t + stage.mid(b)[j], 0) / s.length), o = s.map(b => b.o.slice()), { D } = stage.r.basis();
-        const bite = [[0, 1], [0.3, 1], [0.42, 0.74], [0.62, 0.74], [0.68, 0.45], [0.86, 0.45], [0.93, 0]]; let last = 1;
-        s.forEach((b, k) => { stage.hinge(b, stage.set.info[b.i].mid.map((x, j) => c[j] - b.o[j])); const done = () => { b.s = 0; b.o = [0, 0, 0]; }; if (still.matches) { done(); stage.write(b); } else stage.tween(b, { dur: 1050, go: u => {
-          const up = smooth(Math.min(1, u / 0.3)) * 2.6; for (let j = 0; j < 3; j++) b.o[j] = o[k][j] + D[j] * up * 0.8 + (j === 1 ? up * 0.5 : 0);
-          let n = 0; while (n < bite.length - 2 && u > bite[n + 1][0]) n++; const [a, p] = bite[n], [e, q] = bite[n + 1]; b.s = p + (q - p) * Math.min(1, (u - a) / (e - a)); if (!k && q < p && last !== q) { last = q; Sound.click(6, 0.7); }
-        }, end: done }); });
-        if (i === 0) for (const b of stage.B) { if (b.tag === 'string') { b.s = 0; stage.write(b); } if (b.tag === 'server') { const y = b.o[1]; stage.tween(b, { wait: still.matches ? 0 : 300, dur: 260, go: u => { b.o[1] = y - 1.27 * u * u; }, end: () => { b.o[1] = y - 1.27; Sound.click(3); } }); } }
-        say.textContent = left > 1 ? left + ' slices left.' : left ? 'One slice left. Go on.' : '“At any dinner I was at, there were no leftovers.”'; if (!left) eat.disabled = true; stage.ask();
-      }
-      const eat = button('Eat a slice', () => { const i = slices.findIndex(s => s.length && s[0].s === 1); if (i >= 0) take(i); }); tools.append(eat);
-      const at = (x, y) => { const b = stage.pick(x, y, b => /^slice/.test(b.tag || '') && b.s === 1); return b ? +b.tag.slice(5) : -1; };
-      stage.toy = { tap: (x, y) => { const i = at(x, y); if (i >= 0) take(i); }, hover: (x, y) => { stage.canvas.style.cursor = at(x, y) >= 0 ? 'pointer' : ''; } };
-      return () => { for (const b of stage.B) { b.q = [0, 0, 0, 1]; } };
-    }
-  };
-
   /* ---------- 3: the surface code. Lamps are worked out here, the decoding is the real thing ---------- */
   Toys['surface-code'] = {
     hello: 'Drag across the yellow studs.', done: 'Working. Now drag across some yellow studs.',
@@ -89,13 +61,13 @@
       }
       const n = () => flipped.reduce((a, b) => a + b, 0), lampsWord = k => k === 1 ? 'one lamp' : `${['no', 'one', 'two', 'three', 'four', 'five', 'six'][k] || k} lamps`;
       function tell() {
-        const k = n(); if (secret) return; if (!k) { say.textContent = 'All good. Nobody has touched anything.'; return; }
+        const k = n(); if (secret) return; if (!k) { say.textContent = 'All good.'; return; }
         if (!lit) { const row = Array.from({ length: D }, (_, r) => r).reduce((s, r) => s ^ flipped[r * D], 0); say.textContent = row ? 'Edge to edge, and not one lamp. You broke it and it has no idea.' : 'No lamps, and no harm done. That pattern cancels itself out.'; return; }
         say.textContent = k === 1 ? `You flipped one. It can see ${lampsWord(lit)}, and has to guess the rest.` : `You flipped ${k}. All it sees is ${lampsWord(lit)}.`;
       }
       const reset = () => { flipped.fill(0); secret = false; if (session) session.clear(); for (const b of peg) stage.paint(b); lamps(); stage.ask(); };
       async function fix() {
-        if (busy) return; if (!n()) { say.textContent = 'Nothing to fix. Break it first.'; return; } busy = true; set(); await ready; if (!alive) return;
+        if (busy) return; if (!n()) { say.textContent = 'Nothing to fix yet. Flip a few studs first.'; return; } busy = true; set(); await ready; if (!alive) return;
         if (!session) { say.textContent = 'The decoder did not load. Try again in a minute.'; busy = false; set(); return; }
         session.clear(); flipped.forEach((f, q) => { if (f) session.toggle(q, 'X'); }); const r = session.decode(), bits = [...r.cx].map(Number), todo = bits.length === Q ? bits.flatMap((b, i) => b ? [i] : []) : bits;
         say.textContent = todo.length ? `The decoder flips ${todo.length === 1 ? 'one' : todo.length} back.` : 'The decoder does nothing.'; await nap(still.matches ? 0 : 350);
@@ -132,24 +104,24 @@
 
   /* ---------- 4: the fridge. It says not to ---------- */
   Toys.thesis = {
-    hello: 'Don’t press the red button.', done: 'There. Now leave the red button alone.',
+    hello: 'The red button works.', done: 'Finished. The red button works.',
     play(stage, { tools, say, button }) {
       let busy = false, times = 0, alive = true; const red = tagged(stage, 'button')[0], loose = stage.B.filter(b => b.step >= 5);
       async function press() {
         if (busy) return; busy = true; b.disabled = true; times++;
-        if (still.matches) { loose.forEach(b => { b.s = 0; stage.write(b); }); stage.ask(); say.textContent = 'You pressed it.'; await nap(1200); if (!alive) return; loose.forEach(b => { b.s = 1; stage.write(b); }); stage.ask(); say.textContent = 'Everyone presses it.'; busy = false; b.disabled = false; return; }
+        if (still.matches) { loose.forEach(b => { b.s = 0; stage.write(b); }); stage.ask(); say.textContent = 'Warming up.'; await nap(1200); if (!alive) return; loose.forEach(b => { b.s = 1; stage.write(b); }); stage.ask(); say.textContent = 'Cold again.'; busy = false; b.disabled = false; return; }
         stage.tween(red, { dur: 260, go: u => { red.o[1] = -0.3 * Math.sin(u * Math.PI); }, end: () => { red.o[1] = 0; } }); Sound.click(1.5); await nap(480); if (!alive) return;
-        say.textContent = pickOne(['Oh.', 'Hm.', 'Ah.']); loose.forEach(b => {
+        say.textContent = 'Warming up.'; loose.forEach(b => {
           const f = stage.set.info[b.i], late = (11 - b.step) * 95 + Math.random() * 60, g = 46, y0 = f.lo[1], h = Math.max(0.05, y0), t1 = Math.sqrt(2 * h / g), side = [Math.random() - 0.5, Math.random() - 0.5], ax = [Math.random() - 0.5, 0.2, Math.random() - 0.5], w = (Math.random() - 0.5) * 420, flat = f.hi[1] - f.lo[1] > 1.4 && f.hi[0] - f.lo[0] < 1.6; let hit = false;
           stage.tween(b, { wait: late, dur: t1 * 1000 + 620, go: (u, ms) => {
             const t = ms / 1000; if (t < t1) { b.o = [side[0] * t * 2, -0.5 * g * t * t, side[1] * t * 2]; return; }
             if (!hit) { hit = true; Sound.click(b.vol, 0.7); } const s = t - t1, v = Math.min(13, Math.sqrt(2 * g * h) * 0.36); b.o = [side[0] * (t1 * 2 + s * 15), Math.max(-h, -h + v * s - 0.5 * g * s * s), side[1] * (t1 * 2 + s * 15)]; b.q = quat(flat ? [side[1], 0, -side[0]] : ax, flat ? Math.min(88, s * 260) : w * Math.min(s, 2 * v / g)); }, end() {} });
         });
-        await nap(1900); if (!alive) return; say.textContent = 'You pressed it.'; await nap(900); if (!alive) return; let end = 0;
+        await nap(1900); if (!alive) return; say.textContent = 'That is why it’s a red button.'; await nap(900); if (!alive) return; let end = 0;
         [...loose].sort((a, c) => a.step - c.step).forEach((b, i) => { const o = b.o.slice(), q = b.q; stage.tween(b, { wait: i * 16, dur: 380, go: u => { const k = 1 - smooth(u); b.o = o.map(x => x * k); b.o[1] += Math.sin(u * Math.PI) * 0.8; const m = [q[0] * k, q[1] * k, q[2] * k, 1 - (1 - q[3]) * k], l = Math.hypot(...m); b.q = m.map(x => x / l); }, end: () => { b.o = [0, 0, 0]; b.q = [0, 0, 0, 1]; Sound.click(b.vol, 0.5); } }); end = i * 16 + 400; });
-        await nap(end); if (!alive) return; say.textContent = times > 1 ? 'And again.' : 'Everyone presses it.'; busy = false; b.disabled = false;
+        await nap(end); if (!alive) return; say.textContent = 'Cold again.'; busy = false; b.disabled = false;
       }
-      const b = button('Press it anyway', press); tools.append(b);
+      const b = button('Press it', press); tools.append(b);
       const on = (x, y) => { const p = stage.project(stage.mid(red)); return Math.hypot(p[0] - x, p[1] - y) < Math.max(24, stage.eye.ppu); };
       stage.toy = { tap: (x, y) => { if (on(x, y)) press(); }, hover: (x, y) => { stage.canvas.style.cursor = on(x, y) ? 'pointer' : ''; } };
       return () => { alive = false; stage.canvas.style.cursor = ''; };
@@ -218,10 +190,10 @@
 
   /* ---------- 7: the duck. It does one thing ---------- */
   Toys.duck = {
-    hello: 'Tap it.', done: 'It does one thing. Tap it.',
+    hello: 'Tap it.', done: 'Finished. Tap it.',
     play(stage, { tools, say, button }) {
       const duck = tagged(stage, 'duck'), rings = stage.B.filter(b => b.step === 2 && /custom/.test(stage.set.info[b.i].name)), mid = [7.4, 2.6, 6.5]; let n = 0, busy = false;
-      const LINES = ['Quack.', 'Quack.', 'Quack, again.', 'That’s the one thing.', 'Quack.', 'It could do this all day.', 'Oh. Two things.'];
+      const LINES = ['Quack.', 'Quack.', 'Quack.', 'Quack.', 'Quack.', 'Quack.', 'Oh.'];
       function quack() {
         if (busy) return; const big = n % 7 === 6; say.textContent = LINES[n % 7]; n++; Sound.quack(); if (still.matches) return; busy = true;
         hop(stage, duck, { high: big ? 6.5 : 1.9, dur: big ? 900 : 430, about: mid, lean: big ? u => 360 * smooth(u) : 9, land() { busy = false; Sound.click(12, 0.8); rings.forEach((b, i) => { stage.hinge(b, [7.4, 1, 6.5]); stage.tween(b, { wait: i * 60, dur: 420, go: u => { b.s = 1 + 0.12 * Math.sin(u * Math.PI); }, end: () => { b.s = 1; } }); }); } });
