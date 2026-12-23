@@ -1,9 +1,9 @@
 {{Short description|Small programs made for fun}}
 {{pp-semi}}
 {{Hatnote|For programs made for work, see [[stabilizer-qec]] and [[ft-algorithms]].}}
-[[Jasper Sands]] has made a number of '''web applications''' for fun. They are free to use, and none of them is on Sands's official website.
+[[Jasper Sands]] has made a number of '''web applications''' for fun. Two of the four are about circuits, though not the same kind.
 
-{| class="wikitable"
+{| class="wikitable stack"
 |+ Web applications
 ! scope="col" | Name !! scope="col" | What it does !! scope="col" | Address
 |-

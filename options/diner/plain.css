@@ -1,4 +1,63 @@
-/* plain.css: what a picky eater gets. One typeface, one size, nothing touching. Also used for printing. */
-body { background: #fff; color: #000; font: 400 17px/1.6 Arial, Helvetica, sans-serif; }
-#menu, .wall, .window, .floor { display: block; max-width: 34em; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3, h4, p, li, a, b, span { font-size: 1em; font-weight: 400; }
+/* plain.css: for picky eaters, and for printers. One font, one size, one column, and nothing touching anything. */
+
+html, body { background: #fff; }
+body { color: #000; font: 400 17px/1.6 Arial, Helvetica, sans-serif; }
+#menu, .wall, .window, .floor { padding: 0 28px; background: #fff; }
+#menu { padding-top: 56px; }
+.sheet, .fresh, .mat, .off, .wall__in, .window__row, .floor__card { max-width: 600px; margin: 0 auto; }
+h1, h2, h3, h4 { margin: 0; font: 700 17px/1.6 Arial, Helvetica, sans-serif; }
+p, ul, ol, dl, figure, figcaption { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+i { font-style: normal; }
+a, .inline { color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (hover: hover) { a:hover { background: #000; color: #fff; } }
+.inline { padding: 0; border: 0; background: none; font: inherit; }
+
+/* 7rem between everything. That's the whole idea. */
+.item, .sign, .readerboard, .switch, .contents, .mat__head, .head, .story__text > h2, .worked__h, .smallprint > h2, .smallprint p, .off__head, .wall__head, .hours, .floor__card > * { margin-bottom: 7rem; }
+.fresh, .inside, .mat, .dessert, .story, .off, .cook, .wall, .window, .floor { padding-top: 3rem; }
+.item p, .item ul, .item h3, .item .links { margin-bottom: 1.6rem; }
+.item > :last-child, .item div > :last-child { margin-bottom: 0; }
+
+/* names of the real things, not the jokes */
+.food-name, .price i, .contents i, .miles i, .add { display: none; }
+.dish__name { display: block; }
+.real { display: block; }
+.side .real::first-letter, #thesis .real::first-letter, .price b::first-letter { text-transform: uppercase; }
+.price b { font-weight: 400; }
+.price { display: block; }
+
+/* the sign, spelled out */
+.sign .vh, .readerboard .vh { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
+.sign__art { display: none; }
+
+.contents a { display: inline-flex; flex-direction: column; min-height: 44px; margin-bottom: 2.4rem; }
+.contents a { text-decoration: none; } .contents span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.contents b { font-weight: 400; }
+.links { display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+.links a, .hours a, .floor__ask a, .sidelist a, .sweet a, .worked a, .floor__ask .inline { display: inline-flex; align-items: center; min-height: 44px; }
+.miles li, .hours li { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 2rem; }
+.miles b, .miles span { font-weight: 400; }
+.hours span, .forhire__box b { font-weight: 400; }
+.forhire h2 span { display: inline; }
+
+.switch button { display: flex; align-items: center; gap: 20px; min-height: 48px; padding: 0; border: 0; background: none; color: #000; font: 700 17px/1.6 Arial, Helvetica, sans-serif; text-align: left; }
+.switch__track { position: relative; flex: none; width: 72px; height: 40px; border: 2px solid #000; border-radius: 20px; background: #fff; }
+.switch__plate { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #000; transition: transform .25s; }
+[aria-checked="true"] .switch__plate { transform: translateX(32px); }
+.switch__note { margin-top: 1.6rem; }
+
+/* one photo of the cook would be fine. The frames are the problem. */
+.frames { display: block; }
+.fr button { display: block; width: 100%; max-width: 320px; margin-bottom: 1.6rem; padding: 0; border: 0; background: none; }
+.fr { margin-bottom: 7rem; }
+
+@media print {
+  html:not(.picky) .full { display: revert; } html:not(.picky) .plain { display: none; }
+  .item, .sign, .readerboard, .contents, .head, .mat__head, .worked__h, .smallprint p, .fr { margin-bottom: 1.4rem; break-inside: avoid; }
+  .fresh, .inside, .mat, .dessert, .story, .off, .cook, .wall, .window, .floor { padding-top: 0; }
+  .item p, .item ul, .item h3, .item .links { margin-bottom: .3rem; }
+  .links { flex-direction: row; gap: 1.8rem; } .links a, .hours a, .sidelist a, .sweet a, .worked a { min-height: 0; }
+  .miles li, .hours li { flex-direction: row; gap: .8rem; margin-bottom: .15rem; } .hours li span { width: 6rem; } .head, .worked__h, .mat__head, .story__text > h2, .smallprint > h2 { margin-bottom: .8rem; break-after: avoid; } h2, h3, h4 { break-after: avoid; }
+  .switch, .contents, .sauce, .floor { display: none !important; }
+}

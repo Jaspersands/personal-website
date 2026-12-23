@@ -122,7 +122,7 @@ Every entry is taken from the memoir or its photographic supplement.<ref name="m
 | {{Partial|Twice{{efn|Once in the belief that it was dessert.}}}} || {{Yes}}
 |-
 ! scope="row" | Pizza
-| {{Yes|Every school lunch}} || {{Yes|"Unbeaten"}}
+| {{Yes|Every cafeteria lunch}} || {{Yes|"Unbeaten"}}
 |-
 ! scope="row" | Rice
 | {{No|Never tried}} || {{Yes}}

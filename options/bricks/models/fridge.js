@@ -15,7 +15,7 @@
   const loom = (deg, r0, r1, y0, y1, n, colour, s = 1) => Array.from({ length: n }, (_, i) => {
     const a = (deg + (i - (n - 1) / 2) * 5.5) * RAD, h = y1 - y0, P = (r, y) => [r * Math.cos(a), y, -r * Math.sin(a)], o = P(r0, y0);
     const path = [P(r0, y0), P(r0 + 0.05, y0 + h * 0.2), P(r1 + 0.55 * s, y0 + h * 0.36), P(r1 + 0.62 * s, y0 + h * 0.6), P(r0 - 0.05, y0 + h * 0.66), P(r0 - 0.1, y0 + h * 0.44), P(r1 + 0.1, y0 + h * 0.4), P(r1, y0 + h * 0.8), P(r1, y1)].map(p => p.map((v, k) => v - o[k]));
-    return ['hose', colour, X + o[0], W(o[1]), Z + o[2], { path, r: 0.055, bend: 6, seg: 7, from: up }];
+    return ['hose', colour, X + o[0], W(o[1]), Z + o[2], { path, r: 0.055, bend: 6, seg: 7, from: up, kind: colour + ' cable' }];
   });
   // heights of the five stages, top to bottom, and how wide each one is
   const Y = [15.6, 13.2, 10.5, 8.3, 6.5, 4.8], R = [4.0, 3.55, 3.15, 2.75, 2.4, 2.05];
@@ -27,7 +27,7 @@
     { say: 'Two legs, taller than you think.', bricks: [0, 1, 2, 3].flatMap(i => [['brick 2x2', i % 2 ? 'pale' : 'white', 0, 2 + i * 9, 3, { h: 9 }], ['brick 2x2', i % 2 ? 'pale' : 'white', 12, 2 + i * 9, 3, { h: 9 }]]) },
     { say: 'A beam across the top.', bricks: [['brick 7x4', 'white', 0, 38, 2, { h: 3 }], ['brick 7x4', 'white', 7, 38, 2, { h: 3 }], ['tile 4x4', 'pale', 5, 41, 2]] },
     { say: 'Pump, pipe, one red button. Do not press the button.', bricks: [
-      ['round 2x2', 'dark', 6, 42, 3, { h: 3 }], ['round 2x2', 'silver', 6, 45, 3, { h: 2 }], ['round 1x1', 'dark', 3, 41, 3, { h: 3 }], ['round 1x1', 'dark', 11, 41, 3, { h: 3 }], ['round 1x1', 'red', 11, 41, 4, { h: 2 }],
+      ['round 2x2', 'dark', 6, 42, 3, { h: 3 }], ['round 2x2', 'silver', 6, 45, 3, { h: 2 }], ['round 1x1', 'dark', 3, 41, 3, { h: 3 }], ['round 1x1', 'dark', 11, 41, 3, { h: 3 }], ['round 1x1', 'red', 11, 41, 4, { h: 2, tag: 'button' }],
       ['hose', 'dark', 6.4, 44, 4, { path: [[0, 0, 0], [-1.2, 0.2, 0], [-2.4, 0.6, -0.3], [-2.9, -0.2, -0.5]], r: 0.16 }]
     ] },
     { say: 'From here on, everything clicks in from below. First stage.', from: up, bricks: [...posts(3.1, Y[1] + 0.3, 15.2, 4, 45, 'silver', 0.12), can(-0.9, 0.2, Y[1], 15.2, 0.62, 'silver'), can(1.0, -0.4, Y[1], 15.2, 0.4, 'white'), disc(Y[1], R[1])] },

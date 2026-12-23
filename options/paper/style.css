@@ -1,0 +1,398 @@
+/* style.css
+ *
+ * Everything is measured from a real paper (Imran and Sands 2026) in big points, 72 to the inch, on a page of
+ * 612 by 792. --u is one big point on this screen, so 10.91 of them are the body type of an 11pt article.
+ * Change --u and the whole document scales, on screen and in print.
+ */
+
+/* ------------------------------------------------------------------ type
+   Latin Modern, the outline version of Computer Modern. LaTeX does not scale one font: each size has its own drawing. */
+@font-face { font-family: "LM 17"; src: url("fonts/roman17.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 12"; src: url("fonts/roman12.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 12"; font-weight: 700; src: url("fonts/roman12-bold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 10"; src: url("fonts/roman10.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 10"; font-style: italic; src: url("fonts/roman10-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 10"; font-weight: 700; src: url("fonts/roman10-bold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 9"; src: url("fonts/roman9.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 9"; font-style: italic; src: url("fonts/roman9-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 9"; font-weight: 700; src: url("fonts/roman10-bold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM 8"; src: url("fonts/roman8.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM Mono"; src: url("fonts/mono10.woff2") format("woff2"); font-display: swap; }
+
+@font-face { font-family: "LM Math"; src: url("fonts/math-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LM Symbols"; src: url("fonts/math-symbols.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --u: 1.5582px;                         /* 17px body */
+  --lead: 13.55;                         /* body leading, in points */
+  --paper: #fff;
+  --ink: #000;
+  --field: #53575a;                      /* what a PDF lies on */
+  --cite: #0f0;                          /* hyperref's default boxes: nobody chose these */
+  --link: #f00;
+  --url: #0ff;
+  --serif: "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif;
+  --body: "LM 10", "LM Symbols", var(--serif);
+  --small: "LM 9", "LM Symbols", var(--serif);
+  --mono: "LM Mono", "Latin Modern Mono", "CMU Typewriter Text", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--paper); text-rendering: geometricPrecision; font-synthesis: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+::selection { background: #b4d5fe; }
+
+.skip { position: absolute; left: 8px; top: -80px; z-index: 30; padding: 12px 16px; background: #fff; color: #000; font: 16px/20px var(--body); border: 1px solid var(--link); }
+.skip:focus { top: 8px; }
+
+#paper {
+  position: relative;
+  margin: 0 auto;
+  padding: calc(var(--u) * 30) 22px calc(var(--u) * 60);
+  max-width: calc(var(--u) * 371 + 44px);          /* 34em of text */
+  font: calc(var(--u) * 10.91) / calc(var(--u) * var(--lead)) var(--body);
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Text appears once its lines are set, or after a moment regardless. */
+.js:not(.ready) #paper > * { animation: late 0s 1.8s both; }
+@keyframes late { from { visibility: hidden; } to { visibility: visible; } }
+
+/* ------------------------------------------------------------------ paragraphs */
+p { margin: 0; text-align: justify; text-indent: calc(var(--u) * 16.9); }
+p.ni, p.run, p.cont, header p, .thm p, .proof p, .rem p, .fn p, .tnote { text-indent: 0; }
+em em, .thm em i { font-style: normal; }
+b, strong, th { font-weight: 700; }
+
+/* A paragraph that tex.js has set: every line is one unbreakable run, and only .bk may break. */
+.set { white-space: nowrap; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.bk { white-space: normal; }
+.hy::after { content: "-"; content: "-" / ""; }
+.overfullrule { display: inline-block; width: calc(var(--u) * 5); height: calc(var(--u) * 9.6); margin-right: calc(var(--u) * -5); vertical-align: calc(var(--u) * -2.6); background: #000; }
+
+/* ------------------------------------------------------------------ links, with hyperref's boxes */
+a { color: inherit; text-decoration: none; }
+a.c, a.r, a.u { outline: 1px solid var(--link); outline-offset: 1px; -webkit-tap-highlight-color: transparent; }
+a.c { outline-color: var(--cite); outline-offset: 0; }
+a.u { outline-color: var(--url); }
+a.r:active, a.c:active, a.u:active { background: #000; color: #fff; }      /* acrobat inverts a link while it is pressed */
+a.c, a.fm { position: relative; }
+a.c::after, a.fm::after { content: ""; position: absolute; inset: -.75em -.6em; }
+a.act { cursor: pointer; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.docked #outline a:focus-visible { outline-color: #fff; }
+.tt { font-family: var(--mono); white-space: nowrap; }
+.whole { white-space: nowrap; }
+
+sup, sub { font: .73em/0 "LM 8", "LM Symbols", var(--serif); font-style: normal; font-weight: 400; vertical-align: baseline; position: relative; }
+sup { top: -.5em; }
+sub { top: .22em; }
+
+/* ------------------------------------------------------------------ mathematics */
+.m { font-family: "LM 10", "LM Symbols", var(--serif); font-style: normal; white-space: nowrap; word-spacing: -.055em; }
+.m i { font-family: "LM Math", "LM 10", var(--serif); font-style: normal; }
+.m sup { margin-left: .04em; }
+.thm em .m { font-style: normal; }
+.eq { position: relative; margin: calc(var(--u) * 10.95) 0; text-align: center; }
+.eqno { position: absolute; right: 0; top: 0; }
+
+/* ------------------------------------------------------------------ title block */
+.top { display: flow-root; text-align: center; }
+.top p { text-align: center; text-wrap: balance; hyphens: none; }
+h1 { margin: calc(var(--u) * 12) 0 0; font: 400 calc(var(--u) * 17.22) / calc(var(--u) * 22) "LM 17", var(--serif); }
+.author { margin-top: calc(var(--u) * 13.37); font: calc(var(--u) * 11.96) / calc(var(--u) * 14.5) "LM 12", var(--serif); }
+.affil { font-size: calc(var(--u) * 9.96); line-height: calc(var(--u) * 13.9); }
+.author + .affil { margin-top: calc(var(--u) * 12); }
+.where { margin-top: calc(var(--u) * 4.4); }
+.where a { margin: 0 .42em; }
+.date { margin-top: calc(var(--u) * 9.4); font: calc(var(--u) * 11.96) / calc(var(--u) * 14.5) "LM 12", var(--serif); }
+.stamp { position: absolute; z-index: 1; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; color: #808080; font: calc(var(--u) * 19.9) / 1 "Times New Roman", "Nimbus Roman", Tinos, Times, serif; text-indent: 0; pointer-events: none; }
+
+.abs-head { margin: calc(var(--u) * 26) 0 calc(var(--u) * 5.73); text-align: center; font: 700 calc(var(--u) * 9.96) / calc(var(--u) * 12) var(--body); }
+.abs { margin: 0 calc(var(--u) * 27.3); font-size: calc(var(--u) * 9.96); line-height: calc(var(--u) * 11.95); text-indent: calc(var(--u) * 14.9); }
+.kw { margin-top: calc(var(--u) * 6); text-indent: 0; }
+
+/* ------------------------------------------------------------------ headings */
+h2 { margin: calc(var(--u) * 17.67) 0 calc(var(--u) * 9.49); font: 700 calc(var(--u) * 14.35) / calc(var(--u) * 18) "LM 12", var(--serif); }
+h3 { margin: calc(var(--u) * 14.66) 0 calc(var(--u) * 6.59); font: 700 calc(var(--u) * 11.96) / calc(var(--u) * 15) "LM 12", var(--serif); }
+h2:has(.no), h3 { display: flex; }                                   /* a long heading hangs from its number */
+h2 + h3 { margin-top: calc(var(--u) * -.6); }
+.no { margin-right: 1em; }
+
+/* ------------------------------------------------------------------ theorems */
+.thm, .proof, .rem { margin: calc(var(--u) * 8.95) 0; }
+.qed { display: inline-block; width: calc(var(--u) * 6.9); height: calc(var(--u) * 7.4); border: max(1px, calc(var(--u) * .4)) solid #000; }
+
+/* ------------------------------------------------------------------ lists */
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.itemize, .enum { margin: calc(var(--u) * 8.95) 0; padding-left: calc(var(--u) * 21.8); }
+.itemize li, .enum li { position: relative; margin: calc(var(--u) * 5) 0; text-align: justify; }
+.itemize li::before { content: "•"; position: absolute; left: calc(var(--u) * -10.9); }
+.enum { counter-reset: item; }
+.enum li { counter-increment: item; }
+.enum li::before { content: counter(item) "."; position: absolute; right: 100%; margin-right: .5em; }
+.bib { counter-reset: item; padding-left: calc(var(--u) * 22.6); }
+.bib li { counter-increment: item; position: relative; margin: calc(var(--u) * 7) 0; text-align: justify; }
+.bib li::before { content: "[" counter(item) "]"; position: absolute; right: 100%; margin-right: .5em; }
+li.cont { counter-increment: none; }
+li.cont::before { content: none !important; }
+.run { margin-top: calc(var(--u) * 9); }
+
+/* ------------------------------------------------------------------ figures and tables */
+figure { margin: calc(var(--u) * 19) 0; }
+figcaption { margin-top: calc(var(--u) * 10); text-align: justify; }
+figcaption.one { text-align: center; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.plate { position: relative; margin: 0 auto; }
+.plate img { width: 100%; }
+.plate svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--small); fill: #000; stroke: none; }
+svg .mi { font-family: "LM Math", var(--serif); }
+
+table { border-collapse: collapse; margin: 0 auto; font: calc(var(--u) * 8.97) / calc(var(--u) * 11) var(--small); }
+th, td { padding: 0 calc(var(--u) * 6); text-align: left; vertical-align: top; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+.bt { border-top: max(1.4px, calc(var(--u) * .87)) solid #000; border-bottom: max(1.4px, calc(var(--u) * .87)) solid #000; }
+.bt th { font-weight: 400; }
+.bt thead th { padding-top: calc(var(--u) * 3.6); padding-bottom: calc(var(--u) * 2.4); border-bottom: max(1px, calc(var(--u) * .55)) solid #000; }
+.bt tbody tr:first-child td { padding-top: calc(var(--u) * 2.9); }
+.bt tbody tr:last-child td { padding-bottom: calc(var(--u) * 3); }
+.bt tfoot td { padding-top: calc(var(--u) * 2.9); padding-bottom: calc(var(--u) * 3); border-top: max(1px, calc(var(--u) * .55)) solid #000; }
+.bt .n { text-align: right; }
+.bt .void td { height: calc(var(--u) * 13); }
+.wide td + td { padding-top: 0; }
+.wide tbody tr + tr td { padding-top: calc(var(--u) * 3); }
+.wide tbody tr:last-child td { padding-bottom: calc(var(--u) * 3.4); }
+.when td:first-child { white-space: nowrap; }
+.tnote { width: fit-content; margin: calc(var(--u) * 3) auto 0; font: calc(var(--u) * 8.97) / calc(var(--u) * 11) var(--small); text-align: left; }
+.latex { white-space: nowrap; }
+.latex span:first-child { font-size: .7em; margin-left: -.36em; margin-right: -.15em; vertical-align: .2em; line-height: 0; }
+.latex span:last-child { margin-left: -.1667em; margin-right: -.125em; vertical-align: -.5ex; line-height: 0; }
+
+.contact, .history { margin: calc(var(--u) * 8.95) 0; font: inherit; }
+.contact th, .history th { font-weight: 400; text-align: left; }
+.contact td, .contact th { padding-top: calc(var(--u) * 1.5); padding-bottom: calc(var(--u) * 1.5); }
+.history td, .history th { padding-top: calc(var(--u) * 1.2); padding-bottom: calc(var(--u) * 1.2); }
+.history td, .history th { padding-right: calc(var(--u) * 12); padding-left: 0; }
+.history th, .history td:not(:last-child) { white-space: nowrap; }
+
+pre { margin: 0; font: calc(var(--u) * 9.4) / calc(var(--u) * 12) var(--mono); white-space: pre; overflow-x: auto; hyphens: none; }
+.bibtex { position: relative; margin: calc(var(--u) * 6) 0 calc(var(--u) * 10); }
+.copy { position: absolute; right: 2px; bottom: 0; }
+
+/* ------------------------------------------------------------------ footnotes */
+.fn { margin: calc(var(--u) * 5) 0; font: calc(var(--u) * 8.97) / calc(var(--u) * 10.9) var(--small); }
+.fn sup { font-size: .68em; top: -.42em; margin-right: .12em; }
+.fn sup a sup { margin: 0; }
+.fn p > sup:first-child { display: inline-block; width: calc(var(--u) * 16.1); padding-right: calc(var(--u) * .7); margin: 0; text-align: right; }
+.fn p > sup:first-child a { outline: none; }
+
+/* On a phone a footnote opens where it is marked, rule and all. */
+html:not(.sheets) .js-fn { display: none; }
+.opened { display: block; white-space: normal; padding: calc(var(--u) * 5) 0 calc(var(--u) * 7); font: calc(var(--u) * 9.3) / calc(var(--u) * 12.4) var(--small); font-style: normal; text-align: left; text-indent: 0; }
+.opened::before { content: ""; display: block; width: 40%; margin-bottom: calc(var(--u) * 3); border-top: 1px solid #000; }
+.opened sup:first-child { margin-right: .3em; }
+
+/* ------------------------------------------------------------------ the live figures */
+.choose { display: flex; justify-content: center; align-items: center; margin-bottom: calc(var(--u) * 5); font: calc(var(--u) * 9.96) / 1 var(--body); }
+.choose a { min-width: 1.4em; padding: .1em .2em; margin: 0 .5em; text-align: center; cursor: pointer; position: relative; }
+.choose a::after { content: ""; position: absolute; inset: -14px -.5em; }
+.choose a[aria-checked="true"] { outline-color: transparent; background: #000; color: #fff; }
+#patch { width: calc(var(--u) * 214); }
+#stars { width: 100%; }
+#plot { width: calc(var(--u) * 330); }
+#map { width: calc(var(--u) * 236); }
+#patch, #patch *, #plot svg, #map svg { touch-action: manipulation; }
+.qubit { cursor: pointer; }
+.qubit:focus, .dot:focus { outline: none; }
+.qubit:focus-visible .ring { stroke: #000; stroke-width: 3; }
+.hit { fill: transparent; stroke: none; }
+
+.fnp { display: block; text-align: justify; }
+
+/* photographs of different shapes, all the same height in a row, as subfigures are */
+.gallery .row { display: flex; gap: calc(var(--u) * 12); margin: calc(var(--u) * 8.95) 0 calc(var(--u) * 14); }
+.gallery .row figure { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+.gallery figcaption { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 9.96); line-height: calc(var(--u) * 11.95); }
+.gallery .row figure:only-child { flex: none; width: calc(var(--u) * 320); margin: 0 auto; }
+.gallery .row #photo-9 { width: calc(var(--u) * 142); }
+
+/* the author, as the IEEE prints them */
+.bio { display: flow-root; margin: calc(var(--u) * 24) 0 0; }
+.bio img { float: left; width: calc(var(--u) * 72); height: calc(var(--u) * 88); object-fit: cover; object-position: 50% 30%; margin: calc(var(--u) * 2.4) calc(var(--u) * 11) 0 0; }
+.bio p { font: calc(var(--u) * 8.97) / calc(var(--u) * 10.9) var(--small); }
+.sheets .bio { display: flex; align-items: flex-start; }
+.sheets .bio p { flex: 1; }
+
+.photo img { width: 100%; }
+.sheets #figure-5 img { width: calc(var(--u) * 210); }
+.sheets #figure-6 img { width: calc(var(--u) * 176); }
+.sheets #figure-7 img { width: calc(var(--u) * 340); }
+.sheets #figure-8 img { width: calc(var(--u) * 340); }
+.sheets #figure-9 img { width: calc(var(--u) * 210); }
+
+/* ------------------------------------------------------------------ one column: phones, tablets, windows beside other things */
+html:not(.sheets) #paper { --lead: 14.7; padding-top: 30px; }
+html:not(.sheets) .stamp { left: 0; top: 44px; font-size: 18px; color: #767676; }
+html:not(.sheets) .top, html:not(.sheets) .abs-head { margin-left: 14px; margin-right: 14px; }
+html:not(.sheets) .abs { margin-left: 16px; margin-right: 16px; }
+html:not(.sheets) h1 { margin-top: 4px; }
+html:not(.sheets) .where { line-height: 2.2; }
+html:not(.sheets) [id] { scroll-margin-top: 14px; }
+html:not(.sheets) .abs { line-height: calc(var(--u) * 13.2); }
+html:not(.sheets) figure { margin: calc(var(--u) * 17) 0; }
+html:not(.sheets) .photo img, html:not(.sheets) .gallery .row figure:only-child { width: 100% !important; }
+html:not(.sheets) .gallery .row { gap: 14px; }
+html:not(.sheets) #patch { width: min(100%, 400px); }
+html:not(.sheets) #plot { width: min(100%, 520px); }
+html:not(.sheets) #map { width: min(100%, 400px); }
+html:not(.sheets) .bt { width: 100%; font-size: calc(var(--u) * 9.4); line-height: calc(var(--u) * 11.9); }
+html:not(.sheets) #table-1 .bt, html:not(.sheets) #table-3 .bt { width: auto; min-width: 74%; }
+html:not(.sheets) .fn, html:not(.sheets) .bio p { font-size: calc(var(--u) * 9.3); line-height: calc(var(--u) * 12.4); }
+
+@media (min-width: 701px) {
+  /* a tablet has a margin for the stamp, and is too wide to be filled with a face */
+  html:not(.sheets) .stamp { left: -32px; font-size: 22px; }
+  html:not(.sheets) #figure-5 img { width: 72% !important; }
+  html:not(.sheets) #figure-6 img, html:not(.sheets) #figure-9 img, html:not(.sheets) .gallery .row #photo-9 { width: 60% !important; }
+}
+
+@media (max-width: 700px) {
+  :where(.flat) .itemize, :where(.flat) .enum { padding-left: 1.7em; }
+  :where(.flat) .itemize li::before { left: -1em; }
+  :where(.flat) .bib { padding-left: 0; }
+  :where(.flat) .bib li { padding-left: 2.05em; text-align: left; hyphens: manual; -webkit-hyphens: manual; }     /* too narrow to justify addresses */
+  :where(.flat) .bib li::before { right: auto; left: 0; }
+  :where(.flat) th, :where(.flat) td { padding: 0 6px; }
+  :where(.flat) .when, :where(.flat) .when thead, :where(.flat) .when tbody, :where(.flat) .when tr, :where(.flat) .when td { display: block; }
+  :where(.flat) .when thead { display: none; }
+  :where(.flat) .when td { padding: 0 !important; }
+  :where(.flat) .when tr { padding: 7px 0; }
+  :where(.flat) .when td:first-child { float: right; padding-left: 10px !important; }
+  :where(.flat) .when td:last-child { clear: both; }
+  :where(.flat) .history, :where(.flat) .history tbody { display: block; }
+  :where(.flat) .history tr { display: grid; grid-template-columns: 4.7em 1fr; padding: 5px 0; }
+  :where(.flat) .history th { grid-row: 1 / 3; }
+  :where(.flat) .history td { grid-column: 2; padding: 0; }
+  :where(.flat) .gallery .row { flex-direction: column; gap: calc(var(--u) * 17); margin: calc(var(--u) * 17) 0; }
+  :where(.flat) .gallery .row figure { flex: none; }
+  :where(.flat) pre { font-size: min(calc(var(--u) * 9.4), 3.75vw); }
+  :where(.flat) .choose { justify-content: space-between; max-width: 400px; margin: 0 auto 14px; }
+  :where(.flat) .choose a { margin: 0; }
+}
+
+/* ------------------------------------------------------------------ sheets, on anything wide enough */
+.sheets, .sheets body { background: var(--field); }
+.sheets #paper { max-width: none; padding: 14px 0; }
+.sheets:not(.docked) #paper { padding-bottom: 61px; }
+.sheets #paper.galley { position: absolute; left: 0; top: 0; width: calc(var(--u) * 468); padding: 0; visibility: hidden; }
+.galley > .fn, .galley > figure { position: absolute; left: 0; top: 0; width: 100%; margin: 0; }
+.sheet { position: relative; width: calc(var(--u) * 612); height: calc(var(--u) * 792); margin: 0 auto 14px; background: var(--paper); overflow: hidden; }
+.text { position: absolute; left: calc(var(--u) * 72); width: calc(var(--u) * 468); top: calc(var(--u) * 73.5); height: calc(var(--u) * 646.5); }
+.flow > :first-child, .flow > :is(ul, ol, .gallery):first-child > :first-child { margin-top: 0; }
+.text .tops > figure { margin: 0 0 calc(var(--u) * 19.5); }
+.here { margin: calc(var(--u) * 16) 0; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; }
+.foot > figure { margin: calc(var(--u) * 19.5) 0 0; }
+.notes::before { content: ""; display: block; width: calc(var(--u) * 187.2); margin: calc(var(--u) * 8) 0 calc(var(--u) * 2.6); border-top: max(1px, calc(var(--u) * .4)) solid #000; }
+.notes .fn { margin: 0; }
+.folio { position: absolute; left: 0; right: 0; top: calc(var(--u) * 740.4); text-align: center; }
+.sheets .stamp { left: calc(var(--u) * 21); bottom: calc(var(--u) * 210); }
+.sheets .top h1 { margin-top: calc(var(--u) * 31); }
+.sheets .text [id] { scroll-margin-top: calc(var(--u) * 24); }        /* a jump lands with some air above it */
+.sheet { scroll-margin-top: 14px; }
+.spread:not(.galley) { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 14px; }
+.spread .sheet { margin: 0; }
+
+/* ------------------------------------------------------------------ contents */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 22px env(safe-area-inset-bottom); background: #fff; border-top: 1px solid #000; font: 15.5px/20px var(--body); }
+.now { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.now b { margin-right: .8em; }
+#contents-button { min-height: 46px; margin: 0 -8px 0 0; padding: 0 8px; border: 0; background: none; color: #000; font: inherit; cursor: pointer; }
+#contents-button span { padding: 1px 2px; outline: 1px solid var(--link); }
+.open .now { visibility: hidden; }
+.sheets #bar { background: #3b3e41; border-color: #2c2e30; color: #f1f3f4; }
+.sheets #contents-button span { background: #fff; }
+.docked #bar { display: none; }
+html:not(.js) :is(#bar, #outline, .copy) { display: none; }           /* the words need no script, but these do */
+
+#outline { display: none; position: fixed; inset: 0; z-index: 11; overflow: auto; overscroll-behavior: contain; padding: 26px 24px 90px; background: #fff; }
+.open #outline { display: block; }
+.toc-title { margin: 0 auto 12px; max-width: 34rem; font: 700 22px/28px "LM 12", var(--serif); text-indent: 0; text-align: left; }
+.toc { max-width: 34rem; margin: 0 auto; font: 17px/20px var(--body); }
+.toc li { min-height: 40px; }
+.toc a { display: flex; align-items: center; min-height: 40px; }
+.toc b { flex: 0 0 1.7em; }
+.toc .t { font-weight: 700; outline: 1px solid var(--link); outline-offset: 1px; }
+.toc .t i { font-size: .92em; font-weight: 400; white-space: nowrap; }
+.toc .pg { margin-left: auto; padding-left: 1em; }
+.toc-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; max-width: 34rem; margin: 14px auto 0; font: 17px/20px var(--body); }
+.toc-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--url); }
+
+/* docked beside the sheets it looks like the outline of a PDF viewer */
+.docked #outline { display: block; right: auto; width: 262px; padding: 20px 10px 20px 16px; background: transparent; color: #f1f3f4; font: 14px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.docked #paper:not(.galley) { margin-left: 262px; }
+.docked .toc-title { display: flex; justify-content: space-between; margin: 0 8px 10px 6px; font: inherit; color: #d5d8da; }
+.at { font-variant-numeric: tabular-nums; }
+.docked .toc, .docked .toc-links { margin: 0; font: inherit; }
+.docked .toc li { min-height: 0; }
+.docked .toc a { min-height: 30px; padding: 4px 8px 4px 6px; border-radius: 3px; }
+.docked .toc a:hover, .docked .toc-links a:hover { background: #6a6f73; }
+.docked .toc a[aria-current] { background: #3b3e41; }
+.docked .toc a:hover :is(b, i, .pg) { color: #fff; }
+.docked .toc b { flex-basis: 22px; font-weight: 400; color: #d5d8da; }
+.docked .toc .t { outline: none; font-weight: 400; }
+.docked .toc .t i { font-style: normal; font-size: 13px; color: #d5d8da; }
+.docked .toc .pg { color: #d5d8da; font-variant-numeric: tabular-nums; }
+.docked .toc-links { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid #7d8286; }
+.docked .toc-links a { justify-content: flex-start; min-height: 30px; padding: 4px 8px 4px 28px; border: 0; border-radius: 3px; }
+
+@media (pointer: coarse) { .docked .toc a, .docked .toc-links a { min-height: 44px; } }
+
+/* ------------------------------------------------------------------ the small card that previews a link */
+#card { position: absolute; z-index: 10; width: fit-content; max-width: calc(var(--u) * 268); max-height: 70vh; overflow: auto; padding: calc(var(--u) * 9) calc(var(--u) * 10); background: #fff; border: 1px solid #000; font: calc(var(--u) * 9.96) / calc(var(--u) * 12.4) var(--body); }
+.sheets #card { box-shadow: 0 1px 5px #0004; }
+#card[hidden] { display: none; }
+#card p { text-indent: 0; }
+#card figure, #card .thm, #card .rem, #card .proof, #card .eq { margin: 0; }
+#card .eq { padding-right: 3em; }
+#card .proof { margin-top: calc(var(--u) * 5); }
+#card img, #card .plate { width: 100% !important; }
+#card.pic { width: calc(var(--u) * 230); }
+#card figcaption { font-size: calc(var(--u) * 8.97); line-height: calc(var(--u) * 11); }
+#card .warn { font: calc(var(--u) * 8.4) / calc(var(--u) * 11.2) var(--mono); text-indent: 0; text-align: left; overflow-wrap: anywhere; }
+#card .but { margin-top: calc(var(--u) * 6); text-align: left; }
+/* under a finger it comes up from the bottom of the window instead */
+#card.low { position: fixed; z-index: 14; left: 0; right: 0; bottom: 0; width: auto !important; max-width: 620px; margin: 0 auto; max-height: 64vh; padding: 20px 22px calc(18px + env(safe-area-inset-bottom)); border-width: 1px 0 0; font-size: 17px; line-height: 22px; }
+#card.low p { text-align: left; }
+#card.low .go { margin-top: 16px; }
+#card.low .go a { display: inline-block; padding: 12px 14px; margin-right: 14px; line-height: 20px; outline-offset: -1px; cursor: pointer; }
+#card.low.pic img { max-height: 38vh; width: auto !important; max-width: 100%; }
+.flash { background: #ff0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .flash { animation: flash 1.4s ease-out both; }
+  @keyframes flash { 0%, 55% { background-color: #ff0; } 100% { background-color: transparent; } }
+}
+
+/* ------------------------------------------------------------------ paper, the other kind */
+@media print {
+  @page { margin: 0; }
+  :root { --u: 1.33333px !important; }
+  html, body, .sheets, .sheets body { background: #fff; }
+  #outline, #bar, #card, .skip, .sr, .copy { display: none !important; }
+  #paper { print-color-adjust: exact; -webkit-print-color-adjust: exact; }      /* the overfull bar is ink, not background */
+  .sheets #paper { display: block; margin: 0 !important; padding: 0 !important; }
+  .sheets .sheet { margin: 0 calc((100vw - 8.5in) / 2); break-after: page; break-inside: avoid; }
+  .sheets .sheet:last-child { break-after: auto; }
+  html:not(.sheets) #paper { padding: .9in; max-width: none; }
+  html:not(.sheets) .js-fn { display: block; }
+  figure, .thm, .proof, .rem, li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+/* A4 is narrower and taller than Letter; the browser shrinks the sheet to fit, and this centres it */
+@media print and (max-aspect-ratio: 74/100) { .sheets .sheet { transform: translateY(calc(var(--u) * 35)); } }

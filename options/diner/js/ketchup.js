@@ -121,11 +121,11 @@
   let rope = null;
   function pour(x, y) { // page coordinates of the nozzle, called once per frame while pouring
     const now = performance.now();
-    if (!rope) { rope = { x, y, ph: rnd(0, 6), t: now, still: 0 }; }
+    if (!rope) { rope = { x, y, ph: rnd(0, 6), t: now, still: 0, v: 0 }; }
     const dx = x - rope.x, dy = y - rope.y, d = Math.hypot(dx, dy), dt = Math.max(1, now - rope.t), v = d / dt; rope.t = now;
     rope.still = v < .05 ? Math.min(1, rope.still + dt / 1600) : Math.max(0, rope.still - dt / 260);
-    const r = Math.max(6.2, Math.min(14, 13.5 - v * 5.2)) + rope.still * 5, amp = Math.max(0, 10 - v * 5) + rope.still * 12, n = Math.max(1, Math.ceil(d / (r * .42))), ux = d ? -dy / d : 1, uy = d ? dx / d : 0;
-    for (let i = 1; i <= n; i++) { const u = i / n; rope.ph += .36 + (d / n) * .045; const c = Math.cos(rope.ph) * amp, s = Math.sin(rope.ph) * amp * (d > 1 ? .35 : 1); drop(rope.x + dx * u + ux * c + (d ? dx / d : 0) * s, rope.y + dy * u + uy * c + (d ? dy / d : 1) * s, r, r * .62, 0, 130); }
+    rope.v += (v - rope.v) * .35; const r = Math.max(6.2, Math.min(13, 12.5 - rope.v * 4.6)) + Math.sin(rope.ph * .37) * .7 + rope.still * 5, amp = Math.max(0, 7 - v * 12) + rope.still * 12, n = Math.max(1, Math.ceil(d / (r * .42))), ux = d ? -dy / d : 1, uy = d ? dx / d : 0;
+    for (let i = 1; i <= n; i++) { const u = i / n; rope.ph += .30 + (d / n) * .03; const c = Math.cos(rope.ph) * amp, s = Math.sin(rope.ph) * amp * (d > 1 ? .35 : 1); drop(rope.x + dx * u + ux * c + (d ? dx / d : 0) * s, rope.y + dy * u + uy * c + (d ? dy / d : 1) * s, r, r * .62, 0, 130); }
     rope.x = x; rope.y = y;
   }
   function stopPour() { if (rope && !calm.matches && Math.random() < .3) drips.push({ x: rope.x, y: rope.y + 6, at: 0, len: rnd(14, 44), r: rnd(4.4, 6), slow: .7, t: performance.now() + 200, k: 0 }), raf = raf || requestAnimationFrame(frame); rope = null; }

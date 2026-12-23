@@ -46,7 +46,7 @@
     ['brick 4x1', 'yellow', 0, 2, 7, { h: 8 }], ['brick 4x1', 'yellow', 0, 2, 10.4, { h: 8 }], ['brick 1x2', 'yellow', 0, 2, 8, { h: 8 }], ['brick 1x1', 'yellow', 0, 2, 9.7, { h: 8 }],
     ['custom', 'black', 3.55, 2.2, 8, { key: ' mouth', draw(m) { m.box(0, 0, 0, 0.1, 3.0, 2.4); } }], ['tile 4x5', 'dark', 0, 10, 6.9], ['round 1x1', 'lamp', 3, 11, 7, { h: 2 }]
   ] });
-  steps.push({ say: 'A sign. It is 11 × 13. You are welcome.', bricks: [text('143', 1.3, 4.35, 14, 6.35, 'black', 0.24)] });
+  steps.push({ say: 'A sign with a number on it. Hold that thought.', bricks: [text('143', 1.3, 4.35, 14, 6.35, 'black', 0.24)] });
   const SPOTS = [0, 1, 2, 3, 4].map(i => 4.6 + i * 2.05);
   const magic = (x, i) => ['brick 1x1', 'magenta', x, W(0.8 + 1.1 + 0.42), 8.8, { tag: 'magic ' + i }];
   steps.push({ say: 'Magic bricks, one at a time.', bricks: SPOTS.map(magic) });

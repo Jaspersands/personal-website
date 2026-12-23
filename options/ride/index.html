@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The long way</title>
 <meta name="claude:search" content="Jasper Sands' personal site as a 6,200-mile bicycle ride you scroll through. A drawn cyclist pedals from a pink dawn in Holland to sunrise in Sydney, past windmills, red desert, mountains at night and New York, while roadside signs explain Jasper's quantum computing research, paper, projects, jobs, essays and how to get in touch. There is a route map, and a plain page with everything on it.">
-<meta name="description" content="You scroll, Jasper Sands pedals. 6,200 miles from Amsterdam to Sydney, with the quantum computing, the paper, the projects and the picky eating on the road signs.">
+<meta name="description" content="You scroll, Jasper Sands pedals: four bike tours, 6,200 miles, and a road sign for the paper, the projects, the jobs and the picky eating along the way.">
 <meta name="theme-color" content="#4F74AE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F0A3A8'/%3E%3Cpath d='M0 0h64v26H0z' fill='%236C86BE' /%3E%3Ccircle cx='32' cy='26' r='12' fill='%23FFF3D0'/%3E%3Cpath d='M0 40h64v10a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50z' fill='%233F6E5E'/%3E%3Cpath d='M0 47h64v6H0z' fill='%23B4564A'/%3E%3Ccircle cx='32' cy='36' r='14.5' fill='none' stroke='%2314263A' stroke-width='4'/%3E%3Cpath d='M32 22v28M18 36h28M22.2 26.2l19.6 19.6M41.8 26.2 22.2 45.8' stroke='%2314263A' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='36' r='3' fill='%23D6F21B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,15 +31,20 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
 
 <main id="road">
 
+  <span id="everything"></span>
   <header id="start">
+    <picture class="hero">
+      <source media="(max-width: 700px)" srcset="img/stops/start-tall.webp" width="780" height="1040">
+      <img src="img/stops/start.webp" width="1800" height="760" loading="lazy" alt="Drawing: a loaded touring bike waits on a red cycle path by a canal, with tulip fields, windmills and gabled houses behind it at dawn.">
+    </picture>
     <h1>Jasper Sands</h1>
     <p class="hint">Scroll to pedal.</p>
     <p class="skip"><a href="#everything">Skip the ride</a></p>
   </header>
 
-  <div class="contents" id="everything">
-    <p class="contents-title">Everything, on one page</p>
-    <p>The signs from the whole trip, in order. <a href="#start" class="toride">Take the bike instead</a>.</p>
+  <div class="contents" id="contents">
+    <p class="contents-title" tabindex="-1">Everything, on one page</p>
+    <p>The road signs from a 6,200-mile ride, in order, without the ride. <a href="#start" class="toride">Take the bike instead</a></p>
     <nav aria-label="Everything on this page">
       <ul>
         <li><a href="#hello">Who I am</a></li>
@@ -59,21 +64,24 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
     </nav>
   </div>
 
+  <p class="pagebar pageonly"><b>Jasper Sands</b> <a href="#contents">Contents</a> <a href="#start">Take the bike</a></p>
+
   <!-- ======================= Amsterdam to Barcelona ======================= -->
   <section class="leg" data-leg="holland">
     <h2><span class="from">Amsterdam to Barcelona</span> <span class="year">2018, 1,500 miles</span></h2>
 
-    <article class="stop" id="hello" data-x="10" data-name="Hello">
-      <img class="still" src="img/stops/hello.webp" width="1280" height="640" loading="lazy" alt="Drawing: a loaded touring bike rides a red cycle path past rows of tulips and windmills at dawn.">
+    <article class="stop" id="hello" data-x="10" data-name="Hello" data-at="place-name sign">
+      <img class="still" src="img/stops/hello.webp" width="1280" height="640" loading="lazy" alt="Drawing: the loaded bike on a white drawbridge over a side canal, windmills and poplars behind it.">
       <div class="sign enamel">
         <img class="portrait" src="img/portrait.jpg" width="480" height="527" alt="Jasper smiling, in a navy sweater over a light blue collar">
         <h3>Hi, I’m Jasper</h3>
         <p>I work on quantum computers, which are brilliant at a few things and terrible at remembering anything. I mostly work on the remembering.</p>
         <p>I’m doing a master’s at Columbia and writing my thesis in Sydney. Before that: twelve years of gymnastics, about 6,200 miles on a loaded bicycle, and a long career in picky eating (retired).</p>
+        <p class="rideonly"><a href="#paper">My new paper</a> is on a billboard 6,040 miles up this road. Tapping is faster.</p>
       </div>
     </article>
 
-    <article class="stop" id="signpost" data-x="41.5" data-name="Signpost">
+    <article class="stop rideonly" id="signpost" data-x="41.5" data-name="Shortcuts" data-at="signpost">
       <img class="still" src="img/stops/signpost.webp" width="1280" height="640" loading="lazy" alt="Drawing: poplars, cows and a windmill behind the road, with the bike reflected in a canal.">
       <div class="sign cycle">
         <h3>If you’re in a hurry</h3>
@@ -87,11 +95,11 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
           <li><a href="#thesis"><span>The thesis</span> <b data-mi="414"></b></a></li>
           <li><a href="#contact"><span>Contact</span> <b data-mi="432"></b></a></li>
         </ul>
-        <p class="foot">Or <a href="#everything">skip the ride</a> and read it all on one page.</p>
+        <p class="foot">Or <a href="#everything">read it all on one page</a>.</p>
       </div>
     </article>
 
-    <article class="stop" id="cafe" data-x="64" data-name="Café: things I made for fun">
+    <article class="stop" id="cafe" data-x="64" data-name="Side projects" data-at="café board">
       <img class="still" src="img/stops/cafe.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike rolls past a stone café with a striped awning, a field of lavender in front.">
       <div class="sign slate">
         <h3>Made for fun</h3>
@@ -104,8 +112,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="four-trips" data-x="84" data-name="Milestone: four trips">
-      <img class="still" src="img/stops/four-trips.webp" width="1280" height="640" loading="lazy" alt="Drawing: umbrella pines and a stone wall above the sea, with a yellow and white kilometre stone by the road.">
+    <article class="stop" id="four-trips" data-x="84" data-name="Four trips" data-at="milestone">
+      <img class="still" src="img/stops/four-trips.webp" width="1280" height="640" loading="lazy" alt="Drawing: umbrella pines and a stone wall above the sea, with a yellow and white kilometer stone by the road.">
       <div class="sign borne">
         <h3>Four trips, about 6,200 miles</h3>
         <p>Tent, food, tools and water, all strapped to the bike.</p>
@@ -125,7 +133,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
   <section class="leg" data-leg="south">
     <h2><span class="from">Savannah to Los Angeles</span> <span class="year">2019, 3,200 miles</span></h2>
 
-    <article class="stop" id="school" data-x="106" data-name="Historical marker: school">
+    <article class="stop" id="school" data-x="106" data-name="School" data-at="historical marker">
       <img class="still" src="img/stops/school.webp" width="1280" height="640" loading="lazy" alt="Drawing: live oaks hung with Spanish moss over a white fence at noon.">
       <div class="sign marker">
         <h3>School</h3>
@@ -135,7 +143,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="fuel" data-x="117" data-name="Fruit stand: fuel">
+    <article class="stop" id="fuel" data-x="117" data-name="Fuel" data-at="fruit stand">
       <img class="still" src="img/stops/fuel.webp" width="1280" height="640" loading="lazy" alt="Drawing: a roadside stand with a green striped awning that sells only gummies and bagels.">
       <div class="sign stand">
         <figure><img src="img/sour-patch.jpg" width="640" height="794" loading="lazy" alt="Jasper, eyes closed, hugging a shoulder-high red Sour Patch Kid statue in a candy shop"><figcaption>“My one true love”</figcaption></figure>
@@ -147,7 +155,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="stabilizer-qec" data-x="163" data-name="stabilizer-qec">
+    <article class="stop" id="stabilizer-qec" data-x="163" data-xt="159.2" data-name="stabilizer-qec" data-at="red signs in the wheat">
       <img class="still" src="img/stops/stabilizer-qec.webp" width="1280" height="640" loading="lazy" alt="Drawing: wheat fields, big clouds, a barn, and a red sign by the road that says stabilizer-qec.">
       <div class="sign rhyme">
         <h3>stabilizer-qec</h3>
@@ -158,7 +166,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="ft-algorithms" data-x="176" data-name="Water tower: ft-algorithms">
+    <article class="stop" id="ft-algorithms" data-x="176" data-name="ft-algorithms" data-at="water tower">
       <img class="still" src="img/stops/ft-algorithms.webp" width="1280" height="640" loading="lazy" alt="Drawing: a water tower over the fields with 143 = 11 × 13 painted on it.">
       <div class="sign tower">
         <h3>ft-algorithms</h3>
@@ -168,8 +176,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="q-search" data-x="197" data-name="Billboard: Q-Search">
-      <img class="still" src="img/stops/q-search.webp" width="1280" height="640" loading="lazy" alt="Drawing: saguaros and red mesas in late afternoon light.">
+    <article class="stop" id="q-search" data-x="197" data-name="Q-Search" data-at="desert billboard">
+      <img class="still" src="img/stops/q-search.webp" width="1280" height="640" loading="lazy" alt="Drawing: a billboard among saguaros and red mesas. It says 966 ideas, none of them worked.">
       <div class="sign bleached">
         <p class="shout"><b>966</b> ideas.<br>None of them worked.</p>
         <h3>Q-Search</h3>
@@ -179,8 +187,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="whattheduck" data-x="214" data-name="Giant duck: WhatTheDuck">
-      <img class="still" src="img/stops/whattheduck.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike passes a two-storey yellow duck in the desert.">
+    <article class="stop" id="whattheduck" data-x="214" data-name="WhatTheDuck" data-at="giant duck">
+      <img class="still" src="img/stops/whattheduck.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike passes a two-story yellow duck in the desert.">
       <div class="sign duck">
         <h3>WhatTheDuck</h3>
         <p>We won MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day. Yes, it’s really called WhatTheDuck.</p>
@@ -189,7 +197,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="jobs" data-x="240" data-name="Exits: jobs">
+    <article class="stop" id="jobs" data-x="240" data-name="Jobs" data-at="highway exits">
       <img class="still" src="img/stops/jobs.webp" width="1280" height="640" loading="lazy" alt="Drawing: green exit signs with company names on them, wind turbines and Joshua trees behind, at sunset.">
       <div class="sign exits">
         <h3>Jobs, by exit</h3>
@@ -203,7 +211,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="gymnastics" data-x="253" data-name="Rings: gymnastics">
+    <article class="stop" id="gymnastics" data-x="253" data-name="Gymnastics" data-at="rings on the beach">
       <img class="still" src="img/stops/gymnastics.webp" width="1280" height="640" loading="lazy" alt="Drawing: a pair of gymnastic rings on a frame at the beach, palms and a pier against an orange sky.">
       <div class="sign arena">
         <figure><img src="img/rings.jpg" width="1100" height="728" loading="lazy" alt="Jasper holding a support on the still rings in a maroon singlet, in a dark arena"><figcaption>Still rings, collegiate meet</figcaption></figure>
@@ -212,7 +220,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="triathlon" data-x="265.5" data-name="Finish line: triathlon">
+    <article class="stop" id="triathlon" data-x="265.5" data-name="Triathlon" data-at="finish arch">
       <img class="still" src="img/stops/triathlon.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike rolls under a red inflatable finish arch with 5:18 on the clock, the sun going down behind it.">
       <div class="sign finish">
         <figure><img src="img/oceanside.jpg" width="1120" height="528" loading="lazy" alt="Jasper crossing the finish line at Oceanside with both arms thrown wide, crowd along the barriers"></figure>
@@ -226,7 +234,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
   <section class="leg" data-leg="montana">
     <h2><span class="from">The Montana Rockies</span> <span class="year">2021, 1,000 miles</span></h2>
 
-    <article class="stop" id="memoir" data-x="297" data-name="Campfire: the picky eater memoir">
+    <article class="stop" id="memoir" data-x="297" data-name="Memoir of a reformed picky eater" data-at="campfire">
       <img class="still" src="img/stops/memoir.webp" width="1280" height="640" loading="lazy" alt="Drawing: a campfire and a small tent lit from inside, somebody reading in it, pines and stars above.">
       <div class="sign camp">
         <h3>Memoir of a reformed picky eater</h3>
@@ -245,16 +253,16 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
   <section class="leg" data-leg="icefields">
     <h2><span class="from">Jasper to Banff</span> <span class="year">2025, 500 miles</span></h2>
 
-    <article class="stop" id="same-road" data-x="325" data-name="Viewpoint: same road">
-      <img class="still" src="img/stops/same-road.webp" width="1280" height="640" loading="lazy" alt="Drawing: glaciated peaks by moonlight, a turquoise lake in front holding the moon and the bike’s reflection.">
+    <article class="stop" id="same-road" data-x="325" data-name="Same road" data-at="viewpoint">
+      <img class="still" src="img/stops/same-road.webp" width="1280" height="640" loading="lazy" alt="Drawing: glaciated peaks by moonlight, a mountain goat on a boulder, and the moon in a turquoise lake.">
       <div class="sign view">
         <figure><img src="img/icefields.jpg" width="1400" height="938" loading="lazy" alt="Jasper from behind on a loaded touring bike, neon yellow shirt and red pack, on a road falling toward a turquoise lake and glaciated peaks"></figure>
         <h3>Same road</h3>
-        <p>Icefields Parkway, Jasper to Banff. Yes, I rode out of Jasper. No relation. The mountains behind this sign are traced from the photo.</p>
+        <p>Icefields Parkway, Jasper to Banff. Yes, I rode out of Jasper. No relation. The mountains in the drawing are traced from this photo.</p>
       </div>
     </article>
 
-    <article class="stop" id="essay" data-x="345" data-name="Trailhead: Humanity was never the goal">
+    <article class="stop" id="essay" data-x="345" data-name="Humanity was never the goal" data-at="trailhead">
       <img class="still" src="img/stops/essay.webp" width="1280" height="640" loading="lazy" alt="Drawing: green aurora over dark mountains and spruces, all of it doubled in a still lake.">
       <div class="sign trail">
         <h3>Humanity was never the goal</h3>
@@ -270,7 +278,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
   <section class="leg" data-leg="newyork">
     <h2><span class="from">New York</span> <span class="year">Columbia, off the bike</span></h2>
 
-    <article class="stop" id="newsstand" data-x="369" data-name="Newsstand: earlier papers and labs">
+    <article class="stop" id="newsstand" data-x="369" data-name="Earlier papers and labs" data-at="newsstand">
       <img class="still" src="img/stops/newsstand.webp" width="1280" height="640" loading="lazy" alt="Drawing: a newsstand and brick buildings with lit windows on a wet New York street at night.">
       <div class="sign news">
         <h3>Earlier papers</h3>
@@ -286,18 +294,18 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="paper" data-x="382.5" data-name="Billboard: the paper">
+    <article class="stop" id="paper" data-x="382.5" data-name="The paper" data-at="rooftop billboard">
       <img class="still" src="img/stops/paper.webp" width="1280" height="640" loading="lazy" alt="Drawing: a lit rooftop billboard for the paper, with a train crossing a bridge behind it.">
       <div class="sign bulbs">
         <h3>Polynomial sequences and hidden subgroups in nilpotent groups</h3>
         <p class="by">Muhammad Imran and Jasper Sands, December 2026</p>
         <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: <i>a</i> then <i>b</i> is the same as <i>b</i> then <i>a</i>. Muhammad and I wrote one for a family of problems where order does matter, up to a point. (The family is called nilpotent groups, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
-        <p class="small">In the paper’s words, more or less: an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.</p>
+        <p class="small">The careful version: an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.</p>
         <p class="links"><a class="big" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Read it on arXiv</a> <a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a> <a href="#clock">The trick, on a clock</a></p>
       </div>
     </article>
 
-    <article class="stop" id="clock" data-x="394.5" data-name="Street clock: how the trick works">
+    <article class="stop" id="clock" data-x="394.5" data-name="How the trick works" data-at="street clock">
       <img class="still" src="img/stops/clock.webp" width="1280" height="640" loading="lazy" alt="Drawing: a green street clock with only five hours on it, outside a bookshop.">
       <div class="sign clockface">
         <h3>The trick, on a clock</h3>
@@ -313,18 +321,18 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
   <section class="leg" data-leg="sydney">
     <h2><span class="from">Sydney</span> <span class="year">Now, off the bike</span></h2>
 
-    <article class="stop" id="thesis" data-x="414" data-name="Ferry wharf: the thesis">
+    <article class="stop" id="thesis" data-x="414" data-name="The thesis" data-at="ferry wharf">
       <img class="still" src="img/stops/thesis.webp" width="1280" height="640" loading="lazy" alt="Drawing: a green and cream ferry crosses Sydney Harbour at sunrise, gum trees on the near shore.">
       <div class="sign wharf">
         <h3>The thesis</h3>
         <p>Before you can use a silicon qubit you have to find it, which means staring at grainy pictures and counting stripes, one per electron. People do this by hand. I’m teaching a neural network to do the staring.</p>
         <div id="stripes"></div>
-        <p class="small">At Diraq and UNSW Sydney until May 2027, supervised by Dr. Nard Dumoulin Stuyck, with Dr. Henry Yuen at Columbia.</p>
+        <p class="small">At Diraq and UNSW Sydney until May 2027, supervised by Dr. Nard Dumoulin Stuyck, with Dr. Henry Yuen at Columbia. It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">work by Vallabhapurapu and colleagues</a>.</p>
       </div>
     </article>
 
-    <article class="stop" id="contact" data-x="431" data-name="Contact">
-      <img class="still" src="img/stops/contact.webp" width="1280" height="640" loading="lazy" alt="Drawing: the Sydney Opera House in front of the harbour bridge at sunrise, with a cockatoo opening a wheelie bin.">
+    <article class="stop" id="contact" data-x="431" data-name="Contact" data-at="kangaroo sign">
+      <img class="still" src="img/stops/contact.webp" width="1280" height="640" loading="lazy" alt="Drawing: the Sydney Opera House in front of the Harbour Bridge at sunrise, with a cockatoo opening a wheelie bin.">
       <div class="sign roo">
         <h3>I’m looking for a job from July 2027</h3>
         <p>Full time, in quantum computing or AI research.</p>
@@ -334,12 +342,12 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       </div>
     </article>
 
-    <article class="stop" id="the-end" data-x="442" data-name="End of the road">
-      <img class="still" src="img/stops/the-end.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike stopped at the harbour, sun up, a cockatoo sitting on the helmet.">
+    <article class="stop" id="the-end" data-x="442" data-name="End of the road" data-at="waterfront">
+      <img class="still" src="img/stops/the-end.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike stopped by the water, sun up, a cockatoo sitting on the helmet.">
       <footer class="sign last">
         <h3>That’s 6,200 miles</h3>
         <p>The end points are real. Everything drawn in between is an artist’s guess.</p>
-        <p id="tally"></p>
+        <p id="tally" class="rideonly"></p>
         <blockquote>“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</blockquote>
         <p class="links"><a class="big rideonly" id="home" href="#start">Ride home</a> <a class="rideonly" href="#everything">Read it all on one page</a> <a class="pageonly toride" href="#start">Take the bike</a> <a href="mailto:jaspersands02@gmail.com">Tell me a secret</a></p>
       </footer>
@@ -351,7 +359,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
 
 <!-- The bike computer. Everything it says is also in the page. -->
 <div id="computer" hidden>
-  <canvas id="lcd" width="1" height="1" aria-hidden="true"></canvas>
+  <canvas id="lcd" width="1" height="1" role="img" aria-label="0 miles, 2018, Amsterdam to Barcelona"></canvas>
   <button type="button" id="mapbtn" aria-haspopup="dialog">Map</button>
   <button type="button" id="nextbtn">Next stop</button>
 </div>
@@ -385,6 +393,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
 <script src="js/scene-9-newyork.js"></script>
 <script src="js/scene-10-sydney.js"></script>
 <script src="js/toys.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/computer.js"></script>
 <script src="js/ride.js"></script>
 </body>
 </html>

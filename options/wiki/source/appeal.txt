@@ -19,7 +19,7 @@ If everybody reading this gave me one, the appeal would be over within the hour,
 * '''ft-algorithms''': Shor's algorithm on a pretend quantum computer that breaks as often as a real one. [[ft-algorithms|Article]], [https://ft.jaspersands.com/ website].
 * '''Q-Search''': 966 ideas for new quantum speedups, all of them wrong. I kept notes. [[Q-Search|Article]], [https://qsearch.jaspersands.com/ website].
 * '''WhatTheDuck''': we won MIT's quantum hackathon by estimating how much money a bank could lose on a bad day. [[WhatTheDuck|Article]], [https://github.com/ShayManor/WhatTheDuck code].
-* '''Jobs''' at Smack Technologies, Highnote, Mindtrip, Bugcrowd and Sparkiverse. [[Jasper Sands#Career|Table]].
+* '''Jobs''' at Smack Technologies, Highnote, Mindtrip, Bugcrowd and Sparkiverse. They are in [[Jasper Sands#Career|a table]].
 
 == Papers, please ==
 * [https://jaspersands.com/assets/jaspersands_resume.pdf Résumé] (PDF), the short one
@@ -30,11 +30,6 @@ If everybody reading this gave me one, the appeal would be over within the hour,
 * Email: [mailto:jaspersands02@gmail.com jaspersands02@gmail.com] or [mailto:js6908@columbia.edu js6908@columbia.edu]
 
 == If you aren't hiring ==
-I'm also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1. And if you got here by way of the memoir, there's this:
-
-{{Blockquote|You probably feel like you know me a bit better now. But I don't know you any better. So if you read this, you're now obligated to tell me a deep, dark secret. I await.|source=''Memoir of a reformed picky eater''<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref>}}
-
-== References ==
-{{reflist}}
+I'm also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1. If you've read [https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater the memoir], you also [[Sasper Jands#Readership|owe me a secret]].
 [[Category:Jasperpedia]]
 [[Category:People available from July 2027]]

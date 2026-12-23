@@ -31,7 +31,7 @@
   <div class="band">
     <h1>Jasper <span>Sands</span></h1>
     <p class="oneliner">I help quantum computers remember things.</p>
-    <p class="say" id="hero-say" aria-live="polite">The blanket is a real error-correcting code. Drag across it to make some mistakes, and my decoder will stitch them up.</p>
+    <p class="say" id="hero-say" aria-live="polite">The blanket is a real error-correcting code. <span class="with-js">Drag across it to make some mistakes, and my decoder will stitch them up.</span></p>
     <p class="buttons"><button class="btn" id="hero-again" type="button">Write it again</button> <button class="btn quiet" id="hero-break" type="button">Break it properly</button></p>
   </div>
   <script src="js/hero.js"></script>
@@ -52,7 +52,7 @@
   </div>
   <div class="news">
     <h3>Lately</h3>
-    <p class="news-paper"><time datetime="2026-12-14">14 December 2026</time> A paper with Muhammad Imran, <a href="#paper">Polynomial sequences and hidden subgroups in nilpotent groups</a>. It’s about finding a pattern that doesn’t want to be found. There’s a toy.</p>
+    <p class="news-paper"><time datetime="2026-12-14">14 December 2026</time> A paper with Muhammad Imran, <a href="#paper">Polynomial sequences and hidden subgroups in nilpotent groups</a> (there’s a toy version).</p>
     <p class="news-essay"><time datetime="2026-12-04">4 December 2026</time> An essay, <a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a>, about evolution, AI and what comes after us.</p>
   </div>
   <div class="hem" data-start="0"></div>
@@ -70,7 +70,7 @@
   <div class="how-steps" id="steps">
     <div class="step" id="step-break">
       <h3>Break it</h3>
-      <p>Tap a knot. The red tiles beside it wake up. (The pink ones watch for a different kind of mistake.) A tile can tell that something nearby changed. It can’t tell what, which is why it looks like that. Break a few more in a row and only the tiles at the two ends stay up.</p>
+      <p>Tap a knot. The <span id="kind-one">red</span> tiles beside it wake up. (The <span id="kind-two">pink</span> ones watch for a different kind of mistake.) A tile can tell that something nearby changed. It can’t tell what, which is why it looks like that. Break a few more in a row and only the tiles at the two ends stay up.</p>
       <p class="buttons"><button class="btn" type="button" data-do="mend">Let the decoder have a go</button></p>
     </div>
     <div class="step" id="step-mend">
@@ -158,8 +158,8 @@
     <div class="fold" id="fold">
       <div class="fold-box" id="fold-box"><canvas id="fold-canvas" aria-hidden="true"></canvas></div>
       <label for="fold-width">Here are 143 tiles. Lay them out in a rectangle with none to spare.</label>
-      <input type="range" id="fold-width" min="8" max="18" value="13">
-      <p class="fold-say" id="fold-say" aria-live="polite">13 across, 11 down, none to spare. That’s all factoring is.</p>
+      <input type="range" id="fold-width" min="8" max="18" value="12">
+      <p class="fold-say" id="fold-say" aria-live="polite">12 across, 11 down, and 11 tiles to spare.</p>
     </div>
     <h3>ft-algorithms</h3>
     <div class="ft-text">
@@ -167,7 +167,7 @@
       <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">See it run</a> <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a> <a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI</a></p>
       <details>
         <summary>The version for physicists</summary>
-        <p>316 circuit-level experiments on stabilizer-qec set the error rate of each logical operation. Shor’s algorithm (N up to 143) and phase estimation for H₂, HeH⁺ and LiH then run on that machine fault by fault, with magic-state factories.</p>
+        <p>316 circuit-level experiments on stabilizer-qec set the error rate of each logical operation. Shor’s algorithm (N up to 143) and phase estimation for H₂, HeH⁺ and LiH then run on that machine fault by fault, with magic-state factories. The chart is with cultivated magic states.</p>
         <p>It reproduces Gidney’s 2025 distance of 25 for RSA-2048 under that paper’s noise projection, and Lee et al.’s 31 for FeMoco. With the noise actually measured, one RSA-2048 shot needs distance 27 to 29.</p>
       </details>
     </div>
@@ -231,8 +231,8 @@
       <p>These pictures are synthetic: a program draws them, so it knows the right answer. The network was trained on synthetic pictures only. On 2,000 it hadn’t seen it counted exactly right 99.65% of the time. An old-fashioned line counter got 75.4%.</p>
       <details>
         <summary>The version for physicists</summary>
-        <p>Automating the measurement of silicon spin qubits with machine learning, supervised by Dr. Nard Dumoulin Stuyck (Diraq/UNSW) with Dr. Henry Yuen (Columbia). It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu et al.</a>, where two small networks read the electron number of a pair of quantum dots from a charge-stability map: one decides whether the map is fit to read, the other finds the transition lines.</p>
-        <p>The networks here are compact reimplementations trained on synthetic maps, running in your browser.</p>
+        <p>Automating the measurement of silicon spin qubits with machine learning, supervised by Dr. Nard Dumoulin Stuyck (Diraq/UNSW) with Dr. Henry Yuen (Columbia). It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu et al.</a>, where two small networks read how many electrons sit in a pair of quantum dots from a charge-stability map. One line per electron.</p>
+        <p>The two running here, in your browser, are compact reimplementations trained on synthetic maps only. The first decides whether a map is fit to read. The second finds the lines.</p>
       </details>
     </div>
   </article>
@@ -272,9 +272,9 @@
   <article class="smaller on-white" id="smaller">
     <h3>Smaller things</h3>
     <div class="smaller-list">
-      <p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. With Mike Azure, 2025: <a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">write-up</a>, <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">code</a>.</p>
+      <p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. With Mike Azure, 2025: <a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener" class="nb">write-up</a>, <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">code</a>.</p>
       <p>We had a correction that was perfect on paper. We ran it on a real IBM chip and it made things worse. With Kate Bonner, 2025: <a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">paper</a>, <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">code</a>.</p>
-      <p>HyperAMR puts bits of bacterial DNA and antibiotic-resistance labels in one hyperbolic space, so that related things end up near each other. With John C. Papciak, 2025: <a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">write-up</a>.</p>
+      <p>HyperAMR puts bits of bacterial DNA and antibiotic-resistance labels in one hyperbolic space, so that related things end up near each other. With John C. Papciak, 2025: <a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener" class="nb">write-up</a>.</p>
       <p>Slides from two talks: <a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">matrix product states</a> and <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">quantum signal processing via QSVT</a>.</p>
       <p>Two more hackathons from 2026: Audience Favorite at the Harmoniqs Quantum Design Hackathon, Runner-Up at the Qualcomm Snapdragon Hackathon.</p>
     </div>
@@ -307,7 +307,7 @@
     <p class="lead">Four trips, about 6,200 miles, everything I needed strapped to the bike. One tile is a hundred miles.</p>
     <ol>
       <li style="--miles:15"><span class="strip" aria-hidden="true"></span><b>1,500 miles</b> <span>Amsterdam to Barcelona, 2018</span></li>
-      <li style="--miles:32"><span class="strip" aria-hidden="true"></span><b>3,200 miles</b> <span>Savannah to Los Angeles, 2019</span></li>
+      <li style="--miles:32"><span class="strip long" aria-hidden="true"></span><b>3,200 miles</b> <span>Savannah to Los Angeles, 2019</span></li>
       <li style="--miles:10"><span class="strip" aria-hidden="true"></span><b>1,000 miles</b> <span>The Montana Rockies, 2021</span></li>
       <li style="--miles:5"><span class="strip" aria-hidden="true"></span><b>500 miles</b> <span>Jasper to Banff, 2025. No relation.</span></li>
     </ol>
@@ -335,13 +335,13 @@
     <h2>A brief history of eating</h2>
     <p class="arrows"><button type="button" class="btn round" id="eat-back" aria-label="Earlier photos">←</button> <button type="button" class="btn round" id="eat-on" aria-label="Later photos">→</button></p>
   </div>
-  <div class="strip-scroll" id="strip" tabindex="0" role="region" aria-label="Ten photos of Jasper eating, oldest first. Scrolls sideways.">
+  <div class="strip-scroll" id="strip" tabindex="0" role="region" aria-label="Ten food photos with their captions. Scrolls sideways.">
     <div class="photos">
-      <figure style="--w:5;--h:8"><img src="img/kid-bread.jpg" width="568" height="881" loading="lazy" alt="A baby in a blue sweater biting into a bread roll bigger than its fist."><figcaption>“Under one year old. Don’t worry. I’ve always loved bread”</figcaption></figure>
-      <figure style="--w:5;--h:7"><img src="img/kid-yogurt.jpg" width="640" height="853" loading="lazy" alt="A toddler in green corduroy with a yogurt mustache."><figcaption>“Yogurt my day 1 fr”</figcaption></figure>
-      <figure style="--w:7;--h:6"><img src="img/kid-ketchup.jpg" width="815" height="730" loading="lazy" alt="A small boy at a table with a plate of apple and banana behind him and a plate of ketchup in front."><figcaption>“I used to dip EVERYTHING in ketchup, including the apples and bananas you see in the background…”</figcaption></figure>
-      <figure style="--w:8;--h:6"><img src="img/kid-carnivore.jpg" width="800" height="597" loading="lazy" alt="A boy gnawing on a rack of ribs nearly as long as his arm."><figcaption>“I was practically carnivorous until college”</figcaption></figure>
-      <figure style="--w:7;--h:8"><img src="img/kid-first-pizza.jpg" width="820" height="903" loading="lazy" alt="A boy at a window table eating small triangles of pizza."><figcaption>“First photo I can find of me eating pizza”</figcaption></figure>
+      <figure style="--w:5;--h:8"><img src="img/kid-bread.jpg" width="568" height="881" loading="lazy" alt="Jasper as a baby in a blue sweater, biting into a bread roll bigger than a fist."><figcaption>“Under one year old. Don’t worry. I’ve always loved bread”</figcaption></figure>
+      <figure style="--w:5;--h:7"><img src="img/kid-yogurt.jpg" width="640" height="853" loading="lazy" alt="Jasper as a toddler in green corduroy with a yogurt mustache."><figcaption>“Yogurt my day 1 fr”</figcaption></figure>
+      <figure style="--w:7;--h:6"><img src="img/kid-ketchup.jpg" width="815" height="730" loading="lazy" alt="Jasper as a small kid at a table, with a plate of ketchup in front and a plate of apple and banana in the background."><figcaption>“I used to dip EVERYTHING in ketchup, including the apples and bananas you see in the background…”</figcaption></figure>
+      <figure style="--w:8;--h:6"><img src="img/kid-carnivore.jpg" width="800" height="597" loading="lazy" alt="Jasper as a kid, gnawing on a rack of ribs in front of a mural."><figcaption>“I was practically carnivorous until college”</figcaption></figure>
+      <figure style="--w:7;--h:8"><img src="img/kid-first-pizza.jpg" width="820" height="903" loading="lazy" alt="Jasper as a kid at a window table, eating small triangles of pizza."><figcaption>“First photo I can find of me eating pizza”</figcaption></figure>
       <figure style="--w:9;--h:6"><img src="img/five-food-groups.jpg" width="1100" height="781" loading="lazy" alt="A takeout tray with broccoli, chicken, an apple, a banana and chocolate milk. Two hands hold a plastic knife and fork upright."><figcaption>“All five food groups: chicken, broccoli, apple, banana, chocolate milk”</figcaption></figure>
       <figure style="--w:5;--h:7"><img src="img/first-lettuce.jpg" width="700" height="996" loading="lazy" alt="Jasper looking glumly past a burrito bowl full of lettuce."><figcaption>“Pictured: Jasper with his first ever Chipotle including an ingredient other than steak”</figcaption></figure>
       <figure style="--w:6;--h:8"><img src="img/sour-patch.jpg" width="820" height="1018" loading="lazy" alt="Jasper hugging a shoulder-high red Sour Patch Kid statue, eyes closed."><figcaption>“My one true love”</figcaption></figure>
@@ -382,7 +382,7 @@
   <div class="resume-head">
     <h2>The résumé part</h2>
     <p class="buttons"><a class="btn" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> <a class="btn" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
-    <figure class="laptop scallop"><img src="img/kid-laptop.jpg" width="900" height="675" loading="lazy" alt="A small boy in a racing-car T-shirt at a big black laptop, with handwritten homework next to it."></figure>
+    <figure class="laptop scallop"><img src="img/kid-laptop.jpg" width="900" height="675" loading="lazy" alt="Jasper as a small kid in a racing-car T-shirt at a big black laptop, with handwritten homework next to it."></figure>
     <p class="laptop-caption">“I was getting ready for our technological future from a young age”</p>
   </div>
   <div class="history">
@@ -403,7 +403,7 @@
     <dl>
       <dt>Sep 2025 to Jun 2026</dt><dd><b>Quantum algorithms reading group,</b> Columbia. I ran it. We got through all 33 chapters of Andrew Childs’ notes.</dd>
       <dt>Sep 2025 to Jun 2026</dt><dd><b>Cidon Systems Research Lab,</b> Columbia. Catching spam and phishing, with Dr. Asaf Cidon and Barracuda Networks.</dd>
-      <dt>Sep to Dec 2025</dt><dd><b><a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>,</b> Columbia, with Dr. Eugene Wu. Open-source crop insurance for places with little history to go on.</dd>
+      <dt>Sep to Dec 2025</dt><dd><b><a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>,</b> Columbia, with Dr. Eugene Wu. An open insurance toolkit. My part was estimating crop losses where there’s little history to go on.</dd>
       <dt>May to Dec 2025</dt><dd><b>CRIS Lab,</b> Columbia, with Dr. Venkat Venkatasubramanian. Fewer hallucinations in generative protein modeling.</dd>
       <dt>Sep 2024 to Jun 2025</dt><dd><b>Computer Vision &amp; AI Lab,</b> WashU, with Dr. Umar Iqbal. Pipelines that parsed billions of forum posts.</dd>
       <dt>Sep 2024 to May 2025</dt><dd><b><a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Foster Care Policy Database</a>,</b> WashU. Taught LLaMA-3 to answer questions about foster-care rules from over 50,000 policy documents.</dd>
@@ -445,12 +445,12 @@
 <!-- ======================================================= menu -->
 <nav class="menu" id="menu" aria-label="Site">
   <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="menu-sheet">Menu</button>
-  <div class="menu-sheet" id="menu-sheet" hidden>
+  <div class="menu-sheet scallop" id="menu-sheet" hidden>
     <ul>
       <li><a href="#top">The blanket</a></li>
       <li><a href="#hello">Hello</a></li>
-      <li><a href="#how">What was that up there?</a></li>
-      <li><a href="#work">Work</a>
+      <li class="whole"><a href="#how">What was that up there?</a></li>
+      <li class="whole"><a href="#work">Work</a>
         <ul>
           <li><a href="#paper">The paper</a></li>
           <li><a href="#stabilizer-qec">stabilizer-qec</a></li>

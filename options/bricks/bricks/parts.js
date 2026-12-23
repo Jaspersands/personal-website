@@ -9,7 +9,7 @@
 
   const PLATE = 0.4, STUD_R = 0.292, STUD_H = 0.2;
   const TAU = Math.PI * 2;
-  let group = 1;
+  let group = 1, coarse = false;                        // coarse: fewer sides on round things, for pieces seen small and by the hundred
   const nextGroup = () => ++group;
 
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -88,7 +88,7 @@
 
     /* A stud. Everything in this booklet comes down to these. */
     stud(x, z, y, c = 0, r = STUD_R, h = STUD_H) {
-      return this.lathe([[r, y], [r, y + h], [0, y + h]], { seg: 18, cx: x, cz: z, c });
+      return this.lathe([[r, y], [r, y + h], [0, y + h]], { seg: coarse ? 9 : 18, cx: x, cz: z, c });
     }
 
     /* A round tube along a list of points. */
@@ -162,7 +162,7 @@
 
   /* ---- the bin ---- */
   const dims = s => s.split('x').map(Number);
-  const segs = r => r < 0.4 ? 18 : r < 0.8 ? 24 : r < 1.6 ? 32 : r < 3 ? 48 : 64;
+  const segs = r => coarse ? (r < 0.8 ? 12 : 18) : r < 0.4 ? 18 : r < 0.8 ? 24 : r < 1.6 ? 32 : r < 3 ? 48 : 64;
   const studGrid = (sh, w, d, y, skip) => {
     for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) if (!skip || !skip(i, j)) sh.stud(i + 0.5, j + 0.5, y);
   };
@@ -419,7 +419,7 @@
   const cache = new Map();
   /* part('plate 2x4') or part('slope 2x2', {h: 6}) */
   function part(name, opts) {
-    const k = name + (opts ? opts.key || JSON.stringify(opts) : '');         // hand-drawn pieces need their own key
+    const k = (coarse ? '~' : '') + name + (opts ? opts.key || JSON.stringify(opts) : '');         // hand-drawn pieces need their own key
     let p = cache.get(k);
     if (!p) {
       const [kind, size = ''] = name.split(' ');
@@ -461,5 +461,5 @@
     return { strokes: out, width: (x - .2) * size };
   }
 
-  root.Parts = { letters, rounded, earcut, part, BIN, Shape, finish, arc, nextGroup, smoothPath, PLATE, STUD_R, STUD_H };
+  root.Parts = { coarse: on => { coarse = on; }, letters, rounded, earcut, part, BIN, Shape, finish, arc, nextGroup, smoothPath, PLATE, STUD_R, STUD_H };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

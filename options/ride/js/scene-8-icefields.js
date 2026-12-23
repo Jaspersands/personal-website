@@ -36,11 +36,11 @@
 
   /* ================= the place ================= */
   const W = [O - 4, E + 1, 6];
-  title([{ t: 'Jasper', s: 0.62 }, { t: 'to Banff', s: 0.62 }, { t: '2025', s: 0.38, gap: 0.12 }], O - 1.4, 0.2, 0.13, [O + 1.5, O + 9.5, 1.8], { wide: 0.36, Xd: O - 9, yD: 0.12, lh: 1.16 });
+  title([{ t: 'Jasper', s: 0.62 }, { t: 'to Banff', s: 0.62 }, { t: '2025', s: 0.38, gap: 0.12 }], 0, 0, 0.36, [O + 1.4, O + 10, 1.4], { over: 1, wide: 0.36, yD: 0.24, lh: 1.16 });
   /* the moon, and the lights over it later on */
-  const moonAt = (V) => [V.W * (V.tall ? 0.8 : 0.6), V.yh * (V.tall ? 0.2 : 0.17), (V.tall ? V.W * 0.062 : V.H * 0.05)];
+  const moonAt = (V) => (V.tall ? [V.W * 0.8, Math.max(V.yh * 0.24, 92 + V.W * 0.062), Math.min(V.W * 0.062, V.H * 0.046)] : [V.W * 0.145, Math.max(V.yh * 0.29, 96 + V.H * 0.05), V.H * 0.05]);   // clear of the bike computer
   R.moonAt = moonAt;
-  paint(0.0006, O + 2, E + 5, (ctx, V, w) => { const [x, y, r] = moonAt(V), q = r * 6.5; ctx.globalAlpha = 0.34 * w; ctx.drawImage(R.tintOnce('#BFE3F2'), x - q, y - q, q * 2, q * 2); ctx.globalAlpha = w; ctx.fillStyle = '#FBF6E3'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.fillStyle = '#DDE3DC'; for (const [a, b, c] of [[-0.3, -0.25, 0.26], [0.1, -0.42, 0.17], [0.32, 0.05, 0.22], [-0.12, 0.34, 0.2], [0.42, 0.42, 0.1], [-0.52, 0.18, 0.11]]) { ctx.beginPath(); ctx.ellipse(x + a * r, y + b * r, c * r, c * r * 0.85, 0.4, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; }, 4);
+  paint(0.00075, O + 2, E + 5, (ctx, V, w) => { const [x, y, r] = moonAt(V), q = r * 6.5; ctx.globalAlpha = 0.34 * w; ctx.drawImage(R.tintOnce('#BFE3F2'), x - q, y - q, q * 2, q * 2); ctx.globalAlpha = w; ctx.fillStyle = '#FBF6E3'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.fillStyle = '#DDE3DC'; for (const [a, b, c] of [[-0.3, -0.25, 0.26], [0.1, -0.42, 0.17], [0.32, 0.05, 0.22], [-0.12, 0.34, 0.2], [0.42, 0.42, 0.1], [-0.52, 0.18, 0.11]]) { ctx.beginPath(); ctx.ellipse(x + a * r, y + b * r, c * r, c * r * 0.85, 0.4, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1; }, 4);
   /* aurora: painted small and soft, then stretched. three curtains hanging off wandering lines */
   const au = document.createElement('canvas'), slice = document.createElement('canvas'); let auKey = '', auT = -9;
   function auroraTile(V) {
@@ -50,10 +50,10 @@
     for (const [k, by, amp, hh, al, sp] of [[0, 0.66, 0.1, 0.6, 0.52, 0.05], [1, 0.46, 0.08, 0.5, 0.34, -0.04], [2, 0.82, 0.06, 0.5, 0.34, 0.07]]) for (let i = -2; i < n + 2; i++) { const u = i / n, d = u * (V.tall ? 1.1 : 2.2) + k * 3.3 + V.cam * 0.006, y = h * (by - u * 0.12 + amp * Math.sin(d * 2.1 + V.t * sp) + amp * 0.5 * Math.sin(d * 4.3 - V.t * sp * 1.4) + amp * 0.12 * Math.sin(d * 23 + V.t * 0.3)), b = 0.4 + 0.6 * noise(d * 4 + V.t * 0.2, k + 3), c = 0.62 + 0.38 * noise(d * 34 - V.t * 0.5, k + 9), H2 = h * hh * (0.8 + 0.35 * noise(d * 3 + V.t * 0.1, k + 5)); g.globalAlpha = clamp(al * (b + 0.35) * c); g.drawImage(slice, i * 3.2 - 5, y - H2, 11, H2); } g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   }
   paint(0.0007, O + 21, E + 2, (ctx, V, w) => { auroraTile(V); ctx.globalAlpha = 0.92 * w; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(au, 0, 0, V.W, V.yh); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; V.aurora = w; }, 7);
-  for (const [X, f, v, Xd] of [[-74, 0.034, 1, -96], [152, 0.034, 2, 176], [-34, 0.03, 3, 80], [250, 0.034, 0, 280]]) put('sidepeak', O + X, f, { v, win: W, Xd: O + Xd });
-  put('icefield', O + 34, 0.047, { win: W, order: 2, Xd: O + 62 });
+  for (const [X, f, v, Xd] of [[-74, 0.034, 1, -163], [152, 0.034, 2, 109], [-34, 0.03, 3, 13], [250, 0.034, 0, 213]]) put('sidepeak', O + X, f, { v, win: W, Xd: O + Xd });
+  put('icefield', O + 34, 0.047, { win: W, order: 2, Xd: O - 5 });
   /* the lake under the glacier */
-  paint(0.07, O - 2, E + 2, (ctx, V, w) => { const [y0, y1] = R.sheet(ctx, V, O - 200, O + 400, 0.052, 0.15); ctx.globalAlpha = w; const gr = ctx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, css(mix(V.P.w0, V.P.haze, 0.35))); gr.addColorStop(1, css(mix(V.P.w0, V.P.w1, 0.4))); ctx.fillStyle = gr; ctx.fill(); ctx.globalAlpha = 1; }, 5, 9);
+  paint(0.1005, O - 2, E + 2, (ctx, V, w) => { const [y0, y1] = R.sheet(ctx, V, O - 200, O + 400, 0.052, 0.15); ctx.globalAlpha = w; const gr = ctx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, css(mix(V.P.w0, V.P.haze, 0.35))); gr.addColorStop(1, css(mix(V.P.w0, V.P.w1, 0.4))); ctx.fillStyle = gr; ctx.fill(); ctx.globalAlpha = 1; }, 5, 9);
   R.forest(0.16, O - 2, E + 2, 6, '#1C4358', 3.4, 7.4, 31, { step: 0.85, rise: (X) => 0.3 + 0.9 * noise(X * 0.06, 28) }); R.forest(0.24, O - 2, E + 2, 6, '#163A50', 3.4, 7.2, 47, { step: 0.75, rise: (X) => 0.1 + 0.7 * noise(X * 0.08, 38) });
   for (const [X, f, v] of [[-1.4, 0.7, 0], [0.6, 0.56, 1], [2.6, 0.78, 2], [4.4, 0.44, 3], [5.6, 0.68, 4], [8.8, 0.5, 0], [10.6, 0.36, 1], [18.4, 0.42, 3], [20.2, 0.66, 1], [21.8, 0.5, 4], [22.8, 0.76, 0], [25, 0.58, 2], [27.2, 0.4, 0], [29, 0.7, 3], [30.4, 0.52, 1], [37.6, 0.62, 0], [39.6, 0.78, 2], [41, 0.46, 1], [43, 0.7, 3], [44.6, 0.54, 0], [46.4, 0.66, 4], [48, 0.44, 1], [13.4, 0.33, 2], [34, 0.36, 4], [24, 0.33, 3], [47.6, 0.78, 0]]) put('spruce', O + X, f, { v, sway: 0.004 });
   R.scatter([['boulder', 0, 2, 0.7], ['fireweed', 0, 2, 0.8], ['boulder', 0, 2, 0.5]], O - 1, E - 3, 0.4, 0.82, 40, 71);
@@ -67,14 +67,14 @@
   paint(1.121, O - 6, E + 10, (ctx, V, w) => {
     const D = 0.24, f0 = 1.2, wy = (f) => V.yh + V.g * f + (V.c + D) * V.U * f, P = V.P; ctx.save(); ctx.beginPath();
     const xa = V.x(B0, f0), xb = V.x(B1, f0); if (xb < -200 || xa > V.W + 200) { ctx.restore(); return; }
-    ctx.moveTo(xa, wy(f0)); for (let i = 0; i <= 40; i++) { const x = lerp(Math.max(xa, -20), Math.min(xb, V.W + 20), i / 40), X = V.cam + (x - V.ax) / (V.U * f0); ctx.lineTo(x, wy(f0) + (noise(X * 0.9, 4) + 0.6) * V.U * 0.05); } ctx.lineTo(V.x(B1, 4), wy(4)); ctx.lineTo(V.x(B0, 4), wy(4)); ctx.closePath();
+    R.pool(ctx, V, B0 - 0.18, B1 + 0.18, 0.04, f0, 0.7, 4); ctx.fillStyle = css(mix(P.front, P.shade, 0.3)); ctx.fill(); R.pool(ctx, V, B0, B1, D, f0, 0.7, 4, 0.05);
     const y0 = wy(f0), gr = ctx.createLinearGradient(0, y0, 0, V.H); gr.addColorStop(0, css(mix(P.w0, P.w1, 0.2))); gr.addColorStop(0.42, css(mix(P.w0, P.w1, 0.8))); gr.addColorStop(1, css(mix(P.w1, P.front, 0.55))); ctx.fillStyle = gr; ctx.fill(); ctx.clip();
     if (V.aurora > 0.02 && V.cam > O + 15) { ctx.globalAlpha = 0.5 * V.aurora; ctx.globalCompositeOperation = 'lighter'; ctx.save(); ctx.translate(0, y0 + V.yh * 0.5); ctx.scale(1, -0.55); ctx.drawImage(au, 0, 0, V.W, V.yh); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
     R.mirrorRider(ctx, V, D, 0.42);
-    const [mx, , mr] = moonAt(V), my = lerp(y0, V.H, V.tall ? 0.5 : 0.62); ctx.fillStyle = '#F4F6E4'; for (let i = 0; i < 24; i++) { const u = i / 23 * 2 - 1, half = Math.sqrt(Math.max(0, 1 - u * u)) * mr * 1.05, dx = Math.sin(i * 1.7 + V.t * 1.3) * mr * 0.12 * (0.4 + Math.abs(u)); ctx.globalAlpha = 0.86 * w; ctx.fillRect(mx - half + dx, my + u * mr * 0.95, half * 2, mr * 0.1); } for (let i = 0; i < 9; i++) { const d = i / 9; ctx.globalAlpha = (0.4 - d * 0.34) * w; ctx.beginPath(); ctx.ellipse(mx + Math.sin(V.t * 0.8 + i * 2) * 5, my + mr * (1.3 + d * 2.6), mr * (0.8 - d * 0.45) * (0.7 + 0.3 * Math.sin(V.t + i)), 1.4, 0, 0, TAU); ctx.fill(); }
+    const [mx, , mr] = moonAt(V), my = lerp(y0, V.H, V.tall ? 0.5 : 0.62); ctx.fillStyle = '#F4F6E4'; ctx.globalAlpha = 0.86 * w; ctx.beginPath(); for (let i = 0; i < 48; i++) { const a = i / 48 * TAU, u = Math.sin(a), wob = (Math.sin(u * 5.5 - V.t * 1.1) + 0.5 * Math.sin(u * 13 + V.t * 1.9)) * 0.055 * (0.35 + 0.65 * Math.abs(u)); ctx.lineTo(mx + (Math.cos(a) * 1.05 + wob) * mr, my + u * mr * 0.94); } ctx.fill(); for (let i = 0; i < 9; i++) { const d = i / 9; ctx.globalAlpha = (0.4 - d * 0.34) * w; ctx.beginPath(); ctx.ellipse(mx + Math.sin(V.t * 0.8 + i * 2) * 5, my + mr * (1.3 + d * 2.6), mr * (0.8 - d * 0.45) * (0.7 + 0.3 * Math.sin(V.t + i)), 1.4, 0, 0, TAU); ctx.fill(); }
     ctx.globalAlpha = 1; ripples(ctx, V, y0 + 4, V.H, V.tall ? 22 : 44, 19, css(mix(P.w0, [1, 1, 1], 0.3)), 0.34, 0.25, 1.1); ctx.restore();
   }, 3);
-  R.scatter([['boulder', 0, 2, 0.34], ['boulder', 0, 2, 0.24], ['fireweed', 0, 2, 0.6]], O - 1, E - 2, 1.17, 1.3, 46, 83, { z: -0.12 });
+  R.scatter([['boulder', 0, 2, 0.34], ['boulder', 0, 2, 0.24], ['boulder', 0, 2, 0.16]], O - 1, E - 2, 1.17, 1.3, 46, 83, { z: -0.12 });
   R.scatter([['boulder', 0, 2, 0.45], ['fireweed', 0, 2, 0.95], ['fireweed', 0, 2, 0.9], ['fern', 0, 2, 0.8]], O - 1, O + 6, 1.3, 3.2, 24, 85); R.scatter([['boulder', 0, 2, 0.45], ['fireweed', 0, 2, 0.95], ['fireweed', 0, 2, 0.9]], E - 5.6, E - 1, 1.3, 3.2, 18, 87);
   for (const [X, f, s, v] of [[13, 2.9, 0.9, 0], [14.2, 2.3, 0.5, 1], [30.6, 2.7, 0.9, 2], [36, 1.8, 0.5, 1]]) put('boulder', O + X, f, { v, s, z: -0.95 });
 })(window.R);

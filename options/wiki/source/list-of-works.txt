@@ -3,8 +3,8 @@
 This is a '''list of works by [[Jasper Sands]]'''. It includes things that worked and things that were written up anyway.
 
 == Papers and write-ups ==
-{| class="wikitable"
-! scope="col" | Year !! scope="col" | Title !! scope="col" | With !! scope="col" | Finding
+{| class="wikitable stack"
+! scope="col" | Year !! scope="col" | Title !! scope="col" class="with" | With !! scope="col" | Finding
 |-
 | 2026 || "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" ([https://arxiv.org/abs/2612.21838 arXiv]) || Muhammad Imran || An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class
 |-
@@ -44,7 +44,7 @@ This is a '''list of works by [[Jasper Sands]]'''. It includes things that worke
 |-
 | 2026 || Qualcomm Snapdragon Hackathon || {{Partial|Runner-Up}}
 |-
-| Nov 2026 || Columbia Lab-to-Market Quantum & AI (''[[QWordle and other web applications#Other projects|QubitYield]]'') || Entered
+| Nov&nbsp;2026 || Columbia Lab-to-Market Quantum & AI (''[[QWordle and other web applications#Other projects|QubitYield]]'') || Entered
 |}
 
 == Early works ==

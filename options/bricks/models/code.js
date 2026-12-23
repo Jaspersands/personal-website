@@ -31,7 +31,7 @@
     p.push([X + sx * lip, 7, 0]);
     return p;
   }
-  const base = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => ['outline', 'navy', 0, 0, 0, { pts: quarter(a, b), h: 2, fit: 0.3, key: ` code base ${a}${b}` }]);
+  const base = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => ['outline', 'navy', 0, 0, 0, { pts: quarter(a, b), h: 2, fit: 0.3, kind: 'corner', key: ` code base ${a}${b}` }]);
 
   const tag = c => `check ${c.x} ${c.y}`;
   const tile = c => {

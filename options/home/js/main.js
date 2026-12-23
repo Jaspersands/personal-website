@@ -50,7 +50,13 @@
   /* ---------- menu ---------- */
   const menu = $('#menu'), openIt = $('#menu-button'), sheet = $('#menu-sheet');
   function show(on, focusBack) {
-    sheet.hidden = !on; openIt.setAttribute('aria-expanded', String(on)); openIt.textContent = on ? 'Close' : 'Menu';
+    sheet.hidden = !on;
+    if (on) {                                                                  // as many tiles as the list needs, or as the window has room for
+      sheet.style.setProperty('--h', 2);
+      const s = sheet.offsetWidth / +getComputedStyle(sheet).getPropertyValue('--w'), need = Math.ceil($('ul', sheet).scrollHeight / s - 0.1);
+      sheet.style.setProperty('--h', Math.max(4, Math.min(need, Math.floor((sheet.getBoundingClientRect().bottom - s / 2 - 12) / s)))); frames();
+    }
+    openIt.setAttribute('aria-expanded', String(on)); openIt.textContent = on ? 'Close' : 'Menu';
     if (on) $('a', sheet).focus({ preventScroll: true }); else if (focusBack) openIt.focus({ preventScroll: true });
   }
   openIt.addEventListener('click', () => show(sheet.hidden, true));
@@ -76,7 +82,7 @@
   const fold = $('#fold-box');
   if (fold) {
     const cv = $('#fold-canvas'), g = cv.getContext('2d'), N = 143, css = getComputedStyle(root), at = Array.from({ length: N }, () => ({ x: 0, y: 0 }));
-    let across = 13, W = 0, H = 0, dpr = 1, raf = 0, cell = 0, ox = 0, oy = 0, fresh = true;
+    let across = +$('#fold-width').value, W = 0, H = 0, dpr = 1, raf = 0, cell = 0, ox = 0, oy = 0, fresh = true;
     const goal = () => { const rows = Math.ceil(N / across), c = Math.min(W / across, H / rows); return { c, ox: 0, oy: H - rows * c }; };
     function draw() {
       raf = 0; const G = goal(), k = fresh || reduced.matches ? 1 : 0.17; fresh = false; let far = Math.abs(G.c - cell) + Math.abs(G.ox - ox) + Math.abs(G.oy - oy);
@@ -85,7 +91,8 @@
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
       for (let i = 0; i < N; i++) {
         const a = at[i], tx = i % across, ty = Math.floor(i / across), e = k === 1 ? 1 : 0.1 + 0.13 * (i / N); a.x += (tx - a.x) * e; a.y += (ty - a.y) * e; far += (Math.abs(tx - a.x) + Math.abs(ty - a.y)) * 0.2;
-        g.fillStyle = i >= N - spare ? blue : (tx + ty) % 2 ? pink : red; g.fillRect(ox + a.x * cell, oy + a.y * cell, cell + 0.4, cell + 0.4);
+        const loose = i >= N - spare, gap = loose ? cell * 0.05 : -0.2;                // the spare ones lie loose, so you can count them
+        g.fillStyle = loose ? blue : (tx + ty) % 2 ? pink : red; g.fillRect(ox + a.x * cell + gap, oy + a.y * cell + gap, cell - gap * 2, cell - gap * 2);
       }
       if (far > 0.4) go(); else { cell = G.c; ox = G.ox; oy = G.oy; at.forEach((a, i) => { a.x = i % across; a.y = Math.floor(i / across); }); }
     }
@@ -165,7 +172,7 @@
       if (ant.dataset.gone) return; ant.dataset.gone = '1';
       antSay.textContent = 'You found a bug.';
       // It walks clean across the blanket, one side to the other. No tile notices. You know what that means by now.
-      const cross = () => { antSay.textContent = 'You found a bug. It walked across the whole blanket and not one tile noticed.'; document.dispatchEvent(new CustomEvent('logical')); setTimeout(() => { delete ant.dataset.gone; x = -90; follow(); }, 1400); };
+      const cross = () => { antSay.textContent = 'You found a bug. It walked across the blanket and not one tile noticed.'; document.dispatchEvent(new CustomEvent('logical')); setTimeout(() => { delete ant.dataset.gone; x = -90; follow(); }, 1400); };
       if (reduced.matches) { cross(); return; }
       setTimeout(() => {
         const t0 = performance.now(), from = x, to = way.clientWidth + 90, ms = Math.max(1600, (to - from) * 3.2);
@@ -173,6 +180,14 @@
       }, 900);
     });
   }
+
+  /* ---------- wrong turns ---------- */
+  function lost() {
+    let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+    if (!id || document.getElementById(id)) return;
+    window.scrollTo({ top: 0, behavior: 'instant' }); $('#hero-say').textContent = `There’s no #${id.slice(0, 24)} here. I even looked under the blanket.`;
+  }
+  lost(); addEventListener('hashchange', lost);
 
   /* ---------- small things ---------- */
   const size = window.heroCloth && window.heroCloth.d; if (size && innerWidth >= 1000) { $('#label-size').textContent = $('#label-size-2').textContent = size; }

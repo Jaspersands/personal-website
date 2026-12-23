@@ -1,0 +1,112 @@
+<svg viewBox="0 0 213.99 230.99" xmlns="http://www.w3.org/2000/svg" width="213.99" height="230.99" font-family="Latin Modern Roman, CMU Serif, Georgia, serif">
+<g stroke="#000" stroke-width="0.5">
+<path d="M22.19 64.59A21.19 21.19 0 0 1 22.19 22.19Z" fill="#c9c9c9"/>
+<rect x="64.59" y="22.19" width="42.39" height="42.39" fill="#c9c9c9"/>
+<rect x="149.39" y="22.19" width="42.39" height="42.39" fill="#c9c9c9"/>
+<rect x="22.19" y="64.59" width="42.39" height="42.39" fill="#c9c9c9"/>
+<rect x="106.99" y="64.59" width="42.39" height="42.39" fill="#c9c9c9"/>
+<path d="M191.79 64.59A21.19 21.19 0 0 1 191.79 106.99Z" fill="#c9c9c9"/>
+<path d="M22.19 149.39A21.19 21.19 0 0 1 22.19 106.99Z" fill="#c9c9c9"/>
+<rect x="64.59" y="106.99" width="42.39" height="42.39" fill="#c9c9c9"/>
+<rect x="149.39" y="106.99" width="42.39" height="42.39" fill="#c9c9c9"/>
+<rect x="22.19" y="149.39" width="42.39" height="42.39" fill="#c9c9c9"/>
+<rect x="106.99" y="149.39" width="42.39" height="42.39" fill="#c9c9c9"/>
+<path d="M191.79 149.39A21.19 21.19 0 0 1 191.79 191.79Z" fill="#c9c9c9"/>
+<path d="M64.59 22.19A21.19 21.19 0 0 1 106.99 22.19Z" fill="#fff"/>
+<path d="M149.39 22.19A21.19 21.19 0 0 1 191.79 22.19Z" fill="#fff"/>
+<rect x="22.19" y="22.19" width="42.39" height="42.39" fill="#fff"/>
+<rect x="106.99" y="22.19" width="42.39" height="42.39" fill="#fff"/>
+<rect x="64.59" y="64.59" width="42.39" height="42.39" fill="#000"/>
+<rect x="149.39" y="64.59" width="42.39" height="42.39" fill="#fff"/>
+<rect x="22.19" y="106.99" width="42.39" height="42.39" fill="#fff"/>
+<rect x="106.99" y="106.99" width="42.39" height="42.39" fill="#000"/>
+<rect x="64.59" y="149.39" width="42.39" height="42.39" fill="#fff"/>
+<rect x="149.39" y="149.39" width="42.39" height="42.39" fill="#fff"/>
+<path d="M64.59 191.79A21.19 21.19 0 0 1 22.19 191.79Z" fill="#fff"/>
+<path d="M149.39 191.79A21.19 21.19 0 0 1 106.99 191.79Z" fill="#fff"/>
+</g>
+<g>
+<text x="85.79" y="88.89" text-anchor="middle" font-size="9.96" style="fill:#fff" stroke="none">−1</text>
+<text x="128.19" y="131.29" text-anchor="middle" font-size="9.96" style="fill:#fff" stroke="none">−1</text>
+</g>
+<g>
+<g class="qubit" data-q="0">
+<circle cx="22.19" cy="22.19" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="1">
+<circle cx="64.59" cy="22.19" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="2">
+<circle cx="106.99" cy="22.19" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="3">
+<circle cx="149.39" cy="22.19" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="4">
+<circle cx="191.79" cy="22.19" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="5">
+<circle cx="22.19" cy="64.59" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="6">
+<circle cx="64.59" cy="64.59" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="7">
+<circle cx="106.99" cy="64.59" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="8">
+<circle cx="149.39" cy="64.59" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="9">
+<circle cx="191.79" cy="64.59" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="10">
+<circle cx="22.19" cy="106.99" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="11">
+<circle cx="64.59" cy="106.99" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="12">
+<circle cx="106.99" cy="106.99" r="10.17" fill="#fff" stroke="none"/>
+<circle cx="106.99" cy="106.99" r="8.47" fill="#000" stroke="#000" stroke-width="0.8"/>
+<text x="106.99" y="110.29" text-anchor="middle" font-size="9.96" class="mi" style="fill:#fff" stroke="none">X</text>
+</g>
+<g class="qubit" data-q="13">
+<circle cx="149.39" cy="106.99" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="14">
+<circle cx="191.79" cy="106.99" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="15">
+<circle cx="22.19" cy="149.39" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="16">
+<circle cx="64.59" cy="149.39" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="17">
+<circle cx="106.99" cy="149.39" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="18">
+<circle cx="149.39" cy="149.39" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="19">
+<circle cx="191.79" cy="149.39" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="20">
+<circle cx="22.19" cy="191.79" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="21">
+<circle cx="64.59" cy="191.79" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="22">
+<circle cx="106.99" cy="191.79" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="23">
+<circle cx="149.39" cy="191.79" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+<g class="qubit" data-q="24">
+<circle cx="191.79" cy="191.79" r="8.47" fill="#fff" stroke="#000" stroke-width="0.8"/>
+</g>
+</g>
+<text x="106.99" y="226.99" text-anchor="middle" font-size="9.96">stored bit: 0</text>
+</svg>

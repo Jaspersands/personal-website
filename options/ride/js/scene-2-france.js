@@ -74,7 +74,7 @@
     const st = '#EBD5AC', a = L < 0;
     rect(g, C(st, 0.8), -3.9, 0, 7.8, 5.4); for (let i = 0; i < 70; i++) rect(g, C(i % 2 ? '#D9BC8C' : '#F6E7C6', 0.85), r.r(-3.85, 3.3), r.r(0.1, 5.2), r.r(0.2, 0.55), r.r(0.1, 0.2)); rect(g, C(st, 0.3), a ? 3.6 : -3.9, 0, 0.3, 5.4);
     poly(g, C('#C46A48', 0.95), [[-4.25, 5.3], [4.25, 5.3], [3.7, 6.9], [-3.7, 6.9]]); g.fillStyle = C('#A24F38', 0.6); for (let x = -4; x < 4.1; x += 0.3) g.fillRect(x, 5.3, 0.07, 1.58); rect(g, C('#8D4A38', 0.5), -4.25, 5.2, 8.5, 0.12);
-    for (const x of [-2.6, 0, 2.6]) { rect(g, C('#F9EFD8', 0.9), x - 0.52, 3.5, 1.04, 1.45); rect(g, C('#4D6B8A', 0.5), x - 0.4, 3.6, 0.8, 1.25); rect(g, C('#F9EFD8', 0.9), x - 0.03, 3.6, 0.06, 1.25); rect(g, C('#5C93AE', 0.95), x - 1.0, 3.45, 0.46, 1.55); rect(g, C('#5C93AE', 0.7), x + 0.54, 3.45, 0.46, 1.55); for (let j = 0; j < 7; j++) { rect(g, C('#3F7490', 0.6), x - 0.95, 3.55 + j * 0.2, 0.36, 0.05); rect(g, C('#3F7490', 0.4), x + 0.59, 3.55 + j * 0.2, 0.36, 0.05); } }
+    for (const x of [-2.6, 0, 2.6]) { rect(g, C('#F9EFD8', 0.9), x - 0.5, 3.88, 1.0, 1.2); rect(g, C('#4D6B8A', 0.5), x - 0.4, 3.96, 0.8, 1.04); rect(g, C('#F9EFD8', 0.9), x - 0.03, 3.96, 0.06, 1.04); rect(g, C('#5C93AE', 0.95), x - 0.98, 3.84, 0.46, 1.28); rect(g, C('#5C93AE', 0.7), x + 0.52, 3.84, 0.46, 1.28); for (let j = 0; j < 6; j++) { rect(g, C('#3F7490', 0.6), x - 0.93, 3.93 + j * 0.19, 0.36, 0.05); rect(g, C('#3F7490', 0.4), x + 0.57, 3.93 + j * 0.19, 0.36, 0.05); } }
     rect(g, C('#5A3E34', 0.6), -0.62, 0, 1.24, 2.35); rect(g, C('#F9E3AE', 0.9), -0.48, 0.95, 0.96, 1.25); rect(g, C('#3E5F72', 0.6), 1.35, 0.8, 1.9, 1.5); rect(g, C('#3E5F72', 0.6), -3.2, 0.8, 1.9, 1.5); poly(g, C('#A9C7D2', 0.9), [[1.35, 1.5], [2.4, 2.3], [1.35, 2.3]]); poly(g, C('#A9C7D2', 0.9), [[-3.2, 1.5], [-2.2, 2.3], [-3.2, 2.3]]);
     /* striped awning */
     for (let i = 0; i < 13; i++) { const x0 = -3.6 + i * 0.5538, x1 = x0 + 0.5538, k = 1.09; poly(g, C(i % 2 ? '#FFF7E6' : '#C8323C', 0.98), [[x0, 3.12], [x1, 3.12], [x1 * k, 2.42], [x0 * k, 2.42]]); g.fillStyle = C(i % 2 ? '#E4D3C2' : '#97222F', 0.7); g.beginPath(); g.moveTo(x0 * k, 2.43); g.lineTo(x1 * k, 2.43); g.lineTo(x1 * k, 2.24); g.quadraticCurveTo((x0 + x1) / 2 * k, 2.08, x0 * k, 2.24); g.fill(); }
@@ -82,14 +82,14 @@
     for (const x of [-2.9, 2.35]) { const m = C('#3B4A46', 0.6); stroke(g, m, 0.05, [[x, 0], [x, 0.76]], 0); rrect(g, C('#F4EEE0', 1), x - 0.4, 0.74, 0.8, 0.06, 0.03); stroke(g, m, 0.04, [[x - 0.2, 0], [x, 0.14], [x + 0.2, 0]], 0); for (const d of [-0.72, 0.72]) { stroke(g, C('#C98C4C', 0.9), 0.05, [[x + d, 0], [x + d, 0.46]], 0); stroke(g, C('#C98C4C', 0.9), 0.05, [[x + d * 0.66, 0], [x + d * 0.68, 0.46]], 0); rect(g, C('#E0A964', 1), x + Math.min(d, d * 0.64), 0.44, Math.abs(d) * 0.36, 0.05); stroke(g, C('#E0A964', 1), 0.045, [[x + d, 0.46], [x + d * 1.06, 0.72], [x + d * 1.04, 0.95]], 1); } dot(g, C('#FFFFFF', 1), x + 0.1, 0.83, 0.06, 0.045); }
     /* the board */
     g.save(); g.translate(3.55, 0); g.rotate(-0.05); rrect(g, C('#A0703C', 0.95), -0.42, 0, 0.84, 1.24, 0.03); rect(g, C('#25302E', 0.8), -0.35, 0.18, 0.7, 0.98); g.restore(); for (let i = 0; i < 5; i++) rect(g, C('#F3F1E6', 0.95), 3.28, 0.96 - i * 0.14, 0.3 + 0.2 * hash(i), 0.03);
-    R.text(g, 'CAFÉ', 0, 3.28, 0.42, '700 $ Overpass, sans-serif', C('#FFF7E6', 1));
+    rect(g, C('#7A2A2E', 0.5), -3.6, 3.12, 7.2, 0.62); rect(g, C('#A8323A', 0.9), -3.6, 3.17, 7.2, 0.57); R.text(g, 'CAFÉ', 0, 3.29, 0.48, '800 $ Overpass, sans-serif', C('#FFF7E6', 1), 'center', 1.25);
     for (const x of [-3.5, 3.05]) { rrect(g, C('#B5623F', 0.8), x - 0.2, 0, 0.4, 0.36, 0.04); crown(g, C, r, L, [[x, 0.62, 0.32, 0.34]], [C('#2F5B3C', 0.2), C('#4C7E42', 0.5), C('#E2492F', 0.95), C('#FF8A6A', 1)], 260, 0.05); }
   } };
   art.borne = { box: [-0.62, 0, 0.62, 1.55], draw(g, C, r, L) {
     const w = C('#F6F1E4', 0.92), sh = C('#C9BFB0', 0.35);
     const body = () => { g.beginPath(); g.moveTo(-0.46, 0); g.lineTo(-0.44, 1.0); g.bezierCurveTo(-0.42, 1.55, 0.42, 1.55, 0.44, 1.0); g.lineTo(0.46, 0); g.closePath(); };
     g.fillStyle = w; body(); g.fill(); g.save(); body(); g.clip(); rect(g, C('#F2C300', 0.95), -0.6, 0.92, 1.2, 0.7); rect(g, sh, L < 0 ? 0.3 : -0.5, 0, 0.2, 1.6); g.restore();
-    R.text(g, 'KM', 0, 1.06, 0.2, '800 $ Overpass, sans-serif', C('#2B2620', 0.8)); R.text(g, '2,414', 0, 0.62, 0.21, '800 $ Overpass, sans-serif', C('#2B2620', 0.8)); rect(g, C('#2B2620', 0.8), -0.26, 0.48, 0.52, 0.025); R.text(g, '1,500 mi', 0, 0.26, 0.15, '700 $ Overpass, sans-serif', C('#2B2620', 0.8));
+    R.text(g, 'KM', 0, 1.06, 0.2, '800 $ Overpass, sans-serif', C('#2B2620', 0.8)); R.text(g, '2,414', 0, 0.62, 0.21, '800 $ Overpass, sans-serif', C('#2B2620', 0.8)); rect(g, C('#2B2620', 0.8), -0.26, 0.48, 0.52, 0.025); R.text(g, '1,500 mi', 0, 0.26, 0.138, '700 $ Overpass, sans-serif', C('#2B2620', 0.8));
     tuft(g, C('#6E8B45', 0.8), -0.42, 0, 0.24, 6, r, 0.6, 0.012); tuft(g, C('#6E8B45', 0.6), 0.42, 0, 0.2, 5, r, 0.6, 0.012);
   } };
   art.sail = { box: [-3, -0.4, 3, 8], draw(g, C, r, L, v) { shape(g, C('#FFFFFF', 0.8), [[-2.2, 0], [2.4, 0], [1.9, -0.35], [-1.7, -0.35]], 0.4); poly(g, C('#FFFFFF', 1), [[0.05, 0.5], [0.05, 7.6], [v ? 2.3 : 1.9, 0.5]]); poly(g, C('#D9E0EC', 0.6), [[-0.1, 0.7], [-0.1, 6.4], [-1.9, 0.6]]); stroke(g, C('#5A5F70', 0.5), 0.07, [[0, 0], [0, 7.8]], 0); } };
@@ -142,13 +142,13 @@
   for (const f of [0.3, 0.38, 0.47, 0.57, 0.67, 0.77]) for (let X = O + 1.6; X < O + 24; X += 3.4) if (!(f > 0.56 && X > O + 10.5 && X < O + 20)) put('vine', X, f, { v: Math.floor(X * 3 + f * 40) % 3, s: 0.94 });
   /* plane trees close to the road */
   for (const X of [-0.6, 4.2, 27]) put('plane', O + X, 0.815, { v: 0, s: 0.8 });
-  put('cafe', O + 19.2, 0.66);
+  put('cafe', O + 17.6, 0.66, { s: 0.8, Xd: O + 12.5, sd: 0.85 });
   /* the sea */
   paint(0.1005, O + 6, E + 8, (ctx, V, w) => { const f1 = 0.52; const [y0, y1] = R.sheet(ctx, V, O + 27.5, O + 90, 0.03, f1); ctx.save(); const gr = ctx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, css(mix(V.P.w0, V.P.w1, 0.35))); gr.addColorStop(0.35, css(V.P.w1)); gr.addColorStop(1, css(mix(V.P.w1, [0.12, 0.42, 0.55], 0.4))); ctx.fillStyle = gr; ctx.globalAlpha = w; ctx.fill(); ctx.clip(); ripples(ctx, V, y0 + 3, y1, 46, 7, css(mix(V.P.w0, [1, 1, 1], 0.6)), 0.55 * w, 0.3, 0.6); ctx.restore(); ctx.globalAlpha = 1; }, 5);
   for (const [X, f, v] of [[33, 0.13, 0], [38.5, 0.18, 1], [44, 0.115, 0], [49, 0.15, 1], [30.5, 0.22, 0]]) put('sail', O + X, f, { v, bob: 0.1, drift: 0.06, win: [O + 6, E, 5], order: 2 });
   for (const [X, f, v] of [[25.5, 0.44, 0], [30, 0.55, 1], [39.4, 0.47, 0], [42.2, 0.62, 1], [47, 0.5, 0]]) put('stonepine', O + X, f, { v });
   for (let i = 0; i < 6; i++) put('cypress', O + 21.3 + i * 0.95, 0.42 + i * 0.012, { v: i, s: 0.8 });
-  put('borne', O + 36, 0.845, { s: 1.3, Xd: O + 35.2 });
+  put('borne', O + 36, 0.845, { s: 1.3, Xd: O + 32.1 });
   for (let i = 0; i < 11; i++) put('verge', O - 1 + i * 4, 0.852, { v: i < 6 ? 1 : 2 });
   for (let i = 0; i < 5; i++) put('wallstone', O + 24 + i * 4.1, 0.79, { v: i });
   /* in front of the road: lavender, then a slope of poppies */

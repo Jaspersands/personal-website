@@ -53,7 +53,19 @@
       set.floorY = Math.min(...set.info.map(i => i.lo[1])); this.top = Math.max(...set.info.map(i => i.hi[1]));
       this.watch.observe(host); this.size.observe(host); this.size.observe(room); this.rest(step, false); this.resize(true);
     }
-    close() { if (!this.set) return; cancelAnimationFrame(this.raf); this.raf = 0; this.watch.disconnect(); this.size.disconnect(); this.set.free(); this.set = null; this.B = []; this.tw = []; this.tickers.clear(); this.canvas.remove(); }
+    close() { if (!this.set) return; this.swap(null); cancelAnimationFrame(this.raf); this.raf = 0; this.watch.disconnect(); this.size.disconnect(); this.set.free(); this.set = null; this.B = []; this.tw = []; this.tickers.clear(); this.canvas.remove(); }
+
+    /* for toys: repaint a brick, turn it about some other point, or put all that back */
+    paint(b, colour, flash = 0) { this.set.put(b.i, 3, [colour ? root.Plastic.index[colour] : -1, flash, 0, 0]); }
+    hinge(b, p) { const k = this.set.at(b.i, 2); for (let j = 0; j < 3; j++) this.set.state[k + j] = p[j]; }
+    clean() { if (this.set) for (const b of this.B) { this.hinge(b, this.set.info[b.i].mid); this.paint(b); } }
+    mid(b) { return this.set.info[b.i].mid.map((x, j) => x + b.o[j]); }
+    /* show some other bricks for a while. swap(null) brings the model back */
+    swap(list) {
+      if (!list && !this.home) return; this.finish();
+      if (this.home) { this.set.free(); Object.assign(this, this.home); this.home = null; } if (!list) return; this.home = { set: this.set, B: this.B };
+      this.set = this.r.load(list); this.set.floorY = this.home.set.floorY; this.B = list.map((b, i) => ({ i, step: 0, gone: 1e9, moves: [], tag: this.set.info[i].tag, from: null, vol: 1, o: [0, 0, 0], s: 1, q: [0, 0, 0, 1] })); this.ask();
+    }
 
     /* where brick b is when step n is finished */
     at(b, n) { const o = [0, 0, 0]; for (const [k, m] of b.moves) if (k <= n) for (let j = 0; j < 3; j++) o[j] += m[j]; return { on: b.step <= n && n < b.gone, o }; }
@@ -63,7 +75,7 @@
     /* move the camera so everything standing at step n fits the room */
     aim(n, snap) {
       if (!this.set || !this.w) return; const h = this.host.getBoundingClientRect(), r = this.room.getBoundingClientRect(), rect = { x: r.left - h.left, y: r.top - h.top, w: Math.max(40, r.width), h: Math.max(40, r.height) };
-      const box = k => this.B.filter(b => this.at(b, k).on).map(b => { const f = this.set.info[b.i], o = this.at(b, k).o; return { lo: f.lo.map((x, j) => x + o[j]), hi: f.hi.map((x, j) => x + o[j]) }; });
+      const box = k => this.model.box ? [this.model.box] : this.B.filter(b => this.at(b, k).on).map(b => { const f = this.set.info[b.i], o = this.at(b, k).o; return { lo: f.lo.map((x, j) => x + o[j]), hi: f.hi.map((x, j) => x + o[j]) }; });
       const v = this.base, all = this.r.fit(box(this.N), rect, v), here = n >= this.N || !n ? all : this.r.fit(box(n), rect, v, all.ppu * 1.3);
       this.goal = here; if (snap || !this.eye || still.matches) this.eye = { ...here, centre: here.centre.slice() };
     }
@@ -136,7 +148,7 @@
       if (this.tw.length) { this.tw = this.tw.filter(w => { const s = t - w.t0; if (s < 0) return true; const u = Math.min(1, s / w.dur); w.go(u, s); if (u >= 1 && w.end) w.end(); this.write(w.b); return u < 1; }); busy = busy || this.tw.length > 0; }
       for (const f of this.tickers) if (f(t, dt)) busy = true;
       if (this.eye && this.goal) { const e = this.eye, g = this.goal, k = 1 - Math.exp(-dt / 110); let far = 0; for (const p of ['ppu', 'ox', 'oy']) { const d = g[p] - e[p]; e[p] += d * k; far = Math.max(far, Math.abs(d) * (p === 'ppu' ? 12 : 1)); } for (let j = 0; j < 3; j++) { const d = g.centre[j] - e.centre[j]; e.centre[j] += d * k; far = Math.max(far, Math.abs(d) * e.ppu); } if (far > 0.15) busy = true; else this.eye = { ...g, centre: g.centre.slice() }; }
-      if (!this.held && (this.turn || this.tilt)) {                                          // let go and it swings back
+      if (!this.held && !still.matches && (this.turn || this.tilt)) {                                          // let go and it swings back
         const s = dt / 1000, home = Math.round(this.turn / 360) * 360; this.vt += (-(this.turn - home) * 95 - this.vt * 13.500) * s; this.turn += this.vt * s; this.vl += (-this.tilt * 95 - this.vl * 15) * s; this.tilt += this.vl * s;
         if (Math.abs(this.turn - home) < 0.05 && Math.abs(this.vt) < 0.6 && Math.abs(this.tilt) < 0.05) { this.turn = this.tilt = this.vt = this.vl = 0; } busy = true;
       }
@@ -157,6 +169,8 @@
         if (t0 <= t1 && t0 < near) { near = t0; best = k; } }
       return best;
     }
+    /* the same from the keyboard: turn a little, and swing back after a while */
+    nudge(d) { this.held = { key: true }; this.turn += d; if (this.onturn) this.onturn(); clearTimeout(this.wait); this.wait = setTimeout(() => { if (this.held && this.held.key) { this.held = null; this.t = 0; this.ask(); } }, 1100); this.ask(); }
     pointer() {
       const c = this.canvas, xy = e => { const r = this.host.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
       c.addEventListener('pointerdown', e => { if (e.button) return; const [x, y] = xy(e), grab = this.toy && this.toy.down && this.toy.down(x, y, e); this.held = { id: e.pointerId, x, y, x0: x, y0: y, t: performance.now(), turn: this.turn, tilt: this.tilt, grab, far: 0 }; this.vt = this.vl = 0; try { c.setPointerCapture(e.pointerId); } catch (_) {} this.ask(); });

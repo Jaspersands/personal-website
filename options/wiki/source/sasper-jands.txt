@@ -18,7 +18,7 @@
 '''Sasper Jands''' is a spoonerism of the name [[Jasper Sands]], and the address at which Sands publishes essays on Substack. It is spelled that way on purpose.<ref name="substack">{{cite web |last=Sands |first=Jasper |title=Jasper |url=https://sasperjands.substack.com |publisher=Substack |access-date=23 December 2026}}</ref>
 
 == Posts ==
-{| class="wikitable"
+{| class="wikitable stack"
 |+ Posts by Sasper Jands
 ! scope="col" | Date !! scope="col" | Title !! scope="col" | Subtitle
 |-

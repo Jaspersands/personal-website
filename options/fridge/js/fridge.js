@@ -94,7 +94,7 @@ const post = (m, k) => { const A = PLATES[k], B = PLATES[k + 1], y0 = B.y, y1 = 
 const braid = (m, a, r0, y0, r1, y1, w) => m.at(0, 0, 0, a, () => { const pts = curve([[0, y0 + .05, r0 - .06], [0, y0, r0 + .02], [0, y0 - (y0 - y1) * .22, r0 + (r1 - r0) * .95 + .1], [0, y1 + (y0 - y1) * .3, r1 + .14], [0, y1 + .07, r1 + .02], [0, y1 + .045, r1 - .14]], 7); m.tube(pts, .034, BRAID, { seg: 10, up: [1, 0, 0], wide: w, uv: 1 }); m.at(0, y1, r1 - .1, 0, () => { m.box(.17, .035, .16, COPPER, .008); m.at(0, .075, 0, 0, () => screw(m, .036, .035)); }); });
 const bellows = (m, r, y0, y1, folds) => { const p = [[r, y0]], k = 9; for (let i = 0; i < folds * k; i++) { const w = .5 - .5 * cos(TAU * i / k); p.push([r + .012 + .06 * Math.pow(w, .7), y0 + (y1 - y0) * (i + .5) / (folds * k)]); } p.push([r, y1]); m.lathe(p, STEEL, 28, 80); };
 // A fat tube that sidesteps inward by `d` on its way down, on two proper bends.
-const elbow = (m, r, y0, y1, d, ang = 38, R = .75) => { const sg = Math.sign(d), a = ang * RAD, slope = (Math.abs(d) - 2 * R * (1 - cos(a))) / sin(a), used = 2 * R * sin(a) + slope * cos(a), lead = (y0 - y1 - used) / 2, path = bend([['L', lead], ['A', R, ang], ['L', slope], ['A', R, -ang], ['L', lead]], 0, 7); m.tube(path.map(([x, h]) => [0, y0 - h, sg * x]), r, STEEL, { seg: 26, up: [1, 0, 0] }); };
+const elbow = (m, r, y0, y1, d, ang = 38, R = .75) => { const sg = Math.sign(d), a = ang * RAD, slope = (Math.abs(d) - 2 * R * (1 - cos(a))) / sin(a), used = 2 * R * sin(a) + slope * cos(a), lead = (y0 - y1 - used) / 2, path = bend([['L', lead], ['A', R, ang], ['L', slope], ['A', R, -ang], ['L', lead]], 0, 18); m.tube(path.map(([x, h]) => [0, y0 - h, sg * x]), r, STEEL, { seg: 32, up: [1, 0, 0] }); };
 const coil = (m, r, y0, y1, turns, tube, mat) => { const n = turns * 26, pts = []; for (let i = 0; i <= n; i++) { const a = TAU * turns * i / n; pts.push([r * sin(a), y0 + (y1 - y0) * i / n, r * cos(a)]); } m.tube(pts, tube, mat, { seg: 9, up: [0, 1, 0] }); };
 const ringOf = (m, n, r, y, fn, off = .5) => { for (let i = 0; i < n; i++) { const a = TAU * (i + off) / n; m.at(sin(a) * r, y, cos(a) * r, a, fn); } };
 
@@ -134,7 +134,7 @@ export function build() {
   four.around(STILL, PLATES[1].port, 0, m => elbow(m, .31, PLATES[1].y + .35, PLATES[2].y - .1, PLATES[2].port - PLATES[1].port, 24, .8));
 
   /* The still: a pot on the 1 K plate. */
-  const S = PLATES[3].y; one.around(STILL, PLATES[2].port, 0, m => elbow(m, .27, PLATES[2].y + .1, S + .72, -.42, 34, .5));
+  const S = PLATES[3].y; one.around(STILL, PLATES[2].port, 0, m => elbow(m, .27, PLATES[2].y + .1, S + .72, -.42, 30, .66));
   one.around(STILL, PLATES[2].port - .42, 0, m => { m.lathe([[.62, S], [.62, S + .06], [.55, S + .08], [.55, S + .56], [.66, S + .58], [.66, S + .68], [.64, S + .7], [.34, S + .7], [.33, S + .8], [0, S + .8]], GOLD, 44, 30); ringOf(m, 14, .6, S + .7, () => screw(m, .034, .034)); });
 
   /* Thin discs on a rod down the middle keep warm light from shining straight to the bottom. */
@@ -211,5 +211,5 @@ export const PARTS = {
   braid: P(78, PLATES[1].port + .55, PLATES[1].y + .32), loops: P(35, 2.28, -3.62),
   posts: P(-62, PLATES[3].r - .24, -6.35), amps: P(0, 2.18, PLATES[2].y + .12), red: [.12, -1.2, 2.88],
   still: P(-78, PLATES[2].port - .1, PLATES[3].y + .36), baffles: [0, -3.7, .33],
-  spiral: [.1, -8.15, .56], mixing: [.1, PLATES[5].y + .24, .5], gold: P(24, PLATES[5].r, PLATES[5].y - .12), can: [.35, -13.2, .9],
+  spiral: [.1, -8.15, .56], mixing: [.1, PLATES[5].y + .24, .5], gold: P(24, PLATES[5].r, PLATES[5].y - .12), can: P(36, CAN.r, -12.56),
 };

@@ -37,6 +37,13 @@
   } };
   /* sulphur-crested, on foot */
   R.cockatoo = (g, C, L, crest = 1, look = 0) => { const w = C('#FFFFFF', 1), s = C('#C9CBE0', 0.6), k = C('#3A3E50', 0.4), y = C('#FFD23A', 1, 0.15); stroke(g, k, 0.03, [[0.02, 0.12], [0.02, 0]], 0); stroke(g, k, 0.03, [[0.1, 0.12], [0.11, 0]], 0); shape(g, s, [[-0.42, 0.02], [-0.2, 0.2], [-0.02, 0.24], [-0.14, 0.08]], 0.7); shape(g, w, [[-0.22, 0.14], [-0.12, 0.42], [0.04, 0.58], [0.2, 0.5], [0.24, 0.26], [0.1, 0.1]], 0.9); shape(g, s, [[-0.3, 0.08], [-0.14, 0.38], [0.02, 0.44], [0.06, 0.26], [-0.08, 0.14]], 0.8); g.save(); g.translate(0.13, 0.6); g.rotate(look); dot(g, w, 0, 0, 0.13, 0.125); for (let i = 0; i < 5; i++) { const a = 0.5 + i * 0.34 * crest, l = 0.26 - i * 0.012; stroke(g, y, 0.034, [[-0.01, 0.08], [-Math.sin(a) * l * 0.6, 0.08 + Math.cos(a) * l * 0.7], [-Math.sin(a) * l, 0.07 + Math.cos(a) * l * 0.86]], 1); } shape(g, k, [[0.1, 0.06], [0.2, 0.03], [0.2, -0.07], [0.15, -0.1], [0.14, -0.02], [0.09, -0.03]], 0.7); dot(g, k, 0.045, 0.03, 0.02); g.restore(); };
+  /* and in the air, coming in to land. beat runs with time */
+  R.cockatooFly = (g, C, beat) => {
+    const w = C('#FFFFFF', 1), s = C('#C9CBE0', 0.6), y = C('#FFD23A', 1, 0.15), k = C('#3A3E50', 0.4), u = Math.sin(beat), up = 0.55 + 0.62 * u;
+    const wing = (c, x, l) => shape(g, c, [[x - 0.16, 0.3], [x - 0.3, 0.3 + up * 0.5], [x - 0.42 * l, 0.3 + up * l], [x - 0.12, 0.32 + up * 0.86 * l], [x + 0.16, 0.36 + up * 0.42]], 0.8);
+    wing(s, 0.08, 0.92); shape(g, s, [[-0.62, 0.3], [-0.34, 0.36], [-0.14, 0.3], [-0.3, 0.2], [-0.6, 0.14]], 0.6); shape(g, w, [[-0.34, 0.3], [-0.05, 0.42], [0.2, 0.44], [0.32, 0.32], [0.14, 0.18], [-0.12, 0.18]], 0.9); stroke(g, k, 0.03, [[0.0, 0.2], [0.05, 0.06]], 0); stroke(g, k, 0.03, [[0.1, 0.2], [0.16, 0.07]], 0);
+    dot(g, w, 0.34, 0.44, 0.12, 0.115); for (let i = 0; i < 4; i++) stroke(g, y, 0.034, [[0.32, 0.52], [0.2 - i * 0.03, 0.6 - i * 0.05]], 0); shape(g, k, [[0.43, 0.5], [0.52, 0.46], [0.52, 0.37], [0.47, 0.35], [0.45, 0.42]], 0.7); dot(g, k, 0.385, 0.47, 0.02); wing(w, 0.02, 1);
+  };
   art.cockatoo = { box: [-0.5, -0.02, 0.5, 1.05], draw(g, C, r, L, v) { R.cockatoo(g, C, L, v % 2 ? 1 : 0.35, v % 3 === 2 ? -0.3 : 0); } };
   art.bin = { box: [-0.6, 0, 0.6, 1.3], draw(g, C, r, L, v) { const c = '#2F6E4E'; poly(g, C(c, 0.5), [[-0.3, 0.1], [0.3, 0.1], [0.36, 1.02], [-0.36, 1.02]]); poly(g, C(c, 0.95), L > 0 ? [[0.12, 0.1], [0.3, 0.1], [0.36, 1.02], [0.14, 1.02]] : [[-0.12, 0.1], [-0.3, 0.1], [-0.36, 1.02], [-0.14, 1.02]]); rect(g, C(c, 0.3), -0.38, 0.96, 0.76, 0.07); dot(g, C('#22242F', 0.4), -0.26, 0.11, 0.11); if (!v) rrect(g, C('#F2C53D', 0.95), -0.42, 1.02, 0.84, 0.07, 0.03); } };
   art.rail = { box: [-0.05, 0, 4.1, 1.15], draw(g, C, r, L) { const m = C('#5E7488', 0.6), l = C('#DCE6EC', 1); for (let i = 0; i < 2; i++) rect(g, m, i * 2, 0, 0.09, 1.05); rect(g, m, 0, 1, 4.05, 0.08); rect(g, l, 0, 1.05, 4.05, 0.03); for (const y of [0.28, 0.52, 0.76]) rect(g, m, 0, y, 4.05, 0.035); } };
@@ -56,7 +63,7 @@
   paint(0.0425, O - 1, E + 30, (ctx, V, w) => { const f = 0.043, k = R.painter(V.P, 0.17), s = V.U * f; for (let i = 0; i < 90; i++) { const X = O - 100 + i * 5.2 + hash(i) * 3, x = V.x(X, f); if (x < -20 || x > V.W + 20) continue; const h = 1.4 + 2.6 * hash(i * 3), ww = 1.6 + 1.6 * hash(i * 7), y = V.y(X, f, 0.6 + 2 * hash(i * 5)); ctx.globalAlpha = w; ctx.fillStyle = k(['#FFF1DC', '#F2CDB2', '#E3B49A', '#D9DDE6'][i % 4], 0.75); ctx.fillRect(x, y - h * s, ww * s, h * s); ctx.fillStyle = k('#B9604A', 0.8); if (i % 3) { ctx.beginPath(); ctx.moveTo(x - 0.2 * s, y - h * s); ctx.lineTo(x + ww * s * 0.5, y - (h + 1) * s); ctx.lineTo(x + (ww + 0.2) * s, y - h * s); ctx.fill(); } } ctx.globalAlpha = 1; }, 5);
   put('coathanger', O + 62, 0.056, { win: W, Xd: O + 74, order: 2 });
   /* water, all the way to the sea wall */
-  paint(0.0565, O - 3, E + 30, (ctx, V, w) => {
+  paint(0.1005, O - 3, E + 30, (ctx, V, w) => {
     const P = V.P, [y0, y1] = R.sheet(ctx, V, O - 400, E + 900, 0.05, 0.8, 0.7); ctx.save(); const gr = ctx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, css(mix(P.w0, P.w1, 0.1))); gr.addColorStop(0.4, css(mix(P.w0, P.w1, 0.55))); gr.addColorStop(1, css(P.w1)); ctx.globalAlpha = w; ctx.fillStyle = gr; ctx.fill(); ctx.clip();
     ctx.fillStyle = css(mix(P.sunC, P.glow, 0.3)); for (let i = 0; i < 30; i++) { const d = Math.pow(i / 30, 1.3), y = lerp(y0 + 1, y1, d), q = hash(i * 3 + Math.floor(V.t * 2 + hash(i) * 3)); ctx.globalAlpha = w * (0.9 - d * 0.6); ctx.beginPath(); ctx.ellipse(V.sunX + (q - 0.5) * V.sunR * (0.5 + d * 1.5), y, V.sunR * lerp(0.9, 0.5, d) * (0.4 + 0.6 * q), 0.9 + d * 2.2, 0, 0, TAU); ctx.fill(); }
     ripples(ctx, V, y0 + 2, y1, V.tall ? 46 : 90, 15, css(mix(P.w0, [1, 1, 1], 0.4)), 0.5 * w, 0.5, 0.9); ctx.restore(); ctx.globalAlpha = 1;
@@ -71,6 +78,7 @@
   for (let i = 0; i < 14; i++) { put('verge', O - 1 + i * 4, 0.855, { v: 7 }); put('verge', O + i * 4, 1.17, { v: 7 }); }
   put('bin', O + 24.6, 0.835, { v: 0 }); put('bin', O + 25.6, 0.835, { v: 1 }); put('cockatoo', O + 24.5, 0.834, { z: 1.09, v: 1, s: 0.86 });
   for (const [X, v] of [[14.6, 0], [15.2, 1], [15.9, 2], [30.4, 0], [31.2, 2]]) put('cockatoo', O + X, 0.8, { z: 1.06, v, s: 0.8, flip: v === 1 });
+  R.title([{ t: 'Sydney', s: 0.62 }, { t: 'Now, off the bike', s: 0.215, gap: 0.12 }], 0, 0, 0.24, [O - 0.4, O + 6.4, 1.3], { over: 1, wide: 0.36, yD: 0.22, lh: 1.2 });
   /* the clever one: lid up, look in, lid down */
   paint(0.8355, O + 14, E, (ctx, V) => { const X = O + 25.6, f = 0.835, s = V.U * f, x = V.x(X, f), y = V.y(X, f), u = (V.t * 0.36) % 1, lift = smooth(0.1, 0.3, u) * (1 - smooth(0.82, 0.95, u)), k = R.painter(V.P, f); if (x < -90 || x > V.W + 90) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, -s); ctx.save(); ctx.translate(-0.4, 1.03); ctx.rotate(lift * 0.85); rrect(ctx, k('#E8493A', 0.9), -0.02, 0, 0.84, 0.07, 0.03); ctx.restore(); ctx.save(); ctx.translate(0.52, 1.02 + lift * 0.05); ctx.scale(-0.86, 0.86); R.cockatoo(ctx, k, V.P.dir < 0 ? 1 : -1, 0.3 + lift * 0.8, lift * 0.35 - 0.2); ctx.restore(); ctx.restore(); });
   /* two more overhead, shouting */

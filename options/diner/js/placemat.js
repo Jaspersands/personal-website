@@ -33,28 +33,31 @@
   /* ── 1. connect the dots ── */
   (function dots() {
     const cv = $('dots-c'), stage = cv.parentElement, cr = Crayon(cv), C = 320, R = 236, best = { 5: 2, 7: 3, 11: 3, 13: 2 };
-    const art = svg('svg', { viewBox: '0 0 640 640', class: 'dots__ring', 'aria-hidden': 'true' }), ring = svg('g', {}), penny = svg('g', { class: 'penny' }), stick = el('div', 'dots__crayon'); art.append(ring, penny); stage.append(art, stick);
+    const art = svg('svg', { viewBox: '0 0 640 640', class: 'dots__ring', 'aria-hidden': 'true' }), ring = svg('g', {}), penny = svg('g', { class: 'penny' }), stick = el('div', 'dots__crayon'); art.append(ring, penny); stick.append(el('i')); stage.append(art, stick);
     penny.innerHTML = '<ellipse cx="3" cy="5" rx="22" ry="21" fill="rgba(50,20,10,.28)"/><circle r="21" fill="#C9743A"/><circle r="21" fill="none" stroke="#8A4419" stroke-width="2.500"/><circle r="16.500" fill="none" stroke="#E9A673" stroke-width="1.500"/><path d="M-13-9A16 16 0 0 1 4-15" fill="none" stroke="#FBD9BE" stroke-width="3.500" stroke-linecap="round"/><text y="8" text-anchor="middle" font-size="22" font-weight="800" fill="#6B300E" font-family="Libre Franklin,Arial,sans-serif">1¢</text>';
     let p = 5, sum = 0, used = [], busy = 0; const at = (i, r) => { const a = i / p * Math.PI * 2 - Math.PI / 2; return [C + Math.cos(a) * (r || R), C + Math.sin(a) * (r || R)]; };
     const putPenny = i => { const [x, y] = at(i, R + 62); penny.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); };
-    function setup(n) {
+    function setup(n, first) {
       p = n; sum = 0; used = []; busy++; cr.clear(); ring.replaceChildren(); stick.style.opacity = 0;
       for (let i = 0; i < p; i++) { const [x, y] = at(i), [u, v] = at(i, R + 28); ring.append(svg('circle', { cx: x, cy: y, r: 9.5, fill: i ? '#1c2a57' : RED })); ring.append(svg('text', { x: u, y: v + 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 700, fill: i ? '#1c2a57' : RED }, String(i))); }
-      putPenny(0); const s = $('dots-steps'); s.replaceChildren(...Array.from({ length: (p - 1) / 2 }, (_, i) => { const b = el('button', '', String(i + 1)); b.type = 'button'; b.addEventListener('click', () => draw(i + 1)); return b; }));
+      putPenny(0); const s = $('dots-steps'); s.replaceChildren(...Array.from({ length: (p - 1) / 2 }, (_, i) => { const b = el('button', '', String(i + 1)); b.type = 'button'; b.addEventListener('click', () => { $('dots-score').setAttribute('aria-live', 'polite'); if (window.Kitchen) Kitchen.scribble(); draw(i + 1); }); return b; }));
       document.querySelectorAll('.dots__p button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.p === p));
-      $('dots-score').textContent = 'Now the hard part. Every star you draw moves the penny. Counting by 1 moves it 1 dot, by 2 moves it 4, by 3 moves it 9. Get it back to the top in as few stars as you can.'; cv.setAttribute('aria-label', `A ring of ${p} dots to join with crayon`);
+      $('dots-score').textContent = first ? '' : `A clean sheet with ${p} dots. The penny is back at the top.`; cv.setAttribute('aria-label', `A ring of ${p} dots to join with crayon`);
     }
     function tell() {
       const s = $('dots-score'), eq = used.map(k => k + '²').join(' + '), v = used.reduce((a, k) => a + k * k, 0), n = used.length, words = ['', 'one star', 'two stars', 'three stars', 'four stars', 'five stars', 'six stars'];
+      if (mine) { s.textContent = `I drew the first one, counting by 2. The penny moved 4 dots, so it’s on dot 4. How do you get it home?`; return; }
       if (sum) { s.textContent = `${eq} = ${v}. The penny is on dot ${sum}. Keep going.`; return; }
       const w = words[n] || n + ' stars'; s.textContent = `${eq} = ${v}, and that’s home. You did it in ${w}. ` + (used.every(k => k === 1) ? `That’s the old way: one star for every dot. Try skipping some.` : n > best[p] ? `It can be done in ${best[p]}.` : `Nobody can do it in fewer. Counting only by 1 would have taken ${p}.`);
     }
-    function draw(k) {
+    let mine = false; // the first star is mine, to show how it goes
+    function draw(k, example) {
+      mine = !!example;
       if (!sum && used.length) { used = []; cr.clear(); }
       const id = ++busy, color = BOX[used.length % BOX.length]; used.push(k); const from = sum; sum = (sum + k * k) % p;
       let pts = []; for (let i = 0; i < p; i++) pts = pts.concat(shaky(at(i * k % p), at((i + 1) * k % p), 9, 5));
       if (calm.matches) { cr.keep(pts, color, 13); putPenny(sum); tell(); return; }
-      const T = 420 + p * 120, t0 = performance.now(), hops = k * k; stick.style.background = color; stick.style.setProperty('--wax', color); let kept = false;
+      const T = 420 + p * 120, t0 = performance.now(), hops = k * k; stick.style.setProperty('--wax', color); let kept = false;
       (function step(now) {
         const u = Math.min(1, (now - t0) / T);
         if (id !== busy) { if (!kept && used.length) cr.keep(pts, color, 13); return; }
@@ -64,11 +67,29 @@
         if (v < 1) requestAnimationFrame(step); else { putPenny(sum); tell(); }
       })(t0);
     }
-    document.querySelectorAll('.dots__p button').forEach(b => b.addEventListener('click', () => setup(+b.dataset.p))); $('dots-clear').addEventListener('click', () => setup(p)); setup(5);
+    document.querySelectorAll('.dots__p button').forEach(b => b.addEventListener('click', () => setup(+b.dataset.p))); $('dots-clear').addEventListener('click', () => setup(p)); setup(5, true);
+    if (window.IntersectionObserver) { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); if (!used.length && p === 5) draw(2, true); } }, { threshold: .7 }); io.observe(cv); }
   })();
 
   const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.append(s); });
   function whenNear(node, fn) { if (!window.IntersectionObserver) return fn(); const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '500px' }); io.observe(node); }
+
+  /* ── the drawings at the top: tap one and somebody scribbles on it ── */
+  document.querySelectorAll('.colorin').forEach(b => {
+    const HUES = { pan: [RED, '#F0A21E', GREEN], waffle: ['#EE9A1B', BROWN, BLUE], toast: [BROWN, '#3B2A24', TEAL], duck: ['#F7C313', ORANGE, BLUE], bacon: [RED, PINK, PURPLE] }[b.dataset.color]; let cr = null, cv = null, n = 0, job = 0, last = null;
+    function zigzag(cx, cy, rx, ry, turn, gap) { // up and down inside an oval, getting carried away at the ends
+      const o = [], c = Math.cos(turn), s = Math.sin(turn), R = Math.max(rx, ry); let k = 1; for (let u = -R; u <= R; u += gap * (.75 + Math.random() * .5)) { const h = Math.sqrt(Math.max(0, 1 - (u / R) ** 2)) * R * (.9 + Math.random() * .22) + gap * .4, v = k * h; k = -k; const x = u * c - v * s, y = u * s + v * c; o.push([cx + x * rx / R, cy + y * ry / R]); } return o;
+    }
+    b.addEventListener('click', () => {
+      if (!cv) { cv = document.createElement('canvas'); const r = b.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * 1.2 * k); cv.height = Math.round(r.height * 1.2 * k); b.append(cv); cr = Crayon(cv); }
+      if (last) { cr.keep(...last); last = null; } if (n === 3) { n = 0; job++; cr.clear(); return; }
+      const W = cv.width, H = cv.height, w = W * .032, spot = [[.5, .53, .36, .33, .6, W * .042], [.36 + Math.random() * .2, .42, .2, .2, -.5, W * .038], [.62, .66, .19, .15, 1.2, W * .036]][n], pts = zigzag(spot[0] * W, spot[1] * H, spot[2] * W, spot[3] * H, spot[4], spot[5]), c = HUES[n], id = ++job; n++; if (window.Kitchen) Kitchen.scribble();
+      if (calm.matches) { cr.keep(pts, c, w); return; } last = [pts, c, w]; const T = 1000 - n * 130, t0 = performance.now(); (function step(now) { if (id !== job) return; const u = Math.min(1, (now - t0) / T); if (u < 1) { cr.wet(pts, c, w, u); requestAnimationFrame(step); } else { cr.keep(pts, c, w); last = null; } })(t0);
+    });
+  });
+
+  /* two columns of puzzles, like a newspaper: number 4 moves up under number 2 */
+  (function pack() { const a = $('dots'), b = $('pepperoni'), c = $('words'), wide = matchMedia('(min-width: 1000px)'); if (!window.ResizeObserver) return; const fit = () => { c.style.marginTop = wide.matches && a.offsetHeight ? Math.min(0, b.offsetHeight - a.offsetHeight) + parseFloat(getComputedStyle(b).marginTop) + 'px' : ''; }; const ro = new ResizeObserver(fit); ro.observe(a); ro.observe(b); wide.addEventListener('change', fit); })();
 
   /* ── 2. which pepperoni did it ── */
   (function pepperoni() {
@@ -96,7 +117,8 @@
       over = true; hidden.forEach(q => peps[q].classList.add('was')); const same = hidden.size === mine.size && [...hidden].every(q => mine.has(q)), bad = s.decode().logical;
       if (bad) { say(`Every light is off, and it’s still wrong. ${who ? 'The decoder' : 'You'} joined the wrong ones up, and now nobody can tell. That’s the bad kind of mistake.`); return; }
       if (!who) { wins++; if (wins === 1 || wins === 3) level = Math.min(3, level + 1); }
-      say((who ? 'The decoder got it' : 'You got it') + (same ? '. Every light is off and those were the ones.' : '. Those aren’t the ones that were flipped, but the pizza is fixed all the same. That’s allowed.') + (who ? '' : ' Try another, they get harder.'));
+      const one = hidden.size === 1 && mine.size === 1;
+      say((who ? 'The decoder got it' : 'You got it') + (same ? (one ? '. Every light is off and that was the one.' : '. Every light is off and those were the ones.') : (one ? '. That isn’t the one that was flipped' : '. Those aren’t the ones that were flipped') + ', but the pizza is fixed all the same. That’s allowed.') + (who ? '' : ' Try another, they get harder.'));
     }
     function tap(i) {
       if (!s) return; if (over) { fresh(); return; } s.toggle(i, 'X'); if (mine.has(i)) mine.delete(i); else mine.add(i); const g = peps[i]; g.classList.toggle('mine', mine.has(i)); g.setAttribute('aria-pressed', mine.has(i)); g.classList.remove('turn'); void g.getBoundingClientRect(); g.classList.add('turn');
@@ -119,15 +141,21 @@
       m.img.forEach((q, i) => { const k = Math.max(0, Math.min(255, (q - lo) / (hi - lo) * 255)) | 0; im.data[i * 4] = lut[k * 3]; im.data[i * 4 + 1] = lut[k * 3 + 1]; im.data[i * 4 + 2] = lut[k * 3 + 2]; im.data[i * 4 + 3] = 255; }); x.putImageData(im, 0, 0); return c;
     }
     function show() { g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(base, 0, 0, 512, 512); }
+    // the first picture is an easy one: the clearest of a few with three to five stripes. After that you take what you get
+    const some = () => { let m; do m = csm.newMap('clean'); while (!m.label.n && Math.random() < .7); return m; };
+    function clear() {
+      const see = m => { const L = m.label.lines, gap = Math.abs(L[1].xs - L[0].xs) / 2, at = (x, y) => m.img[Math.max(0, Math.min(127, Math.round(y))) * 128 + Math.max(0, Math.min(127, Math.round(x)))]; return Math.min(...L.map(l => { let s = 0; for (let i = 0; i < 24; i++) { const u = i / 40, x = l.xs + (l.xe - l.xs) * u, y = l.ys + (l.ye - l.ys) * u; s += at(x, y) - (at(x - gap, y) + at(x + gap, y)) / 2; } return s; })); };
+      let best = null, top = -Infinity, tries = 0; while (tries++ < 60 && (tries < 16 || !best)) { const m = csm.newMap('clean'); if (m.label.n < 3 || m.label.n > 5) continue; const v = see(m); if (v > top) { top = v; best = m; } } return best || some();
+    }
     async function next() {
-      do map = csm.newMap('clean'); while (map.label.n === 0 && Math.random() < .8); base = fry(map); over.clear(); show(); busy = false; say(n ? 'How many this time?' : 'How many stripes? Count along the bottom, where they’re darkest.'); [...row.children].forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); });
+      map = n ? some() : clear(); base = fry(map); over.clear(); show(); busy = false; say(n ? 'How many this time?' : 'How many? Count near the bottom, where they’re darkest.'); [...row.children].forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', 'false'); });
     }
     async function guess(k, b) {
       if (busy) { if (b.disabled) return; } if (busy || !map) return; busy = true; b.setAttribute('aria-pressed', 'true'); [...row.children].forEach(x => { if (x.dataset.n) x.disabled = true; });
       const r = await csm.count(map), t = map.label.n; n++; you += k === t; net += r.n === t; old += r.classical === t;
       const lines = r.lines.map(l => shaky([l.xs * 4, l.ys * 4], [l.xe * 4, l.ye * 4], 8, 2.5)), T = 300, t0 = performance.now(), end = () => { lines.forEach(p => over.keep(p, BLUE, 9)); show(); g.drawImage(cr, 0, 0); };
-      if (calm.matches || !lines.length) end(); else (function step(now) { const i = Math.floor((now - t0) / T), u = (now - t0) / T - i; if (i >= lines.length) { end(); return; } for (let j = 0; j < i; j++) if (!lines[j].kept) { over.keep(lines[j], BLUE, 9); lines[j].kept = 1; } show(); over.wet(lines[i], BLUE, 9, u); g.drawImage(cr, 0, 0); requestAnimationFrame(step); })(t0);
-      say(`${k === t ? 'Yes' : 'Not quite'}, there ${t === 1 ? 'is' : 'are'} ${t}. The network said ${r.n}. The old-fashioned way of counting said ${r.classical}. So far: you ${you} of ${n}, network ${net}, old way ${old}.`);
+      if (calm.matches || !lines.length) end(); else (function step(now) { const q = Math.max(0, now - t0) / T, i = Math.floor(q), u = q - i; if (i >= lines.length) { end(); return; } for (let j = 0; j < i; j++) if (!lines[j].kept) { over.keep(lines[j], BLUE, 9); lines[j].kept = 1; } show(); over.wet(lines[i], BLUE, 9, u); g.drawImage(cr, 0, 0); requestAnimationFrame(step); })(t0);
+      say(`${t ? (k === t ? 'Yes' : 'Not quite') + `, there ${t === 1 ? 'is' : 'are'} ${t}.` : k ? 'Trick question. There are 0, it’s all background.' : 'Yes, there are 0. It’s all background.'} The network said ${r.n}. The old-fashioned way of counting said ${r.classical}. So far: you ${you} of ${n}, network ${net}, old way ${old}.`);
     }
     go.addEventListener('click', async () => {
       go.disabled = true; go.firstChild.textContent = 'Frying'; try {
@@ -141,11 +169,11 @@
 
   /* ── 4. find the words ── */
   (function words() {
-    const ROWS = ['DSRBSWKT', 'HLYGWKFO', 'PLNDUFGK', 'DIUKNEAE', 'RGZALEKT', 'OMBZTBYC', 'ODFSACUH', 'AQUBITKU', 'TCGCDTTP', 'SFMUKKOU'], W = 8, H = 10;
+    const ROWS = ['QRRCGYS', 'PUALEGO', 'UABNNBK', 'OYDIPAE', 'OYRFTNT', 'SSPFUFC', 'SUDIYFH', 'EOULZGU', 'WACRNZP', 'LTKDACA', 'HSTEAKK'], W = 7, H = 11;
     const FIND = { // word: [x, y, dx, dy, what's true about it]
-      QUBIT: [1, 7, 1, 0, 'QUBIT. Looking at one ruins it.'], SYDNEY: [1, 0, 1, 1, 'SYDNEY. Where the thesis is happening, until May 2027.'], BANFF: [2, 5, 1, -1, 'BANFF. 500 miles by bike, starting in Jasper.'], DUCK: [1, 6, 1, 1, 'DUCK. Came first at MIT’s iQuHACK in 2026.'],
-      RINGS: [0, 4, 1, -1, 'RINGS. Twelve years of gymnastics.'], STEAK: [3, 6, 1, -1, 'STEAK. Plain, alone on the plate.'], PIZZA: [0, 2, 1, 1, 'PIZZA. School lunch, every single day.'], LEGO: [4, 4, 1, -1, 'LEGO. Was offered as a bribe, in return for one bite.'],
-      OATS: [0, 6, 0, 1, 'OATS. “I bring dry oats, specifically oat bran, with me everywhere I go.”'], KETCHUP: [7, 2, 0, 1, 'KETCHUP. There’s a bottle at the bottom of the page. Go on.']
+      QUBIT: [0, 0, 1, 1, 'QUBIT. Looking at one ruins it.'], SYDNEY: [0, 5, 1, -1, 'SYDNEY. Where the thesis is happening, until May 2027.'], BANFF: [5, 2, 0, 1, 'BANFF. 500 miles by bike, starting in Jasper.'], DUCK: [2, 6, 0, 1, 'DUCK. Came first at MIT’s iQuHACK in 2026.'],
+      RINGS: [2, 4, 1, -1, 'RINGS. Twelve years of gymnastics.'], STEAK: [1, 10, 1, 0, 'STEAK. Plain, alone on the plate.'], PIZZA: [2, 5, 1, 1, 'PIZZA. School lunch, every single day.'], LEGO: [3, 1, 1, 0, 'LEGO. Was offered as a bribe, in return for one bite.'],
+      OATS: [1, 7, 0, 1, 'OATS. “I bring dry oats, specifically oat bran, with me everywhere I go.”'], KETCHUP: [6, 2, 0, 1, 'KETCHUP. There’s a bottle at the bottom of the page. Go on.']
     };
     const grid = $('words-grid'), list = $('words-list'), say = t => { $('words-say').textContent = t; }, cells = [], found = new Set(); let first = null; grid.style.gridTemplateColumns = `repeat(${W}, 1fr)`;
     const cv = document.createElement('canvas'); cv.width = W * 80; cv.height = H * 80; cv.className = 'words__wax'; const cr = Crayon(cv);

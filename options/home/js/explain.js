@@ -30,6 +30,9 @@
   steps.prepend(say, tabs); steps.classList.add('live');
   function tab(key) { list.forEach(t => { const on = t.key === key; t.b.setAttribute('aria-selected', String(on)); t.b.tabIndex = on ? 0 : -1; t.panel.classList.toggle('now', on); }); }
   const tell = s => { if (say.textContent !== s) say.textContent = s; };
+  // When the patch changes colours, the words for the two kinds of tile change with it.
+  let turned = false;
+  function flip(now) { cloth.swap(now); turned = !turned; $('kind-one').textContent = turned ? 'pink' : 'red'; $('kind-two').textContent = turned ? 'red' : 'pink'; }
 
   /* ---------- a button on every knot ---------- */
   const buttons = Array.from({ length: D * D }, (_, q) => {
@@ -93,7 +96,7 @@
     if (!woke) tell('Nobody has told it anything, so it does nothing.'); else tell(`It knows about ${woke === 1 ? 'one tile' : woke + ' tiles'}. That’s all it knows.`);
     cloth.mend({ draw: 1000, hold: 1300, pull: 600 }).then(r => {
       if (!r) return; press();
-      if (r.logical) { cloth.swap(); tell('Wrong guess. The colors changed places, every tile is asleep, and nobody has any idea.'); } else tell('Good as new.');
+      if (r.logical) { flip(); tell('Wrong guess. The colors changed places, every tile is asleep, and nobody has any idea.'); } else tell('Good as new.');
     });
   }
 
@@ -112,7 +115,7 @@
     showing = true; solvedAt = performance.now(); $('give-up').hidden = true; cloth.wake();
     const same = secret.every((s, q) => s === guess[q]);
     timer = setTimeout(() => {
-      if (wrong) { cloth.swap(); tell('Everyone is asleep, and it’s wrong.'); $('guess-text').textContent = 'The blue ones are mine, the crosses are yours. Together they make a line from one side to the other, so no tile has anything to complain about. It happens to my decoder too, just less often.'; }
+      if (wrong) { flip(); tell('Everyone is asleep, and it’s wrong.'); $('guess-text').textContent = 'The blue ones are mine, the crosses are yours. Together they make a line from one side to the other, so no tile has anything to complain about. It happens to my decoder too, just less often.'; }
       else { tell(same ? 'Spot on.' : 'Right, and not even the same knots.'); $('guess-text').textContent = same ? 'You got every knot from the tiles alone. Now do that again and again for as long as the computer is on.' : 'You flipped different knots from the ones I broke, and it still comes out right. All that matters is that nothing is left stretched from one side to the other.'; }
     }, still() ? 0 : 500);
   }
@@ -141,7 +144,7 @@
   }
 
   steps.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; b.dataset.do === 'solve' ? solve() : go(b.dataset.do); });
-  document.addEventListener('logical', () => cloth.swap(true));
+  document.addEventListener('logical', () => flip(true));
 
   /* ---------- start ---------- */
   lay(); tab('break'); tell('Everyone is asleep.');

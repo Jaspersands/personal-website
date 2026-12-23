@@ -17,7 +17,7 @@ The '''cycling tours of [[Jasper Sands]]''' are four self-supported bicycle tour
 == List of tours ==
 {| class="wikitable sortable"
 |+ Tours<ref name="cv" />
-! scope="col" | Year !! scope="col" | From !! scope="col" | To !! scope="col" class="num" | Miles !! scope="col" class="num" | Kilometers
+! scope="col" | Year !! scope="col" | From !! scope="col" | To !! scope="col" class="num" | Miles !! scope="col" class="num" | km
 |-
 | 2018 || Amsterdam || Barcelona || 1,500 || 2,400
 |-

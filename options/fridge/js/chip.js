@@ -9,7 +9,7 @@ void main() { vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; vN = mat3(m
 
 const FRAG = `precision highp float; precision highp int;
 ${STUDIO}
-uniform vec3 uBack; uniform float uRaw, uDist, uHaze; uniform sampler2D uState;
+uniform vec3 uBack; uniform float uRaw, uDist, uHaze, uLost; uniform sampler2D uState;
 in vec3 vP; in vec3 vN; in vec2 vT; out vec4 color;
 vec4 at(ivec2 c) { return c.x < 0 || c.y < 0 || c.x > 14 || c.y > 14 ? vec4(0.) : texelFetch(uState, c, 0); }
 void main() {
@@ -25,11 +25,12 @@ void main() {
   // the decoder's answer: a line from check to check through every qubit it flips back
   vec2 n = clamp(2. * floor(p / 2.) + 1., 1., 13.), q = p - n; vec4 u = at(ivec2(n)); float r = length(q), chain = 9., strength = 0.;
   for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) { ivec2 m = ivec2(n) + 2 * ivec2(i, j); vec4 v = at(m); if (v.g < .01) continue; vec2 w = p - vec2(m), dir = v.b > .75 ? vec2(.7071, -.7071) : vec2(.7071); chain = min(chain, length(w - dir * clamp(dot(w, dir), -1.4142, 1.4142))); strength = max(strength, v.g); }
-  body = mix(body, vec3(1.25, 1.2, 1.05), strength * smoothstep(.105 + px, .105 - px, chain));
+  float wide = mix(.105, .20, uLost); body = mix(body, sil, uLost * strength * smoothstep(wide + .10 + px, wide + .10 - px, chain)); body = mix(body, mix(vec3(1.25, 1.2, 1.05), vec3(.80, .030, .022), uLost), strength * smoothstep(wide + px, wide - px, chain));   // white for a repair, red for the crack
   // data qubits: small silver pads, big red ones when flipped
   float R = mix(.24, .50, u.r), pad = smoothstep(R + px, R - px, r), ring = pad * smoothstep(R * .52 - px, R * .52 + px, r);
-  vec3 rest = vec3(.66, .70, .82), bad = vec3(.80, .030, .022); body = mix(body, sil, smoothstep(R + .10 + px, R + .10 - px, r));
+  vec3 rest = vec3(.66, .70, .82), bad = vec3(.80, .030, .022); body = mix(body, sil, smoothstep(R + .10 + px, R + .10 - px, r) * (1. - uLost * u.g));
   body = mix(body, mix(mix(sil, rest, ring), mix(vec3(1.), bad, smoothstep(.13 - px, .13 + px, r)), smoothstep(.0, .35, u.r)), pad);
+  pad = max(pad, uLost * strength * smoothstep(wide + .10 + px, wide + .10 - px, chain));       // no reflections on the crack: it has to read at a glance
   vec3 V = normalize(uCam - vP); float nv = max(0., dot(N, V)); vec3 L = world(vP, reflect(-V, N), .10);
   float w = pane(vP, reflect(-V, N), .004);                                              // glassy: the window shows on every tile, each one tilted a hair differently
   vec3 col = body * (.94 + .10 * N.x) * (1. + .22 * w * tile) + L * mix(vec3(.045, .05, .07), vec3(.34, .36, .42), bevel) * (1. - .6 * lit) * (1. - pad * .5) + vec3(.045, .055, .10) * w * (1. - .7 * lit) * (1. - pad);
@@ -43,9 +44,10 @@ export class ChipFace {
     const h = CHIP.size / 2, g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-h, CHIP.y - h, CHIP.z + .0006, h, CHIP.y - h, CHIP.z + .0006, h, CHIP.y + h, CHIP.z + .0006, -h, CHIP.y + h, CHIP.z + .0006], 3));
     const e = ChipFace.MARGIN; g.setAttribute('uv', new THREE.Float32BufferAttribute([-e, 14 + e, 14 + e, 14 + e, 14 + e, -e, -e, -e], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
-    this.mesh = new THREE.Mesh(g, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...stage.u, uState: { value: this.tex } } }));
+    this.mesh = new THREE.Mesh(g, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERT, fragmentShader: FRAG, uniforms: { ...stage.u, uState: { value: this.tex }, uLost: { value: 0 } } }));
     this.mesh.frustumCulled = false; stage.machine.add(this.mesh);
   }
   update() { this.tex.needsUpdate = true; }
+  set lost(v) { this.mesh.material.uniforms.uLost.value = v; }
 }
 ChipFace.MARGIN = .75;

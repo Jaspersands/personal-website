@@ -158,10 +158,11 @@
     const w = C('#FBF6EC', v ? 1 : 0.72), s = C('#C9C6D2', v ? 0.6 : 0.3), k = C('#2B3440', 0.5);
     /* post, brace and the long balance beam with its counterweight */
     const b0 = [-7.8, 5.75], b1 = [7.6, 7.35];
-    stroke(g, k, 0.05, [[7.3, 7.2], [6.4, 0.2]], 0, 'butt'); stroke(g, k, 0.05, [[-7.2, 5.6], [-7.2, 0.9]], 0, 'butt');
+    stroke(g, k, 0.05, [[7.3, 7.2], [6.4, 0.2]], 0, 'butt'); stroke(g, k, 0.035, [[-7.75, 5.3], [-7.75, 1.3]], 0, 'butt'); dot(g, k, -7.75, 1.22, 0.09);
     poly(g, s, [[1.5, 0], [1.72, 0], [0.26, 3.5], [0.2, 3.2]]); poly(g, w, [[-0.26, -0.6], [0.26, -0.6], [0.22, 6.95], [-0.22, 6.95]]); rect(g, s, 0.1, -0.6, 0.16, 7.3);
     poly(g, w, [[b0[0], b0[1]], [b1[0], b1[1]], [b1[0], b1[1] + 0.2], [0, 7.05], [b0[0], b0[1] + 0.42]]); poly(g, s, [[b0[0], b0[1]], [b1[0], b1[1]], [b1[0], b1[1] + 0.06], [b0[0], b0[1] + 0.13]]);
-    rrect(g, k, -8.5, 5.45, 1.5, 1.05, 0.08); dot(g, C('#D9A441', 0.9), 0, 6.72, 0.14);
+    rect(g, w, -8.45, 5.3, 1.4, 0.98); rect(g, s, -8.45, 5.3, 1.4, 0.42); rect(g, s, -7.27, 5.3, 0.22, 0.98);             // ballast box, painted like the rest
+    for (const x of [-8.2, -7.44]) rect(g, k, x, 5.24, 0.1, 1.1); rect(g, k, -8.51, 5.2, 1.52, 0.1); rect(g, k, -8.51, 6.26, 1.52, 0.07); dot(g, C('#D9A441', 0.9), 0, 6.72, 0.14);
     /* deck and railing */
     rect(g, C('#5A4A46', v ? 0.6 : 0.35), -0.4, -0.34, 7, 0.34); rect(g, C('#F3E7D2', 0.9), -0.4, -0.06, 7, 0.08);
     for (let x = -6.6; x <= 9; x += 1.3) { if (Math.abs(x) < 0.3) continue; rect(g, w, x - 0.05, 0, 0.1, 1.06); } rect(g, w, -7, 1.0, 16.4, 0.11); rect(g, s, -7, 0.52, 16.4, 0.07);
@@ -194,22 +195,27 @@
 
   /* ---------- the lettering in the sky ---------- */
   const letters = new Map();
-  /* poster titles: lines of Krona One, drawn once, sliding by behind the scenery */
+  /* poster titles: lines of Krona One, drawn once. The name on the first screen stands in the sky between a windmill and its sails (depth f);
+     the names of the legs are printed over the picture (o.over), hardly moving, with a flat shade behind them */
   function title(lines, X, f, yF, win, o = {}) {
-    paint(f, win[0], win[1], (ctx, V, w) => {
+    paint(o.over ? 0.861 : f, win[0], win[1], (ctx, V, w) => {
+      if (V.plain) return;                                                                       // the pictures on the plain page have no lettering
       const key = JSON.stringify(lines) + V.W + 'x' + V.H + V.dpr; let im = letters.get(key);
-      const tall = V.tall, max = tall ? V.W * 0.92 : V.W * (o.wide || 0.5), ref = 200;
+      const tall = V.tall, max = tall ? V.W * (!o.over && V.W > V.H * 0.66 ? 0.74 : 0.92) : V.W * (V.side ? (o.over ? 0.5 : 0.35) : o.wide || 0.5), ref = 200;
       if (!im || im.fontsReady !== R.fontsReady) {
         const cv = document.createElement('canvas'), g = cv.getContext('2d'), sz = lines.map((l) => { g.font = `${ref}px "Krona One", "Arial Black", sans-serif`; return g.measureText(l.t).width * (l.s || 1); });
         const size = Math.min(max / Math.max(...sz) * ref, V.H * (tall ? 0.13 : 0.24)), lh = o.lh || 0.98; let hh = 0; for (const l of lines) hh += (l.s || 1) * size * lh + (l.gap || 0) * size;
         cv.width = Math.ceil((max + 20) * V.dpr); cv.height = Math.ceil((hh + size * 0.4) * V.dpr); g.scale(V.dpr, V.dpr); g.fillStyle = '#fff'; let y = 0;
         for (const l of lines) { const s = (l.s || 1) * size; y += (l.gap || 0) * size + s * lh; g.font = `${s}px "Krona One", "Arial Black", sans-serif`; g.fillText(l.t, 4 + (l.dx || 0) * size, y - s * 0.12); }
-        im = { cv, w: cv.width / V.dpr, h: cv.height / V.dpr, fontsReady: R.fontsReady }; letters.set(key, im);
+        const sh = document.createElement('canvas'); sh.width = cv.width; sh.height = cv.height; sh.getContext('2d').drawImage(cv, 0, 0);
+        im = { cv, sh, size, w: cv.width / V.dpr, h: cv.height / V.dpr, fontsReady: R.fontsReady }; letters.set(key, im);
       }
-      const g = im.cv.getContext('2d'), col = css(mix(V.P.sunC, [1, 1, 1], 0.35)); g.globalCompositeOperation = 'source-in'; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, im.cv.width, im.cv.height); g.globalCompositeOperation = 'source-over';
-      const x = V.x(tall ? X : (o.Xd === undefined ? X : o.Xd), f) + (tall ? 0 : 0), y = V.yh * (tall ? yF : (o.yD === undefined ? yF : o.yD)); if (x > V.W || x + im.w < 0) return;
+      const dye = (c, col) => { if (c.dyed === col) return; c.dyed = col; const g = c.getContext('2d'); g.globalCompositeOperation = 'source-in'; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over'; };
+      dye(im.cv, css(mix(V.P.sunC, [1, 1, 1], o.over ? 0.6 : 0.35)));
+      const x = o.over ? (V.side ? 372 : V.W * (tall ? 0.045 : 0.3)) + ((win[0] + win[1]) / 2 - V.cam) * V.U * 0.075 : V.side ? 42 - V.cam * V.U * f : V.x(tall ? X : (o.Xd === undefined ? X : o.Xd), f); let y = V.yh * (tall ? yF : (o.yD === undefined ? yF : o.yD)); if (V.side) y = o.over ? 6 : 74; else if (tall) y = Math.max(y, 78); if (x > V.W || x + im.w < 0) return;
+      if (o.over) { dye(im.sh, css(mix(V.P.shade, V.P.sky[1], 0.25))); const d = Math.max(1.5, im.size * 0.032); ctx.globalAlpha = w * w * (o.shade || 0.66); ctx.drawImage(im.sh, x + d, y + d, im.w, im.h); }
       ctx.globalAlpha = w; ctx.drawImage(im.cv, x, y, im.w, im.h); ctx.globalAlpha = 1;
-    }, win[2]);
+    }, win[2], o.order || 0);
   }
   R.title = title;
 
@@ -217,14 +223,10 @@
   /* the rider upside down in the water, cut in slices so it wobbles */
   function mirrorRider(ctx, V, drop, alpha) {
     const s = R.riderImage; if (!s) return;
-    const y0 = V.yh + V.g + (V.c + drop) * V.U + (drop + height0(V)) * V.U, h = s.h, step = 3; ctx.globalAlpha = alpha;
-    for (let y = 0; y < s.foot; y += step) {
-      const sy = (s.foot - y - step) * s.r; if (sy < 0) break; const dx = Math.sin(y * 0.19 + V.t * 2.1) * (0.6 + y * 0.018);
-      ctx.drawImage(s.cv, 0, sy, s.cv.width, step * s.r, s.x + dx, y0 + y, s.w, step + 0.6);
-    }
-    ctx.globalAlpha = 1;
+    const y0 = V.yh + V.g + (V.c + drop * 2) * V.U, step = 2.5; ctx.save(); ctx.translate(0, y0); ctx.scale(1, -1); ctx.globalAlpha = alpha;
+    for (let y = 0; y < s.foot - step; y += step) ctx.drawImage(s.cv, 0, (s.foot - y - step) * s.r, s.cv.width, step * s.r, s.x + Math.sin(y * 0.19 + V.t * 2.1) * (0.5 + y * 0.016), -y - step, s.w, step + 0.35);
+    ctx.restore();
   }
-  const height0 = (V) => 0;
   R.mirrorRider = mirrorRider;
   /* small bright dashes on moving water. band: y0..y1 */
   function ripples(ctx, V, y0, y1, n, seed, col, a, speed = 0.2, len = 1) {
@@ -254,8 +256,8 @@
   const B = [24.6, 29.2];                                                                        // the side canal
 
   /* sky */
-  title([{ t: 'JASPER' }, { t: 'SANDS' }], -9.7, 0.17, 0.2, [-20, 9.5, 5], { wide: 0.56, Xd: -14.5, yD: 0.155, lh: 1.0 });
-  title([{ t: 'Amsterdam to', s: 0.6 }, { t: 'Barcelona', s: 0.6 }, { t: '2018', s: 0.38, gap: 0.12 }], 27.5, 0.2, 0.15, [30.5, 40, 1.8], { wide: 0.44, Xd: 21.5, yD: 0.13, lh: 1.2 });
+  title([{ t: 'JASPER' }, { t: 'SANDS' }], -9.4, 0.175, 0.2, [-20, 5.6, 2.6], { wide: 0.56, Xd: -12.9, yD: 0.155, lh: 1.0, order: 1.5 });   // in front of the big mill, behind its sails
+  title([{ t: 'Amsterdam to', s: 0.6 }, { t: 'Barcelona', s: 0.6 }, { t: '2018', s: 0.38, gap: 0.12 }], 0, 0, 0.21, [30.4, 39.2, 1.4], { over: 1, wide: 0.44, yD: 0.2, lh: 1.2 });
   cloud('streak', -4, 0.05, 0.62, 1.5, [-40, 44, 8], { v: 1 }); cloud('streak', 26, 0.045, 0.12, 1.15, [-40, 44, 8], { v: 2, flip: true }); cloud('streak', 34, 0.05, 0.74, 1.3, [-40, 48, 8], { v: 0 }); cloud('streak', -30, 0.04, 0.4, 1.1, [-40, 44, 8], { v: 2 }); cloud('streak', 62, 0.05, 0.42, 1.3, [-40, 48, 8], { v: 1 });
 
   /* geese, going the same way */
@@ -273,7 +275,7 @@
   paint(0.125, -30, 40, (ctx, V, w) => { const y = V.yh + V.g * 0.1, h = V.g * 0.34, gr = ctx.createLinearGradient(0, y - h, 0, y + h * 0.7), c = mix(V.P.sky[3], [1, 1, 1], 0.35); gr.addColorStop(0, css(c, 0)); gr.addColorStop(0.55, css(c, 0.62 * w)); gr.addColorStop(1, css(c, 0)); ctx.fillStyle = gr; ctx.fillRect(0, y - h, V.W, h * 1.7); }, 8);
 
   /* the mill that stands in front of the name */
-  put('mill', 12.6, 0.175, { win: far, Xd: 36, order: 1 }); put('sails', 12.6, 0.175, { z: 15.3, win: far, Xd: 36, order: 2, rot: (V) => -V.t * 0.32 - V.cam * 0.06 + 0.42 });
+  put('mill', 14, 0.175, { win: far, Xd: 36, s: 0.94, sd: 1, order: 1 }); put('sails', 14, 0.175, { z: 15.3 * 0.94, s: 0.94, win: far, only: 'tall', order: 2, rot: (V) => -V.t * 0.32 - V.cam * 0.06 + 0.42 }); put('sails', 36, 0.175, { z: 15.3, win: far, only: 'wide', order: 2, rot: (V) => -V.t * 0.32 - V.cam * 0.06 + 0.42 });
   put('houses', -43, 0.225, { v: 0, Xd: -43 }); put('houses', -78, 0.225, { v: 1 });
   for (let i = 0; i < 7; i++) put('poplar', 44 + i * 5.2, 0.215, { v: i % 4, win: [-60, 60, 10] });
 
@@ -295,7 +297,8 @@
   const DROP = 0.46, QF = 1.17, QEND = 47.5;
   paint(1.112, -60, QEND + 14, (ctx, V) => {
     const P = V.P, wy = (f) => V.yh + V.g * f + (V.c + DROP) * V.U * f, xe = V.x(QEND, QF), y0 = wy(QF), k = R.painter(P, 1);
-    ctx.save(); ctx.beginPath(); ctx.moveTo(-10, V.y(-60, QF) + 2); ctx.lineTo(Math.min(V.W + 10, xe), V.y(QEND, QF) + 2); if (xe < V.W + 10) ctx.lineTo(V.x(QEND, 3), wy(3)); ctx.lineTo(V.W + 10, V.H + 10); ctx.lineTo(-10, V.H + 10); ctx.closePath(); if (xe < V.W + 10) { ctx.beginPath(); ctx.moveTo(-10, y0 - 60); ctx.lineTo(xe, y0 - 60); ctx.lineTo(xe, y0); ctx.lineTo(V.x(QEND, 3.4), wy(3.4)); ctx.lineTo(-10, wy(3.4)); ctx.closePath(); } ctx.clip();
+    const past = V.cam > QEND, gy = (f) => V.yh + V.g * f + V.c * V.U * f, ey = past ? gy : wy;            // from beyond the end of the canal the bank hides the edge of the water
+    ctx.save(); ctx.beginPath(); ctx.moveTo(-10, y0 - 60); ctx.lineTo(xe, y0 - 60); ctx.lineTo(xe, ey(QF)); ctx.lineTo(V.x(QEND, 3.6), ey(3.6)); ctx.lineTo(-10, Math.max(V.H, wy(3.6))); ctx.closePath(); ctx.clip();
     const gr = ctx.createLinearGradient(0, y0 - 4, 0, V.H); gr.addColorStop(0, css(mix(P.w0, P.w1, 0.35))); gr.addColorStop(0.4, css(mix(P.w0, P.w1, 0.12))); gr.addColorStop(1, css(P.w1)); ctx.fillStyle = gr; ctx.fillRect(-10, V.y(V.cam, 1.1) - 60, V.W + 20, V.H);
     /* light on the water under the sun */
     const sx = V.sunX; ctx.fillStyle = css(P.sunC); for (let i = 0; i < 16; i++) { const y = lerp(y0 + 14, V.H, Math.pow(i / 16, 0.9)), w = (12 + i * 3.2) * (0.6 + 0.4 * Math.sin(V.t * 1.6 + i * 2.1)); ctx.globalAlpha = 0.5 * (1 - i / 22); ctx.beginPath(); ctx.ellipse(sx + Math.sin(V.t + i * 1.9) * 7, y, w, 1.6, 0, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1;
@@ -314,6 +317,11 @@
       ctx.fillStyle = css(mix(P.w1, P.shade, 0.5), 0.35); ctx.fillRect(xa, yb - 5, xb - xa, 9);
     };
     wall(-80, B[0] - 0.2); wall(B[1] + 0.2, QEND);
+    if (xe < V.W + 40) {                                                       // where it stops: an end wall seen from the side, and a coping along its top
+      const q = (fa, fb, za, zb, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(V.x(QEND, fa), za(fa)); ctx.lineTo(V.x(QEND, fb), za(fb)); ctx.lineTo(V.x(QEND, fb), zb(fb)); ctx.lineTo(V.x(QEND, fa), zb(fa)); ctx.fill(); };
+      if (!past) { q(QF, 3.6, gy, wy, k('#6A3F3D', 0.24)); ctx.strokeStyle = k('#4A2A33', 0.2); ctx.lineWidth = 1.2; for (const z of [0.12, 0.23, 0.34]) { ctx.beginPath(); ctx.moveTo(V.x(QEND, QF), gy(QF) + z * V.U * QF); ctx.lineTo(V.x(QEND, 3.6), gy(3.6) + z * V.U * 3.6); ctx.stroke(); } }
+      const w = 0.17; ctx.fillStyle = k('#E9DCCB', 0.72); ctx.beginPath(); ctx.moveTo(V.x(QEND, QF - 0.03), gy(QF - 0.03)); ctx.lineTo(V.x(QEND + w, QF - 0.03), gy(QF - 0.03)); ctx.lineTo(V.x(QEND + w, 3.6), gy(3.6)); ctx.lineTo(V.x(QEND, 3.6), gy(3.6)); ctx.fill();
+    }
   });
   for (const [X, f, v] of [[31.2, 1.5, 1], [32, 1.62, 0], [45.2, 1.5, 2], [46.1, 1.6, 1], [22.6, 1.55, 2], [-5.2, 1.7, 1], [-6, 1.9, 0]]) put('reeds', X, f, { v, z: -0.44, s: 0.62, flip: v === 0 });
 })(window.R);

@@ -1,4 +1,15 @@
 <!DOCTYPE html>
+<!-- Jasperpedia, the encyclopedia of one person.
+
+     Each article is an <article> further down, marked with a comment. Its id is its address: #surface-code, #diet.
+     To change what an article says, change the words there. What "View source" shows is a separate copy,
+     source/<id>.txt, so change that too if you want the two to agree.
+
+     style.css   how it looks, light and dark, computer and phone
+     main.js     what makes it a wiki: pages, search, previews, footnotes, contents, appearance, history
+     figures.js  the figures that move
+     data/       the real commits behind View history
+     qec/, csm/  Jasper's own decoder and neural network, loaded only when a figure needs them -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -100,7 +111,8 @@
   <button class="notice-close" type="button"><svg class="i" aria-hidden="true"><use href="#i-close"></use></svg><span class="sr">Hide the appeal</span></button>
 </aside>
 
-<article class="article current has-toc" id="jasper-sands" data-title="Jasper Sands" data-full="Jasper Sands" data-open="first" data-desc="Computer scientist and reformed picky eater" data-img="portrait" tabindex="-1">
+<!-- ===== Jasper Sands ===== -->
+<article class="article current has-toc" id="jasper-sands" data-title="Jasper Sands" data-full="Jasper Sands" data-open="first" data-desc="Computer scientist and reformed picky eater" data-img="portrait" data-related="diet polynomial-sequences surface-code" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#jasper-sands">(Top)</a></li>
@@ -159,12 +171,14 @@
 <tr><th scope="row">Education</th><td><a href="#missing-washington-university-in-st-louis" class="new" title="Washington University in St. Louis (page does not exist)">WashU</a> (BS)<br>Columbia University (MS, due 2027)</td></tr>
 <tr><th scope="row">Occupation</th><td>Master’s student</td></tr>
 <tr><th scope="row">Known for</th><td><a href="#surface-code">Error correction</a><br><a href="#polynomial-sequences">Hidden subgroups</a><br><a href="#ketchup">Ketchup</a></td></tr>
-<tr><th scope="row">Notable work</th><td><a href="#stabilizer-qec">stabilizer-qec</a><br><a href="#ft-algorithms">ft-algorithms</a><br><a href="#whattheduck">WhatTheDuck</a></td></tr>
+<tr><th scope="row">Notable work</th><td><a href="#polynomial-sequences">A paper</a><br><a class="whole" href="#stabilizer-qec">stabilizer-qec</a><br><a class="whole" href="#ft-algorithms">ft-algorithms</a><br><a href="#whattheduck">WhatTheDuck</a></td></tr>
 <tr><th scope="row">Years active</th><td>12 (<a href="#gymnastics-and-triathlon">gymnastics</a>)</td></tr>
 <tr><th scope="row">Distance</th><td>6,200 miles, by <a href="#cycling-tours">bicycle</a></td></tr>
-<tr><th scope="row">Record</th><td>0⁠–⁠966 (<a href="#q-search">Q-Search</a>)</td></tr>
+<tr><th scope="row">Record</th><td>0⁠–⁠966 (<a class="whole" href="#q-search">Q-Search</a>)</td></tr>
 <tr><th scope="row">Favorite food</th><td>Ezzo pepperoni pizza at Katie’s (“Unbeaten”)</td></tr>
+<tr><th scope="row">Salary</th><td>“a student’s salary ($0)”</td></tr>
 <tr><th scope="row">Employer</th><td><a href="#missing-vacant" class="new" title="Vacant (page does not exist)">Vacant</a> (from July 2027)</td></tr>
+<tr class="phone-row"><th scope="row">Coordinates</th><td>33°52′S 151°12′E (until May 2027)</td></tr>
 <tr><th colspan="2" class="infobox-header">Scientific career</th></tr>
 <tr><th scope="row">Fields</th><td>Quantum computing, AI</td></tr>
 <tr><th scope="row">Institutions</th><td>Columbia University<br>Diraq<br>UNSW Sydney</td></tr>
@@ -172,13 +186,13 @@
 <tr><th scope="row">Supervisors</th><td>Nard Dumoulin Stuyck<br>Henry Yuen</td></tr>
 <tr><th colspan="2" class="infobox-header">Contact</th></tr>
 <tr><th scope="row">Website</th><td><a class="ext" href="https://jaspersands.com" target="_blank" rel="noopener">jaspersands.com</a></td></tr>
-<tr><th scope="row">Email</th><td><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></td></tr>
+<tr><th scope="row">Email</th><td><a href="mailto:jaspersands02@gmail.com">jaspersands02@<wbr>gmail.com</a></td></tr>
 <tr><th scope="row">Code</th><td><a class="ext" href="https://github.com/Jaspersands" target="_blank" rel="noopener">github.com<wbr>/Jaspersands</a></td></tr>
 </tbody></table>
 <p><b>Jasper Sands</b> is a computer scientist who works on <a href="#surface-code">quantum error correction</a>, and a reformed <a href="#diet">picky eater</a>. Quantum computers are very good at a few things and very bad at remembering anything, and most of Sands’s work is on the remembering. Sands is a master’s student at Columbia University and is spending the thesis year in Sydney, Australia, at Diraq and UNSW Sydney.⁠<sup class="ref" id="jasper-sands-ref-1-1"><a href="#jasper-sands-note-1">[1]</a></sup></p>
-<p>In December 2026 Muhammad Imran and Sands posted “<a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a>” to arXiv. It gives an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.⁠<sup class="ref" id="jasper-sands-ref-2-1"><a href="#jasper-sands-note-2">[2]</a></sup> Sands also wrote <a href="#stabilizer-qec">stabilizer-qec</a>, a simulator and decoder for error-corrected quantum computers; <a href="#ft-algorithms">ft-algorithms</a>, which runs Shor’s algorithm on a simulated quantum computer that breaks as often as a real one; and <a href="#q-search">Q-Search</a>, which has ruled out 966 ideas for new quantum speedups and confirmed none.⁠<sup class="ref" id="jasper-sands-ref-3-1"><a href="#jasper-sands-note-3">[3]</a></sup></p>
+<p>In December 2026 Muhammad Imran and Sands posted “<a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a>” to arXiv. It gives an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.⁠<sup class="ref" id="jasper-sands-ref-2-1"><a href="#jasper-sands-note-2">[2]</a></sup> Sands also wrote <a class="whole" href="#stabilizer-qec">stabilizer-qec</a>, a simulator and decoder for error-corrected quantum computers; <a class="whole" href="#ft-algorithms">ft-algorithms</a>, which runs Shor’s algorithm on a simulated quantum computer that breaks as often as a real one; and <a class="whole" href="#q-search">Q-Search</a>, which has ruled out 966 ideas for new quantum speedups and confirmed none.⁠<sup class="ref" id="jasper-sands-ref-3-1"><a href="#jasper-sands-note-3">[3]</a></sup></p>
 <p>Outside computing, Sands was a <a href="#gymnastics-and-triathlon">gymnast</a> for twelve years, has <a href="#cycling-tours">cycled about 6,200 miles</a> with a tent on the bike, and finished the Oceanside 70.3 triathlon in 5:18.⁠<sup class="ref" id="jasper-sands-ref-1-2"><a href="#jasper-sands-note-1">[1]</a></sup> Sands had not tried rice before college.⁠<sup class="ref" id="jasper-sands-ref-4-1"><a href="#jasper-sands-note-4">[4]</a></sup></p>
-<p>Sands is due to become available for full-time work in July 2027.⁠<sup class="ref" id="jasper-sands-ref-a-1"><a href="#jasper-sands-note-a">[a]</a></sup></p>
+<p>Sands is due to become available for <span class="whole">full-time</span> work in July 2027.⁠<sup class="ref" id="jasper-sands-ref-a-1"><a href="#jasper-sands-note-a">[a]</a></sup></p>
 </div>
 <section class="sec">
 <div class="heading h2"><h2 id="jasper-sands-early-life">Early life</h2><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
@@ -193,7 +207,7 @@
 <section class="sec">
 <div class="heading h2"><h2 id="jasper-sands-education">Education</h2><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
 <div class="sec-body" id="jasper-sands-education-body">
-<p>Sands studied computer science and economics at Washington University in St. Louis (WashU) from August 2021 to May 2025, with a spring in 2024 at DIS Copenhagen.⁠<sup class="ref" id="jasper-sands-ref-1-3"><a href="#jasper-sands-note-1">[1]</a></sup> While there Sands was a teaching assistant for two courses, Parallel &amp; Concurrent Programming and Reverse Engineering &amp; Malware Analysis, and captained the club <a href="#gymnastics-and-triathlon">gymnastics</a> team. Sands also tutored math and reading for St. Louis Tutor Me and worked on voter registration drives with WashU Votes.</p>
+<p>Sands studied computer science and economics at Washington University in St. Louis (WashU) from August 2021 to May 2025, with the spring of 2024 at DIS Copenhagen.⁠<sup class="ref" id="jasper-sands-ref-1-3"><a href="#jasper-sands-note-1">[1]</a></sup> While there Sands was a teaching assistant for two courses, Parallel &amp; Concurrent Programming and Reverse Engineering &amp; Malware Analysis, and captained the club <a href="#gymnastics-and-triathlon">gymnastics</a> team. Sands also tutored math and reading for St. Louis Tutor Me and worked on voter registration drives with WashU Votes.</p>
 <p>Sands entered the master’s program in computer science at Columbia University in September 2025, on the quantum computing track, and is due to finish in May 2027.⁠<sup class="ref" id="jasper-sands-ref-1-4"><a href="#jasper-sands-note-1">[1]</a></sup> At Columbia Sands has been a teaching assistant for Intro to Quantum Computing, a founding-semester member of the Autonomous Racing Club, and the organizer of the quantum algorithms reading group, which read Andrew Childs’s lecture notes week by week and finished all 33 chapters. It is unusual for a reading group to finish.⁠<sup class="fix">[<i><a href="#about-policies" title="This claim needs a reference to a reliable source. (June 2026)">citation needed</a></i>]</sup></p>
 <p>Sands describes the result as “my areas of mediocre expertise, computer science, math, and physics”.⁠<sup class="ref" id="jasper-sands-ref-5-2"><a href="#jasper-sands-note-5">[5]</a></sup></p>
 </div>
@@ -205,26 +219,26 @@
 <div class="hatnote" role="note">Main article: <a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></div>
 <p>Shor’s algorithm factors numbers by finding a hidden repeating pattern. It can do this because in that problem order does not matter: <span class="math"><i>a</i></span> then <span class="math"><i>b</i></span> is the same as <span class="math"><i>b</i></span> then <span class="math"><i>a</i></span>. In a nilpotent group order does matter, but the damage done by swapping things fades to nothing after a fixed number of steps. Imran and Sands gave a quantum algorithm that finds the hidden pattern in these groups and is exact, meaning that it returns the right answer with probability one.⁠<sup class="ref" id="jasper-sands-ref-2-2"><a href="#jasper-sands-note-2">[2]</a></sup> This is a higher standard than the rest of this article is held to.</p>
 <div class="heading h3"><h3 id="jasper-sands-error-correction">Error correction</h3><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
-<div class="hatnote" role="note">Main articles: <a href="#surface-code">Surface code</a>, <a href="#stabilizer-qec">stabilizer-qec</a> and <a href="#ft-algorithms">ft-algorithms</a></div>
+<div class="hatnote" role="note">Main articles: <a href="#surface-code">Surface code</a>, <a class="whole" href="#stabilizer-qec">stabilizer-qec</a> and <a class="whole" href="#ft-algorithms">ft-algorithms</a></div>
 <p>Qubits make mistakes constantly, and nobody can look at them to check, because looking ruins them. The remedy is to spread one good qubit over a grid of mediocre ones and put small checks between the neighbors. When something goes wrong a couple of checks light up, and a program called a decoder has to work out from the lights what happened. Sands has written several decoders and, in Rust, a simulator to try them in.⁠<sup class="ref" id="jasper-sands-ref-7-1"><a href="#jasper-sands-note-7">[7]</a></sup></p>
-<p>To test the simulator, Sands took the raw measurements from Google’s Willow and Sycamore memory experiments, all 27.5 million shots, and rebuilt every one. The result matches bit for bit.⁠<sup class="ref" id="jasper-sands-ref-8-1"><a href="#jasper-sands-note-8">[8]</a></sup> A second project, ft-algorithms, uses the simulator to find out what it takes to run a whole algorithm on a computer that is busy fixing its own mistakes. It has factored numbers as large as <a href="#number-143">143</a>.⁠<sup class="ref" id="jasper-sands-ref-9-1"><a href="#jasper-sands-note-9">[9]</a></sup></p>
+<p>To test the simulator, Sands took the raw measurements from Google’s Willow and Sycamore memory experiments, all 27.5 million shots, and rebuilt every one. The result matches bit for bit.⁠<sup class="ref" id="jasper-sands-ref-8-1"><a href="#jasper-sands-note-8">[8]</a></sup> A second project, <span class="whole">ft-algorithms</span>, uses the simulator to find out what it takes to run a whole algorithm on a computer that is busy fixing its own mistakes. It has factored numbers as large as <a href="#number-143">143</a>.⁠<sup class="ref" id="jasper-sands-ref-9-1"><a href="#jasper-sands-note-9">[9]</a></sup></p>
 <div class="heading h3"><h3 id="jasper-sands-failed-ideas">Failed ideas</h3><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
-<div class="hatnote" role="note">Main article: <a href="#q-search">Q-Search</a></div>
-<p>Q-Search looks for problems that quantum computers could solve faster than ordinary ones, and writes down every idea that fails, with the reason, so that nobody has to fail the same way twice. As of 12 November 2026 it had ruled out 966 ideas. Its verdict on its own results is “No breakthrough yet”.⁠<sup class="ref" id="jasper-sands-ref-3-2"><a href="#jasper-sands-note-3">[3]</a></sup></p>
+<div class="hatnote" role="note">Main article: <a class="whole" href="#q-search">Q-Search</a></div>
+<p><span class="whole">Q-Search</span> looks for problems that quantum computers could solve faster than ordinary ones, and writes down every idea that fails, with the reason, so that nobody has to fail the same way twice. As of 12 November 2026 it had ruled out 966 ideas. Its verdict on its own results is “No breakthrough yet”.⁠<sup class="ref" id="jasper-sands-ref-3-2"><a href="#jasper-sands-note-3">[3]</a></sup></p>
 <div class="heading h3"><h3 id="jasper-sands-thesis">Thesis</h3><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
 <div class="hatnote" role="note">Main article: <a href="#charge-stability-map">Charge-stability map</a></div>
 <p>Before a silicon qubit can be used, somebody has to find it. This means staring at grainy pictures and counting stripes, one per electron. Sands’s thesis, supervised by Nard Dumoulin Stuyck (Diraq and UNSW Sydney) with Henry Yuen (Columbia), is about teaching a neural network to do the staring.⁠<sup class="ref" id="jasper-sands-ref-1-5"><a href="#jasper-sands-note-1">[1]</a></sup></p>
 <div class="heading h3"><h3 id="jasper-sands-other-research">Other research</h3><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
 <p>Sands has also worked in the following groups.⁠<sup class="ref" id="jasper-sands-ref-1-6"><a href="#jasper-sands-note-1">[1]</a></sup></p>
-<div class="table-wrap"><table class="wikitable"><caption>Research positions</caption>
-<thead><tr><th scope="col">Dates</th><th scope="col">Group</th><th scope="col">With</th><th scope="col">Subject</th></tr></thead>
-<tbody>
-<tr><td>Sep 2024 – May 2025</td><td>Foster Care Policy Database, WashU</td><td></td><td>Taught LLaMA-3 to answer questions about foster-care rules, over 50,000 policy documents⁠<sup class="ref" id="jasper-sands-ref-10-1"><a href="#jasper-sands-note-10">[10]</a></sup></td></tr>
-<tr><td>Sep 2024 – Jun 2025</td><td>Computer Vision &amp; AI Lab, WashU</td><td>Umar Iqbal</td><td>Pipelines that parsed billions of forum posts</td></tr>
-<tr><td>May 2025 – Dec 2025</td><td>CRIS Lab, Columbia</td><td>Venkat Venkatasubramanian</td><td>Fewer hallucinations in generative protein modeling</td></tr>
-<tr><td>Sep 2025 – Dec 2025</td><td>Desdr, Columbia</td><td>Eugene Wu</td><td>Estimating crop losses where there is little history⁠<sup class="ref" id="jasper-sands-ref-11-1"><a href="#jasper-sands-note-11">[11]</a></sup></td></tr>
-<tr><td>Sep 2025 – Jun 2026</td><td>Cidon Systems Research Lab, Columbia</td><td>Asaf Cidon</td><td>Spam and phishing detection, with Barracuda Networks</td></tr>
-<tr><td>Sep 2026 – May 2027</td><td>Diraq and UNSW Sydney</td><td>Nard Dumoulin Stuyck, Henry Yuen</td><td><a href="#charge-stability-map">Thesis</a></td></tr>
+<div class="table-wrap"><table class="wikitable stack" role="table"><caption>Research positions</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Dates</th><th scope="col" role="columnheader">Group</th><th scope="col" class="with" role="columnheader">With</th><th scope="col" role="columnheader">Subject</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">Sep 2024 – May 2025</td><td role="cell">Foster Care Policy Database, WashU</td><td class="with" role="cell"></td><td role="cell">Taught LLaMA-3 to answer questions about foster-care rules, over 50,000 policy documents⁠<sup class="ref" id="jasper-sands-ref-10-1"><a href="#jasper-sands-note-10">[10]</a></sup></td></tr>
+<tr role="row"><td role="cell">Sep 2024 – Jun 2025</td><td role="cell">Computer Vision &amp; AI Lab, WashU</td><td class="with" role="cell">Umar Iqbal</td><td role="cell">Pipelines that parsed billions of forum posts</td></tr>
+<tr role="row"><td role="cell">May 2025 – Dec 2025</td><td role="cell">CRIS Lab, Columbia</td><td class="with" role="cell">Venkat Venkatasubramanian</td><td role="cell">Fewer hallucinations in generative protein modeling</td></tr>
+<tr role="row"><td role="cell">Sep 2025 – Dec 2025</td><td role="cell">Desdr, Columbia</td><td class="with" role="cell">Eugene Wu</td><td role="cell">Estimating crop losses where there is little history⁠<sup class="ref" id="jasper-sands-ref-11-1"><a href="#jasper-sands-note-11">[11]</a></sup></td></tr>
+<tr role="row"><td role="cell">Sep 2025 – Jun 2026</td><td role="cell">Cidon Systems Research Lab, Columbia</td><td class="with" role="cell">Asaf Cidon</td><td role="cell">Spam and phishing detection, with Barracuda Networks</td></tr>
+<tr role="row"><td role="cell">Sep 2026 – May 2027</td><td role="cell">Diraq and UNSW Sydney</td><td class="with" role="cell">Nard Dumoulin Stuyck, Henry Yuen</td><td role="cell"><a href="#charge-stability-map">Thesis</a></td></tr>
 </tbody></table></div>
 <p>Smaller write-ups cover compressing text with a language model (it makes files 5 to 16 times smaller, very slowly), a correction for quantum simulation that is exact on paper and made things worse on a real IBM chip, and bacterial DNA in hyperbolic space. They are described in the <a href="#list-of-works">list of works</a>.</p>
 </div>
@@ -232,15 +246,16 @@
 <section class="sec">
 <div class="heading h2"><h2 id="jasper-sands-career">Career</h2><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
 <div class="sec-body" id="jasper-sands-career-body">
-<div class="table-wrap"><table class="wikitable"><caption>Employment⁠<sup class="ref" id="jasper-sands-ref-1-7"><a href="#jasper-sands-note-1">[1]</a></sup></caption>
-<thead><tr><th scope="col">Dates</th><th scope="col">Employer</th><th scope="col">Position</th><th scope="col">Notes</th></tr></thead>
-<tbody>
-<tr><td>Jan – Jul 2020</td><td>Sparkiverse</td><td>Programming instructor</td><td>Taught children to code. When COVID hit, moved class onto Zoom and custom Minecraft servers.</td></tr>
-<tr><td>May – Jul 2020</td><td>Bugcrowd</td><td>Associate application security engineer</td><td>Read bug reports from researchers around the world and worked out which ones were real.</td></tr>
-<tr><td>May – Jul 2023</td><td>Mindtrip</td><td>Software engineer intern</td><td>Built internal tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month.</td></tr>
-<tr><td>May – Jul 2024</td><td>Highnote</td><td>Cybersecurity engineer intern</td><td>Built the security monitoring for a company that issues payment cards: over a terabyte of logs a day, more than 100 detections.</td></tr>
-<tr><td>May – Aug 2026</td><td>Smack Technologies</td><td>AI intern</td><td>Built physics and sensor simulations for the company’s AI, with simulator error bounded at 0.55%. Made corpus generation 64 times faster.</td></tr>
-<tr><td>From Jul 2027</td><td><a href="#missing-vacant" class="new" title="Vacant (page does not exist)">Vacant</a></td><td>Quantum computing or AI research</td><td>Full time. <a href="#appeal">Applications from employers are open.</a></td></tr>
+<p>Sands has had five jobs outside a university. The sixth is vacant.⁠<sup class="ref" id="jasper-sands-ref-1-7"><a href="#jasper-sands-note-1">[1]</a></sup></p>
+<div class="table-wrap"><table class="wikitable stack" role="table"><caption>Employment</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Dates</th><th scope="col" role="columnheader">Employer</th><th scope="col" role="columnheader">Position</th><th scope="col" role="columnheader">Notes</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">Jan – Jul 2020</td><td role="cell">Sparkiverse</td><td role="cell">Programming instructor</td><td role="cell">Taught children to code. When COVID hit, moved class onto Zoom and custom Minecraft servers.</td></tr>
+<tr role="row"><td role="cell">May – Jul 2020</td><td role="cell">Bugcrowd</td><td role="cell">Associate application security engineer</td><td role="cell">Read bug reports from researchers around the world and worked out which ones were real.</td></tr>
+<tr role="row"><td role="cell">May – Jul 2023</td><td role="cell">Mindtrip</td><td role="cell">Software engineer intern</td><td role="cell">Built internal tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month.</td></tr>
+<tr role="row"><td role="cell">May – Jul 2024</td><td role="cell">Highnote</td><td role="cell">Cybersecurity engineer intern</td><td role="cell">Built the security monitoring for a company that issues payment cards: over a terabyte of logs a day, more than 100 detections.</td></tr>
+<tr role="row"><td role="cell">May – Aug 2026</td><td role="cell">Smack Technologies</td><td role="cell">AI intern</td><td role="cell">Built physics and sensor simulations for the company’s AI, with simulator error bounded at 0.55%. Made corpus generation 64 times faster.</td></tr>
+<tr role="row"><td role="cell">From Jul 2027</td><td role="cell"><a href="#missing-vacant" class="new" title="Vacant (page does not exist)">Vacant</a></td><td role="cell">Quantum computing or AI research</td><td role="cell">Full time. <a href="#appeal">Applications from employers are open.</a></td></tr>
 </tbody></table></div>
 <div class="heading h3"><h3 id="jasper-sands-hackathons">Hackathons</h3><span class="edit"><a href="source/jasper-sands.txt" data-route="source-jasper-sands">edit</a></span></div>
 <div class="hatnote" role="note">Main article: <a href="#whattheduck">WhatTheDuck</a></div>
@@ -271,7 +286,7 @@
 <div class="sec-body" id="jasper-sands-writing-body">
 <div class="hatnote" role="note">Main article: <a href="#sasper-jands">Sasper Jands</a></div>
 <p>Sands has published essays on Substack since September 2026, at an address that spells the author’s name wrong on purpose. The longest, <a href="#humanity-was-never-the-goal">Humanity was never the goal</a>, is about evolution, AI and what comes after people. The other two are about what Sands has eaten.⁠<sup class="ref" id="jasper-sands-ref-13-1"><a href="#jasper-sands-note-13">[13]</a></sup></p>
-<p>Editors citing these essays should be aware of Sands’s position on past statements, which is “You are a new person every single second (this is my official position on anything I’ve said in the past).”⁠<sup class="ref" id="jasper-sands-ref-5-4"><a href="#jasper-sands-note-5">[5]</a></sup></p>
+<p>Editors citing these essays should first read the <a href="#about-disclaimer">general disclaimer</a>, which Sands supplied.</p>
 </div>
 </section>
 <section class="sec">
@@ -285,9 +300,9 @@
 <div class="sec-body" id="jasper-sands-selected-works-body">
 <div class="hatnote" role="note">Main article: <a href="#list-of-works">List of works by Jasper Sands</a></div>
 <ul><li>Imran, Muhammad; Sands, Jasper (2026). <a class="ext" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">“Polynomial sequences and hidden subgroups in nilpotent groups”</a>. arXiv:2612.21838.</li>
-<li><i><a href="#stabilizer-qec">stabilizer-qec</a></i> (software). <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Website</a> and <a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">code</a>.</li>
-<li><i><a href="#ft-algorithms">ft-algorithms</a></i> (software). <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Website</a> and <a class="ext" href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">code</a>.</li>
-<li><i><a href="#q-search">Q-Search</a></i> (a long list). <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Website</a> and <a class="ext" href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">code</a>.</li>
+<li><i><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></i> (software). <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Website</a> and <a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">code</a>.</li>
+<li><i><a class="whole" href="#ft-algorithms">ft-algorithms</a></i> (software). <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Website</a> and <a class="ext" href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">code</a>.</li>
+<li><i><a class="whole" href="#q-search">Q-Search</a></i> (a long list). <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Website</a> and <a class="ext" href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">code</a>.</li>
 <li><i><a href="#whattheduck">WhatTheDuck</a></i> (software). <a class="ext" href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a>.</li>
 <li>“<a href="#humanity-was-never-the-goal">Humanity was never the goal</a>” (essay). <a class="ext" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Substack</a>.</li>
 </ul>
@@ -316,13 +331,13 @@
 <ol class="reflist cols">
 <li id="jasper-sands-note-1"><span class="back">^ <a href="#jasper-sands-ref-1-1" aria-label="Back to use 1 in the text">a</a> <a href="#jasper-sands-ref-1-2" aria-label="Back to use 2 in the text">b</a> <a href="#jasper-sands-ref-1-3" aria-label="Back to use 3 in the text">c</a> <a href="#jasper-sands-ref-1-4" aria-label="Back to use 4 in the text">d</a> <a href="#jasper-sands-ref-1-5" aria-label="Back to use 5 in the text">e</a> <a href="#jasper-sands-ref-1-6" aria-label="Back to use 6 in the text">f</a> <a href="#jasper-sands-ref-1-7" aria-label="Back to use 7 in the text">g</a> <a href="#jasper-sands-ref-1-8" aria-label="Back to use 8 in the text">h</a></span> <span class="cite">Sands, Jasper. <a class="ext" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">“Curriculum vitae”</a> (PDF). <i>jaspersands.com</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="jasper-sands-note-2"><span class="back">^ <a href="#jasper-sands-ref-2-1" aria-label="Back to use 1 in the text">a</a> <a href="#jasper-sands-ref-2-2" aria-label="Back to use 2 in the text">b</a></span> <span class="cite">Imran, Muhammad; Sands, Jasper (14 December 2026). “Polynomial sequences and hidden subgroups in nilpotent groups”. <a class="ext" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv:2612.21838</a>.</span></li>
-<li id="jasper-sands-note-3"><span class="back">^ <a href="#jasper-sands-ref-3-1" aria-label="Back to use 1 in the text">a</a> <a href="#jasper-sands-ref-3-2" aria-label="Back to use 2 in the text">b</a></span> <span class="cite">Sands, Jasper. <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">“Q-Search”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="jasper-sands-note-3"><span class="back">^ <a href="#jasper-sands-ref-3-1" aria-label="Back to use 1 in the text">a</a> <a href="#jasper-sands-ref-3-2" aria-label="Back to use 2 in the text">b</a></span> <span class="cite">Sands, Jasper. <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">“<span class="whole">Q-Search</span>”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="jasper-sands-note-4"><span class="back">^ <a href="#jasper-sands-ref-4-1" aria-label="Back to use 1 in the text">a</a> <a href="#jasper-sands-ref-4-2" aria-label="Back to use 2 in the text">b</a> <a href="#jasper-sands-ref-4-3" aria-label="Back to use 3 in the text">c</a> <a href="#jasper-sands-ref-4-4" aria-label="Back to use 4 in the text">d</a> <a href="#jasper-sands-ref-4-5" aria-label="Back to use 5 in the text">e</a> <a href="#jasper-sands-ref-4-6" aria-label="Back to use 6 in the text">f</a></span> <span class="cite">Sands, Jasper (17 September 2026). <a class="ext" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">“Memoir of a reformed picky eater”</a>. <i>Jasper</i> (Substack). <span class="access">Retrieved 23 December 2026.</span></span></li>
-<li id="jasper-sands-note-5"><span class="back">^ <a href="#jasper-sands-ref-5-1" aria-label="Back to use 1 in the text">a</a> <a href="#jasper-sands-ref-5-2" aria-label="Back to use 2 in the text">b</a> <a href="#jasper-sands-ref-5-3" aria-label="Back to use 3 in the text">c</a> <a href="#jasper-sands-ref-5-4" aria-label="Back to use 4 in the text">d</a></span> <span class="cite">Sands, Jasper (4 December 2026). <a class="ext" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">“Humanity was never the goal”</a>. <i>Jasper</i> (Substack). <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="jasper-sands-note-5"><span class="back">^ <a href="#jasper-sands-ref-5-1" aria-label="Back to use 1 in the text">a</a> <a href="#jasper-sands-ref-5-2" aria-label="Back to use 2 in the text">b</a> <a href="#jasper-sands-ref-5-3" aria-label="Back to use 3 in the text">c</a></span> <span class="cite">Sands, Jasper (4 December 2026). <a class="ext" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">“Humanity was never the goal”</a>. <i>Jasper</i> (Substack). <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="jasper-sands-note-6"><a class="back" href="#jasper-sands-ref-6-1" aria-label="Back to the text">^</a> <span class="cite"><a class="ext" href="https://github.com/Jaspersands" target="_blank" rel="noopener">“Jaspersands”</a>. <i>GitHub</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="jasper-sands-note-7"><a class="back" href="#jasper-sands-ref-7-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">“quantum-simulator-qec”</a>. <i>GitHub</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
-<li id="jasper-sands-note-8"><a class="back" href="#jasper-sands-ref-8-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“stabilizer-qec: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
-<li id="jasper-sands-note-9"><a class="back" href="#jasper-sands-ref-9-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">“ft-algorithms: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="jasper-sands-note-8"><a class="back" href="#jasper-sands-ref-8-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“<span class="whole">stabilizer-qec</span>: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="jasper-sands-note-9"><a class="back" href="#jasper-sands-ref-9-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">“<span class="whole">ft-algorithms</span>: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="jasper-sands-note-10"><a class="back" href="#jasper-sands-ref-10-1" aria-label="Back to the text">^</a> <span class="cite"><a class="ext" href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">“fosterTuning”</a>. <i>GitHub</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="jasper-sands-note-11"><a class="back" href="#jasper-sands-ref-11-1" aria-label="Back to the text">^</a> <span class="cite"><a class="ext" href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">“Desdr”</a>. Columbia University. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="jasper-sands-note-12"><a class="back" href="#jasper-sands-ref-12-1" aria-label="Back to the text">^</a> <span class="cite"><a class="ext" href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">“WhatTheDuck”</a>. <i>GitHub</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
@@ -345,7 +360,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><b>Jasper Sands</b></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -358,6 +373,7 @@
 </div>
 </article>
 
+<!-- ===== Main Page ===== -->
 <article class="article is-main" id="main-page" data-title="Main Page" data-full="Main Page" data-desc="Front page of Jasperpedia" data-img="stone" tabindex="-1">
 <div class="page">
   <header class="page-head">
@@ -372,20 +388,20 @@
   <div class="body">
 <div class="mp-banner"><div><b>Welcome to Jasperpedia</b>, the encyclopedia of one person, which anybody can read and one person can edit.</div><div class="mp-count"><a href="#special-all-pages">20 articles</a> in English <span class="dot">·</span> <a href="#simple-jasper-sands">1 article</a> in Simple English</div></div>
 <div class="mp-col mp-left"><section class="mp-box mp-green"><h2 id="main-page-from-todays-featured-article">From today’s featured article</h2><div class="mp-body"><a class="float" href="#diet"><img class="border" src="img/kid-ketchup.webp" width="815" height="730" alt="Jasper as a small child at a table with a plate of apple and banana and a plate that holds only ketchup" decoding="async"></a>
-<p>The <b><a href="#diet">Diet of Jasper Sands</a></b> is divided by historians into five periods: Bread, Ketchup, Pizza, Sour Patch and Vacuum. For most of its history it was narrow. Every school lunch was pizza, and a trip to France was packed for with tubs of peanut butter. In college Sands started trying everything, and later trained for triathlon on as much as 8,000 calories a day. The table of foods lists nineteen, of which two were met for the first time inside a tub of ketchup. (<a href="#diet"><b>Full article...</b></a>)</p>
+<p>The <b><a href="#diet">Diet of Jasper Sands</a></b> is divided by historians into five periods: Bread, Ketchup, Pizza, Sour Patch and Vacuum. For most of its history it was narrow. Every lunch in middle school and high school was pizza, and a trip to France was packed for with tubs of peanut butter. In college Sands started trying everything, and later trained for triathlon on as much as 8,000 calories a day. The table of foods lists nineteen, among them apple in ketchup and banana in ketchup. (<a href="#diet"><b>Full article...</b></a>)</p>
 <div class="mp-more">Recently featured: <a href="#surface-code">Surface code</a> · <a href="#hamster-maze-trial">Hamster maze trial</a> · <a href="#cycling-tours">Cycling tours of Jasper Sands</a></div></div></section>
 <section class="mp-box mp-green"><h2 id="main-page-did-you-know">Did you know ...</h2><div class="mp-body"><ul><li>... that <b><a href="#jasper-sands">Jasper Sands</a></b> had not tried rice before college?</li>
 <li>... that a <b><a href="#surface-code">surface code</a></b> can tell that something nearby has changed, but not what?</li>
 <li>... that a <b><a href="#hamster-maze-trial">hamster</a></b> was once timed looking for broccoli, and that nobody knows how long it took?</li>
 <li>... that a simulated quantum computer has factored <b><a href="#number-143">143</a></b>, and that the answer was the one everybody expected?</li>
-<li>... that <b><a href="#q-search">Q-Search</a></b> has kept a list of 966 ideas that do not work, so that other people can fail at something new?</li>
+<li>... that <b><a class="whole" href="#q-search">Q-Search</a></b> has kept a list of 966 ideas that do not work, so that other people can fail at something new?</li>
 <li>... that in 2025 <b><a href="#cycling-tours-jasper-to-banff-2025">Jasper left Jasper</a></b> by bicycle?</li>
 </ul>
 <div class="mp-more"><a href="#special-all-pages" data-route="special-random">Random article</a> · <a href="#special-all-pages">All articles</a></div></div></section></div>
 <div class="mp-col mp-right"><section class="mp-box mp-blue"><h2 id="main-page-in-the-news">In the news</h2><div class="mp-body"><figure class="news-img"><a href="#polynomial-sequences"><img src="img/star.svg" width="124" height="124" alt="An eleven-pointed star made by joining eleven dots on a circle in steps of four"></a><figcaption>Eleven dots, in a different order</figcaption></figure>
 <ul><li>Muhammad Imran and Jasper Sands <b><a href="#polynomial-sequences">post a paper</a></b> with an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. It is right every time. (<a class="ext" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv</a>)</li>
 <li><b><a href="#sasper-jands">Sasper Jands</a></b> publishes “<a href="#humanity-was-never-the-goal">Humanity was never the goal</a>”, an essay of about 8,500 words, and sets a target of twelve subscribers.</li>
-<li><b><a href="#q-search">Q-Search</a></b> rules out its 966th idea for a new quantum speedup.</li>
+<li><b><a class="whole" href="#q-search">Q-Search</a></b> rules out its 966th idea for a new quantum speedup.</li>
 <li>In Sydney, a neural network learns to <b><a href="#charge-stability-map">count stripes</a></b>.</li>
 </ul>
 <div class="mp-more"><b>Ongoing:</b> <a href="#charge-stability-map-thesis">Thesis</a> · <a href="#missing-breakthrough" class="new" title="Breakthrough (page does not exist)">Search for a breakthrough</a><br><b>Recent deaths:</b> <a href="#q-search-results">966 ideas</a><br><b>Upcoming:</b> <a href="#appeal">Full-time work (July 2027)</a></div></div></section>
@@ -397,8 +413,8 @@
 <li data-date="2026-08-24"><b>24 August 2026</b>: A résumé is repaired so that machines can read it.</li>
 <li data-date="2026-09-17"><b>17 September 2026</b>: <a href="#sasper-jands">Sasper Jands</a> publishes “<a href="#sasper-jands-memoir-of-a-reformed-picky-eater">Memoir of a reformed picky eater</a>”, and then the photographs.</li>
 <li data-date="2026-09-18"><b>18 September 2026</b>: The <a href="#gymnastics-and-triathlon">rings</a> photograph is restored to the website.</li>
-<li data-date="2026-10-30"><b>30 October 2026</b>: The website links to <a href="#ft-algorithms">ft-algorithms</a> on PyPI.</li>
-<li data-date="2026-11-12"><b>12 November 2026</b>: <a href="#q-search">Q-Search</a> is counted, and stands at 0⁠–⁠966.</li>
+<li data-date="2026-10-30"><b>30 October 2026</b>: The website links to <a class="whole" href="#ft-algorithms">ft-algorithms</a> on PyPI.</li>
+<li data-date="2026-11-12"><b>12 November 2026</b>: <a class="whole" href="#q-search">Q-Search</a> is counted, and stands at 0⁠–⁠966.</li>
 <li data-date="2026-12-04"><b>4 December 2026</b>: “<a href="#humanity-was-never-the-goal">Humanity was never the goal</a>” is published, with 25 footnotes.</li>
 <li data-date="2026-12-14"><b>14 December 2026</b>: Muhammad Imran and Jasper Sands post “<a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a>” to arXiv.</li></ul></div></div></section></div>
 <section class="mp-box mp-purple"><h2 id="main-page-todays-featured-picture">Today’s featured picture</h2><div class="mp-body"><div class="mp-picture"><div class="mp-picture-img"><a class="zoom" href="img/large/bike-icefields.webp" target="_blank" rel="noopener"><img src="img/bike-icefields.webp" width="900" height="603" alt="A two-lane road running downhill between dark pines toward a turquoise lake under glaciated peaks, with Jasper seen from behind on a loaded bicycle on the shoulder" loading="lazy" decoding="async"></a></div><div class="mp-picture-text"><p><b><a href="#cycling-tours">Jasper leaving Jasper</a></b>, 2025. The Icefields Parkway, on the way from Jasper, Alberta, to Banff. The tent, the food, the tools and the water are on the bicycle. It is 500 miles.</p></div></div></div></section>
@@ -408,9 +424,9 @@
 <li><b><a href="#appeal">Personal appeal</a></b>: how to hire the subject.</li>
 </ul></div></section>
 <section class="mp-box mp-plain"><h2 id="main-page-jasperpedias-sister-projects">Jasperpedia’s sister projects</h2><div class="mp-body"><p>Jasperpedia is about Jasper Sands, who also runs a range of <a href="#web-applications">other projects</a>:</p>
-<ul class="sisters"><li><b><a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">stabilizer-qec</a></b><br>A quantum computer that corrects itself</li>
-<li><b><a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft-algorithms</a></b><br>Shor’s algorithm, one fault at a time</li>
-<li><b><a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Q-Search</a></b><br>966 ideas that did not work</li>
+<ul class="sisters"><li><b><a class="whole ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">stabilizer-qec</a></b><br>A quantum computer that corrects itself</li>
+<li><b><a class="whole ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft-algorithms</a></b><br>Shor’s algorithm, one fault at a time</li>
+<li><b><a class="whole ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Q-Search</a></b><br>966 ideas that did not work</li>
 <li><b><a class="ext" href="https://sasperjands.substack.com" target="_blank" rel="noopener">Sasper Jands</a></b><br>Essays, and lunch</li>
 <li><b><a class="ext" href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></b><br>Wordle with quantum circuits</li>
 <li><b><a class="ext" href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></b><br>Teams under the budget cap</li>
@@ -423,7 +439,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="polynomial-sequences" data-title="Polynomial sequences and hidden subgroups in nilpotent groups" data-full="Polynomial sequences and hidden subgroups in nilpotent groups" data-open="all" data-desc="2026 paper on quantum algorithms by Imran and Sands" data-img="fig-star" tabindex="-1">
+<!-- ===== Polynomial sequences and hidden subgroups in nilpotent groups ===== -->
+<article class="article has-toc" id="polynomial-sequences" data-title="Polynomial sequences and hidden subgroups in nilpotent groups" data-full="Polynomial sequences and hidden subgroups in nilpotent groups" data-open="all" data-desc="2026 paper on quantum algorithms by Imran and Sands" data-img="fig-star" data-related="ft-algorithms q-search list-of-works" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#polynomial-sequences">(Top)</a></li>
@@ -431,7 +448,7 @@
 <li><a href="#polynomial-sequences-the-trouble-with-labels">The trouble with labels</a></li>
 <li><a href="#polynomial-sequences-changing-the-group">Changing the group</a></li>
 <li><a href="#polynomial-sequences-what-it-does-not-do">What it does not do</a></li>
-<li><a href="#polynomial-sequences-relation-to-q-search">Relation to Q-Search</a></li>
+<li><a href="#polynomial-sequences-relation-to-q-search">Relation to <span class="whole">Q-Search</span></a></li>
 <li><a href="#polynomial-sequences-reception">Reception</a></li>
 <li><a href="#polynomial-sequences-references">References</a></li>
 </ul>
@@ -488,7 +505,7 @@
 </figure>
 <p>In the example, stretching a copy by 2 multiplies its label by 4. Then <span class="math">1<sup>2</sup> + 2<sup>2</sup> = 5</span>, which is zero, and two copies are enough. For the Heisenberg group, with every label equal to 1, the old method needs <span class="math"><i>p</i></span> copies and the new one never needs more than three.⁠<sup class="ref" id="polynomial-sequences-ref-1-4"><a href="#polynomial-sequences-note-1">[1]</a></sup></p>
 <figure class="fig fig-zero" data-figure="zero">
-  <div class="fig-stage"><svg viewBox="-132 -132 264 264" role="img" aria-label="A clock face with five hours, 0 to 4. The hand has gone from 0 to 1, and from 1 all the way round to 0."><circle class="rim" r="100"/><path class="hop" d="M0 -96L13.6 -85.7L24.4 -75.2L33.5 -65.8L42.3 -58.2L52.2 -52.2L63.9 -46.5L77.4 -39.4L91.3 -29.7"/><path class="hop" d="M91.3 -29.7L90.8 -14.4L87.8 0L82.8 13.1L76 24.7L67.9 34.6L58.8 42.7L49 49L39 53.6L28.8 56.6L18.9 58.1L9.2 58.2L0 57.2L-8.7 55.1L-16.9 52.1L-24.6 48.3L-31.7 43.7L-38.3 38.3L-44.3 32.2L-49.7 25.3L-54.4 17.7L-58.2 9.2L-61.1 0L-62.8 -9.9L-63.1 -20.5L-61.8 -31.5L-58.8 -42.7L-53.9 -53.9L-47 -64.7L-38 -74.7L-27.1 -83.5L-14.4 -90.8L0 -96"/><g class="dots"><circle class="dot home" cx="0" cy="-100" r="8"/><text x="0" y="-115">0</text><circle class="dot" cx="95.11" cy="-30.9" r="5"/><text x="114.13" y="-32.08">1</text><circle class="dot" cx="58.78" cy="80.9" r="5"/><text x="70.53" y="102.08">2</text><circle class="dot" cx="-58.78" cy="80.9" r="5"/><text x="-70.53" y="102.08">3</text><circle class="dot" cx="-95.11" cy="-30.9" r="5"/><text x="-114.13" y="-32.08">4</text></g></svg></div>
+  <div class="fig-stage"><svg viewBox="-132 -132 264 264" role="img" aria-label="A clock face with five hours, 0 to 4. The hand has gone from 0 to 1, and from 1 all the way round to 0."><circle class="rim" r="100"/><path class="hop" d="M0 -96Q32.7 -45 91.3 -29.7"/><path class="hop" d="M91.3 -29.7L92.2 -21.3L92.3 -13.1L91.7 -5L90.4 2.9L88.4 10.6L85.8 17.9L82.7 24.9L79 31.5L74.9 37.6L70.3 43.3L65.3 48.6L60 53.3L54.4 57.5L48.6 61.2L42.6 64.3L36.4 66.9L30.1 69L23.8 70.6L17.4 71.6L11 72.2L4.7 72.3L-1.6 71.8L-7.7 70.9L-13.7 69.6L-19.6 67.8L-25.3 65.6L-30.8 63L-36.1 60L-41.1 56.6L-45.9 52.9L-50.4 48.8L-54.6 44.4L-58.4 39.6L-61.9 34.6L-65.1 29.3L-67.8 23.7L-70.2 17.9L-72.1 11.8L-73.5 5.6L-74.5 -0.8L-74.9 -7.3L-74.9 -14L-74.3 -20.6L-73.2 -27.3L-71.5 -34L-69.2 -40.6L-66.4 -47.1L-63 -53.5L-58.9 -59.6L-54.4 -65.4L-49.2 -71L-43.6 -76.1L-37.4 -80.8L-30.7 -85L-23.6 -88.7L-16.1 -91.8L-8.2 -94.2L0 -96"/><g class="dots"><circle class="dot home" cx="0" cy="-100" r="8"/><text x="0" y="-115">0</text><circle class="dot" cx="95.11" cy="-30.9" r="5"/><text x="114.13" y="-32.08">1</text><circle class="dot" cx="58.78" cy="80.9" r="5"/><text x="70.53" y="102.08">2</text><circle class="dot" cx="-58.78" cy="80.9" r="5"/><text x="-70.53" y="102.08">3</text><circle class="dot" cx="-95.11" cy="-30.9" r="5"/><text x="-114.13" y="-32.08">4</text></g></svg></div>
   <div class="fig-side"><p class="fig-readout">Modulo 5: 1<sup>2</sup> + 2<sup>2</sup> = 5, which is zero. Two copies.</p></div>
   <figcaption><b>Figure 2.</b> Making zero out of ones, on a clock with <i>p</i> hours. Each press uses up one copy.</figcaption>
 </figure>
@@ -511,9 +528,9 @@
 </div>
 </section>
 <section class="sec">
-<div class="heading h2"><h2 id="polynomial-sequences-relation-to-q-search">Relation to Q-Search</h2><span class="edit"><a href="source/polynomial-sequences.txt" data-route="source-polynomial-sequences">edit</a></span></div>
+<div class="heading h2"><h2 id="polynomial-sequences-relation-to-q-search">Relation to <span class="whole">Q-Search</span></h2><span class="edit"><a href="source/polynomial-sequences.txt" data-route="source-polynomial-sequences">edit</a></span></div>
 <div class="sec-body" id="polynomial-sequences-relation-to-q-search-body">
-<p>One step was inspired by a manuscript produced by <a href="#q-search">Q-Search</a>, Sands’s AI-driven search for quantum speedups. The paper does not rely on anything in that manuscript, and the authors have not verified its claims. The paper cites it and says so.⁠<sup class="ref" id="polynomial-sequences-ref-1-5"><a href="#polynomial-sequences-note-1">[1]</a></sup></p>
+<p>One step was inspired by a manuscript produced by <a class="whole" href="#q-search">Q-Search</a>, Sands’s AI-driven search for quantum speedups. The paper does not rely on anything in that manuscript, and the authors have not verified its claims. The paper cites it and says so.⁠<sup class="ref" id="polynomial-sequences-ref-1-5"><a href="#polynomial-sequences-note-1">[1]</a></sup></p>
 </div>
 </section>
 <section class="sec">
@@ -533,7 +550,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><b>Polynomial sequences and hidden subgroups in nilpotent groups</b></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -545,7 +562,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="surface-code" data-title="Surface code" data-full="Surface code" data-open="all" data-desc="Method of protecting one good qubit with many mediocre ones" data-img="fig-patch" tabindex="-1">
+<!-- ===== Surface code ===== -->
+<article class="article has-toc" id="surface-code" data-title="Surface code" data-full="Surface code" data-open="all" data-desc="Method of protecting one good qubit with many mediocre ones" data-img="fig-patch" data-related="stabilizer-qec ft-algorithms charge-stability-map" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#surface-code">(Top)</a></li>
@@ -568,7 +586,7 @@
   </header>
   <div class="body">
 <div class="lead">
-<div class="hatnote" role="note">This article is about the method. For the software, see <a href="#stabilizer-qec">stabilizer-qec</a>.</div>
+<div class="hatnote" role="note">This article is about the method. For the software, see <a class="whole" href="#stabilizer-qec">stabilizer-qec</a>.</div>
 <p>The <b>surface code</b> is a way of protecting one good qubit by spreading it over a grid of mediocre ones. It is the main subject of the research of <a href="#jasper-sands">Jasper Sands</a>.⁠<sup class="ref" id="surface-code-ref-1-1"><a href="#surface-code-note-1">[1]</a></sup></p>
 <figure class="fig fig-patch" data-figure="patch">
   <div class="fig-stage"><svg class="patch" viewBox="-.35 -.35 14.7 14.7" role="img" aria-label="A square patch of surface code: 49 qubits drawn as dots in seven rows of seven, with 48 checks drawn as a checkerboard of blue and red tiles between them.">
@@ -613,8 +631,8 @@
 <section class="sec">
 <div class="heading h2"><h2 id="surface-code-see-also">See also</h2><span class="edit"><a href="source/surface-code.txt" data-route="source-surface-code">edit</a></span></div>
 <div class="sec-body" id="surface-code-see-also-body">
-<ul><li><a href="#stabilizer-qec">stabilizer-qec</a>, the simulator and the decoders</li>
-<li><a href="#ft-algorithms">ft-algorithms</a>, what can be done with a great many of these</li>
+<ul><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a>, the simulator and the decoders</li>
+<li><a class="whole" href="#ft-algorithms">ft-algorithms</a>, what can be done with a great many of these</li>
 <li><a href="#charge-stability-map">Charge-stability map</a>, how to find a qubit in the first place</li>
 </ul>
 </div>
@@ -623,16 +641,16 @@
 <div class="heading h2"><h2 id="surface-code-references">References</h2><span class="edit"><a href="source/surface-code.txt" data-route="source-surface-code">edit</a></span></div>
 <div class="sec-body" id="surface-code-references-body">
 <ol class="reflist">
-<li id="surface-code-note-1"><a class="back" href="#surface-code-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">“stabilizer-qec”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="surface-code-note-1"><a class="back" href="#surface-code-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">“<span class="whole">stabilizer-qec</span>”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="surface-code-note-2"><a class="back" href="#surface-code-ref-2-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">“quantum-simulator-qec”</a>. <i>GitHub</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
-<li id="surface-code-note-3"><a class="back" href="#surface-code-ref-3-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“stabilizer-qec: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="surface-code-note-3"><a class="back" href="#surface-code-ref-3-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“<span class="whole">stabilizer-qec</span>: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 </ol>
 </div>
 </section>
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><b>Surface code</b></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -644,7 +662,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="stabilizer-qec" data-title="stabilizer-qec" data-full="stabilizer-qec" data-open="all" data-desc="Simulator and decoder for error-corrected quantum computers" data-img="fig-patch" tabindex="-1">
+<!-- ===== stabilizer-qec ===== -->
+<article class="article has-toc" id="stabilizer-qec" data-title="stabilizer-qec" data-full="stabilizer-qec" data-open="all" data-desc="Simulator and decoder for error-corrected quantum computers" data-img="fig-patch" data-related="surface-code ft-algorithms charge-stability-map" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#stabilizer-qec">(Top)</a></li>
@@ -659,7 +678,7 @@
 </nav>
 <div class="page">
   <header class="page-head">
-    <div class="title-row"><h1>stabilizer-qec</h1></div>
+    <div class="title-row"><h1><span class="whole">stabilizer-qec</span></h1></div>
     <p class="short-desc">Simulator and decoder for error-corrected quantum computers</p>
     <nav class="tabs" aria-label="Page tools">
       <ul class="tabs-ns"><li class="on"><a href="#stabilizer-qec" aria-current="page">Article</a></li><li><a class="new" href="#missing-talk">Talk</a></li></ul>
@@ -669,7 +688,7 @@
   </header>
   <div class="body">
 <div class="lead">
-<table class="infobox infobox-software"><caption class="infobox-title">stabilizer-qec</caption>
+<table class="infobox infobox-software"><caption class="infobox-title"><span class="whole">stabilizer-qec</span></caption>
 <tbody>
 <tr><td colspan="2" class="infobox-image"><img src="img/patch.svg" width="616" height="616" alt="A distance 7 surface code patch drawn as a grid of dots with blue and red checkerboard tiles, one short chain of errors marked" decoding="async"><div class="infobox-caption">A patch of <a href="#surface-code">surface code</a>, distance 7</div></td></tr>
 <tr><th scope="row">Developer</th><td><a href="#jasper-sands">Jasper Sands</a></td></tr>
@@ -681,7 +700,7 @@
 <tr><th scope="row">Package</th><td><a class="ext" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a></td></tr>
 <tr><th scope="row">DOI</th><td><a class="ext" href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">10.5281<wbr>/zenodo.23212075</a></td></tr>
 </tbody></table>
-<p><b>stabilizer-qec</b> is a simulator for error-corrected quantum computers, together with the decoders that work out what went wrong.⁠<sup class="ref" id="stabilizer-qec-ref-1-1"><a href="#stabilizer-qec-note-1">[1]</a></sup> It was written by <a href="#jasper-sands">Jasper Sands</a> in Rust and is available as a Python package.⁠<sup class="ref" id="stabilizer-qec-ref-2-1"><a href="#stabilizer-qec-note-2">[2]</a></sup> A copy compiled to WebAssembly is embedded in the article <a href="#surface-code">Surface code</a>, where it repairs damage done by readers.</p>
+<p><b><span class="whole">stabilizer-qec</span></b> is a simulator for error-corrected quantum computers, together with the decoders that work out what went wrong.⁠<sup class="ref" id="stabilizer-qec-ref-1-1"><a href="#stabilizer-qec-note-1">[1]</a></sup> It was written by <a href="#jasper-sands">Jasper Sands</a> in Rust and is available as a Python package.⁠<sup class="ref" id="stabilizer-qec-ref-2-1"><a href="#stabilizer-qec-note-2">[2]</a></sup> A copy compiled to WebAssembly is embedded in the article <a href="#surface-code">Surface code</a>, where it repairs damage done by readers.</p>
 </div>
 <section class="sec">
 <div class="heading h2"><h2 id="stabilizer-qec-features">Features</h2><span class="edit"><a href="source/stabilizer-qec.txt" data-route="source-stabilizer-qec">edit</a></span></div>
@@ -697,7 +716,7 @@
 <section class="sec">
 <div class="heading h2"><h2 id="stabilizer-qec-checking">Checking</h2><span class="edit"><a href="source/stabilizer-qec.txt" data-route="source-stabilizer-qec">edit</a></span></div>
 <div class="sec-body" id="stabilizer-qec-checking-body">
-<p>A program that corrects errors is in an awkward position when it contains one. stabilizer-qec was therefore compared with two established tools, Stim and PyMatching, and agrees with them edge for edge and shot for shot.⁠<sup class="ref" id="stabilizer-qec-ref-4-1"><a href="#stabilizer-qec-note-4">[4]</a></sup></p>
+<p>A program that corrects errors is in an awkward position when it contains one. <span class="whole">stabilizer-qec</span> was therefore compared with two established tools, Stim and PyMatching, and agrees with them edge for edge and shot for shot.⁠<sup class="ref" id="stabilizer-qec-ref-4-1"><a href="#stabilizer-qec-note-4">[4]</a></sup></p>
 <p>It was then given the raw measurements from Google’s Willow and Sycamore memory experiments, 27.5 million shots in all, and rebuilt every one of the experiments from them. The result matches bit for bit.⁠<sup class="ref" id="stabilizer-qec-ref-4-2"><a href="#stabilizer-qec-note-4">[4]</a></sup></p>
 </div>
 </section>
@@ -715,7 +734,7 @@
 <section class="sec">
 <div class="heading h2"><h2 id="stabilizer-qec-use">Use</h2><span class="edit"><a href="source/stabilizer-qec.txt" data-route="source-stabilizer-qec">edit</a></span></div>
 <div class="sec-body" id="stabilizer-qec-use-body">
-<p>The simulator supplies the error rates for <a href="#ft-algorithms">ft-algorithms</a>. On Jasperpedia one of its decoders patrols Figure 1 of <a href="#surface-code">Surface code</a> under the name <a href="#user-syndromebot">SyndromeBot</a>.</p>
+<p>The simulator supplies the error rates for <a class="whole" href="#ft-algorithms">ft-algorithms</a>. On Jasperpedia one of its decoders patrols Figure 1 of <a href="#surface-code">Surface code</a> under the name <a href="#user-syndromebot">SyndromeBot</a>.</p>
 </div>
 </section>
 <section class="sec">
@@ -730,10 +749,10 @@
 <div class="heading h2"><h2 id="stabilizer-qec-references">References</h2><span class="edit"><a href="source/stabilizer-qec.txt" data-route="source-stabilizer-qec">edit</a></span></div>
 <div class="sec-body" id="stabilizer-qec-references-body">
 <ol class="reflist">
-<li id="stabilizer-qec-note-1"><a class="back" href="#stabilizer-qec-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">“stabilizer-qec”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
-<li id="stabilizer-qec-note-2"><a class="back" href="#stabilizer-qec-ref-2-1" aria-label="Back to the text">^</a> <span class="cite"><a class="ext" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">“stabilizer-qec”</a>. <i>PyPI</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="stabilizer-qec-note-1"><a class="back" href="#stabilizer-qec-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">“<span class="whole">stabilizer-qec</span>”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="stabilizer-qec-note-2"><a class="back" href="#stabilizer-qec-ref-2-1" aria-label="Back to the text">^</a> <span class="cite"><a class="ext" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">“<span class="whole">stabilizer-qec</span>”</a>. <i>PyPI</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="stabilizer-qec-note-3"><a class="back" href="#stabilizer-qec-ref-3-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">“quantum-simulator-qec”</a>. <i>GitHub</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
-<li id="stabilizer-qec-note-4"><span class="back">^ <a href="#stabilizer-qec-ref-4-1" aria-label="Back to use 1 in the text">a</a> <a href="#stabilizer-qec-ref-4-2" aria-label="Back to use 2 in the text">b</a> <a href="#stabilizer-qec-ref-4-3" aria-label="Back to use 3 in the text">c</a></span> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“stabilizer-qec: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="stabilizer-qec-note-4"><span class="back">^ <a href="#stabilizer-qec-ref-4-1" aria-label="Back to use 1 in the text">a</a> <a href="#stabilizer-qec-ref-4-2" aria-label="Back to use 2 in the text">b</a> <a href="#stabilizer-qec-ref-4-3" aria-label="Back to use 3 in the text">c</a></span> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“<span class="whole">stabilizer-qec</span>: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 </ol>
 </div>
 </section>
@@ -742,7 +761,7 @@
 <div class="sec-body" id="stabilizer-qec-external-links-body">
 <ul><li><a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Official website</a> and <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">report</a></li>
 <li><a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Source code</a> on GitHub</li>
-<li><a class="ext" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">stabilizer-qec</a> on PyPI</li>
+<li><a class="whole ext" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">stabilizer-qec</a> on PyPI</li>
 <li><a class="ext" href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">Archived release</a> on Zenodo</li>
 </ul>
 </div>
@@ -750,7 +769,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><b>stabilizer-qec</b></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><b><span class="whole">stabilizer-qec</span></b></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -762,7 +781,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="ft-algorithms" data-title="ft-algorithms" data-full="ft-algorithms" data-open="all" data-desc="Shor's algorithm on a computer that keeps breaking" data-img="fig-ft" tabindex="-1">
+<!-- ===== ft-algorithms ===== -->
+<article class="article has-toc" id="ft-algorithms" data-title="ft-algorithms" data-full="ft-algorithms" data-open="all" data-desc="Shor’s algorithm on a computer that keeps breaking" data-img="fig-ft" data-related="number-143 surface-code q-search" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#ft-algorithms">(Top)</a></li>
@@ -775,7 +795,7 @@
 </nav>
 <div class="page">
   <header class="page-head">
-    <div class="title-row"><h1>ft-algorithms</h1></div>
+    <div class="title-row"><h1><span class="whole">ft-algorithms</span></h1></div>
     <p class="short-desc">Shor’s algorithm on a computer that keeps breaking</p>
     <nav class="tabs" aria-label="Page tools">
       <ul class="tabs-ns"><li class="on"><a href="#ft-algorithms" aria-current="page">Article</a></li><li><a class="new" href="#missing-talk">Talk</a></li></ul>
@@ -785,7 +805,7 @@
   </header>
   <div class="body">
 <div class="lead">
-<table class="infobox infobox-software"><caption class="infobox-title">ft-algorithms</caption>
+<table class="infobox infobox-software"><caption class="infobox-title"><span class="whole">ft-algorithms</span></caption>
 <tbody>
 <tr><th scope="row">Developer</th><td><a href="#jasper-sands">Jasper Sands</a></td></tr>
 <tr><th scope="row">Also known as</th><td>ftalgo (on PyPI)</td></tr>
@@ -797,12 +817,12 @@
 <tr><th scope="row">Package</th><td><a class="ext" href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a></td></tr>
 <tr><th scope="row">DOI</th><td><a class="ext" href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">10.5281<wbr>/zenodo.23792569</a></td></tr>
 </tbody></table>
-<p><b>ft-algorithms</b> is a program by <a href="#jasper-sands">Jasper Sands</a> that runs algorithms on a simulated quantum computer which is busy fixing its own mistakes.⁠<sup class="ref" id="ft-algorithms-ref-1-1"><a href="#ft-algorithms-note-1">[1]</a></sup> It is used to find out how good the fixing has to be before the answer comes out right.</p>
+<p><b><span class="whole">ft-algorithms</span></b> is a program by <a href="#jasper-sands">Jasper Sands</a> that runs algorithms on a simulated quantum computer which is busy fixing its own mistakes.⁠<sup class="ref" id="ft-algorithms-ref-1-1"><a href="#ft-algorithms-note-1">[1]</a></sup> It is used to find out how good the fixing has to be before the answer comes out right.</p>
 </div>
 <section class="sec">
 <div class="heading h2"><h2 id="ft-algorithms-method">Method</h2><span class="edit"><a href="source/ft-algorithms.txt" data-route="source-ft-algorithms">edit</a></span></div>
 <div class="sec-body" id="ft-algorithms-method-body">
-<p>Sands first ran 316 experiments on <a href="#stabilizer-qec">stabilizer-qec</a> to learn how often each operation of an error-corrected machine fails. A pretend machine was built out of those numbers, complete with the factories that supply its magic states. Algorithms are then run on it one fault at a time.⁠<sup class="ref" id="ft-algorithms-ref-2-1"><a href="#ft-algorithms-note-2">[2]</a></sup></p>
+<p>Sands first ran 316 experiments on <a class="whole" href="#stabilizer-qec">stabilizer-qec</a> to learn how often each operation of an error-corrected machine fails. A pretend machine was built out of those numbers, complete with the factories that supply its magic states. Algorithms are then run on it one fault at a time.⁠<sup class="ref" id="ft-algorithms-ref-2-1"><a href="#ft-algorithms-note-2">[2]</a></sup></p>
 <p>The algorithms are Shor’s algorithm, for numbers up to <a href="#number-143">143</a>, and phase estimation for three small molecules (H<sub>2</sub>, HeH<sup>+</sup> and LiH). 143 is 11 × 13. This result had been obtained previously by other methods.</p>
 </div>
 </section>
@@ -838,8 +858,8 @@
 <div class="heading h2"><h2 id="ft-algorithms-references">References</h2><span class="edit"><a href="source/ft-algorithms.txt" data-route="source-ft-algorithms">edit</a></span></div>
 <div class="sec-body" id="ft-algorithms-references-body">
 <ol class="reflist">
-<li id="ft-algorithms-note-1"><a class="back" href="#ft-algorithms-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">“ft-algorithms”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
-<li id="ft-algorithms-note-2"><span class="back">^ <a href="#ft-algorithms-ref-2-1" aria-label="Back to use 1 in the text">a</a> <a href="#ft-algorithms-ref-2-2" aria-label="Back to use 2 in the text">b</a> <a href="#ft-algorithms-ref-2-3" aria-label="Back to use 3 in the text">c</a></span> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">“ft-algorithms: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="ft-algorithms-note-1"><a class="back" href="#ft-algorithms-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">“<span class="whole">ft-algorithms</span>”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="ft-algorithms-note-2"><span class="back">^ <a href="#ft-algorithms-ref-2-1" aria-label="Back to use 1 in the text">a</a> <a href="#ft-algorithms-ref-2-2" aria-label="Back to use 2 in the text">b</a> <a href="#ft-algorithms-ref-2-3" aria-label="Back to use 3 in the text">c</a></span> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">“<span class="whole">ft-algorithms</span>: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 </ol>
 </div>
 </section>
@@ -856,7 +876,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><b>ft-algorithms</b></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><b><span class="whole">ft-algorithms</span></b></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -868,7 +888,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="q-search" data-title="Q-Search" data-full="Q-Search" data-open="all" data-desc="Search for quantum speedups, so far without one" data-img="fig-cross" tabindex="-1">
+<!-- ===== Q-Search ===== -->
+<article class="article has-toc" id="q-search" data-title="Q-Search" data-full="Q-Search" data-open="all" data-desc="Search for quantum speedups, so far without one" data-img="fig-cross" data-related="polynomial-sequences hamster-maze-trial ft-algorithms" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#q-search">(Top)</a></li>
@@ -882,7 +903,7 @@
 </nav>
 <div class="page">
   <header class="page-head">
-    <div class="title-row"><h1>Q-Search</h1></div>
+    <div class="title-row"><h1><span class="whole">Q-Search</span></h1></div>
     <p class="short-desc">Search for quantum speedups, so far without one</p>
     <nav class="tabs" aria-label="Page tools">
       <ul class="tabs-ns"><li class="on"><a href="#q-search" aria-current="page">Article</a></li><li><a class="new" href="#missing-talk">Talk</a></li></ul>
@@ -892,7 +913,7 @@
   </header>
   <div class="body">
 <div class="lead">
-<table class="infobox infobox-season"><caption class="infobox-title">Q-Search</caption>
+<table class="infobox infobox-season"><caption class="infobox-title"><span class="whole">Q-Search</span></caption>
 <tbody>
 <tr><td colspan="2" class="infobox-sub">Season to 12 November 2026</td></tr>
 <tr><th scope="row">Record</th><td>0⁠–⁠966</td></tr>
@@ -903,7 +924,7 @@
 <tr><th scope="row">Website</th><td><a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">qsearch<wbr>.jaspersands.com</a></td></tr>
 <tr><th scope="row">Repository</th><td><a class="ext" href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">GitHub</a></td></tr>
 </tbody></table>
-<p><b>Q-Search</b> is an open, AI-assisted search for new quantum speedups, run by <a href="#jasper-sands">Jasper Sands</a>.⁠<sup class="ref" id="q-search-ref-1-1"><a href="#q-search-note-1">[1]</a></sup> Quantum computers beat ordinary ones at a few things, such as factoring. Q-Search looks for more of those things and writes down every idea that fails, with the reason, so that nobody has to fail the same way twice.</p>
+<p><b><span class="whole">Q-Search</span></b> is an open, AI-assisted search for new quantum speedups, run by <a href="#jasper-sands">Jasper Sands</a>.⁠<sup class="ref" id="q-search-ref-1-1"><a href="#q-search-note-1">[1]</a></sup> Quantum computers beat ordinary ones at a few things, such as factoring. <span class="whole">Q-Search</span> looks for more of those things and writes down every idea that fails, with the reason, so that nobody has to fail the same way twice.</p>
 <p>As of 12 November 2026 it had ruled out 966 ideas in 796 experiments. No speedup is claimed.</p>
 </div>
 <section class="sec">
@@ -912,7 +933,7 @@
 <figure class="fig fig-crosses" data-figure="crosses">
   <div class="fig-stage"><svg viewBox="0 0 420 230" role="img" aria-label="A grid of 966 small crosses, 42 across and 23 down, one for each idea ruled out."><defs><pattern id="cross" width="10" height="10" patternUnits="userSpaceOnUse"><path class="x" d="M2.700 2.700l4.600 4.600M7.300 2.700l-4.600 4.600"/></pattern></defs><rect class="field" width="420" height="230" fill="url(#cross)"/></svg></div>
   <ul class="legend"><li><svg viewBox="0 0 10 10" aria-hidden="true"><path class="x" d="M2 2l6 6M8 2l-6 6"/></svg> Ruled out (966)</li><li><svg viewBox="0 0 10 10" aria-hidden="true"><circle class="win" cx="5" cy="5" r="4"/></svg> Breakthrough (0)</li></ul>
-  <figcaption><b>Figure 1.</b> Ideas tested by Q-Search up to 12 November 2026. Each mark is one idea.</figcaption>
+  <figcaption><b>Figure 1.</b> Ideas tested by <span class="whole">Q-Search</span> up to 12 November 2026. Each mark is one idea.</figcaption>
 </figure>
 <p>A further 24 proof debts were still open on that date. No repayment schedule is given.</p>
 </div>
@@ -920,13 +941,13 @@
 <section class="sec">
 <div class="heading h2"><h2 id="q-search-publication-of-failure">Publication of failure</h2><span class="edit"><a href="source/q-search.txt" data-route="source-q-search">edit</a></span></div>
 <div class="sec-body" id="q-search-publication-of-failure-body">
-<p>Searches of this kind usually report what they found. Q-Search reports what it did not find, in full, and is therefore a good deal longer.⁠<sup class="ref" id="q-search-ref-2-1"><a href="#q-search-note-2">[2]</a></sup></p>
+<p>Searches of this kind usually report what they found. <span class="whole">Q-Search</span> reports what it did not find, in full, and is therefore a good deal longer.⁠<sup class="ref" id="q-search-ref-2-1"><a href="#q-search-note-2">[2]</a></sup></p>
 </div>
 </section>
 <section class="sec">
 <div class="heading h2"><h2 id="q-search-relation-to-the-paper">Relation to the paper</h2><span class="edit"><a href="source/q-search.txt" data-route="source-q-search">edit</a></span></div>
 <div class="sec-body" id="q-search-relation-to-the-paper-body">
-<p>One step of “<a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a>” was inspired by a manuscript that Q-Search produced. The paper does not rely on anything in that manuscript, and its authors have not verified the manuscript’s claims.⁠<sup class="ref" id="q-search-ref-3-1"><a href="#q-search-note-3">[3]</a></sup></p>
+<p>One step of “<a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a>” was inspired by a manuscript that <span class="whole">Q-Search</span> produced. The paper does not rely on anything in that manuscript, and its authors have not verified the manuscript’s claims.⁠<sup class="ref" id="q-search-ref-3-1"><a href="#q-search-note-3">[3]</a></sup></p>
 </div>
 </section>
 <section class="sec">
@@ -941,7 +962,7 @@
 <div class="heading h2"><h2 id="q-search-references">References</h2><span class="edit"><a href="source/q-search.txt" data-route="source-q-search">edit</a></span></div>
 <div class="sec-body" id="q-search-references-body">
 <ol class="reflist">
-<li id="q-search-note-1"><a class="back" href="#q-search-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">“Q-Search”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="q-search-note-1"><a class="back" href="#q-search-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">“<span class="whole">Q-Search</span>”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="q-search-note-2"><a class="back" href="#q-search-ref-2-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">“qsearch”</a>. <i>GitHub</i>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 <li id="q-search-note-3"><a class="back" href="#q-search-ref-3-1" aria-label="Back to the text">^</a> <span class="cite">Imran, Muhammad; Sands, Jasper (14 December 2026). “Polynomial sequences and hidden subgroups in nilpotent groups”. <a class="ext" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv:2612.21838</a>.</span></li>
 </ol>
@@ -958,7 +979,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><b>Q-Search</b></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><b><span class="whole">Q-Search</span></b></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -970,7 +991,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="whattheduck" data-title="WhatTheDuck" data-full="WhatTheDuck" data-open="all" data-desc="Winning entry at iQuHACK 2026" data-img="cheesecake" tabindex="-1">
+<!-- ===== WhatTheDuck ===== -->
+<article class="article has-toc" id="whattheduck" data-title="WhatTheDuck" data-full="WhatTheDuck" data-open="all" data-desc="Winning entry at iQuHACK 2026" data-img="cheesecake" data-related="web-applications q-search list-of-works" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#whattheduck">(Top)</a></li>
@@ -1046,7 +1068,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><b>WhatTheDuck</b></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><b>WhatTheDuck</b></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1058,7 +1080,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="charge-stability-map" data-title="Charge-stability map" data-full="Charge-stability map" data-open="all" data-desc="Striped picture used to find electrons" data-img="csm-map" tabindex="-1">
+<!-- ===== Charge-stability map ===== -->
+<article class="article has-toc" id="charge-stability-map" data-title="Charge-stability map" data-full="Charge-stability map" data-open="all" data-desc="Striped picture used to find electrons" data-img="csm-map" data-related="surface-code ft-algorithms jasper-sands" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#charge-stability-map">(Top)</a></li>
@@ -1136,7 +1159,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><b>Charge-stability map</b></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1148,7 +1171,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="diet" data-title="Diet of Jasper Sands" data-full="Diet of Jasper Sands" data-open="first" data-desc="What Jasper Sands would and would not eat, by period" data-img="kid-ketchup" tabindex="-1">
+<!-- ===== Diet of Jasper Sands ===== -->
+<article class="article has-toc" id="diet" data-title="Diet of Jasper Sands" data-full="Diet of Jasper Sands" data-open="first" data-desc="What Jasper Sands would and would not eat, by period" data-img="kid-ketchup" data-related="ketchup lettuce hamster-maze-trial" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#diet">(Top)</a></li>
@@ -1271,7 +1295,7 @@
 <tr><th scope="row">Nutella bagels</th><td class="partial">Yes, exclusively, on a bicycle</td><td class="unknown">No record</td></tr>
 <tr><th scope="row">Oat bran, dry</th><td class="unknown">No record</td><td class="yes">“everywhere I go”</td></tr>
 <tr><th scope="row">Pasta</th><td class="partial">Twice⁠<sup class="ref" id="diet-ref-b-1"><a href="#diet-note-b">[b]</a></sup></td><td class="yes">Yes</td></tr>
-<tr><th scope="row">Pizza</th><td class="yes">Every school lunch</td><td class="yes">“Unbeaten”</td></tr>
+<tr><th scope="row">Pizza</th><td class="yes">Every cafeteria lunch</td><td class="yes">“Unbeaten”</td></tr>
 <tr><th scope="row">Rice</th><td class="no">Never tried</td><td class="yes">Yes</td></tr>
 <tr><th scope="row">Sour Patch Kids</th><td class="partial">Yes, exclusively, on a bicycle</td><td class="partial">Photographed together, undated</td></tr>
 <tr><th scope="row">Steak</th><td class="partial">Plain. At Chipotle, triple</td><td class="yes">Faster than anyone had seen</td></tr>
@@ -1338,7 +1362,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><b>Diet</b> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1350,7 +1374,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="cycling-tours" data-title="Cycling tours of Jasper Sands" data-full="Cycling tours of Jasper Sands" data-open="all" data-desc="Four long rides with a tent" data-img="bike-icefields" tabindex="-1">
+<!-- ===== Cycling tours of Jasper Sands ===== -->
+<article class="article has-toc" id="cycling-tours" data-title="Cycling tours of Jasper Sands" data-full="Cycling tours of Jasper Sands" data-open="all" data-desc="Four long rides with a tent" data-img="bike-icefields" data-related="jasper gymnastics-and-triathlon diet" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#cycling-tours">(Top)</a></li>
@@ -1394,7 +1419,7 @@
 <div class="heading h2"><h2 id="cycling-tours-list-of-tours">List of tours</h2><span class="edit"><a href="source/cycling-tours.txt" data-route="source-cycling-tours">edit</a></span></div>
 <div class="sec-body" id="cycling-tours-list-of-tours-body">
 <div class="table-wrap"><table class="wikitable sortable"><caption>Tours⁠<sup class="ref" id="cycling-tours-ref-1-2"><a href="#cycling-tours-note-1">[1]</a></sup></caption>
-<thead><tr><th scope="col">Year</th><th scope="col">From</th><th scope="col">To</th><th scope="col" class="num">Miles</th><th scope="col" class="num">Kilometers</th></tr></thead>
+<thead><tr><th scope="col">Year</th><th scope="col">From</th><th scope="col">To</th><th scope="col" class="num">Miles</th><th scope="col" class="num">km</th></tr></thead>
 <tbody>
 <tr><td>2018</td><td>Amsterdam</td><td>Barcelona</td><td class="num">1,500</td><td class="num">2,400</td></tr>
 <tr><td>2019</td><td>Savannah</td><td>Los Angeles</td><td class="num">3,200</td><td class="num">5,100</td></tr>
@@ -1402,7 +1427,7 @@
 <tr><td>2025</td><td>Jasper</td><td>Banff</td><td class="num">500</td><td class="num">800</td></tr>
 </tbody></table></div>
 <figure class="fig fig-miles" data-figure="miles">
-  <div class="fig-stage"><p class="chart-title">Miles ridden</p><ol class="bars"><li><span class="bar-name">Amsterdam to Barcelona <span class="bar-year">(2018)</span></span><span class="bar" style="width:calc((100% - 56px) * 0.4688)"></span><span class="bar-num">1,500</span></li><li><span class="bar-name">Savannah to Los Angeles <span class="bar-year">(2019)</span></span><span class="bar" style="width:calc((100% - 56px) * 1)"></span><span class="bar-num">3,200</span></li><li><span class="bar-name">Montana <span class="bar-year">(2021)</span></span><span class="bar" style="width:calc((100% - 56px) * 0.3125)"></span><span class="bar-num">1,000</span></li><li><span class="bar-name">Jasper to Banff <span class="bar-year">(2025)</span></span><span class="bar" style="width:calc((100% - 56px) * 0.1563)"></span><span class="bar-num">500</span></li></ol></div>
+  <div class="fig-stage"><p class="chart-title">Miles ridden</p><ol class="bars"><li><span class="bar-name">Amsterdam to Barcelona <span class="bar-year">(2018)</span></span><span class="bar" style="width:calc((100% - 4.6em) * 0.4688)"></span><span class="bar-num">1,500</span></li><li><span class="bar-name">Savannah to Los Angeles <span class="bar-year">(2019)</span></span><span class="bar" style="width:calc((100% - 4.6em) * 1)"></span><span class="bar-num">3,200</span></li><li><span class="bar-name">Montana <span class="bar-year">(2021)</span></span><span class="bar" style="width:calc((100% - 4.6em) * 0.3125)"></span><span class="bar-num">1,000</span></li><li><span class="bar-name">Jasper to Banff <span class="bar-year">(2025)</span></span><span class="bar" style="width:calc((100% - 4.6em) * 0.1563)"></span><span class="bar-num">500</span></li></ol></div>
   <figcaption>Length of each tour. The total is 6,200 miles. Every mile was ridden with the tent.</figcaption>
 </figure>
 <p>The sources give only the end points. Everything between Amsterdam and Barcelona is unreferenced, and has been removed.</p>
@@ -1444,7 +1469,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><b>Cycling tours</b></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1456,7 +1481,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="gymnastics-and-triathlon" data-title="Gymnastics and triathlon" data-full="Gymnastics and triathlon" data-open="all" data-desc="The two sporting careers of Jasper Sands" data-img="rings-tall" tabindex="-1">
+<!-- ===== Gymnastics and triathlon ===== -->
+<article class="article has-toc" id="gymnastics-and-triathlon" data-title="Gymnastics and triathlon" data-full="Gymnastics and triathlon" data-open="all" data-desc="The two sporting careers of Jasper Sands" data-img="rings-tall" data-related="cycling-tours diet jasper-sands" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#gymnastics-and-triathlon">(Top)</a></li>
@@ -1531,7 +1557,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><b>Gymnastics and triathlon</b></li></ul></td></tr>
@@ -1543,7 +1569,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="sasper-jands" data-title="Sasper Jands" data-full="Sasper Jands" data-open="all" data-desc="Spoonerism and Substack address" data-img="fig-swap" tabindex="-1">
+<!-- ===== Sasper Jands ===== -->
+<article class="article has-toc" id="sasper-jands" data-title="Sasper Jands" data-full="Sasper Jands" data-open="all" data-desc="Spoonerism and Substack address" data-img="fig-swap" data-related="humanity-was-never-the-goal diet list-of-works" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#sasper-jands">(Top)</a></li>
@@ -1580,19 +1607,19 @@
 <tr><th scope="row">Posts</th><td>3</td></tr>
 <tr><th scope="row">Subscribers</th><td>“eleven loyal”</td></tr>
 <tr><th scope="row">Goal</th><td>“twelve”</td></tr>
-<tr><th scope="row">URL</th><td><a class="ext" href="https://sasperjands.substack.com" target="_blank" rel="noopener">sasperjands.substack.com</a></td></tr>
+<tr><th scope="row">URL</th><td><a class="ext" href="https://sasperjands.substack.com" target="_blank" rel="noopener">sasperjands<wbr>.substack.com</a></td></tr>
 </tbody></table>
 <p><b>Sasper Jands</b> is a spoonerism of the name <a href="#jasper-sands">Jasper Sands</a>, and the address at which Sands publishes essays on Substack. It is spelled that way on purpose.⁠<sup class="ref" id="sasper-jands-ref-1-1"><a href="#sasper-jands-note-1">[1]</a></sup></p>
 </div>
 <section class="sec">
 <div class="heading h2"><h2 id="sasper-jands-posts">Posts</h2><span class="edit"><a href="source/sasper-jands.txt" data-route="source-sasper-jands">edit</a></span></div>
 <div class="sec-body" id="sasper-jands-posts-body">
-<div class="table-wrap"><table class="wikitable"><caption>Posts by Sasper Jands</caption>
-<thead><tr><th scope="col">Date</th><th scope="col">Title</th><th scope="col">Subtitle</th></tr></thead>
-<tbody>
-<tr><td>17 September 2026</td><td><a class="ext" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></td><td>“For people who want to learn a little too much about me”</td></tr>
-<tr><td>17 September 2026</td><td><a class="ext" href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></td><td>“An add on to Memoir of a reformed picky eater”</td></tr>
-<tr><td>4 December 2026</td><td><a class="ext" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a></td><td>“Humans will have to get over humans”</td></tr>
+<div class="table-wrap"><table class="wikitable stack" role="table"><caption>Posts by Sasper Jands</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Title</th><th scope="col" role="columnheader">Subtitle</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">17 September 2026</td><td role="cell"><a class="ext" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></td><td role="cell">“For people who want to learn a little too much about me”</td></tr>
+<tr role="row"><td role="cell">17 September 2026</td><td role="cell"><a class="ext" href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></td><td role="cell">“An add on to Memoir of a reformed picky eater”</td></tr>
+<tr role="row"><td role="cell">4 December 2026</td><td role="cell"><a class="ext" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a></td><td role="cell">“Humans will have to get over humans”</td></tr>
 </tbody></table></div>
 <div class="heading h3"><h3 id="sasper-jands-memoir-of-a-reformed-picky-eater">Memoir of a reformed picky eater</h3><span class="edit"><a href="source/sasper-jands.txt" data-route="source-sasper-jands">edit</a></span></div>
 <p>The memoir follows Sands from a childhood of eating almost nothing to a college career of eating everything on the table, including the food of others.⁠<sup class="ref" id="sasper-jands-ref-2-1"><a href="#sasper-jands-note-2">[2]</a></sup> It covers the bribes, the pasta, the pizza lunches and the two bicycle trips, and gives being a picky eater a score of 2.5 out of 10. A second part, written later, lowers the score. It is the main source for <a href="#diet">Diet of Jasper Sands</a>.</p>
@@ -1626,7 +1653,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><b>Sasper Jands</b></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1638,7 +1665,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="humanity-was-never-the-goal" data-title="Humanity was never the goal" data-full="Humanity was never the goal" data-open="all" data-desc="2026 essay by Jasper Sands" data-img="kid-laptop" tabindex="-1">
+<!-- ===== Humanity was never the goal ===== -->
+<article class="article has-toc" id="humanity-was-never-the-goal" data-title="Humanity was never the goal" data-full="Humanity was never the goal" data-open="all" data-desc="2026 essay by Jasper Sands" data-img="kid-laptop" data-related="sasper-jands hamster-maze-trial surface-code" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#humanity-was-never-the-goal">(Top)</a></li>
@@ -1671,7 +1699,7 @@
 <tr><th scope="row">Footnotes</th><td>25</td></tr>
 <tr><th scope="row">Subject</th><td>Evolution, AI, what comes after people</td></tr>
 <tr><th scope="row">Preceded by</th><td><a href="#sasper-jands-bonus-food-photos-for-all-my-super-fans">Bonus food photos for all my super fans</a></td></tr>
-<tr><th scope="row">Followed by</th><td><a href="#missing-follow-up" class="new" title="Follow-up (page does not exist)">Follow-up</a></td></tr>
+<tr><th scope="row">Followed by</th><td><a href="#missing-follow-up" class="whole new" title="Follow-up (page does not exist)">Follow-up</a></td></tr>
 <tr><th scope="row">URL</th><td><a class="ext" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Read the essay</a></td></tr>
 </tbody></table>
 <p><b>“Humanity was never the goal”</b> is an essay by <a href="#jasper-sands">Jasper Sands</a>, published on Substack on 4 December 2026.⁠<sup class="ref" id="humanity-was-never-the-goal-ref-1-1"><a href="#humanity-was-never-the-goal-note-1">[1]</a></sup> It argues that people will one day give way to something else, as every species before them has, that this need not be a tragedy, and that it had better be done carefully. It is about 8,500 words long and has 25 footnotes. Some preparation is advised.</p>
@@ -1720,7 +1748,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><b>Humanity was never the goal</b></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1732,7 +1760,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="web-applications" data-title="QWordle and other web applications" data-full="QWordle and other web applications" data-open="all" data-desc="Small programs made for fun" data-img="fig-qwordle" tabindex="-1">
+<!-- ===== QWordle and other web applications ===== -->
+<article class="article has-toc" id="web-applications" data-title="QWordle and other web applications" data-full="QWordle and other web applications" data-open="all" data-desc="Small programs made for fun" data-img="fig-qwordle" data-related="whattheduck q-search list-of-works" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#web-applications">(Top)</a></li>
@@ -1756,15 +1785,15 @@
   </header>
   <div class="body">
 <div class="lead">
-<div class="hatnote" role="note">For programs made for work, see <a href="#stabilizer-qec">stabilizer-qec</a> and <a href="#ft-algorithms">ft-algorithms</a>.</div>
-<p><a href="#jasper-sands">Jasper Sands</a> has made a number of <b>web applications</b> for fun. They are free to use, and none of them is on Sands’s official website.</p>
-<div class="table-wrap"><table class="wikitable"><caption>Web applications</caption>
-<thead><tr><th scope="col">Name</th><th scope="col">What it does</th><th scope="col">Address</th></tr></thead>
-<tbody>
-<tr><th scope="row"><a href="#web-applications-qwordle">QWordle</a></th><td>Wordle with quantum circuits</td><td><a class="ext" href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">qwordle.jaspersands.com</a></td></tr>
-<tr><th scope="row"><a href="#web-applications-f1-fantasy-helper">F1 Fantasy Helper</a></th><td>Picks a Formula 1 fantasy team</td><td><a class="ext" href="https://f1.jaspersands.com" target="_blank" rel="noopener">f1.jaspersands.com</a></td></tr>
-<tr><th scope="row"><a href="#web-applications-tour-de-france-fantasy-helper">Tour de France Fantasy Helper</a></th><td>The same, uphill</td><td><a class="ext" href="https://tdf.jaspersands.com" target="_blank" rel="noopener">tdf.jaspersands.com</a></td></tr>
-<tr><th scope="row"><a href="#web-applications-crossplayai">CrossplayAI</a></th><td>Suggests moves in Crossplay</td><td><a class="ext" href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">crossplay.jaspersands.com</a></td></tr>
+<div class="hatnote" role="note">For programs made for work, see <a class="whole" href="#stabilizer-qec">stabilizer-qec</a> and <a class="whole" href="#ft-algorithms">ft-algorithms</a>.</div>
+<p><a href="#jasper-sands">Jasper Sands</a> has made a number of <b>web applications</b> for fun. Two of the four are about circuits, though not the same kind.</p>
+<div class="table-wrap"><table class="wikitable stack" role="table"><caption>Web applications</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">What it does</th><th scope="col" role="columnheader">Address</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><a href="#web-applications-qwordle">QWordle</a></th><td role="cell">Wordle with quantum circuits</td><td role="cell"><a class="ext" href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">qwordle.jaspersands.com</a></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#web-applications-f1-fantasy-helper">F1 Fantasy Helper</a></th><td role="cell">Picks a Formula 1 fantasy team</td><td role="cell"><a class="ext" href="https://f1.jaspersands.com" target="_blank" rel="noopener">f1.jaspersands.com</a></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#web-applications-tour-de-france-fantasy-helper">Tour de France Fantasy Helper</a></th><td role="cell">The same, uphill</td><td role="cell"><a class="ext" href="https://tdf.jaspersands.com" target="_blank" rel="noopener">tdf.jaspersands.com</a></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#web-applications-crossplayai">CrossplayAI</a></th><td role="cell">Suggests moves in Crossplay</td><td role="cell"><a class="ext" href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">crossplay.jaspersands.com</a></td></tr>
 </tbody></table></div>
 </div>
 <section class="sec">
@@ -1814,7 +1843,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><b>QWordle and other web applications</b></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><b>QWordle and other web applications</b></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1826,7 +1855,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="list-of-works" data-title="List of works by Jasper Sands" data-full="List of works by Jasper Sands" data-open="all" data-desc="Papers, software, talks and essays" data-img="fig-star" tabindex="-1">
+<!-- ===== List of works by Jasper Sands ===== -->
+<article class="article has-toc" id="list-of-works" data-title="List of works by Jasper Sands" data-full="List of works by Jasper Sands" data-open="all" data-desc="Papers, software, talks and essays" data-img="fig-star" data-related="polynomial-sequences sasper-jands web-applications" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#list-of-works">(Top)</a></li>
@@ -1855,22 +1885,22 @@
 <section class="sec">
 <div class="heading h2"><h2 id="list-of-works-papers-and-write-ups">Papers and write-ups</h2><span class="edit"><a href="source/list-of-works.txt" data-route="source-list-of-works">edit</a></span></div>
 <div class="sec-body" id="list-of-works-papers-and-write-ups-body">
-<div class="table-wrap"><table class="wikitable">
-<thead><tr><th scope="col">Year</th><th scope="col">Title</th><th scope="col">With</th><th scope="col">Finding</th></tr></thead>
-<tbody>
-<tr><td>2026</td><td>“<a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a>” (<a class="ext" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv</a>)</td><td>Muhammad Imran</td><td>An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class</td></tr>
-<tr><td>2025</td><td>“Practical LLM-based lossless compression” (<a class="ext" href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">PDF</a>, <a class="ext" href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">code</a>)</td><td>Mike Azure</td><td>If a language model can guess the next word, nobody has to store it. Text comes out 5 to 16 times smaller on average, and 39 times at best. It beats gzip and zstd on size and is far slower than both.</td></tr>
-<tr><td>2025</td><td>“Noise-aware adiabatic ansatz” (<a class="ext" href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">PDF</a>, <a class="ext" href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">code</a>)</td><td>Kate Bonner</td><td>A correction that is exact on paper was a net loss on a real, noisy IBM chip (Heron r2)</td></tr>
-<tr><td>2025</td><td>“HyperAMR” (<a class="ext" href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">PDF</a>)</td><td>John C. Papciak</td><td>Puts pieces of bacterial DNA and labels for antibiotic resistance in the same hyperbolic space</td></tr>
+<div class="table-wrap"><table class="wikitable stack" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Year</th><th scope="col" role="columnheader">Title</th><th scope="col" class="with" role="columnheader">With</th><th scope="col" role="columnheader">Finding</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">2026</td><td role="cell">“<a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a>” (<a class="ext" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv</a>)</td><td class="with" role="cell">Muhammad Imran</td><td role="cell">An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class</td></tr>
+<tr role="row"><td role="cell">2025</td><td role="cell">“Practical LLM-based lossless compression” (<a class="ext" href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">PDF</a>, <a class="ext" href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">code</a>)</td><td class="with" role="cell">Mike Azure</td><td role="cell">If a language model can guess the next word, nobody has to store it. Text comes out 5 to 16 times smaller on average, and 39 times at best. It beats gzip and zstd on size and is far slower than both.</td></tr>
+<tr role="row"><td role="cell">2025</td><td role="cell">“Noise-aware adiabatic ansatz” (<a class="ext" href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">PDF</a>, <a class="ext" href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">code</a>)</td><td class="with" role="cell">Kate Bonner</td><td role="cell">A correction that is exact on paper was a net loss on a real, noisy IBM chip (Heron r2)</td></tr>
+<tr role="row"><td role="cell">2025</td><td role="cell">“HyperAMR” (<a class="ext" href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">PDF</a>)</td><td class="with" role="cell">John C. Papciak</td><td role="cell">Puts pieces of bacterial DNA and labels for antibiotic resistance in the same hyperbolic space</td></tr>
 </tbody></table></div>
 </div>
 </section>
 <section class="sec">
 <div class="heading h2"><h2 id="list-of-works-software">Software</h2><span class="edit"><a href="source/list-of-works.txt" data-route="source-list-of-works">edit</a></span></div>
 <div class="sec-body" id="list-of-works-software-body">
-<ul><li><i><a href="#stabilizer-qec">stabilizer-qec</a></i>: <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">website</a>, <a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">code</a>, <a class="ext" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a>, <a class="ext" href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">Zenodo</a></li>
-<li><i><a href="#ft-algorithms">ft-algorithms</a></i>: <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">website</a>, <a class="ext" href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">code</a>, <a class="ext" href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a>, <a class="ext" href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">Zenodo</a></li>
-<li><i><a href="#q-search">Q-Search</a></i>: <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">website</a>, <a class="ext" href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">code</a></li>
+<ul><li><i><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></i>: <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">website</a>, <a class="ext" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">code</a>, <a class="ext" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a>, <a class="ext" href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">Zenodo</a></li>
+<li><i><a class="whole" href="#ft-algorithms">ft-algorithms</a></i>: <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">website</a>, <a class="ext" href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">code</a>, <a class="ext" href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a>, <a class="ext" href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">Zenodo</a></li>
+<li><i><a class="whole" href="#q-search">Q-Search</a></i>: <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">website</a>, <a class="ext" href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">code</a></li>
 <li><i><a href="#whattheduck">WhatTheDuck</a></i>: <a class="ext" href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">code</a>, <a class="ext" href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">slides</a></li>
 <li><i>fosterTuning</i>: <a class="ext" href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">code</a></li>
 <li><a href="#web-applications">QWordle and other web applications</a></li>
@@ -1905,7 +1935,7 @@
 <tr><td>2026</td><td>MIT iQuHACK (<i><a href="#whattheduck">WhatTheDuck</a></i>)</td><td class="won">Overall winner, and NVIDIA Ecosystem Award</td></tr>
 <tr><td>2026</td><td>Harmoniqs Quantum Design Hackathon</td><td class="won">Audience Favorite</td></tr>
 <tr><td>2026</td><td>Qualcomm Snapdragon Hackathon</td><td class="partial">Runner-Up</td></tr>
-<tr><td>Nov 2026</td><td>Columbia Lab-to-Market Quantum &amp; AI (<i><a href="#web-applications-other-projects">QubitYield</a></i>)</td><td>Entered</td></tr>
+<tr><td>Nov&nbsp;2026</td><td>Columbia Lab-to-Market Quantum &amp; AI (<i><a href="#web-applications-other-projects">QubitYield</a></i>)</td><td>Entered</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -1919,7 +1949,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><b>List of works</b></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -1931,7 +1961,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="hamster-maze-trial" data-title="Hamster maze trial" data-full="Hamster maze trial" data-open="all" data-desc="Experiment of unknown date and outcome" data-img="hamster-report" tabindex="-1">
+<!-- ===== Hamster maze trial ===== -->
+<article class="article has-toc" id="hamster-maze-trial" data-title="Hamster maze trial" data-full="Hamster maze trial" data-open="all" data-desc="Experiment of unknown date and outcome" data-img="hamster-report" data-related="q-search diet humanity-was-never-the-goal" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#hamster-maze-trial">(Top)</a></li>
@@ -1954,7 +1985,7 @@
   </header>
   <div class="body">
 <div class="lead">
-<div class="hatnote" role="note">For other research by Sands in which nothing was found, see <a href="#q-search">Q-Search</a>.</div>
+<div class="hatnote" role="note">For other research by Sands in which nothing was found, see <a class="whole" href="#q-search">Q-Search</a>.</div>
 <table class="infobox infobox-experiment"><caption class="infobox-title">Hamster maze trial</caption>
 <tbody>
 <tr><td colspan="2" class="infobox-image"><a class="zoom" href="img/large/hamster-report.webp" target="_blank" rel="noopener"><img src="img/hamster-report.webp" width="762" height="181" alt="Close crop of a photograph: a sheet of paper with red handwriting, upside down, lying next to the edge of a laptop" decoding="async"></a><span class="turn-slot"></span><div class="infobox-caption">The report, as photographed. It is upside down.</div></td></tr>
@@ -1991,7 +2022,7 @@
 <div class="heading h2"><h2 id="hamster-maze-trial-see-also">See also</h2><span class="edit"><a href="source/hamster-maze-trial.txt" data-route="source-hamster-maze-trial">edit</a></span></div>
 <div class="sec-body" id="hamster-maze-trial-see-also-body">
 <ul><li><a href="#diet">Diet of Jasper Sands</a></li>
-<li><a href="#q-search">Q-Search</a>, a later project that writes down its results</li>
+<li><a class="whole" href="#q-search">Q-Search</a>, a later project that writes down its results</li>
 </ul>
 </div>
 </section>
@@ -2006,7 +2037,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -2018,7 +2049,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="jasper" data-title="Jasper" data-full="Jasper" data-open="all" data-desc="Topics referred to by the same term" data-img="stone" tabindex="-1">
+<!-- ===== Jasper ===== -->
+<article class="article has-toc" id="jasper" data-title="Jasper" data-full="Jasper" data-open="all" data-desc="Topics referred to by the same term" data-img="stone" data-related="jasper-sands cycling-tours number-143" data-preview="There is more than one &lt;b&gt;Jasper&lt;/b&gt;." tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#jasper">(Top)</a></li>
@@ -2101,7 +2133,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="number-143" data-title="143 (number)" data-full="143 (number)" data-open="all" data-desc="Natural number" data-img="" tabindex="-1">
+<!-- ===== 143 (number) ===== -->
+<article class="article has-toc" id="number-143" data-title="143 (number)" data-full="143 (number)" data-open="all" data-desc="Natural number" data-img="fig-143" data-related="ft-algorithms jasper talk-jasper-sands" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#number-143">(Top)</a></li>
@@ -2125,6 +2158,7 @@
 <div class="ambox delete" role="note"><svg class="i" aria-hidden="true"><use href="#i-delete"></use></svg><div class="ambox-text"><b>This article is being considered for deletion</b> in accordance with Jasperpedia’s <a href="#about-policies">notability policy</a>.<br>Please share your thoughts on the matter at <a href="#talk-jasper-sands-is-143-notable">the discussion</a>. <small class="date"><i>(December 2026)</i></small></div></div>
 <table class="infobox infobox-number"><caption class="infobox-title">143</caption>
 <tbody>
+<tr><td colspan="2" class="infobox-image"><img src="img/number-143.svg" width="560" height="480" alt="A rectangle of dots, 11 rows of 13" decoding="async"><div class="infobox-caption">143, factored by hand</div></td></tr>
 <tr><th scope="row">Cardinal</th><td>one hundred forty-three</td></tr>
 <tr><th scope="row">Factorization</th><td>11 × 13</td></tr>
 <tr><th scope="row">Divisors</th><td>1, 11, 13, 143</td></tr>
@@ -2136,7 +2170,7 @@
 <section class="sec">
 <div class="heading h2"><h2 id="number-143-in-quantum-computing">In quantum computing</h2><span class="edit"><a href="source/number-143.txt" data-route="source-number-143">edit</a></span></div>
 <div class="sec-body" id="number-143-in-quantum-computing-body">
-<p>143 is the largest number that has been factored by <a href="#ft-algorithms">ft-algorithms</a>, the program in which <a href="#jasper-sands">Jasper Sands</a> runs Shor’s algorithm on a simulated quantum computer one fault at a time.⁠<sup class="ref" id="number-143-ref-1-1"><a href="#number-143-note-1">[1]</a></sup> The answer was 11 × 13. This was already known, and agreed with the value given above.</p>
+<p>143 is the largest number that has been factored by <a class="whole" href="#ft-algorithms">ft-algorithms</a>, the program in which <a href="#jasper-sands">Jasper Sands</a> runs Shor’s algorithm on a simulated quantum computer one fault at a time.⁠<sup class="ref" id="number-143-ref-1-1"><a href="#number-143-note-1">[1]</a></sup> The answer was 11 × 13, in agreement with the infobox.</p>
 <p>The same result can be obtained by dividing 143 by 11. The quantum method is considered more promising for larger numbers.</p>
 </div>
 </section>
@@ -2150,14 +2184,14 @@
 <div class="heading h2"><h2 id="number-143-references">References</h2><span class="edit"><a href="source/number-143.txt" data-route="source-number-143">edit</a></span></div>
 <div class="sec-body" id="number-143-references-body">
 <ol class="reflist">
-<li id="number-143-note-1"><a class="back" href="#number-143-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">“ft-algorithms: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="number-143-note-1"><a class="back" href="#number-143-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">“<span class="whole">ft-algorithms</span>: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 </ol>
 </div>
 </section>
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -2169,7 +2203,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="ketchup" data-title="Ketchup" data-full="Ketchup" data-open="all" data-desc="Sauce" data-img="kid-ketchup" tabindex="-1">
+<!-- ===== Ketchup ===== -->
+<article class="article has-toc" id="ketchup" data-title="Ketchup" data-full="Ketchup" data-open="all" data-desc="Sauce" data-img="kid-ketchup" data-related="lettuce diet jasper" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#ketchup">(Top)</a></li>
@@ -2222,7 +2257,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><b>Ketchup (sauce)</b></li><li><a href="#lettuce">Lettuce</a></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -2234,7 +2269,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="lettuce" data-title="Lettuce" data-full="Lettuce" data-open="all" data-desc="Leaf vegetable first encountered at a Chipotle" data-img="first-lettuce" tabindex="-1">
+<!-- ===== Lettuce ===== -->
+<article class="article has-toc" id="lettuce" data-title="Lettuce" data-full="Lettuce" data-open="all" data-desc="Leaf vegetable first encountered at a Chipotle" data-img="first-lettuce" data-related="ketchup diet hamster-maze-trial" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#lettuce">(Top)</a></li>
@@ -2258,7 +2294,7 @@
 <div class="lead">
 <div class="ambox content" role="note"><svg class="i" aria-hidden="true"><use href="#i-question"></use></svg><div class="ambox-text"><b>This article needs additional citations for lettuce.</b> There is one photograph. <small class="date"><i>(September 2026)</i></small></div></div>
 <figure class="thumb upright"><a class="zoom" href="img/large/first-lettuce.webp" target="_blank" rel="noopener"><img src="img/first-lettuce.webp" width="632" height="900" alt="Jasper in a teal fleece, looking glumly to one side, holding a burrito bowl piled with chopped lettuce" loading="lazy" decoding="async"></a><figcaption>Lettuce (foreground) with <a href="#jasper-sands">Jasper Sands</a></figcaption></figure>
-<p><b>Lettuce</b> is a leaf vegetable. It was first ordered by <a href="#jasper-sands">Jasper Sands</a> at a Chipotle, on an unknown date in college.⁠<sup class="fix">[<i><a href="#about-policies" title="The photograph is not dated. (September 2026)">when?</a></i>]</sup> It had been available for some time.</p>
+<p><b>Lettuce</b> is a leaf vegetable. It was first ordered by <a href="#jasper-sands">Jasper Sands</a> at a Chipotle, on an unknown date.⁠<sup class="fix">[<i><a href="#about-policies" title="The photograph is not dated. (September 2026)">when?</a></i>]</sup> It had been available for some time.</p>
 </div>
 <section class="sec">
 <div class="heading h2"><h2 id="lettuce-first-contact">First contact</h2><span class="edit"><a href="source/lettuce.txt" data-route="source-lettuce">edit</a></span></div>
@@ -2292,7 +2328,7 @@
 <div class="navbox" role="navigation" aria-label="Jasper Sands"><div class="navbox-head"><span class="navbox-title"><a href="#jasper-sands">Jasper Sands</a></span></div>
 <table><tbody>
 <tr><th scope="row">Research</th><td><ul class="hlist"><li><a href="#polynomial-sequences">Polynomial sequences and hidden subgroups in nilpotent groups</a></li><li><a href="#surface-code">Surface code</a></li><li><a href="#charge-stability-map">Charge-stability map</a></li></ul></td></tr>
-<tr><th scope="row">Software</th><td><ul class="hlist"><li><a href="#stabilizer-qec">stabilizer-qec</a></li><li><a href="#ft-algorithms">ft-algorithms</a></li><li><a href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
+<tr><th scope="row">Software</th><td><ul class="hlist"><li><a class="whole" href="#stabilizer-qec">stabilizer-qec</a></li><li><a class="whole" href="#ft-algorithms">ft-algorithms</a></li><li><a class="whole" href="#q-search">Q-Search</a></li><li><a href="#whattheduck">WhatTheDuck</a></li><li><a href="#web-applications">QWordle and other web applications</a></li></ul></td></tr>
 <tr><th scope="row">Writing</th><td><ul class="hlist"><li><a href="#sasper-jands">Sasper Jands</a></li><li><a href="#humanity-was-never-the-goal">Humanity was never the goal</a></li><li><a href="#list-of-works">List of works</a></li></ul></td></tr>
 <tr><th scope="row">Food</th><td><ul class="hlist"><li><a href="#diet">Diet</a> <span class="paren">(<a href="#diet-bread">Bread</a> <span class="dot">·</span> <a href="#diet-ketchup">Ketchup</a> <span class="dot">·</span> <a href="#diet-pizza">Pizza</a> <span class="dot">·</span> <a href="#diet-sour-patch">Sour Patch</a> <span class="dot">·</span> <a href="#diet-vacuum">Vacuum</a>)</span></li><li><a href="#ketchup">Ketchup (sauce)</a></li><li><b>Lettuce</b></li><li><a href="#missing-leftovers" class="new" title="Leftovers (page does not exist)">Leftovers</a></li></ul></td></tr>
 <tr><th scope="row">Sport</th><td><ul class="hlist"><li><a href="#cycling-tours">Cycling tours</a></li><li><a href="#gymnastics-and-triathlon">Gymnastics and triathlon</a></li></ul></td></tr>
@@ -2304,7 +2340,8 @@
 </div>
 </article>
 
-<article class="article has-toc" id="simple-jasper-sands" data-title="Jasper Sands" data-full="Jasper Sands (Simple English)" data-open="all" data-desc="A person who works on computers" data-img="portrait" tabindex="-1">
+<!-- ===== Jasper Sands (Simple English) ===== -->
+<article class="article has-toc" id="simple-jasper-sands" data-title="Jasper Sands" data-full="Jasper Sands (Simple English)" data-open="all" data-desc="A person who works on computers" data-img="portrait" data-related="jasper-sands diet appeal" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#simple-jasper-sands">(Top)</a></li>
@@ -2371,6 +2408,7 @@
 </div>
 </article>
 
+<!-- ===== Jasperpedia:Personal appeal ===== -->
 <article class="article is-project has-toc" id="appeal" data-title="Jasperpedia:Personal appeal" data-full="Jasperpedia:Personal appeal" data-open="all" data-desc="How to hire the subject of this encyclopedia" data-img="stare" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
@@ -2378,7 +2416,6 @@
 <li><a href="#appeal-what-ive-done">What I’ve done</a></li>
 <li><a href="#appeal-papers-please">Papers, please</a></li>
 <li><a href="#appeal-if-you-arent-hiring">If you aren’t hiring</a></li>
-<li><a href="#appeal-references">References</a></li>
 </ul>
 </nav>
 <div class="page">
@@ -2397,7 +2434,7 @@
 <div class="letter"><img class="appeal" src="img/portrait.webp" width="820" height="900" alt="Jasper Sands smiling at the camera in a navy sweater over a light blue collar, in warm light" decoding="async">
 <p>Hi, I’m Jasper. This encyclopedia is about me.</p>
 <p>I work on quantum computers, which are brilliant at a few things and terrible at remembering anything. I mostly work on the remembering. I’m doing a master’s at Columbia and writing my thesis in Sydney, where I’m teaching a neural network to read measurements of silicon qubits so a person doesn’t have to squint at them.</p>
-<p><b>I’m looking for a full-time job in quantum computing or AI research starting July 2027.</b></p>
+<p><b>I’m looking for a <span class="whole">full-time</span> job in quantum computing or AI research starting July 2027.</b></p>
 <p>If everybody reading this gave me one, the appeal would be over within the hour, and I’d have a scheduling problem. One is plenty.</p></div>
 <div class="appeal-form" data-figure="appeal"><h2 id="appeal-how-much-would-you-like-to-give">How much would you like to give?</h2>
   <ul class="amounts"><li><a class="amount" data-give="job" href="mailto:jaspersands02@gmail.com?subject=A%20job%20from%20July%202027">A job</a></li><li><a class="amount" data-give="interview" href="mailto:jaspersands02@gmail.com?subject=An%20interview">An interview</a></li><li><a class="amount" data-give="question" href="mailto:jaspersands02@gmail.com?subject=A%20question">A question</a></li><li><a class="amount" data-give="secret" href="mailto:jaspersands02@gmail.com?subject=A%20deep%2C%20dark%20secret">A deep, dark secret</a></li></ul>
@@ -2407,11 +2444,11 @@
 <div class="heading h2"><h2 id="appeal-what-ive-done">What I’ve done</h2><span class="edit"><a href="source/appeal.txt" data-route="source-appeal">edit</a></span></div>
 <div class="sec-body" id="appeal-what-ive-done-body">
 <ul><li><b>A paper</b>, with Muhammad Imran: a quantum algorithm that finds a hidden pattern and is right every single time. <a href="#polynomial-sequences">Article</a>, <a class="ext" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv</a>.</li>
-<li><b>stabilizer-qec</b>: a simulator for error-corrected quantum computers, and the decoders that clean up after them. <a href="#stabilizer-qec">Article</a>, <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">website</a>.</li>
-<li><b>ft-algorithms</b>: Shor’s algorithm on a pretend quantum computer that breaks as often as a real one. <a href="#ft-algorithms">Article</a>, <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">website</a>.</li>
-<li><b>Q-Search</b>: 966 ideas for new quantum speedups, all of them wrong. I kept notes. <a href="#q-search">Article</a>, <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">website</a>.</li>
+<li><b><span class="whole">stabilizer-qec</span></b>: a simulator for error-corrected quantum computers, and the decoders that clean up after them. <a href="#stabilizer-qec">Article</a>, <a class="ext" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">website</a>.</li>
+<li><b><span class="whole">ft-algorithms</span></b>: Shor’s algorithm on a pretend quantum computer that breaks as often as a real one. <a href="#ft-algorithms">Article</a>, <a class="ext" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">website</a>.</li>
+<li><b><span class="whole">Q-Search</span></b>: 966 ideas for new quantum speedups, all of them wrong. I kept notes. <a href="#q-search">Article</a>, <a class="ext" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">website</a>.</li>
 <li><b>WhatTheDuck</b>: we won MIT’s quantum hackathon by estimating how much money a bank could lose on a bad day. <a href="#whattheduck">Article</a>, <a class="ext" href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">code</a>.</li>
-<li><b>Jobs</b> at Smack Technologies, Highnote, Mindtrip, Bugcrowd and Sparkiverse. <a href="#jasper-sands-career">Table</a>.</li>
+<li><b>Jobs</b> at Smack Technologies, Highnote, Mindtrip, Bugcrowd and Sparkiverse. They are in <a href="#jasper-sands-career">a table</a>.</li>
 </ul>
 </div>
 </section>
@@ -2430,16 +2467,7 @@
 <section class="sec">
 <div class="heading h2"><h2 id="appeal-if-you-arent-hiring">If you aren’t hiring</h2><span class="edit"><a href="source/appeal.txt" data-route="source-appeal">edit</a></span></div>
 <div class="sec-body" id="appeal-if-you-arent-hiring-body">
-<p>I’m also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1. And if you got here by way of the memoir, there’s this:</p>
-<blockquote><p>You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.</p><footer><i>Memoir of a reformed picky eater</i>⁠<sup class="ref" id="appeal-ref-1-1"><a href="#appeal-note-1">[1]</a></sup></footer></blockquote>
-</div>
-</section>
-<section class="sec">
-<div class="heading h2"><h2 id="appeal-references">References</h2><span class="edit"><a href="source/appeal.txt" data-route="source-appeal">edit</a></span></div>
-<div class="sec-body" id="appeal-references-body">
-<ol class="reflist">
-<li id="appeal-note-1"><a class="back" href="#appeal-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper (17 September 2026). <a class="ext" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">“Memoir of a reformed picky eater”</a>. <i>Jasper</i> (Substack). <span class="access">Retrieved 23 December 2026.</span></span></li>
-</ol>
+<p>I’m also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1. If you’ve read <a class="ext" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">the memoir</a>, you also <a href="#sasper-jands-readership">owe me a secret</a>.</p>
 </div>
 </section>
 
@@ -2448,7 +2476,8 @@
 </div>
 </article>
 
-<article class="article is-project has-toc" id="about" data-title="Jasperpedia:About" data-full="Jasperpedia:About" data-open="all" data-desc="What this is, and who may edit it" data-img="stone" tabindex="-1">
+<!-- ===== Jasperpedia:About ===== -->
+<article class="article is-project has-toc" id="about" data-title="Jasperpedia:About" data-full="Jasperpedia:About" data-open="all" data-desc="What this is, and who may edit it" data-img="stone" data-related="talk-jasper-sands jasper ketchup" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#about">(Top)</a></li>
@@ -2540,7 +2569,8 @@
 </div>
 </article>
 
-<article class="article is-talk has-toc" id="talk-jasper-sands" data-title="Talk:Jasper Sands" data-full="Talk:Jasper Sands" data-open="all" data-desc="Discussion of the article Jasper Sands" data-img="" tabindex="-1">
+<!-- ===== Talk:Jasper Sands ===== -->
+<article class="article is-talk has-toc" id="talk-jasper-sands" data-title="Talk:Jasper Sands" data-full="Talk:Jasper Sands" data-open="all" data-desc="Discussion of the article Jasper Sands" data-img="" data-related="number-143 user-syndromebot ketchup" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#talk-jasper-sands">(Top)</a></li>
@@ -2612,7 +2642,7 @@
 <section class="sec">
 <div class="heading h2"><h2 id="talk-jasper-sands-semi-protected-edit-request-on-16-december-2026">Semi-protected edit request on 16 December 2026</h2><span class="edit"><a href="source/talk-jasper-sands.txt" data-route="source-talk-jasper-sands">edit</a></span></div>
 <div class="sec-body" id="talk-jasper-sands-semi-protected-edit-request-on-16-december-2026-body">
-<p>Please change “due to become available for full-time work in July 2027” to “due to become available for full-time work in July 2027, and very good at it”. <span class="sig"><a href="#missing-user-notjasper" class="new" title="User:NotJasper (page does not exist)">NotJasper</a> 07:01, 16 December 2026<span class="utc"> (UTC)</span> <span class="reply">[<a href="source/talk-jasper-sands.txt" data-act="reply">reply</a>]</span></span></p>
+<p>Please change “due to become available for <span class="whole">full-time</span> work in July 2027” to “due to become available for <span class="whole">full-time</span> work in July 2027, and very good at it”. <span class="sig"><a href="#missing-user-notjasper" class="new" title="User:NotJasper (page does not exist)">NotJasper</a> 07:01, 16 December 2026<span class="utc"> (UTC)</span> <span class="reply">[<a href="source/talk-jasper-sands.txt" data-act="reply">reply</a>]</span></span></p>
 <div class="indent"><p><svg class="i" aria-hidden="true"><use href="#i-no"></use></svg><b>Not done:</b> Please provide reliable sources that support the change you want to be made. <span class="sig"><a href="#missing-user-minoreditmike" class="new" title="User:MinorEditMike (page does not exist)">MinorEditMike</a> 07:30, 16 December 2026<span class="utc"> (UTC)</span> <span class="reply">[<a href="source/talk-jasper-sands.txt" data-act="reply">reply</a>]</span></span></p><div class="indent"><p>There is a whole <a href="#appeal">page of them</a>. <span class="sig"><a href="#missing-user-notjasper" class="new" title="User:NotJasper (page does not exist)">NotJasper</a> 07:32, 16 December 2026<span class="utc"> (UTC)</span> <span class="reply">[<a href="source/talk-jasper-sands.txt" data-act="reply">reply</a>]</span></span></p><div class="indent"><p>That page is not independent of the subject. <span class="sig"><a href="#missing-user-ketchuptruther" class="new" title="User:KetchupTruther (page does not exist)">KetchupTruther</a> 07:40, 16 December 2026<span class="utc"> (UTC)</span> <span class="reply">[<a href="source/talk-jasper-sands.txt" data-act="reply">reply</a>]</span></span></p><div class="indent"><p>Neither am I. <span class="sig"><a href="#missing-user-notjasper" class="new" title="User:NotJasper (page does not exist)">NotJasper</a> 07:41, 16 December 2026<span class="utc"> (UTC)</span> <span class="reply">[<a href="source/talk-jasper-sands.txt" data-act="reply">reply</a>]</span></span></p></div></div></div></div>
 </div>
 </section>
@@ -2622,7 +2652,8 @@
 </div>
 </article>
 
-<article class="article is-user has-toc" id="user-syndromebot" data-title="User:SyndromeBot" data-full="User:SyndromeBot" data-open="all" data-desc="Bot" data-img="fig-patch" tabindex="-1">
+<!-- ===== User:SyndromeBot ===== -->
+<article class="article is-user has-toc" id="user-syndromebot" data-title="User:SyndromeBot" data-full="User:SyndromeBot" data-open="all" data-desc="Bot" data-img="fig-patch" data-related="surface-code talk-jasper-sands number-143" tabindex="-1">
 <nav class="toc" aria-label="Contents"><div class="toc-head"><p class="toc-title">Contents</p></div>
 <ul>
 <li class="toc-top on"><a href="#user-syndromebot">(Top)</a></li>
@@ -2648,7 +2679,7 @@
 <div class="userboxes"><div class="userbox"><b>bot</b><span>This user is a bot.</span></div>
 <div class="userbox"><b>Rs</b><span>This user is written in Rust.</span></div>
 <div class="userbox"><b>0</b><span>This user believes that every check is satisfied.</span></div></div>
-<p><b>SyndromeBot</b> patrols Figure 1 of <a href="#surface-code">Surface code</a> and reverts vandalism there. It is the decoder from <a href="#stabilizer-qec">stabilizer-qec</a>, written by <a href="#jasper-sands">Jasper Sands</a>, with a username.</p>
+<p><b>SyndromeBot</b> patrols Figure 1 of <a href="#surface-code">Surface code</a> and reverts vandalism there. It is the decoder from <a class="whole" href="#stabilizer-qec">stabilizer-qec</a>, written by <a href="#jasper-sands">Jasper Sands</a>, with a username.</p>
 </div>
 <section class="sec">
 <div class="heading h2"><h2 id="user-syndromebot-what-it-knows">What it knows</h2><span class="edit"><a href="source/user-syndromebot.txt" data-route="source-user-syndromebot">edit</a></span></div>
@@ -2679,7 +2710,7 @@
 <div class="heading h2"><h2 id="user-syndromebot-references">References</h2><span class="edit"><a href="source/user-syndromebot.txt" data-route="source-user-syndromebot">edit</a></span></div>
 <div class="sec-body" id="user-syndromebot-references-body">
 <ol class="reflist">
-<li id="user-syndromebot-note-1"><a class="back" href="#user-syndromebot-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“stabilizer-qec: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
+<li id="user-syndromebot-note-1"><a class="back" href="#user-syndromebot-ref-1-1" aria-label="Back to the text">^</a> <span class="cite">Sands, Jasper. <a class="ext" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">“<span class="whole">stabilizer-qec</span>: report”</a>. <span class="access">Retrieved 23 December 2026.</span></span></li>
 </ol>
 </div>
 </section>
@@ -2689,6 +2720,7 @@
 </div>
 </article>
 
+<!-- ===== Special pages: history, missing articles, all pages, recent changes, log in, search ===== -->
 <article class="article is-special " id="history-jasper-sands" data-title="Jasper Sands: Revision history" data-full="Jasper Sands: Revision history" data-desc="Real commits from the real website" data-img="" tabindex="-1">
 <div class="page">
   <header class="page-head"><div class="title-row"><h1>Jasper Sands: Revision history</h1></div>
@@ -2699,7 +2731,7 @@
   <div class="body">
 
 <div class="history" data-figure="history">
-<p>This history is real. It is taken from the code of Sands’s actual website, jaspersands.com, which has been revised 108 times between 23 June and 14 December 2026. 32 of the revisions are listed here, word for word. The letters and numbers after each date are the revision’s own.</p>
+<p>This history is real. It is taken from the code of Sands’s actual website, jaspersands.com, which has been revised 108 times between 23 June and 14 December 2026. Of these, 32 are listed here, word for word. The letters and numbers after each date are the revision’s own.</p>
 <p class="compare"><span class="compare-out" aria-live="polite"></span></p>
 <ol class="revs">
 <li><span class="cmp"><input type="radio" name="old" value="4b4a5df" aria-label="Compare from 07:48, 14 December 2026"><input type="radio" name="new" value="4b4a5df" aria-label="Compare to 07:48, 14 December 2026" checked></span> <time datetime="2026-12-14T07:48">07:48, 14 December 2026</time> <code>4b4a5df</code> <span class="msg">(Say full-time roles from July 2027)</span></li>
@@ -2967,6 +2999,7 @@
   <fieldset class="look-width"><legend>Width</legend>
     <label><input type="radio" name="width" value="standard" checked> Standard</label>
     <label><input type="radio" name="width" value="wide"> Wide</label>
+    <p class="look-full">The article is as wide as this window allows.</p>
   </fieldset>
   <fieldset><legend>Color</legend>
     <label><input type="radio" name="color" value="auto" checked> Automatic</label>
@@ -2980,7 +3013,7 @@
   <a class="last-edited" href="#history-jasper-sands"><svg class="i" aria-hidden="true"><use href="#i-clock"></use></svg><span>Last edited on 14 December 2026</span><svg class="i" aria-hidden="true"><use href="#i-chevron"></use></svg></a>
   <div class="footer-in">
     <p class="edited">This page was last edited on 14 December 2026, at 07:48.</p>
-    <p>Quotations are Jasper Sands's own, word for word. Jasperpedia is not affiliated with Wikipedia or the Wikimedia Foundation, who have standards.</p>
+    <p>Quotations are Jasper Sands’s own, word for word. Jasperpedia is not affiliated with Wikipedia or the Wikimedia Foundation, who have standards.</p>
     <ul class="footer-links">
       <li><a href="#about">About Jasperpedia</a></li>
       <li><a href="#about-disclaimer">Disclaimer</a></li>
@@ -3070,6 +3103,16 @@
  "11 × 13": "number-143",
  "Rock": "jasper",
  "Jasper National Park": "jasper-places",
+ "Job": "appeal",
+ "Employment": "jasper-sands-career",
+ "Education": "jasper-sands-education",
+ "Research": "jasper-sands-research",
+ "Hobbies": "jasper-sands-interests",
+ "Publications": "list-of-works",
+ "Blog": "sasper-jands",
+ "Triathlon": "gymnastics-and-triathlon-triathlon",
+ "Lunch": "diet-pizza",
+ "Vegetables": "lettuce",
  "Contact": "appeal",
  "Email": "appeal",
  "Hire": "appeal",

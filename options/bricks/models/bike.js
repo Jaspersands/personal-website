@@ -50,7 +50,7 @@
   ];
   const Y = 2;                                          // top of the road, in plates
   steps.push({ say: 'Paint. Stay to the right of the yellow line.', bricks: [
-    ...[0.4, 4.4, 8.4, 12.4, 16.4].map(x => ['tile 3x1', 'yellow', x, Y, 3.4, { h: 0.12, key: ' paint3' }]).map(b => ['custom', 'yellow', b[2], Y, 3.5, { key: ' dash', draw(m) { m.box(0, 0, 0, 3, 0.05, 0.35); } }]),
+    ...[0.4, 4.4, 8.4, 12.4, 16.4].map(x => ['tile 3x1', 'yellow', x, Y, 3.4, { h: 0.12, key: ' paint3' }]).map(b => ['custom', 'yellow', b[2], Y, 3.5, { key: ' dash', tag: 'dash', draw(m) { m.box(0, 0, 0, 3, 0.05, 0.35); } }]),
     ['custom', 'white', 0, Y, 9.1, { key: ' edge', draw(m) { m.box(0, 0, 0, 10, 0.05, 0.35); } }], ['custom', 'white', 10, Y, 9.1, { key: ' edge', draw(m) { m.box(0, 0, 0, 10, 0.05, 0.35); } }],
     ['round 1x1', 'pink', 8, 2, 10], ['round 1x1', 'yellow', 14, 2, 10], ['round 1x1', 'white', 17, 2, 10]
   ] });
@@ -65,7 +65,7 @@
     } }]
   ] });
 
-  const wheel = x => [['tyre 6.5', 'black', ...at(x, 0), { r: 0.3, from: [-9, 0, 0] }], ['rim 5.4', 'silver', ...at(x, 0), { spokes: 16, from: [-9, 0, 0] }]];
+  const wheel = x => [['tyre 6.5', 'black', ...at(x, 0), { r: 0.3, from: [-9, 0, 0] }], ['rim 5.4', 'silver', ...at(x, 0), { spokes: 16, from: [-9, 0, 0], tag: 'wheel' }]];
   steps.push({ say: 'Two wheels. They roll in from the left.', from: [-9, 0, 0], bricks: [...wheel(0), ...wheel(FRONT[0])] });
 
   const F = 'red';
@@ -74,8 +74,8 @@
     bar(F, CROWN, HEAD, 0.29), ['custom', 'dark', ...at(BB[0], BB[1]), { key: ' bb', draw(m) { m.tube([[0, 0, -0.45], [0, 0, 0.45]], 0.34, { seg: 18 }); } }]
   ] });
   steps.push({ say: 'Now the bits that go round the wheels.', bricks: [
-    ...bothSides(s => bar(F, [BB[0], BB[1], 0.32 * s], [0, 0, 0.48 * s], 0.13)), ...bothSides(s => bar(F, [2.6, 3.8, 0.2 * s], [0, 0, 0.48 * s], 0.12)),
-    ...bothSides(s => ['hose', F, ...at(CROWN[0], CROWN[1], 0.1 * s), { path: [[0, 0, 0], [0.18, -0.35, 0.3 * s], [0.75, -1.9, 0.38 * s], [FRONT[0] - CROWN[0], FRONT[1] - CROWN[1], 0.38 * s]], r: 0.14 }]),
+    ...bothSides(s => bar(F, [BB[0], BB[1], 0.32 * s], [0, 0, 0.48 * s], 0.13, { kind: 'chain stay' })), ...bothSides(s => bar(F, [2.6, 3.8, 0.2 * s], [0, 0, 0.48 * s], 0.12, { kind: 'seat stay' })),
+    ...bothSides(s => ['hose', F, ...at(CROWN[0], CROWN[1], 0.1 * s), { path: [[0, 0, 0], [0.18, -0.35, 0.3 * s], [0.75, -1.9, 0.38 * s], [FRONT[0] - CROWN[0], FRONT[1] - CROWN[1], 0.38 * s]], r: 0.14, kind: 'fork' }]),
     bar('dark', [BB[0] - 0.4, BB[1], -0.5], [BB[0] - 1.6, -3.22, -2.1], 0.1)
   ] });
   steps.push({ say: 'Somewhere to sit, something to hold, something to push.', bricks: [
@@ -90,10 +90,10 @@
     ['hose', 'silver', ...at(HEAD[0], HEAD[1]), { path: [[0, 0, 0], [-0.12, 0.42, 0], [0.3, 0.75, 0], [0.85, 0.85, 0]], r: 0.14 }],
     ['hose', 'black', ...at(HEAD[0] + 0.85, HEAD[1] + 0.85), { path: [[0.2, -1.4, 1.6], [0.85, -1.3, 1.6], [1.08, -0.72, 1.6], [0.8, -0.1, 1.6], [0.2, 0.03, 1.5], [0, 0, 1.05], [0, 0, 0], [0, 0, -1.05], [0.2, 0.03, -1.5], [0.8, -0.1, -1.6], [1.08, -0.72, -1.6], [0.85, -1.3, -1.6], [0.2, -1.4, -1.6]], r: 0.15, bend: 5 }],
     ...bothSides(s => ['hose', 'dark', ...at(HEAD[0] + 1.62, HEAD[1] + 0.8, 1.6 * s), { path: [[0, 0, 0], [0.38, 0.14, 0], [0.52, 0.42, 0]], r: 0.17 }]), ...bothSides(s => bar('silver', [HEAD[0] + 2.02, HEAD[1] + 0.9, 1.6 * s], [HEAD[0] + 2.1, HEAD[1] - 0.2, 1.6 * s], 0.06)),
-    ['gear 2.1', 'dark', ...at(BB[0], BB[1], 0.6), { teeth: 18 }], ['gear 1.1', 'dark', ...at(0, 0, 0.6), { teeth: 11 }],
+    ['gear 2.1', 'dark', ...at(BB[0], BB[1], 0.6), { teeth: 18, tag: 'crank' }], ['gear 1.1', 'dark', ...at(0, 0, 0.6), { teeth: 11, tag: 'cog' }],
     bar('black', [BB[0] - 0.1, BB[1] + 1.02, 0.6], [0, 0.55, 0.6], 0.05), bar('black', [BB[0] - 0.1, BB[1] - 1.02, 0.6], [0, -0.55, 0.6], 0.05),
-    bar('silver', [BB[0], BB[1], 0.8], [BB[0] + 1.35, BB[1] - 0.85, 0.85], 0.12), bar('silver', [BB[0], BB[1], -0.6], [BB[0] - 1.35, BB[1] + 0.85, -0.65], 0.12),
-    ['tile 1x1', 'black', ...at(BB[0] + 0.85, BB[1] - 1.02, 0.95), { h: 0.7 }], ['tile 1x1', 'black', ...at(BB[0] - 1.85, BB[1] + 0.72, -1.75), { h: 0.7 }]
+    bar('silver', [BB[0], BB[1], 0.8], [BB[0] + 1.35, BB[1] - 0.85, 0.85], 0.12, { tag: 'crank', kind: 'crank arm' }), bar('silver', [BB[0], BB[1], -0.6], [BB[0] - 1.35, BB[1] + 0.85, -0.65], 0.12, { tag: 'crank', kind: 'crank arm' }),
+    ['tile 1x1', 'black', ...at(BB[0] + 0.85, BB[1] - 1.02, 0.95), { h: 0.7, tag: 'pedal' }], ['tile 1x1', 'black', ...at(BB[0] - 1.85, BB[1] + 0.72, -1.75), { h: 0.7, tag: 'pedal' }]
   ] });
   steps.push({ say: 'A rack, and four bags. Everything you own goes in these.', bricks: [
     ...bothSides(s => bar('dark', [0.1, 0.1, 0.62 * s], [0.2, 3.7, 0.62 * s], 0.08)), ...bothSides(s => bar('dark', [0.1, 0.1, 0.62 * s], [-1.6, 3.7, 0.62 * s], 0.08)),
@@ -113,5 +113,5 @@
     ['hoop', 'crust', ...at(-1.02, 5.2, 0.1), { R: 0.46, r: 0.24, squash: 0.85, rot: [38, 20, 0] }]
   ] });
 
-  (root.Models = root.Models || {}).bike = { title: 'The touring bike', view: { yaw: 24, pitch: 24 }, steps };
+  (root.Models = root.Models || {}).bike = { title: 'The touring bike', view: { yaw: 24, pitch: 24 }, steps, hub: HUB, bb: [HUB[0] + BB[0], HUB[1] + BB[1], HUB[2]] };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

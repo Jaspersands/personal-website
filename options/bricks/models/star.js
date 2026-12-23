@@ -10,7 +10,7 @@
   const peg = (i, p) => { const [x, z] = spot(i, p); return ['custom', i ? 'yellow' : 'red', x, 3, z, { tag: 'peg ' + i, key: ' star peg', draw(m) {
     m.lathe([[0, 0], [0.52, 0], [0.52, 0.3], [0.3, 0.3]], { seg: 24 }); m.lathe([[0.3, 0.3], [0.3, 0.9], [0.44, 0.96], [0.44, 1.14], [0, 1.14]], { seg: 22 });
   } }]; };
-  const number = (i, p) => { const a = turn(i, p), r = R + 1.3 + 0.5 * Math.max(0, Math.cos(i / p * Math.PI * 2)), x = r * Math.sin(a), z = -r * Math.cos(a), t = letters(String(i), 0.8); return ['custom', 'white', x, 3, z, { rot: [0, YAW, 0], tag: 'number ' + i, key: ' num' + i, draw(m) {
+  const number = (i, p) => { const a = turn(i, p), r = R + 1.3 + 0.5 * Math.max(0, Math.cos(i / p * Math.PI * 2)), t = letters(String(i), 0.8), wide = i > 9 ? Math.max(0, Math.cos(i / p * Math.PI * 2)) * 0.62 : 0, x = r * Math.sin(a) - wide * Math.cos(YAW * Math.PI / 180), z = -r * Math.cos(a) + wide * Math.sin(YAW * Math.PI / 180); return ['custom', 'white', x, 3, z, { rot: [0, YAW, 0], tag: 'number ' + i, key: ' num' + i, draw(m) {
     for (const s of t.strokes) m.stroke(s.map(([u, v]) => [u - t.width / 2, 0.006, 0.4 - v]), 0.15, 'navy');
     m.face([[-0.01, 0, 0.01], [0.01, 0, 0.01], [0.01, 0, -0.01], [-0.01, 0, -0.01]], 0, 0, null, true);
   } }]; };
@@ -18,18 +18,18 @@
   const COLOURS = ['magenta', 'red', 'magenta', 'purple', 'teal', 'orange', 'blue'];
   const string = (n, p, step) => {                      // the n-th stretch joins peg n·step to peg (n+1)·step
     const [ax, az] = spot(n * step % p, p), [bx, bz] = spot((n + 1) * step % p, p), L = Math.hypot(bx - ax, bz - az), y = 0.42 + 0.05 * (n % 9);
-    return ['custom', COLOURS[Math.min(step, p - step) % COLOURS.length], ax, 3, az, { rot: [0, -Math.atan2(bz - az, bx - ax) * 180 / Math.PI, 0], tag: 'string', key: ` string ${L.toFixed(3)} ${y.toFixed(3)}`, draw(m) { m.tube([[0, y, 0], [L, y, 0]], 0.13, { seg: 10 }); } }];
+    return ['custom', COLOURS[Math.min(step, p - step) % COLOURS.length], ax, 3, az, { rot: [0, -Math.atan2(bz - az, bx - ax) * 180 / Math.PI, 0], tag: 'string', kind: 'string', key: ` string ${L.toFixed(3)} ${y.toFixed(3)}`, draw(m) { m.tube([[0, y, 0], [L, y, 0]], 0.13, { seg: 10 }); } }];
   };
   const strings = (p, step) => Array.from({ length: p }, (_, n) => string(n, p, step));
 
-  const base = () => [0, 90, 180, 270].map(a => rim(0, 7.75, 0, 'navy', a, a + 90, 2));
-  const top = () => [45, 135, 225, 315].map(a => rim(0, 7.45, 2, 'white', a, a + 90, 1));
+  const base = () => [0, 90, 180, 270].map(a => rim(0, 7.75, 0, 'navy', a, a + 90, 2, { kind: 'quarter' }));
+  const top = () => [45, 135, 225, 315].map(a => rim(0, 7.45, 2, 'white', a, a + 90, 1, { kind: 'quarter' }));
   const P = 11;
   const steps = [
     { say: 'Four quarters make a round.', bricks: base() },
     { say: 'Four more on top, turned so the joins do not line up.', bricks: top() },
     { say: 'Eleven pegs. Eleven because it is prime.', times: 11, bricks: Array.from({ length: P }, (_, i) => peg(i, P)) },
-    { say: 'Number them from nought.', bricks: Array.from({ length: P }, (_, i) => number(i, P)) },
+    { say: 'Number them from zero.', all: true, bricks: Array.from({ length: P }, (_, i) => number(i, P)) },
     { say: 'Now some string. Count in ones and join them up.', bricks: strings(P, 1).map(tagged(1)) },
     { say: 'Count in twos. Same pegs, different order.', remove: ['string 1'], bricks: strings(P, 2).map(tagged(2)) },
     { say: 'In threes. Nobody has moved a peg.', remove: ['string 2'], bricks: strings(P, 3).map(tagged(3)) },

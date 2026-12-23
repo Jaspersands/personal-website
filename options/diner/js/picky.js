@@ -2,12 +2,12 @@
    The plate on the switch grows until it is the page. */
 (function () {
   'use strict';
-  const root = document.documentElement, sw = document.getElementById('picky'), sauce = document.getElementById('sauce'), plain = document.getElementById('no-sauce');
+  const root = document.documentElement, sw = document.getElementById('picky'), sw2 = document.getElementById('picky2'), sauce = document.getElementById('sauce'), plain = document.getElementById('no-sauce');
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), say = t => { document.getElementById('announce').textContent = t; };
   let on = false, busy = false;
 
   function apply(v) {
-    on = v; root.classList.toggle('picky', v); sauce.disabled = v; plain.media = v ? 'all' : 'print'; sw.setAttribute('aria-checked', v);
+    on = v; root.classList.toggle('picky', v); sauce.media = v ? 'not all' : 'screen'; plain.media = v ? 'all' : 'print'; sw.setAttribute('aria-checked', v); sw2.setAttribute('aria-checked', v);
     if (window.Ketchup) Ketchup.clear();
   }
   // what is on screen right now, top to bottom
@@ -28,26 +28,28 @@
     items.forEach((o, i) => { o.el.style.viewTransitionName = 'item' + i; });
     root.classList.add('switching');
     const vt = document.startViewTransition(change), far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40, T = 980;
+    const runs = [];
     vt.ready.then(() => {
       const mid = innerHeight / 2;
-      root.animate(v ? { clipPath: [`circle(${knob.width / 2}px at ${cx}px ${cy}px)`, `circle(${far}px at ${cx}px ${cy}px)`] } : { clipPath: ['circle(0px at 50% 50%)', `circle(${far * 1.2}px at 50% 50%)`] }, { duration: v ? 760 : 620, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)', fill: 'both' });
+      runs.push(root.animate(v ? { clipPath: [`circle(${knob.width / 2}px at ${cx}px ${cy}px)`, `circle(${far}px at ${cx}px ${cy}px)`] } : { clipPath: ['circle(0px at 50% 50%)', `circle(${far * 1.2}px at 50% 50%)`] }, { duration: v ? 760 : 620, easing: 'cubic-bezier(.6,0,.3,1)', pseudoElement: '::view-transition-new(root)', fill: 'both' }));
       items.forEach((o, i) => {
         const a = o.r, b = o.el.getBoundingClientRect(), g = `::view-transition-group(item${i})`, gone = !b.width, k = v ? 1 : 1, dy = a.top + a.height / 2 - mid;
         const to = gone ? { x: a.left, y: a.top + dy * 2.2, w: a.width, h: a.height, op: 0 } : { x: b.left, y: b.top, w: b.width, h: b.height, op: 1 };
         const lean = (i % 2 ? 1 : -1) * (v ? 2.2 : 1.2);
-        root.animate([
+        runs.push(root.animate([
           { transform: `translate(${a.left}px,${a.top}px)`, width: a.width + 'px', height: a.height + 'px', opacity: 1 },
           { transform: `translate(${a.left + (to.x - a.left) * .25}px,${a.top + (v ? dy * .16 : 0)}px) rotate(${lean}deg)`, width: a.width + 'px', height: a.height + 'px', opacity: 1, offset: .24, easing: 'cubic-bezier(.55,0,.2,1)' },
           { transform: `translate(${to.x}px,${to.y}px)`, width: to.w + 'px', height: to.h + 'px', opacity: to.op }
-        ], { duration: T + i * 26, easing: 'cubic-bezier(.3,0,.3,1)', pseudoElement: g, fill: 'both' });
+        ], { duration: T + i * 26, easing: 'cubic-bezier(.3,0,.3,1)', pseudoElement: g, fill: 'both' }));
       });
     }).catch(() => {});
-    vt.finished.finally(() => { items.forEach(o => { o.el.style.viewTransitionName = ''; }); root.classList.remove('switching'); busy = false; });
+    vt.finished.finally(() => { runs.forEach(a => a.cancel()); items.forEach(o => { o.el.style.viewTransitionName = ''; }); root.classList.remove('switching'); busy = false; });
   }
   // browsers without view transitions: jump, then slide from the old spots
   function slide(items) { for (const o of items) { const b = o.el.getBoundingClientRect(); if (b.width && o.el.animate) o.el.animate([{ transform: `translate(${o.r.left - b.left}px,${o.r.top - b.top}px)` }, { transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.5,0,.2,1)' }); } }
 
   sw.addEventListener('click', () => flip(!on));
+  sw2.addEventListener('click', () => { sw2.closest('dialog').close(); flip(!on, document.getElementById('menu-btn')); });
   document.querySelectorAll('[data-picky]').forEach(b => b.addEventListener('click', () => flip(true, b)));
   if (location.hash === '#picky') apply(true);
   window.Picky = { flip, get on() { return on; } };

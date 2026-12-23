@@ -37,32 +37,42 @@
   const byId = new Map(articles.map(a => [a.id, a]));
   const redirects = JSON.parse($('#redirects').textContent);
   const real = articles.filter(a => !/^(talk-|user-|main-page|about|appeal)/.test(a.id));
+  const kind = p => (p?.white ? ' on-white' : '') + (p?.drawing ? ' drawing' : '');
   const picture = (img, size = '') =>
     !img
       ? null
       : /^fig-/.test(img)
         ? {
-            src: `img/${{ 'fig-star': 'star', 'fig-patch': 'patch', 'fig-ft': 'ft', 'fig-cross': 'crosses', 'fig-swap': 'sasper-jands', 'fig-qwordle': 'qwordle' }[img]}.svg`,
-            white: true
+            src: `img/${{ 'fig-star': 'star', 'fig-patch': 'patch', 'fig-ft': 'ft', 'fig-cross': 'crosses', 'fig-swap': 'sasper-jands', 'fig-qwordle': 'qwordle', 'fig-143': 'number-143' }[img]}.svg`,
+            white: true,
+            drawing: true
           }
         : img === 'csm-map' && !size
           ? { src: 'img/csm-map.png' }
           : img === 'stare'
             ? { src: 'img/stare.webp' }
             : { src: `img/${size}${img}.webp`, white: img === 'stone' };
-  // the words of an article, for searching and counting; the summary table goes last, so that sentences are quoted first
+  // the words of an article, for searching and counting; captions and the summary table go last, so that sentences are quoted first
   const NOT_PROSE =
-    '.ref, .fix, .edit, svg, .fig, .toc, .page-head, .navbox, .cats, .infobox-caption, .ambox, .open-all, .sr';
+    '.ref, .fix, .edit, svg, .fig, .toc, .page-head, .navbox, .cats, .infobox-caption, .ambox, .banner, .hatnote, .shortcut, .open-all, .related, .sr';
   const textOf = node => {
     const copy = node.cloneNode(true);
     $$(NOT_PROSE, copy).forEach(n => n.remove());
-    $$('.infobox', copy).forEach(n => copy.append(n));
-    $$('td, th, li, p, br, h2, h3, figcaption, caption', copy).forEach(n => n.after(' '));
+    $$('.thumb, .infobox', copy).forEach(n => copy.append(n));
+    // headings, list items and table cells have no full stop of their own
+    const end = (which, mark) =>
+      $$(which, copy).forEach(n => n.after(/([.,;:!?]”?|^)$/.test(n.textContent.trim()) ? ' ' : mark));
+    end('h2, h3, h4, caption, figcaption, li:last-child, tr > :last-child', '. ');
+    end('li:not(:last-child)', ', ');
+    end('tr > :not(:last-child)', ' · ');
+    $$('p, br', copy).forEach(n => n.after(' '));
     return copy.textContent
+      .replace(/\u2060/g, '')
       .replace(/\s+/g, ' ')
-      .replace(/ ([.,;:)])/g, '$1')
+      .replace(/ ([.,;:)])(?!\.)/g, '$1')
       .trim();
   };
+  const wordCount = text => (text.match(/[\p{L}\p{N}][^\s·]*/gu) || []).length;
 
   /* a page that is written when it is asked for */
   const special = el(
@@ -205,6 +215,7 @@
   let arrivedFrom = null;
   function show(node) {
     if (node !== current || !node.classList.contains('current')) {
+      toast.classList.remove('on');
       current.classList.remove('current');
       node.classList.add('current');
       current = node;
@@ -218,24 +229,38 @@
     }
     if (byId.has(node.id)) addTools(node, node.id);
     foldFor(node);
+    relate(node);
     placeNotice(node);
     listenTables(node);
     watchHeads(node);
     window.Figures?.start(node, api);
+    room();
+  }
+  // on a phone, three more things to read at the foot of the page
+  function relate(node) {
+    if (!phone.matches || !node.dataset.related || $('.related', node)) return;
+    const items = node.dataset.related.split(' ').map(id => {
+      const a = byId.get(id);
+      const p = picture(a.img, 'small/');
+      const pic = p
+        ? `<span class="pic${kind(p)}" style="background-image:url('${p.src}')"></span>`
+        : `<span class="pic">${icon(id.startsWith('talk') ? 'talk' : 'stub')}</span>`;
+      return `<li><a href="#${id}">${pic}<span class="words"><b>${esc(a.title)}</b><span>${esc(a.desc)}</span></span></a></li>`;
+    });
+    $('.body', node).append(el(`<nav class="related" aria-label="Related articles"><h2>Related articles</h2><ul>${items.join('')}</ul></nav>`));
   }
   function reveal(t, mark) {
     const sec = t.closest('.sec');
     if (sec) setFold(sec, true);
     const d = t.closest('details:not([open])');
     if (d) d.open = true;
-    const bar = phone.matches ? 62 : stickyOn() ? 58 : 10;
+    const bar = phone.matches ? 62 : 10;
     const box = (t.closest('.heading') || t).getBoundingClientRect();
     const mid = /-(ref|note)-/.test(t.id) ? innerHeight * 0.3 : bar;
     scrollTo(0, box.top + scrollY - mid);
     $$('.target').forEach(n => n.classList.remove('target'));
     if (mark && /-(ref|note)-/.test(t.id)) t.classList.add('target');
   }
-  const stickyOn = () => false;
 
   addEventListener('click', e => {
     const a = e.target.closest('a');
@@ -382,7 +407,7 @@
       const a = byId.get(id);
       if (!a) return null;
       const t = textOf($('.body', a.node)),
-        n = t.split(' ').length,
+        n = wordCount(t),
         pizza = (t.match(PIZZA) || []).length;
       const row = (k, v) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`;
       return make(
@@ -463,6 +488,7 @@
         entries.push({ title: n.dataset.full, id: n.id, desc: 'This page does not exist', missing: true });
     return entries;
   }
+  const START = ['jasper-sands', 'polynomial-sequences', 'diet', 'surface-code', 'cycling-tours', 'appeal'];
   const clean = s =>
     s
       .normalize('NFD')
@@ -526,20 +552,25 @@
     const q = input.value;
     marked = -1;
     input.removeAttribute('aria-activedescendant');
-    if (!q.trim()) {
+    const empty = !q.trim();
+    // the search screen of a phone is a whole page, so it starts with something on it
+    if (empty && !root.classList.contains('searching')) {
       listBox.hidden = true;
       input.setAttribute('aria-expanded', 'false');
       return;
     }
-    shownItems = find(q).slice(0, phone.matches ? 7 : 8);
+    listBox.classList.toggle('start', empty);
+    shownItems = empty ? START.map(id => index().find(e => e.id === id)) : find(q).slice(0, phone.matches ? 7 : 8);
     listBox.innerHTML =
       shownItems
         .map((e, i) => {
           const p = picture(e.img, 'small/');
-          return `<div class="search-item" role="option" id="sug-${i}" aria-selected="false" data-i="${i}"><span class="pic${p?.white ? ' on-white' : ''}"${p ? ` style="background-image:url('${p.src}')"` : ''}>${p ? '' : icon(e.missing ? 'question' : 'stub')}</span><span><span class="t${e.missing ? ' missing' : ''}">${boldRest(e.title, q)}</span><span class="d">${esc(e.desc)}</span></span></div>`;
+          return `<div class="search-item" role="option" id="sug-${i}" aria-selected="false" data-i="${i}"><span class="pic${kind(p)}"${p ? ` style="background-image:url('${p.src}')"` : ''}>${p ? '' : icon(e.missing ? 'question' : 'stub')}</span><span><span class="t${e.missing ? ' missing' : ''}">${boldRest(e.title, q)}</span><span class="d">${esc(e.desc)}</span></span></div>`;
         })
         .join('') +
-      `<div class="search-item all" role="option" id="sug-${shownItems.length}" aria-selected="false" data-i="${shownItems.length}">${icon('search')}<span>Search for pages containing <b>${esc(q.trim())}</b></span></div>`;
+      (empty
+        ? ''
+        : `<div class="search-item all" role="option" id="sug-${shownItems.length}" aria-selected="false" data-i="${shownItems.length}">${icon('search')}<span>Search for pages containing <b>${esc(q.trim())}</b></span></div>`);
     listBox.hidden = false;
     input.setAttribute('aria-expanded', 'true');
   }
@@ -607,6 +638,7 @@
     $('#search-btn').setAttribute('aria-expanded', 'true');
     goBtn.hidden = false;
     input.focus();
+    suggest();
   }
   function closeSearch() {
     root.classList.remove('searching');
@@ -627,7 +659,7 @@
     const near = suggestion(q),
       n = hits.length;
     const body =
-      `<p>${n ? `${n} ${n === 1 ? 'page contains' : 'pages contain'}` : 'No page contains'} <b>${esc(q)}</b>.${n === articles.length ? ' That is all of them.' : ''}</p>` +
+      `<p>${n ? `<b>${esc(q)}</b> appears on ${n === 1 ? 'one page' : `${n} pages`}` : `No page contains <b>${esc(q)}</b>`}.${n === articles.length ? ' That is all of them.' : ''}</p>` +
       (titles.length
         ? `<p>${titles.length === 1 ? 'There is a page named' : 'There are pages named'} ${titles.map(e => `“<a${e.missing ? ' class="new"' : ''} href="#${e.id}">${esc(e.title)}</a>”`).join(', ')} on Jasperpedia.</p>`
         : '') +
@@ -635,7 +667,7 @@
         ? hits
             .map(
               h =>
-                `<div class="hit"><h2><a href="#${h.e.id}">${esc(h.e.title)}</a></h2><p>${snippet(h.e.text, h.terms)}</p><p class="where">${h.e.text.split(' ').length.toLocaleString('en-US')} words</p></div>`
+                `<div class="hit"><h2><a href="#${h.e.id}">${esc(h.e.title)}</a></h2><p>${snippet(h.e.text, h.terms)}</p><p class="where">${wordCount(h.e.text).toLocaleString('en-US')} words</p></div>`
             )
             .join('')
         : `<p>Did you mean: <a href="#${redirects.Pizza}">pizza</a>?</p><p>${near ? `Or possibly <a href="#${near.id}">${esc(near.title)}</a>.` : 'Jasperpedia covers one person, and does so in full. If it is not here, it has not happened to Jasper Sands.'}</p>`);
@@ -733,6 +765,7 @@
     if (innerWidth >= 1380) {
       root.classList.remove('look-hidden');
       keep('panel', 'shown');
+      room();
       lookBtn.setAttribute('aria-expanded', 'true');
       $('input', look).focus({ preventScroll: true });
       return;
@@ -746,6 +779,7 @@
     if (innerWidth >= 1380) {
       root.classList.add('look-hidden');
       keep('panel', 'hidden');
+      room();
       lookBtn.setAttribute('aria-expanded', 'false');
     }
     closeAll();
@@ -860,6 +894,8 @@
       p = sec && (sec.matches('p') ? sec : sec.matches('.sec-body') ? $('p', sec) : null);
     }
     p ||= $$('.lead > p, .letter > p', art).find(x => x.textContent.length > 20) || $('.lead p', art);
+    // a sentence that only introduces a list says nothing by itself, so such a page brings its own
+    if (art.dataset.preview) p = el(`<p>${art.dataset.preview}</p>`);
     const c = p ? p.cloneNode(true) : null;
     if (c) $$('.ref, .fix, a', c).forEach(n => (n.matches('a') ? n.replaceWith(...n.childNodes) : n.remove()));
     return {
@@ -874,7 +910,7 @@
     const p = previewOf(link);
     if (!p) return;
     card.className = 'card preview' + (p.pic ? '' : ' plain') + (p.pic?.white ? ' white' : '');
-    card.innerHTML = `<a href="#${p.id}" tabindex="-1">${p.pic ? `<span class="card-pic" style="background-image:url('${p.pic.src}')"></span>` : ''}<span class="card-text">${p.html}</span></a>`;
+    card.innerHTML = `<a href="#${p.id}" tabindex="-1">${p.pic ? `<span class="card-pic${kind(p.pic)}" style="background-image:url('${p.pic.src}')"></span>` : ''}<span class="card-text">${p.html}</span></a>`;
     card.hidden = false;
     cardFor = link;
     place(link);
@@ -938,7 +974,7 @@
         closeAll(sheet);
         returnTo = a;
         sheet.setAttribute('aria-label', 'Preview of ' + p.title);
-        sheet.innerHTML = `<div class="sheet-head"><b>${esc(p.title)}</b><button type="button" class="icon-btn">${icon('close')}<span class="sr">Close</span></button></div><div class="sheet-body with-pic">${p.pic ? `<span class="sheet-pic${p.pic.white ? ' white' : ''}" style="background-image:url('${p.pic.src}')"></span>` : ''}<div>${p.html}</div></div><p class="sheet-foot"><a class="btn go" href="#${p.id}">Continue reading</a></p>`;
+        sheet.innerHTML = `<div class="sheet-head"><b>${esc(p.title)}</b><button type="button" class="icon-btn">${icon('close')}<span class="sr">Close</span></button></div><div class="sheet-body with-pic">${p.pic ? `<span class="sheet-pic${p.pic.white ? ' white' : ''}${kind(p.pic)}" style="background-image:url('${p.pic.src}')"></span>` : ''}<div>${p.html}</div></div><p class="sheet-foot"><a class="btn go" href="#${p.id}">Continue reading</a></p>`;
         sheet.hidden = false;
         $('button', sheet).onclick = () => closeAll();
       }, 430);
@@ -968,8 +1004,8 @@
   let toastTimer = 0;
   const toast = el('<div class="toast" role="status" aria-live="polite"></div>');
   document.body.append(toast);
-  function notify(text) {
-    toast.innerHTML = `${icon('lock')}<span>${esc(text)}</span>`;
+  function notify(text, picture = 'lock') {
+    toast.innerHTML = `${icon(picture)}<span>${esc(text)}</span>`;
     toast.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('on'), 5200);
@@ -1143,10 +1179,26 @@
     r.onchange = () => {
       root.dataset[r.name] = r.value;
       keep(r.name, r.value);
+      room();
       track();
     };
   }
   for (const k of ['text', 'width', 'color']) if (looks[k]) root.dataset[k] = looks[k];
+  // where the window has no room to spare, both widths are the same and there is nothing to choose
+  function room() {
+    if (phone.matches) return;
+    const wide = root.dataset.width,
+      measure = w => {
+        root.dataset.width = w;
+        return $('.page', current).offsetWidth;
+      };
+    $('.look-width').classList.toggle('full', measure('wide') - measure('standard') < 24);
+    root.dataset.width = wide || 'standard';
+  }
+  addEventListener('resize', () => {
+    clearTimeout(room.timer);
+    room.timer = setTimeout(room, 150);
+  });
   lookBtn.setAttribute('aria-expanded', pinned());
 
   /* ---------- the personal appeal ---------- */
@@ -1158,23 +1210,29 @@
     notice.classList.toggle('show', !off);
     if (off) return;
     const lead = $('.lead', a);
-    if (phone.matches && lead && !a.classList.contains('is-main')) lead.after(notice);
-    else $('.page', a).prepend(notice);
+    if (phone.matches && lead && !a.classList.contains('is-main')) {
+      // never between a sentence that ends in a colon and the list that follows it
+      const last = lead.lastElementChild;
+      if (/:\s*$/.test(last.textContent)) last.before(notice);
+      else lead.after(notice);
+    } else $('.page', a).prepend(notice);
   }
   $('.notice-close').onclick = () => {
     keep('appeal', 'read');
     notice.classList.remove('show');
-    notify('The appeal has been hidden. It can still be found under Hire.');
+    notify('The appeal has been hidden. It can still be found in the main menu.', 'info');
   };
 
   for (const box of $$('.navbox:not(.authority)')) {
-    const b = el('<button class="navbox-btn" type="button" aria-expanded="true">hide</button>');
-    $('.navbox-head', box).append(b);
-    b.onclick = () => {
-      const shut = box.classList.toggle('shut');
+    const b = el('<button class="navbox-btn" type="button"></button>');
+    const set = shut => {
+      box.classList.toggle('shut', shut);
       b.textContent = shut ? 'show' : 'hide';
       b.setAttribute('aria-expanded', !shut);
     };
+    $('.navbox-head', box).append(b);
+    b.onclick = () => set(!box.classList.contains('shut'));
+    set(phone.matches);
   }
 
   /* ---------- tables that sort ---------- */

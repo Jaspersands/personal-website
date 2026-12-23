@@ -12,14 +12,25 @@ const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 async function read(m, note) {
   const me = ++busy; title.textContent = note || 'Measuring.'; line.textContent = '';
   if (calm.matches) rows(m, 128); else await new Promise(done => { const t0 = performance.now(); (function go(t) { if (me !== busy) return done(); const k = Math.min(128, Math.floor((t - t0) / 1100 * 128)); rows(m, Math.max(0, k)); k < 128 ? requestAnimationFrame(go) : done(); })(t0); });
-  if (me !== busy) return; const q = await csm.screen(m); if (me !== busy) return;
+  if (me !== busy) return; if (!csm) { title.textContent = 'One moment.'; line.textContent = 'The network is about a megabyte.'; csm = await net; if (me !== busy) return; }
+  const q = await csm.screen(m); if (me !== busy) return;
   if (q.clean < .5) { title.textContent = 'The network won’t count this one.'; line.textContent = q.unstable > q.unclear ? 'Something jumped halfway through.' : 'Too murky to tell.'; return; }
   const r = await csm.count(m); if (me !== busy) return; ctx.lineWidth = 3; ctx.strokeStyle = '#E4312B'; ctx.lineCap = 'round'; for (const l of r.lines) { ctx.beginPath(); ctx.moveTo(l.xs * 4, l.ys * 4); ctx.lineTo(l.xe * 4, l.ye * 4); ctx.stroke(); }
   title.textContent = r.n === 1 ? 'One stripe, so one electron.' : `${words[r.n] || r.n} stripes, so ${(words[r.n] || String(r.n)).toLowerCase()} electrons.`; line.textContent = r.classical === r.n ? 'The old-fashioned counter agrees.' : `The old-fashioned counter says ${r.classical}.`;
 }
-async function measureMap(kind) { map = csm.newMap(kind); await read(map); }
-fresh.addEventListener('click', () => csm && measureMap(Math.random() < .8 ? 'clean' : undefined)); bump.addEventListener('click', () => { if (!csm || !map) return; const row = 28 + Math.floor(Math.random() * 70); map = csm.jump(map, row, (Math.random() < .5 ? -1 : 1) * (9 + Math.random() * 8)); read(map, 'Bumped.'); });
-new IntersectionObserver(async (l, me) => { if (!l.some(x => x.isIntersecting)) return; me.disconnect(); try { for (const f of ['csm-gen', 'csm-decode', 'csm-client']) await script(`csm/${f}.js`); csm = await window.CSM.create('csm/'); await measureMap('clean'); } catch (e) { console.warn(e); title.textContent = 'The network didn’t load.'; line.textContent = 'It is about a megabyte, and it lost this time.'; box.querySelector('.buttons').hidden = true; } }, { rootMargin: '70% 0px' }).observe(box);
+/* A map needs only the little generator, so it can be measured at once; the reading waits for the network. */
+let G = null, rng = null, net = null;
+const failed = e => { console.warn(e); busy++; title.textContent = 'The network didn’t load.'; line.textContent = 'It’s about a megabyte. Reloading the page usually gets it.'; box.querySelector('.buttons').hidden = true; };
+const measure = kind => { map = csm ? csm.newMap(kind) : G.generate(rng, kind || 'clean'); read(map).catch(failed); };
+fresh.addEventListener('click', () => G && measure(Math.random() < .8 ? 'clean' : undefined));
+bump.addEventListener('click', () => { if (!map) return; const row = 28 + Math.floor(Math.random() * 70), dx = (Math.random() < .5 ? -1 : 1) * Math.round(9 + Math.random() * 8); map = { img: G.injectJump(map.img, row, dx), label: { ...map.label, unstable: true } }; read(map, 'Bumped.').catch(failed); });
+new IntersectionObserver(async (l, me) => {
+  if (!l.some(x => x.isIntersecting)) return; me.disconnect();
+  try {
+    await script('csm/csm-gen.js'); G = window.CSMGen; rng = G.makeRng((Date.now() & 0xffffff) ^ 0x5eed);
+    net = (async () => { for (const f of ['csm-decode', 'csm-client']) await script(`csm/${f}.js`); return window.CSM.create('csm/'); })(); net.catch(() => {}); measure('clean');
+  } catch (e) { failed(e); }
+}, { rootMargin: '70% 0px' }).observe(box);
 
 /* ---------- the chart: move over it to read a value ---------- */
 const chart = $('#chart'), svg = $('svg', chart), readout = $('.read', chart), probe = $('.probe', chart), XS = [48, 106, 164, 222, 280, 338], CU = ['0.006', '0.288', '0.703', '0.775', '0.794', '0.790'], IN = ['0.003', '0.222', '0.549', '0.607', '0.612', null];

@@ -61,15 +61,17 @@
     ice(g) { shards(g, 26, 3, .42, .92); }
   };
 
+  /* broken glass: every pixel takes the colour of its nearest seed. Flat arrays and no Math.hypot, so a phone does not notice. */
   function shards(g, size, seed, d0, d1) {
-    const r = seeded(seed), nx = Math.ceil(W / size) + 2, ny = Math.ceil(H / size) + 2, P = [];
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) P.push([(i - 1 + .08 + .84 * r()) * size, (j - 1 + .08 + .84 * r()) * size, r() * 256, (d0 + (d1 - d0) * r()) * 255, r() * 255]);
-    const im = g.createImageData(W, H), d = im.data;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const ci = Math.floor(x / size) + 1, cj = Math.floor(y / size) + 1; let b = 1e9, q = P[0];
-      for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) { const p = P[j * nx + i]; if (!p) continue; const e = Math.abs(p[0] - x) * .35 + Math.hypot(p[0] - x, p[1] - y); if (e < b) { b = e; q = p; } }
-      const k = (y * W + x) * 4; d[k] = q[2]; d[k + 1] = q[3]; d[k + 2] = q[4]; d[k + 3] = 255;
-    }
+    const r = seeded(seed), nx = Math.ceil(W / size) + 2, ny = Math.ceil(H / size) + 2, n = nx * ny, X = new Float64Array(n), Y = new Float64Array(n), C = new Uint32Array(n);
+    const byte = v => Math.min(255, Math.max(0, Math.round(v)));
+    for (let j = 0, p = 0; j < ny; j++) for (let i = 0; i < nx; i++, p++) { X[p] = (i - 1 + .08 + .84 * r()) * size; Y[p] = (j - 1 + .08 + .84 * r()) * size; C[p] = (byte(r() * 256) | byte((d0 + (d1 - d0) * r()) * 255) << 8 | byte(r() * 255) << 16 | 255 << 24) >>> 0; }
+    const im = g.createImageData(W, H), d = new Uint32Array(im.data.buffer);
+    for (let y = 0, k = 0; y < H; y++) { const row = Math.floor(y / size) * nx; for (let x = 0; x < W; x++, k++) {
+      let b = 1e9, q = 0; const c0 = row + Math.floor(x / size);
+      for (let j = 0; j < 3; j++) for (let i = 0, p = c0 + j * nx; i < 3; i++, p++) { if (p >= n) break; const u = X[p] > x ? X[p] - x : x - X[p]; if (u >= b) continue; const v = Y[p] - y, e = u * .35 + Math.sqrt(u * u + v * v); if (e < b) { b = e; q = p; } }
+      d[k] = C[q];
+    } }
     g.putImageData(im, 0, 0);
   }
 
@@ -78,7 +80,7 @@
     gold:    { metal: [1.00, .77, .30], lean: .00, colour: 1.05, rough: .15, tint: .62 },
     lattice: { metal: [.96, .97, 1.0], lean: .05, colour: 1.1, rough: .26, tint: .0 },
     dots:    { metal: [.93, .95, .98], lean: .00, colour: 1.1, rough: .30, tint: .0 },
-    streaks: { metal: [.88, .92, .97], lean: .14, colour: .95, rough: .24, tint: .0 },
+    streaks: { metal: [.90, .94, .99], lean: -.15, colour: 1.12, rough: .24, tint: .0 },
     ice:     { metal: [.72, 1.0, .46], lean: .50, colour: .95, rough: .20, tint: .0 }
   };
 
@@ -109,7 +111,7 @@
   void main(){
     vec3 m=texture2D(map,v).rgb; vec2 p=(v-.5)*vec2(1.,1.4);
     float gold=step(.1,k.w), ang=m.r*3.14159265*256./255.;
-    float id=floor(m.b*255.+.5); vec2 lean=(vec2(hash(id+1.),hash(id+77.))-.5)*k.x;
+    float id=floor(m.b*255.+.5); vec2 lean=k.x<0.?vec2(m.b-.5,.5*sin(m.b*11.))*-k.x:(vec2(hash(id+1.),hash(id+77.))-.5)*k.x; // below zero: leans that blend, so long edges stay smooth
     vec2 n=tilt*vec2(.58,.52)+lean;                                   // which way this fleck faces
     float base=clamp(room(2.*n-p*.62),.12,1.5);                       // the room, mirrored in it
     vec3 c=metal*mix(vec3(1.),metal,k.w*.8)*mix(.50+.50*base,.30+.60*base,gold);
@@ -148,7 +150,7 @@
       const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); maps[name](g);
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
-      for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
+      for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, stock[name].lean < 0 ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_MAG_FILTER, stock[name].lean < 0 ? gl.LINEAR : gl.NEAREST]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
       return tex[name] = t;
     }
     return {
@@ -161,7 +163,7 @@
         const s = stock[name]; gl.uniform3fv(uM, s.metal); gl.uniform4f(uK, s.lean, s.colour, s.rough, s.tint);
         this.draw(0, 0); if (cv.parentNode !== slot) slot.appendChild(cv); return true;
       },
-      warm(name) { if (!lost && maps[name]) texture(name); },            // work the map out ahead of time
+      warm(name) { if (lost || !maps[name] || tex[name]) return; texture(name); if (kind) gl.bindTexture(gl.TEXTURE_2D, tex[kind]); },   // work a map out ahead of time, then hand the card on show its own back
       hide() { kind = null; cv.remove(); },
       draw(x, y) { if (!kind || lost) return; gl.uniform2f(uT, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     };

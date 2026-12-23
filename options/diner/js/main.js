@@ -40,6 +40,12 @@
     const E = [...box.children[2].children].filter(n => n.textContent === 'E' || n.textContent === 'O'); if (E[0]) E[E.length - 1].classList.add('red');
     const S = [...box.children[1].children, ...box.children[2].children].filter(n => /[SNHO]/.test(n.textContent) && !n.classList.contains('red')); if (S[0]) S[S.length - 1].classList.add('turned');
   }
+  // the light outside the window: how high the sun is over Sydney, right now
+  function sky() {
+    const D = Math.PI / 180, d = Date.now() / 864e5 - 10957.5, g = (357.529 + .98560028 * d) * D, q = 280.459 + .98564736 * d, L = (q + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * D, e = 23.439 * D, ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e) * Math.sin(L));
+    const H = ((18.697374558 + 24.06570982441908 * d) % 24 * 15 + 151.21) * D - ra, lat = -33.87 * D, up = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(H)) / D; $('view').dataset.sky = up > 7 ? 'day' : up > -6 ? 'edge' : 'night';
+  }
+  try { sky(); setInterval(() => { if (!document.hidden) sky(); }, 3e5); } catch (e) { /* daytime, then */ }
   sign(true); (function tick() { setTimeout(() => { if (!document.hidden) sign(); tick(); }, 60000 - Date.now() % 60000 + 60); })(); document.addEventListener('visibilitychange', () => { if (!document.hidden) sign(); });
 
   /* ── getting around ── */
@@ -49,7 +55,26 @@
   jump.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); jump.close(); const id = a.hash.slice(1); goTo(id); setHash(id); } });
   document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); });
   const links = [...document.querySelectorAll('.counter__links a')], spots = links.map(a => document.getElementById(a.hash.slice(1)));
-  if (window.IntersectionObserver) { const seen = new Set(), io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); let hit = -1; spots.forEach((s, i) => { if (seen.has(s)) hit = i; }); links.forEach((a, i) => i === hit ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }, { rootMargin: '-45% 0px -50% 0px' }); spots.forEach(s => s && io.observe(s)); }
+  if (window.IntersectionObserver) { const seen = new Set(), io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); let hit = -1; spots.forEach((s, i) => { if (seen.has(s)) hit = i; }); links.forEach((a, i) => i === hit ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }, { rootMargin: '-30% 0px -65% 0px' }); spots.forEach(s => s && io.observe(s)); }
+
+  /* the bell on the counter: rings, then takes you to the cook */
+  $('ring').addEventListener('click', e => { e.preventDefault(); const r = $('ring'); Kitchen.bell(); const go = () => { goTo('hire'); setHash('hire'); }; if (calm.matches) return go(); r.classList.remove('rung'); void r.offsetWidth; r.classList.add('rung'); setTimeout(go, 480); });
+
+  /* ── an air bubble under the plastic. It runs away from your finger. Get it to the edge and it's out ── */
+  (function () {
+    const b = $('bubble'), sheet = b.closest('.sheet'), R = 34; let x = 0, y = 0, vx = 0, vy = 0, raf = 0, px = 0, py = 0;
+    function draw() {
+      const v = Math.hypot(vx, vy), k = Math.min(.42, v * .035), a = Math.atan2(vy, vx); b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(2)}rad) scale(${(1 + k).toFixed(3)},${(1 - k * .7).toFixed(3)}) rotate(${(-a).toFixed(2)}rad)`;
+      const cx = b.offsetLeft + 30 + x, cy = b.offsetTop + 23 + y; if (cx < 24 || cy < 24 || cx > sheet.offsetWidth - 24 || cy > sheet.offsetHeight - 24) { b.classList.add('out'); Kitchen.rip(.25); setTimeout(() => b.remove(), 200); sheet.removeEventListener('pointermove', push); return; }
+      if (v > .25) { vx *= .84; vy *= .84; x += vx; y += vy; raf = requestAnimationFrame(draw); } else { vx = vy = raf = 0; if (k) b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; }
+    }
+    function push(e) {
+      const r = sheet.getBoundingClientRect(); let dx = r.left + b.offsetLeft + 30 + x - e.clientX, dy = r.top + b.offsetTop + 23 + y - e.clientY; const d = Math.hypot(dx, dy); if (d < R) {
+        if (d < 5) { dx = e.clientX - px || 1; dy = e.clientY - py; } const n = Math.hypot(dx, dy) || 1, f = (R - d) * .5; x += dx / n * f; y += dy / n * f; vx = dx / n * Math.min(9, f * .6); vy = dy / n * Math.min(9, f * .6); if (!raf) raf = requestAnimationFrame(draw);
+      } px = e.clientX; py = e.clientY;
+    }
+    sheet.addEventListener('pointermove', push); b.addEventListener('pointerdown', e => { px = e.clientX - 1; py = e.clientY; if (e.pointerType !== 'mouse') { try { b.setPointerCapture(e.pointerId); } catch (x) { /* fine */ } } push(e); });
+  })();
 
   /* a wrong turn */
   function lost() { const h = decodeURIComponent(location.hash.slice(1)); if (!h || h === 'picky' || document.getElementById(h)) { $('lost').hidden = true; return; } $('lost-what').textContent = h.replace(/[-_]+/g, ' ').slice(0, 40); $('lost').hidden = false; }
@@ -66,7 +91,7 @@
   closer.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); }); closer.addEventListener('close', () => regs[at].querySelector('button').focus({ preventScroll: true }));
 
   /* ── kitchen noise, off until somebody asks for it ── */
-  let ac = null, noise = null, pourNode = null; const sw = $('sound'), on = () => sw.getAttribute('aria-checked') === 'true';
+  let ac = null, noise = null, pourNode = null; let loud = false; const switches = document.querySelectorAll('[data-noise]'), on = () => loud, flick = v => { loud = v; switches.forEach(b => b.setAttribute('aria-checked', v)); };
   function air() { if (!noise) { noise = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate); const d = noise.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b = b * .92 + w * .08; d[i] = w * .4 + b * 2.4; } } const s = ac.createBufferSource(); s.buffer = noise; s.loop = true; return s; }
   function hiss(f0, f1, q, vol, dur, flutter) { if (!ac) return; const t = ac.currentTime, s = air(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); if (flutter) for (let u = .03; u < dur; u += .021 + Math.random() * .03) g.gain.linearRampToValueAtTime(vol * (Math.random() < .5 ? .12 : 1), t + u); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(f); f.connect(g); g.connect(ac.destination); s.start(t, Math.random()); s.stop(t + dur + .02); }
   window.Kitchen = {
@@ -75,5 +100,5 @@
     wipe() { if (on()) hiss(1800, 2600, .8, .10, 1.2); }, rip(k) { if (on()) hiss(3200, 1500, .7, .3 * (k || 1), .34, true); }, scribble() { if (on()) hiss(4200, 5200, 2.5, .09, .5, true); },
     bell() { if (!on() || !ac) return; const t = ac.currentTime; for (const [f, v, d] of [[2093, .20, 1.9], [5274, .07, .9], [3951, .05, 1.2], [8372, .03, .4]]) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0004, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d); } }
   };
-  sw.addEventListener('click', () => { const v = !on(); sw.setAttribute('aria-checked', v); if (v) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); Kitchen.bell(); } catch (e) { sw.setAttribute('aria-checked', 'false'); } } });
+  switches.forEach(b => b.addEventListener('click', () => { flick(!loud); if (!loud) return Kitchen.pour(false); try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); Kitchen.bell(); } catch (e) { flick(false); } }));
 })();

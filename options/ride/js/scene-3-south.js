@@ -72,14 +72,14 @@
 
   /* ================= the place ================= */
   const W = [O - 1, E + 2, 6];
-  title([{ t: 'Savannah to', s: 0.6 }, { t: 'Los Angeles', s: 0.6 }, { t: '2019', s: 0.38, gap: 0.12 }], O - 2.6, 0.2, 0.14, [O + 0.5, O + 9, 1.8], { wide: 0.42, Xd: O - 10, yD: 0.12, lh: 1.2 });
+  title([{ t: 'Savannah to', s: 0.6 }, { t: 'Los Angeles', s: 0.6 }, { t: '2019', s: 0.38, gap: 0.12 }], 0, 0, 0.37, [O + 0.6, O + 9.2, 1.4], { over: 1, wide: 0.42, yD: 0.05, lh: 1.2, shade: 0.95 });
   cloud('haze', O + 4, 0.05, 0.62, 1.1, W); cloud('haze', O + 52, 0.05, 0.48, 1.2, W, { v: 1 }); cloud('haze', O - 34, 0.05, 0.42, 1, W, { v: 2 }); cloud('puff', O + 24, 0.04, 0.26, 0.9, W, { v: 1 });
   for (let i = 0; i < 9; i++) { put('gladetree', O - 70 + i * 30, 0.11, { v: i % 3, win: W, s: 1 }); put('gladetree', O - 40 + i * 19, 0.19, { v: (i + 1) % 3, win: W, s: 0.72 }); }
   for (let i = 0; i < 12; i++) put('pinetall', O - 6 + i * 3.6 + hash(i) * 2, 0.27 + hash(i * 3) * 0.1, { v: i, win: [O - 16, O + 44, 5], s: 0.82 });
   /* the avenue */
   put('liveoak', O + 2.4, 0.5, { v: 0, s: 0.78 }); put('liveoak', O + 8.8, 0.72, { v: 1, s: 0.7 }); put('liveoak', O + 18.4, 0.56, { v: 0, s: 0.78 }); put('liveoak', O + 27.4, 0.74, { v: 1, s: 0.66 });
   for (let i = 0; i < 6; i++) put('fence', O - 3.6 + i * 4.1, 0.8, {});
-  put('marker', O + 13.8, 0.835, { s: 1.02, only: 'tall' }); put('stand', O + 25.2, 0.8, { s: 0.92, Xd: O + 24.6 });
+  put('marker', O + 13.8, 0.835, { s: 1.02, only: 'tall' }); put('stand', O + 24.5, 0.8, { s: 0.78, Xd: O + 21.8, sd: 0.92 });
   /* shade on the road under the trees */
   paint(0.99, O - 8, O + 34, (ctx, V) => { ctx.fillStyle = css(mix(V.P.shade, [0, 0.05, 0.1], 0.35), 0.3); for (const [X, w] of [[8.8, 5], [2.4, 3.4], [18.4, 3.4], [27.4, 4.4]]) for (let i = 0; i < 11; i++) { const q = hash(i * 3 + X), x = O + X + (q * 2 - 1) * w, f = lerp(0.88, 1.1, hash(i * 7 + X)); ctx.beginPath(); ctx.ellipse(V.x(x, f), V.y(x, f), (0.35 + q * 0.6) * V.U, 0.045 * V.U, 0, 0, TAU); ctx.fill(); } });
 
@@ -102,7 +102,7 @@
 
   /* swamp water on this side too, with a pair of eyes in it */
   paint(1.121, O + 14, E + 12, (ctx, V, w) => {
-    const D = 0.3, f0 = 1.17, wy = (f) => V.yh + V.g * f + (V.c + D) * V.U * f; ctx.save(); ctx.beginPath(); ctx.moveTo(V.x(S0, f0), wy(f0)); ctx.lineTo(V.x(S1, f0), wy(f0)); ctx.lineTo(V.x(S1, 3.6), wy(3.6)); ctx.lineTo(V.x(S0, 3.6), wy(3.6)); ctx.closePath();
+    const D = 0.3, f0 = 1.17, wy = (f) => V.yh + V.g * f + (V.c + D) * V.U * f; ctx.save(); R.pool(ctx, V, S0 - 0.16, S1 + 0.16, 0.06, f0, 0.4, 5); ctx.fillStyle = css(mix(V.P.front, V.P.shade, 0.35)); ctx.fill(); R.pool(ctx, V, S0, S1, D, f0, 0.4, 5);
     const gr = ctx.createLinearGradient(0, wy(f0), 0, V.H); gr.addColorStop(0, css(mix(V.P.w0, V.P.w1, 0.55))); gr.addColorStop(0.5, css(V.P.w1)); gr.addColorStop(1, css(mix(V.P.w1, V.P.front, 0.6))); ctx.fillStyle = gr; ctx.fill(); ctx.clip(); R.mirrorRider(ctx, V, D, 0.36);
     for (let i = 0; i < 34; i++) { const f = 1 / lerp(1 / f0, 1 / 3.4, hash(i * 5.7 + 2)), X = lerp(S0, S1, hash(i * 2.3 + 1)), x = V.x(X, f), rx = (0.3 + 0.8 * hash(i)) * V.U * f; if (x < -rx || x > V.W + rx) continue; ctx.fillStyle = R.painter(V.P, 1)(i % 3 ? '#A9C24F' : '#86A845', 0.95); ctx.beginPath(); ctx.ellipse(x, wy(f), rx, rx * 0.11, 0, 0, TAU); ctx.fill(); }
     ripples(ctx, V, wy(f0) + 4, V.H, 18, 9, css(mix(V.P.w0, [1, 1, 1], 0.4)), 0.3); ctx.restore();

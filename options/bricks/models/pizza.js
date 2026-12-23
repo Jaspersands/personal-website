@@ -49,10 +49,10 @@
   const string = (r, side, sag) => {                    // cheese, between the cut edge of the pizza and the slice
     const t = side * (HALF + 0.3) * RAD, p = [r * Math.cos(t), r * Math.sin(t)], q = [p[0] + out, p[1] * 0.9], w = ([x, z]) => [C + x * d[0] - z * d[1], C + x * d[1] + z * d[0]];
     const a = w(p), b = w(q);
-    return ['hose', 'cheese', a[0], 4.8, a[1], { path: [[0, 0, 0], [(b[0] - a[0]) * 0.45, 0.3 - sag, (b[1] - a[1]) * 0.45], [b[0] - a[0], 0.95, b[1] - a[1]]], r: [0.13, 0.12, 0.11, 0.1, 0.085, 0.07, 0.06, 0.055, 0.05, 0.055, 0.06, 0.07, 0.085, 0.1, 0.11, 0.12, 0.13], bend: 8 }];
+    return ['hose', 'cheese', a[0], 4.8, a[1], { tag: 'string', path: [[0, 0, 0], [(b[0] - a[0]) * 0.45, 0.3 - sag, (b[1] - a[1]) * 0.45], [b[0] - a[0], 0.95, b[1] - a[1]]], r: [0.13, 0.12, 0.11, 0.1, 0.085, 0.07, 0.06, 0.055, 0.05, 0.055, 0.06, 0.07, 0.085, 0.1, 0.11, 0.12, 0.13], bend: 8 }];
   };
   steps.push({ say: 'Pull one out. Mind the strings.', move: { slice0: [out * d[0], 1.05, out * d[1]] }, bricks: [
-    ['custom', 'silver', C + out * d[0], 5.35, C + out * d[1], { rot: [0, -45, 0], paint: 'black', from: [5, 0, 5], key: ' server', draw(m) {
+    ['custom', 'silver', C + out * d[0], 5.35, C + out * d[1], { rot: [0, -45, 0], paint: 'black', from: [5, 0, 5], tag: 'server', key: ' server', draw(m) {
       m.extrude([[1.6, -0.75], [6.4, -2.45], [7.2, -1.5], [7.2, 1.5], [6.4, 2.45], [1.6, 0.75]], 0, 0.16); m.tube([[7.1, 0.08, 0], [8.1, 0.3, 0], [8.6, 0.42, 0]], 0.17, { seg: 12 });
       m.tube([[8.5, 0.42, 0], [11.4, 0.62, 0]], 0.36, { seg: 16, c: 1 });
     } }],

@@ -35,7 +35,7 @@
   function drawPad(fresh) {
     const big = innerWidth >= 1380, show = picks.slice(big ? -8 : -5); padLines.replaceChildren();
     if (!picks.length) { const l = el('span', 'pen'); padLines.append(l); Pen.write(l, big ? '1 WATER' : 'WATER', { fit: 'xMin' }); }
-    show.forEach((k, i) => { const l = el('span', 'pen'); padLines.append(l); Pen.write(l, MENU[k].code, { fit: 'xMin', animate: fresh && i === show.length - 1, delay: 120 }); });
+    show.forEach((k, i) => { const l = el('span', 'pen'); padLines.append(l); Pen.write(l, MENU[k].code, { fit: 'xMin', min: big ? 128 : 0, animate: fresh && i === show.length - 1, delay: 120 }); });
     if (picks.length) pad.dataset.count = picks.length; else delete pad.dataset.count;
     $('pad-count').textContent = picks.length ? `, ${picks.length} ${picks.length === 1 ? 'item' : 'items'}` : ', empty';
   }
@@ -46,10 +46,11 @@
     let t = 0; const go = (n, text, o) => { t = Math.max(t, Pen.write(n, text, Object.assign({ animate, delay: t }, o)) || 0); };
     lines.replaceChildren(); order.hidden = true; lines.hidden = sum.hidden = false; $('order-up').hidden = $('tear').hidden = false; $('order-up').textContent = 'Order up';
     if (!picks.length) { const li = el('li'), a = el('span', 'pen'), b = el('span', 'pen pen--amt'); li.append(el('span', 'vh', 'One water, no charge. Nothing ordered yet.'), a, b); lines.append(li); go(a, '1 WATER', { fit: 'xMin' }); go(b, 'N/C', { fit: 'xMax' }); }
+    const hurry = Math.max(1, picks.reduce((n, k) => n + MENU[k].code.length + 3, 0) / 26), quick = { speed: 1.1 * hurry, least: 26 / hurry, gap: 16 / hurry };      // a long order gets written faster
     for (const k of picks) {
       const m = MENU[k], li = el('li'), a = el('span', 'pen'), b = el('span', 'pen pen--amt'), x = el('button');
       x.type = 'button'; x.setAttribute('aria-label', `Cross out ${m.name}`); x.onclick = () => { toggle(k); drawCheck(false); (lines.querySelector('button') || $('order-up')).focus(); };
-      li.append(a, b, x); lines.append(li); go(a, m.code, { fit: 'xMin', speed: 1.1 }); go(b, fmt(m.amt), { fit: 'xMax', speed: 1.1 });
+      li.append(a, b, x); lines.append(li); go(a, m.code, { fit: 'xMin', ...quick }); go(b, fmt(m.amt), { fit: 'xMax', ...quick });
     }
     const total = picks.reduce((s, k) => s + (typeof MENU[k].amt === 'number' ? MENU[k].amt : 0), 0), noise = Math.round(total * .032);
     sum.replaceChildren(sumRow('Subtotal', fmt(total), '', { animate, delay: t }), sumRow('Noise, 3.2%', fmt(noise), '', { animate, delay: t + 260 }), sumRow('You owe', '$0', 'due', { animate, delay: t + 620, speed: .12 }));

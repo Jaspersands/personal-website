@@ -82,6 +82,7 @@
 
     /* ----- layout ----- */
     function size(width, height) {
+      zoomAnim = hemAnim = null; zoom = hem = 1;                               // a zoom towards the old size has nowhere to go
       w = width; h = height; dpr = Math.min(2, root.devicePixelRatio || 1);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
@@ -379,13 +380,13 @@
       const whites = [], pupils = [];
       lit.forEach((e, i) => {
         const age = T - e.at; if (age < 0) return;
-        const shutting = e.shut && T >= e.shut ? clamp((T - e.shut) / 140, 0, 1) : 0;
+        const shutting = e.shut && T >= e.shut ? (still() ? 1 : clamp((T - e.shut) / 140, 0, 1)) : 0;
         if (shutting >= 1) { lit.delete(i); return; }
         let open = still() ? 1 : clamp(easeBack(clamp((age - 60) / 220, 0, 1)), 0, 1.15); open *= 1 - shutting;
         const c = checks[i], [mx, my] = mid(c);
         // It knows one of its corners is wrong. It doesn't know which one, so it keeps checking.
         if (T > e.turn) { e.corner = still() ? e.corner : (e.corner + 1 + Math.floor(Math.random() * (c.knots.length - 1 || 1))) % c.knots.length; e.turn = T + 380 + Math.random() * 520; if (!still() && Math.random() < 0.16) e.blink = T; }
-        const k = c.knots[e.corner], L = Math.hypot(px[k] - mx, py[k] - my) || 1, gx = (px[k] - mx) / L, gy = (py[k] - my) / L, f = Math.min(1, dt * 16);
+        const k = c.knots[e.corner], L = Math.hypot(px[k] - mx, py[k] - my) || 1, gx = (px[k] - mx) / L, gy = (py[k] - my) / L, f = still() ? 1 : Math.min(1, dt * 16);
         e.lx += (gx - e.lx) * f; e.ly += (gy - e.ly) * f;
         if (e.blink) { const b = (T - e.blink) / 160; if (b >= 1) e.blink = 0; else open *= Math.abs(Math.cos(Math.PI * b)); }
         const moon = !!c.side; let ex = mx, ey = my, r = T0 * (moon ? 0.145 : 0.185), gap = T0 * (moon ? 0.155 : 0.2);
@@ -424,7 +425,7 @@
       drawErrors(T); if (mending) drawStitches(T); drawEyes(T, dt); drawPointers();
       if (o.after) o.after(ctx, T, api);
       let popping = false; for (let q = 0; q < n && !popping; q++) if (err[q] && T - popAt[q] < 240) popping = true;
-      if (onscreen && !document.hidden && (energy > 1e-5 || gusts.length || mending || lit.size || swapAnim || zoomAnim || hemAnim || press || popping || (o.busy && o.busy()))) wake();
+      if (onscreen && !document.hidden && (energy > 1e-5 || gusts.length || mending || (lit.size && !still()) || swapAnim || zoomAnim || hemAnim || press || popping || (o.busy && o.busy()))) wake();
       else energy = 0;
     }
     function wake() { if (!raf && onscreen && !document.hidden) { if (now() - last > 100) last = now() - 16; raf = requestAnimationFrame(frame); } }

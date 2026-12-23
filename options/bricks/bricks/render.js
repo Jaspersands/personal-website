@@ -152,7 +152,7 @@
   /* a brick: [name, colour, x, y, z, options]. x and z count studs, y counts plates.
      options: turn (quarter turns), rot [x,y,z] in degrees, paint (second colour), at 'middle' for things placed by their centre,
      tag (so a toy can find it), from (where it flies in from), any size options of the piece itself. */
-  const OWN = new Set(['turn', 'rot', 'paint', 'tag', 'from', 'lift', 'late', 'group', 'mid']);
+  const OWN = new Set(['turn', 'rot', 'paint', 'tag', 'from', 'lift', 'late', 'group', 'mid', 'kind']);
   function place(b) {
     const [name, colour, x, y, z] = b, o = b[5] || {}, size = {};
     let any = false; for (const k in o) if (!OWN.has(k)) { size[k] = o[k]; any = true; }
@@ -193,6 +193,7 @@
       for (const e of p.cond) line(e[0], e[1], e[2], e[3], 1, c0);
       for (const e of p.wire) line(e[0], e[1], [0, 1, 0], [0, 1, 0], 3, c0);
       for (const s of p.strokes) for (let i = 0; i < s.path.length - 1; i++) line(s.path[i], s.path[i + 1], s.normal, s.normal, 2, index[s.colour] === undefined ? c1 : index[s.colour], s.width);
+      for (const s of p.strokes) for (const q of s.path) { const w = add(apply(m, q), t); for (let k = 0; k < 3; k++) { if (w[k] < lo[k]) lo[k] = w[k]; if (w[k] > hi[k]) hi[k] = w[k]; } }
       info.push({ id, lo, hi, mid: [0, 1, 2].map(k => (lo[k] + hi[k]) / 2), tag: b.o.tag, group: b.o.group, colour: c0, o: b.o, name: b.name });
     });
     return { V, L, nv: v, nl: l, info };

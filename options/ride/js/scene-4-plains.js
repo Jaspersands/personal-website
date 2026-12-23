@@ -91,7 +91,7 @@
     ctx.fillStyle = R.painter(V.P, 0.7)('#33353F', 0.4); for (let i = 0; i < 11; i++) { const X = P0 + SP + 1.6 + i * 0.46 + (i > 6 ? 0.8 : 0) + hash(i) * 0.12, t = (X - P0 - SP + 0.39) / SP, gone = clamp((V.cam - X + 1.4) * 0.9 + hash(i) * 0.3, 0, 3), y0 = h - sag * 4 * t * (1 - t) + 0.09, x = V.x(X + gone * (0.8 + hash(i * 3)), f), y = V.y(X, f, y0 + gone * (1.2 + hash(i * 5))), s = V.U * 0.085; if (gone <= 0) { ctx.beginPath(); ctx.ellipse(x, y, s * 0.72, s * 1.05, 0.25, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(x + s * 0.4, y - s * 1.05, s * 0.46, 0, TAU); ctx.fill(); ctx.fillRect(x - s * 0.8, y + s * 0.4, s * 0.4, s * 1.2); } else { const fl = Math.sin(V.t * 14 + i) * s * 1.3; ctx.beginPath(); ctx.moveTo(x - s * 1.8, y - fl); ctx.quadraticCurveTo(x - s * 0.5, y - s * 0.5, x, y); ctx.quadraticCurveTo(x + s * 0.5, y - s * 0.5, x + s * 1.8, y - fl); ctx.quadraticCurveTo(x, y + s * 0.6, x - s * 1.8, y - fl); ctx.fill(); } }
   });
   for (let i = 0; i < 6; i++) put('verse', O + 6.4 + i * 3.25, 0.85, { v: i, order: 2 });
-  put('watertower', O + 47.4, 0.2, { win: [O + 4, E + 18, 6], Xd: O + 50, order: 3 });
+  put('watertower', O + 48.3, 0.2, { win: [O + 4, E + 18, 6], s: 0.45, Xd: O + 38, sd: 0.7, order: 3 });
   for (let i = 0; i < 12; i++) put('verge', O - 1 + i * 4, 0.852, { v: 3 }); for (let i = 0; i < 12; i++) put('verge', O - 0.4 + i * 4, 1.15, { v: 3 });
   /* sunflowers, then more wheat, in your face */
   for (const [f, s, d] of [[1.3, 0.46, 0.4], [1.48, 0.48, 0.42], [1.72, 0.5, 0.44], [2.02, 0.52, 0.46], [2.4, 0.53, 0.46], [2.95, 0.54, 0.46]]) for (let X = O + 25.2 + f * 0.6; X < O + 39.5 - f * 0.8; X += d) put('sunflower', X + hash(X * 3 + f) * 0.2, f, { v: Math.floor(hash(X * 7) * 3), s: s * (0.9 + 0.25 * hash(X * 11)), z: -0.62 });

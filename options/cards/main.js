@@ -16,13 +16,16 @@
   const table = $('#table'), hand = $('#hand'), topSlot = $('.slot.top'), underSlot = $('.slot.under'), stage = $('#hand-stage'), nameEl = $('#hand-name'), finishEl = $('#finish');
 
   /* ---------------------------------------------------------------- ticks on the checklist */
-  let seen = new Set(memory.get('seen', []));
-  function tick(c) { if (c) { seen.add(c.id); memory.set('seen', [...seen]); } $$('.tick').forEach(t => { const k = cards[t.classList[1].slice(5) - 1]; t.style.visibility = k && seen.has(k.id) ? 'visible' : ''; }); root.classList.toggle('complete', seen.size >= N); }
+  let seen = new Set(memory.get('seen', [])), last18 = -1;
+  function tick(c) { if (c && !seen.has(c.id)) { seen.add(c.id); memory.set('seen', [...seen]); if (seen.size === N) last18 = c.i; } $$('.tick').forEach(t => { const k = cards[t.classList[1].slice(5) - 1]; t.style.visibility = k && seen.has(k.id) ? 'visible' : ''; }); root.classList.toggle('complete', seen.size >= N); }
 
   /* ---------------------------------------------------------------- foil */
-  let foil = null, foilTried = false;
+  let foil = null, foilTried = false; const later = window.requestIdleCallback || (f => setTimeout(f, 300));
+  function readyFoil() { if (foilTried || calm.matches || !window.Foil) return; foilTried = true; foil = Foil.create(2); }
+  /* cut all five foils while nobody is looking, so the first shiny card does not stutter */
+  function warmFoil() { readyFoil(); if (!foil) return; const kinds = cards.filter(c => c.foil).map(c => c.foil); let k = 0; const one = () => { if (k < kinds.length) { foil.warm(kinds[k++]); later(one); } }; later(one); }
   function foilOn(c) {
-    if (!foilTried && c && c.foil && !calm.matches && window.Foil) { foilTried = true; foil = Foil.create(2); }
+    if (c && c.foil) readyFoil();
     if (!foil) return; if (!c || !c.foil || calm.matches) { foil.hide(); return; }
     foil.show(c.foil, $('.foil', c.el));
   }
@@ -67,8 +70,9 @@
   cards.forEach(c => $('.stock', c.back).addEventListener('scroll', () => more(c), { passive: true }));
   function caption() {
     const c = cards[cur]; finishEl.textContent = '';
-    if (c.id === 'essays') { const fixed = c.el.classList.contains('fixed'), b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = `<span>${fixed ? 'Put the error back' : 'Correct the error'}</span>`; b.onclick = () => correct(c); finishEl.append(b); if (fixed) finishEl.append(' It was worth more before.'); }
-    else if (side === 'front') finishEl.textContent = c.finish;
+    if (c.id === 'essays') { const fixed = c.el.classList.contains('fixed'), b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = `<span>${fixed ? 'Put the error back' : 'Correct the error'}</span>`; b.onclick = () => correct(c); finishEl.append(b); if (fixed) finishEl.append(Object.assign(document.createElement('span'), { textContent: 'It was worth more before.' })); }
+    else if (c.i === last18) finishEl.textContent = 'That was the last one. You have the whole set.';
+    else if (side === 'front') { const live = foil && foil.ok && !calm.matches; finishEl.textContent = live ? c.finish : c.finish.replace(/ Tilt.*/, ''); if (c.foil && live && mustAsk) finishEl.append(' ', askButton()); }   // a printed foil cannot be tilted, so do not ask
   }
   function correct(c) { if (side === 'back') setSide('front'); c.el.classList.toggle('fixed'); caption(); const b = $('button', finishEl); if (b) b.focus({ preventScroll: true }); }
 
@@ -104,7 +108,7 @@
     let ended = false; const end = () => { if (ended) return; ended = true; a.onfinish = null; a.cancel(); done(); };
     busy = { finish: end }; a.onfinish = end;
   }
-  const next = () => go(wrap(cur + 1), 1), prev = () => go(wrap(cur - 1), -1);
+  const along = d => { if (busy) busy.finish(); if (cur >= 0) go(wrap(cur + d), d); }, next = () => along(1), prev = () => along(-1);   // finish the last throw first, so quick taps all count
 
   const rectTo = (from, to) => `translate(${from.left + from.width / 2 - to.left - to.width / 2}px,${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${from.width / to.width})`;
 
@@ -116,14 +120,14 @@
     const frames = path ? path(slot) : inView ? [{ transform: rectTo({ left: r.left + 5, top: r.top + 5, width: r.width - 10, height: r.height - 10 }, slot) }, { transform: 'none' }] : [{ transform: `translateY(${innerHeight * .4}px) scale(.8)`, opacity: 0 }, { transform: 'none', opacity: 1 }];
     c.el.animate(frames, { duration: path ? 950 : 420, easing: path ? 'linear' : 'cubic-bezier(.25,1.15,.4,1)' });
     const clear = 'rgba(255,143,188,0)', pink = 'rgba(255,143,188,1)'; hand.animate(path ? [{ backgroundColor: clear }, { backgroundColor: clear, offset: .38 }, { backgroundColor: pink, offset: .72 }, { backgroundColor: pink }] : [{ backgroundColor: clear }, { backgroundColor: pink }], { duration: path ? 950 : 260 });
-    const late = path ? 700 : 160; for (const e of [$('.pile'), $('.hand-top'), $('.hand-bar'), finishEl, $('.sun', hand)]) e.animate([{ opacity: 0 }, { opacity: 0, offset: late / (late + 240) }, { opacity: 1 }], { duration: late + 240 });
+    const late = path ? 700 : 160; for (const e of [$('.pile'), $('.hand-top'), $('.hand-bar'), $('.litter'), finishEl, $('.sun', hand)]) e.animate([{ opacity: 0 }, { opacity: 0, offset: late / (late + 240) }, { opacity: 1 }], { duration: late + 240 });
   }
 
   function close() {
     if (cur < 0) return; if (busy) busy.finish(); const c = cards[cur], from = topSlot.getBoundingClientRect(); setUnder(-1); if (foil) foil.hide();
-    setUrl('#set', true); table.inert = false; root.classList.remove('held');
+    setUrl('#binder', true); table.inert = false; root.classList.remove('held');
     let r = c.pocket.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight - 20) { c.pocket.scrollIntoView({ block: 'center' }); r = c.pocket.getBoundingClientRect(); }
-    const done = () => { busy = null; cur = -1; hand.hidden = true; hand.classList.remove('leaving'); putAway(c); const t = lastFocus && lastFocus.isConnected && lastFocus !== document.body && !hand.contains(lastFocus) ? lastFocus : $('.take', c.pocket); t.focus({ preventScroll: true }); };
+    const done = () => { busy = null; cur = -1; hand.hidden = true; hand.classList.remove('leaving'); putAway(c); packWake(); const t = lastFocus && lastFocus.isConnected && lastFocus !== document.body && !hand.contains(lastFocus) ? lastFocus : $('.take', c.pocket); t.focus({ preventScroll: true }); };
     if (calm.matches) return done();
     hand.classList.add('leaving'); if (side === 'back') { S.goal = Math.round(S.goal / 360) * 360; wake(); }
     const a = c.el.animate([{ transform: 'none' }, { transform: rectTo({ left: r.left + 5, top: r.top + 5, width: r.width - 10, height: r.height - 10 }, from) }], { duration: 340, easing: 'cubic-bezier(.5,0,.3,1)' });
@@ -159,8 +163,20 @@
     if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); else if (e.key === 'Escape') close();
     else if (e.key === 'f' || e.key === 'F' || ((e.key === ' ' || e.key === 'Enter') && !onControl)) flip(1); else return; e.preventDefault();
   });
-  /* tilting the phone itself, where the browser hands that over without asking */
-  let rest = null; addEventListener('deviceorientation', e => { if (cur < 0 || e.gamma === null || S.held || calm.matches || side === 'back') return; if (!rest) rest = [e.gamma, e.beta]; rest[0] += (e.gamma - rest[0]) * .01; rest[1] += (e.beta - rest[1]) * .01; S.gx = clamp((e.gamma - rest[0]) / 22, -1, 1); S.gy = clamp((e.beta - rest[1]) / 22, -1, 1); S.swayFor = 0; wake(); });
+  /* Tilting the phone itself. Some phones hand that over freely; iPhones want a tap and a yes first. */
+  const Tilt = window.DeviceOrientationEvent, rules = document.featurePolicy;                         // a page shown inside another page may not be allowed to feel movement
+  const tiltable = !!Tilt && matchMedia('(pointer: coarse)').matches && (!rules || ['accelerometer', 'gyroscope'].every(f => rules.allowsFeature(f)));
+  let mustAsk = tiltable && typeof Tilt.requestPermission === 'function';
+  function askButton() { const b = document.createElement('button'); b.type = 'button'; b.className = 'plain'; b.textContent = 'Use my phone’s tilt'; b.onclick = async () => { mustAsk = false; let said = ''; try { said = await Tilt.requestPermission(); } catch (e) { /* not allowed in this frame */ } if (cur < 0) return; caption(); if (said !== 'granted' && side === 'front') finishEl.textContent = 'Your phone said no. A finger works too.'; }; return b; }
+  let rest = null;
+  if (tiltable) addEventListener('deviceorientation', e => {
+    if (e.gamma !== null && mustAsk) { mustAsk = false; if (cur >= 0) caption(); }                // it arrives without asking
+    if (cur < 0 || e.gamma === null || S.held || calm.matches || side === 'back') return;
+    const turn = (screen.orientation && screen.orientation.angle) || 0, x = turn === 90 ? e.beta : turn === 270 ? -e.beta : e.gamma, y = turn === 90 ? -e.gamma : turn === 270 ? e.gamma : e.beta;
+    if (!rest) rest = [x, y]; rest[0] += (x - rest[0]) * .004; rest[1] += (y - rest[1]) * .004;   // however you hold it becomes level
+    const gx = clamp((x - rest[0]) / 22, -1, 1), gy = clamp((y - rest[1]) / 22, -1, 1); if (Math.abs(gx - S.gx) + Math.abs(gy - S.gy) < .008) return;
+    S.gx = gx; S.gy = gy; S.swayFor = 0; wake();
+  });
   addEventListener('resize', () => { if (cur >= 0 && foil && cards[cur].foil) { foilOn(cards[cur]); paint(); } });
   /* find in page can land on the back of a card that is still in its pocket */
   cards.forEach(c => { c.back.setAttribute('hidden', findable ? 'until-found' : ''); c.back.addEventListener('beforematch', () => { if (c.pocket.contains(c.el)) open(c.i, 'back'); }); });
@@ -173,19 +189,22 @@
   });
   addEventListener('hashchange', () => { if (location.hash === quietHash) { quietHash = ''; return; } quietHash = ''; route(); });
   function route() { const p = parse(location.hash); if (p && p.i >= 0) open(p.i, p.side); else if (p) nobody(); else if (cur >= 0) { close(); } }
-  function nobody() { $('#binder-note').textContent = 'There’s no card by that name. There are eighteen, and you have all of them.'; $('#binder').scrollIntoView(); }
+  function nobody() { binder.classList.add('nobody'); binder.scrollIntoView(); }
 
-  const binder = $('#binder'), note = $('#binder-note'), noteText = note.textContent;
-  function spotlight(on = !binder.classList.contains('spotlight')) { if (on === binder.classList.contains('spotlight')) return; binder.classList.toggle('spotlight', on); note.textContent = on ? 'These five are the projects. Tap one.' : noteText; }
-  note.setAttribute('aria-live', 'polite');
+  const binder = $('#binder'); $('#binder-note').setAttribute('aria-live', 'polite');
+  function spotlight(on = !binder.classList.contains('spotlight')) { binder.classList.toggle('spotlight', on); if (on || cur >= 0) binder.classList.remove('nobody'); }
 
   /* ---------------------------------------------------------------- the pack */
   const counter = $('#pack'), box = $('#stage'), live = $('#live'); let pack = null, packRaf = 0, packLast = 0;
   const K = { f: 0, want: 0, state: 'sealed', auto: 0, t: 0, px: 0, py: 0, gx: 0, gy: 0, body: [0, 0, 0], strip: [0, 0, 0, 0], sv: null, fall: 0, onScreen: true };
-  function fit() { if (!pack) return; const a = counter.getBoundingClientRect(), b = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.8e6 / (a.width * a.height))); pack.size(a.width, a.height, { x: b.left - a.left, y: b.top - a.top, w: b.width }, dpr); }
+  let fitted = ''; const place = () => [box.offsetLeft, box.offsetTop, box.offsetWidth, counter.clientWidth, counter.clientHeight].join();
+  function fit() { if (!pack) return; fitted = place(); const a = counter.getBoundingClientRect(), b = box.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2.8e6 / (a.width * a.height))); pack.size(a.width, a.height, { x: b.left - a.left, y: b.top - a.top, w: b.width }, dpr); }
   function drawPack() { const w = calm.matches ? 0 : 1, t = K.t; pack.frame({ rx: .03 + K.py * .16 + w * .022 * Math.sin(t * .9), ry: K.px * .22 + w * .05 * Math.sin(t * .7), rz: .052 + w * .014 * Math.sin(t * 1.3), lx: K.px * .5 + w * .10 * Math.sin(t * .55), ly: -K.py * .4 + w * .05 * Math.cos(t * .4), f: K.f, torn: K.state !== 'sealed', body: K.state === 'gone' ? null : K.body, strip: K.strip }); }
   function packStep(t) {
-    packRaf = 0; if (!pack || !pack.ok || root.classList.contains('opened')) return; const dt = packLast ? Math.min(K.state === 'sealed' ? .034 : .1, (t - packLast) / 1000) : .016; packLast = t; K.t += dt;
+    packRaf = 0; if (!pack || !pack.ok || root.classList.contains('opened') || (cur >= 0 && K.state === 'sealed')) return;      // covered by a card: rest
+    if (K.state === 'sealed' && !K.auto && !pull.on && K.want <= K.f + .001 && t - packLast < 30 && Math.abs(K.gx - K.px) + Math.abs(K.gy - K.py) < .02) { if (K.onScreen && !document.hidden) packRaf = requestAnimationFrame(packStep); return; }   // just breathing: 30 frames a second will do
+    if (place() !== fitted) fit();                 // the lettering can arrive after the pack and push it along
+    const dt = packLast ? Math.min(K.state === 'sealed' ? .05 : .1, (t - packLast) / 1000) : .016; packLast = t; K.t += dt;
     K.px += (K.gx - K.px) * (1 - Math.exp(-dt * 7)); K.py += (K.gy - K.py) * (1 - Math.exp(-dt * 7));
     if (K.state === 'sealed') {
       if (K.auto) { K.auto = Math.min(1, K.auto + dt * 1.5); K.want = Math.max(K.want, 1.06 * K.auto * K.auto * (3 - 2 * K.auto)); }
@@ -195,16 +214,16 @@
   }
   const packWake = () => { if (!packRaf && pack && !root.classList.contains('opened')) { packLast = 0; packRaf = requestAnimationFrame(packStep); } };
   function reveal() {                               // the stack comes up out of the pack, the pack drops away
-    K.fall = 1e-6; const b = box.getBoundingClientRect(), w = b.width * .9, inPack = { left: b.left + b.width * .05, top: b.top + b.width * .215, width: w, height: w * 1.4 };
+    root.classList.add('falling'); K.fall = 1e-6; const b = box.getBoundingClientRect(), w = b.width * .9, inPack = { left: b.left + b.width * .05, top: b.top + b.width * .215, width: w, height: w * 1.4 };
     setUrl('#card-jasper');
     open(1, 'front', slot => { const lifted = Object.assign({}, inPack, { top: inPack.top - b.width * .78 }); return [{ transform: rectTo(inPack, slot) + ' rotate(-3deg)', easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: rectTo(lifted, slot) + ' rotate(-1deg)', offset: .48, easing: 'cubic-bezier(.4,0,.2,1)' }, { transform: 'none' }]; });
     memory.set('opened', true);
   }
-  function finishPack() { root.classList.add('opened'); root.classList.remove('has-gl'); packRaf = 0; }
+  function finishPack() { root.classList.add('opened'); root.classList.remove('has-gl', 'falling'); packRaf = 0; }
   function tear() { if (calm.matches || !pack || !pack.ok) { memory.set('opened', true); root.classList.add('opened'); root.classList.remove('has-gl'); setUrl('#card-jasper'); open(1, 'front'); return; } if (!K.auto) K.auto = Math.max(1e-4, K.want * .5); packWake(); }
   async function sealed() {
     if (calm.matches || !window.Pack) return; try { if (!pack) pack = await Pack.create(live); } catch (e) { console.warn('pack:', e.message); pack = null; } if (!pack || root.classList.contains('opened')) return;
-    box.classList.remove('torn', 'dropped', 'tearing'); Object.assign(K, { f: 0, want: 0, state: 'sealed', auto: 0, body: [0, 0, 0], strip: [0, 0, 0, 0], sv: null, fall: 0 }); root.classList.add('has-gl'); fit(); packWake();
+    box.classList.remove('torn', 'dropped', 'tearing'); Object.assign(K, { f: 0, want: 0, state: 'sealed', auto: 0, body: [0, 0, 0], strip: [0, 0, 0, 0], sv: null, fall: 0 }); root.classList.remove('falling'); root.classList.add('has-gl'); fit(); packWake();
   }
   $('#tear').onclick = tear;
   $('#again').onclick = () => { root.classList.remove('opened'); memory.set('opened', false); sealed(); $('#tear').focus({ preventScroll: true }); };
@@ -228,8 +247,7 @@
   bubble.onclick = () => gum.click();
 
   /* once the pack is up, fetch the binder's pictures so skipping straight there is not a page of blanks */
-  const later = window.requestIdleCallback || (f => setTimeout(f, 600));
-  addEventListener('load', () => later(() => { $$('img[loading]', binder).forEach(i => { i.loading = 'eager'; }); if (!calm.matches) later(() => { if (cur < 0) foilOn(null); }); }));
+  addEventListener('load', () => later(() => { $$('img[loading]', binder).forEach(i => { i.loading = 'eager'; }); later(warmFoil); }));
 
   tick(); if (!root.classList.contains('opened')) sealed(); route();
 })();

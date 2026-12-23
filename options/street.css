@@ -24,7 +24,7 @@ h1 { margin: 0; font-size: clamp(2.3rem, 5.6vw, 4.6rem); font-weight: 800; line-
   .hello h1, .hello .lead { padding: 0; } .hello .lead { max-width: none; margin: 0 0 .4rem; }
 }
 .street { margin-top: clamp(1.5rem, 3.5vw, 3rem); }
-.street ol { list-style: none; margin: 0; padding: 0 clamp(.5rem, 3.4vw, 4rem); display: grid; grid-template-columns: repeat(13, 1fr); background: linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 2.6rem no-repeat; }
+.street ol { list-style: none; margin: 0; padding: 0 clamp(.5rem, 3.4vw, 4rem); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 8.75rem)); justify-content: space-evenly; background: linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 2.6rem no-repeat; }
 .street li { padding: 0 5%; }
 .street a { display: block; text-decoration: none; text-align: center; padding-bottom: .3rem; position: relative; }
 .street svg, .plot svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; }
@@ -71,7 +71,7 @@ main { position: relative; padding: clamp(3.5rem, 6vw, 5.5rem) var(--side) 4rem;
 @media (min-width: 861px) { .listing { grid-template-rows: auto 1fr; } .shots { grid-column: 2; grid-row: 1 / span 2; } }
 @media (max-width: 760px) {
   .street ol { display: flex; flex-wrap: wrap; padding: 0; row-gap: .6rem; background: none; }
-  .street li { flex: 0 0 25%; padding: 0; background: linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 2rem no-repeat; } .street li:nth-child(-n+5) { flex-basis: 20%; }
+  .street li { flex: 0 0 var(--w); padding: 0; background: linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 2rem no-repeat; }
   .street a { width: 17.4vw; margin-inline: auto; }
   .no { font-size: 1.05rem; line-height: 1.55rem; }
   .street a { padding-bottom: .2rem; }

@@ -130,7 +130,7 @@
     const P = V.P, h = V.yh + 2, gr = ctx.createLinearGradient(0, 0, 0, h);
     gr.addColorStop(0, css(P.sky[0])); gr.addColorStop(P.sp[0], css(P.sky[1])); gr.addColorStop(P.sp[1], css(P.sky[2])); gr.addColorStop(1, css(P.sky[3]));
     ctx.fillStyle = gr; ctx.fillRect(0, 0, V.W, h);
-    const S = Math.min(V.W, V.H), sx = P.sun[0] * V.W, sy = P.sun[1] * V.yh, r = P.sun[2] * (V.tall ? 0.062 : 0.05) * (V.tall ? V.W * 1.25 : S * 1.2);
+    const S = Math.min(V.W, V.H), sx = P.sun[0] * V.W, sy = P.sun[1] * V.yh, r = P.sun[2] * (V.tall ? 0.0775 * Math.min(V.W, V.H * 0.62) : 0.06 * S);
     if (P.glowA > 0.02) { const q = (V.tall ? 1.5 : 1.15) * Math.max(V.yh, V.W * 0.6); ctx.globalAlpha = P.glowA * 0.85; ctx.drawImage(tinted(P.glow), sx - q, sy - q, q * 2, q * 2); ctx.globalAlpha = 1; }
     V.sunX = sx; V.sunY = sy; V.sunR = r;
     if (r > 2 && P.sun[1] < 1.25) { ctx.fillStyle = css(P.sunC); ctx.beginPath(); ctx.arc(sx, sy, r, 0, TAU); ctx.fill(); }
@@ -202,6 +202,13 @@
     ctx.lineTo(clamp(V.x(b, f1), -4000, V.W + 4000), y(b, f1)); ctx.lineTo(clamp(V.x(a, f1), -4000, V.W + 4000), y(a, f1)); ctx.closePath();
     return [y(a, f0), y(a, f1)];
   }
+  /* the outline of a pool on this side of the road: X from a to b, D metres down, its ends wandering by wob metres, its far shore by far */
+  function pool(ctx, V, a, b, D, f0, wob, seed, far = 0) {
+    const f1 = 4, n = 22, y = (f) => V.yh + V.g * f + (V.c + D) * V.U * f, end = (X, i, s) => { const f = 1 / lerp(1 / f0, 1 / f1, i / n), w = wob * (noise(f * 3.1 + s, seed) + 0.5 * noise(f * 9 + s, seed + 5)) * Math.min(1, i / 3); ctx.lineTo(clamp(V.x(X + w, f), -9000, V.W + 9000), y(f)); };
+    ctx.beginPath(); const xa = clamp(V.x(a, f0), -30, V.W + 30), xb = clamp(V.x(b, f0), -30, V.W + 30);
+    for (let i = 0; i <= 40; i++) { const x = lerp(xa, xb, i / 40), X = V.cam + (x - V.ax) / (V.U * f0); ctx.lineTo(x, y(f0) + (far ? (noise(X * 0.9, seed) + 0.6) * V.U * far : 0)); }
+    for (let i = 1; i <= n; i++) end(b, i, 0); for (let i = n; i >= 1; i--) end(a, i, 40); ctx.closePath();
+  }
   function waterFill(ctx, V, y0, y1, a0 = 0, near = 1) {
     const P = V.P, gr = ctx.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, css(mix(P.w0, P.haze, a0))); gr.addColorStop(0.55, css(mix(P.w0, P.w1, 0.55 * near))); gr.addColorStop(1, css(mix(P.w0, P.w1, near))); return gr;
   }
@@ -209,8 +216,8 @@
   /* ---------- one frame ---------- */
   function render(back, front, V, opt = {}) {
     if (!sorted) { list.sort((p, q) => p.f - q.f || p.o - q.o); sorted = true; }
-    const { cam } = V, force = !!opt.force;
-    back.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); if (front !== back) { front.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); front.clearRect(0, 0, V.W, V.H); }
+    const { cam } = V, force = !!opt.force, k = V.res || V.dpr;                                     // res: pixels per point just now, fewer on a slow machine in a hurry
+    back.setTransform(k, 0, 0, k, 0, 0); if (front !== back) { front.setTransform(k, 0, 0, k, 0, 0); front.clearRect(0, 0, V.W, V.H); }
     sky(back, V); let didGround = false, didRoad = false, didRider = false, ctx = back;
     for (const it of list) {
       if (!didGround && it.f >= 0.1) { ground(ctx, V); didGround = true; }
@@ -226,7 +233,7 @@
         const w = winA(it.win, cam) * it.a; if (w > 0.01) drawSprite(ctx, V, it, w, force);
       } else {
         const w = winA(it.win, cam) * it.a; if (w < 0.01) continue;
-        const u = V.tall ? V.W / 390 : V.H / 640, sp = bank.get(it.name, it.v, it.s * u / V.U * 1, 1, it.flip, V, force);
+        const u = V.tall ? Math.min(V.W / 390, V.H / 640) : V.H / 640, sp = bank.get(it.name, it.v, it.s * u / V.U * 1, 1, it.flip, V, force);
         const x = V.x(it.X, it.f) + V.t * it.drift * u * 4, y = it.y * V.yh, k = it.s * u / sp.px * 1, b = art[it.name].box;
         if (x + b[2] * it.s * u < 0 || x + b[0] * it.s * u > V.W) continue;
         ctx.globalAlpha = w; ctx.drawImage(sp.cv, x - sp.ox * k, y - sp.oy * k, sp.cv.width * k, sp.cv.height * k); ctx.globalAlpha = 1;
@@ -243,13 +250,13 @@
       next = (next + 1) % list.length; const it = list[next]; if (it.k === 1 || it.off) continue;
       if (winA(it.win, at) * it.a <= 0.01) continue;
       if (it.k === 0) { if (Math.abs(it.X - at) * it.f > V.half + 14 * it.f) continue; if (bank.has(it.name, it.v, it.f, it.s, it.flip, V)) continue; bank.get(it.name, it.v, it.f, it.s, it.flip, Q); }
-      else { const s = it.s * (V.tall ? V.W / 390 : V.H / 640) / V.U; if (bank.has(it.name, it.v, s, 1, it.flip, V)) continue; bank.get(it.name, it.v, s, 1, it.flip, Q); }
+      else { const s = it.s * (V.tall ? Math.min(V.W / 390, V.H / 640) : V.H / 640) / V.U; if (bank.has(it.name, it.v, s, 1, it.flip, V)) continue; bank.get(it.name, it.v, s, 1, it.flip, Q); }
       if (performance.now() - t0 > ms) return true;
     }
     return false;                                              // nothing left to do
   }
 
-  Object.assign(R, { list, prepare, put, scatter, arrange, paint, cloud, view, render, height, roll, bumps, strip, sheet, waterFill, drawSprite, winA, glow, tinted,
+  Object.assign(R, { list, prepare, put, scatter, arrange, paint, cloud, view, render, height, roll, bumps, strip, sheet, pool, waterFill, drawSprite, winA, glow, tinted,
     newBank(mb) { R.bank = bank = Bank(mb); return bank; } });
   R.bank = bank;
 })(window.R);

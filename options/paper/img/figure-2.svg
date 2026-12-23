@@ -1,0 +1,70 @@
+<svg viewBox="0 0 467.99 134" xmlns="http://www.w3.org/2000/svg" width="467.99" height="134" font-family="Latin Modern Roman, CMU Serif, Georgia, serif">
+<g>
+<path d="M43.00 8.60L60.50 21.31L53.82 41.89L32.18 41.89L25.50 21.31L43.00 8.60Z" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" pathLength="1"/>
+<circle cx="43.00" cy="8.60" r="1.5" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<circle cx="60.50" cy="21.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="53.82" cy="41.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="32.18" cy="41.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="25.50" cy="21.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+</g>
+<text x="43" y="30" text-anchor="middle" font-size="8.97">1</text>
+<g>
+<path d="M89.00 8.60L106.50 21.31L99.82 41.89L78.18 41.89L71.50 21.31L89.00 8.60Z" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" pathLength="1"/>
+<circle cx="89.00" cy="8.60" r="1.5" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<circle cx="106.50" cy="21.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="99.82" cy="41.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="78.18" cy="41.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="71.50" cy="21.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+</g>
+<text x="89" y="30" text-anchor="middle" font-size="8.97">1</text>
+<g>
+<path d="M135.00 8.60L152.50 21.31L145.82 41.89L124.18 41.89L117.50 21.31L135.00 8.60Z" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" pathLength="1"/>
+<circle cx="135.00" cy="8.60" r="1.5" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<circle cx="152.50" cy="21.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="145.82" cy="41.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="124.18" cy="41.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="117.50" cy="21.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+</g>
+<text x="135" y="30" text-anchor="middle" font-size="8.97">1</text>
+<g>
+<path d="M66.00 54.60L83.50 67.31L76.82 87.89L55.18 87.89L48.50 67.31L66.00 54.60Z" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" pathLength="1"/>
+<circle cx="66.00" cy="54.60" r="1.5" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<circle cx="83.50" cy="67.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="76.82" cy="87.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="55.18" cy="87.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="48.50" cy="67.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+</g>
+<text x="66" y="76" text-anchor="middle" font-size="8.97">1</text>
+<g>
+<path d="M112.00 54.60L129.50 67.31L122.82 87.89L101.18 87.89L94.50 67.31L112.00 54.60Z" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" pathLength="1"/>
+<circle cx="112.00" cy="54.60" r="1.5" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<circle cx="129.50" cy="67.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="122.82" cy="87.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="101.18" cy="87.89" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="94.50" cy="67.31" r="1.5" fill="#000" stroke="#000" stroke-width="0"/>
+</g>
+<text x="112" y="76" text-anchor="middle" font-size="8.97">1</text>
+<text x="89" y="114" text-anchor="middle" font-size="9.96">1 + 1 + 1 + 1 + 1 = 5</text>
+<text x="89" y="128" text-anchor="middle" font-size="9.96">(a)</text>
+<g>
+<path d="M271.50 3.00L316.20 35.48L299.12 88.02L243.87 88.02L226.80 35.48L271.50 3.00Z" fill="none" stroke="#000" stroke-width="0.6" stroke-linejoin="round" pathLength="1"/>
+<circle cx="271.50" cy="3.00" r="1.7" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<circle cx="316.20" cy="35.48" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="299.12" cy="88.02" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="243.87" cy="88.02" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="226.80" cy="35.48" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+</g>
+<g>
+<path d="M402.49 3.00L430.12 88.02L357.79 35.48L447.19 35.48L374.87 88.02L402.49 3.00Z" fill="none" stroke="#000" stroke-width="0.6" stroke-linejoin="round" pathLength="1"/>
+<circle cx="402.49" cy="3.00" r="1.7" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<circle cx="447.19" cy="35.48" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="430.12" cy="88.02" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="374.87" cy="88.02" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+<circle cx="357.79" cy="35.48" r="1.7" fill="#000" stroke="#000" stroke-width="0"/>
+</g>
+<text x="336.99" y="53" text-anchor="middle" font-size="9.96">+</text>
+<text x="336.99" y="114" text-anchor="middle" font-size="9.96">1<tspan dy="-3.6" font-size="7.4">2</tspan>
+<tspan dy="3.6">​</tspan> + 2<tspan dy="-3.6" font-size="7.4">2</tspan>
+<tspan dy="3.6">​</tspan> = 5 ≡ 0</text>
+<text x="336.99" y="128" text-anchor="middle" font-size="9.96">(b)</text>
+</svg>

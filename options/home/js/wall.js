@@ -35,8 +35,7 @@
     cols = W < 600 ? 23 : W < 1000 ? 46 : 69; rows = N / cols; s = W / cols;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(rows * s * dpr); canvas.style.height = rows * s + 'px';
     blue = cols === 69 ? letter(['NOT YET'], 8, 10, 2, 2, 0) : cols === 46 ? letter(['NOT', 'YET'], 8, 8, 2, 2, 1) : letter(['NOT', 'YET'], 6, 14, 2, 1, 4);
-    spin = new Float32Array(N);
-        wake();
+    spin = new Float32Array(N); wake();
   }
 
   function frame(T) {

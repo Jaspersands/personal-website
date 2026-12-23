@@ -15,7 +15,7 @@
 
   // state: 'name' (written, waiting), 'mending', 'play'
   let plan = null, state = 'name', ready = false, lastWidth = 0, handsOn = 0, ambientLeft = 6;
-  let nameTimer = 0, mendTimer = 0, ambientTimer = 0;
+  let nameTimer = 0, mendTimer = 0, ambientTimer = 0, waiting = 0, eager = false;
   const now = () => performance.now();
   const tell = text => { if (say.textContent !== text) say.textContent = text; };
 
@@ -34,8 +34,8 @@
       const vis = Math.min(W, Math.max(W * 0.5, H - band)), t = W / 27;
       return { W, hem: vis, h: vis + W / 15 * moon, intro: { d: 27, t, ox: 0, oy: vis - W }, play: { d: 15, t: W / 15, ox: 0, oy: vis - W }, name: name(2, Math.round(27 - vis / t / 2 - 5.5)) };
     }
-    const room = Math.max(380, H - band);
-    let d = 27; while (d < 41 && W / d * 12.45 > room) d += 2;
+    const room = Math.max(320, H - band);
+    let d = 27; while (d < 47 && W / d * 12.45 > room) d += 2;
     const t = W / d, vis = Math.max(room, t * 12.45), L = { d, t, ox: 0, oy: vis - W };
     return { W, hem: vis, h: vis + t * moon, intro: L, play: L, name: name((d - 23) >> 1, Math.round(d - vis / t / 2 - 5.55)) };
   }
@@ -55,7 +55,8 @@
     tell(HELLO);
   }
   function mendName() {
-    if (!ready || state !== 'name') return;
+    if (state !== 'name') return;
+    if (!ready) { eager = true; return; }                                      // asked before the decoder has arrived
     clearTimeout(nameTimer); state = 'mending';
     cloth.mend({ draw: 640, hold: 280, pull: 950, sweep: true }).then(() => {
       if (state !== 'mending') return;
@@ -72,8 +73,13 @@
   again.addEventListener('click', () => {
     bringBack();
     if (state === 'name') mendName();
-    else if (state === 'play' && !cloth.busy) { writeName(true); if (ready && !still()) nameTimer = setTimeout(mendName, 3400); }
+    else if (state === 'play') whenFree(() => { writeName(true); if (!still()) nameTimer = setTimeout(mendName, 3400); });
   });
+  // Presses that land while the blanket is busy are kept until it isn't.
+  function whenFree(then) {
+    clearInterval(waiting); if (free()) { then(); return; }
+    waiting = setInterval(() => { if (free()) { clearInterval(waiting); then(); } }, 90);
+  }
 
   /* ---------- play ---------- */
   const count = k => (k === 1 ? 'One tile' : k === 2 ? 'Two tiles' : k + ' tiles');
@@ -113,11 +119,10 @@
   });
 
   // The honest way to break it: a line of errors from one side to the other. No tile has an odd number of them.
-  breaker.addEventListener('click', () => {
-    if (state === 'name') { mendName(); return; }
-    if (state !== 'play' || cloth.busy || !ready) return;
+  breaker.addEventListener('click', () => { const wait = bringBack(24); if (state === 'name') mendName(); whenFree(() => breakIt(wait)); });
+  function breakIt(wait) {
     clearTimeout(mendTimer); clearTimeout(ambientTimer); cloth.clear();
-    const wait = bringBack(24), d = cloth.d, rows = Math.min(d, Math.floor(plan.hem / cloth.t)); let r = d - 1 - Math.floor(rows / (plan.W < 600 ? 3 : 2));
+    const d = cloth.d, rows = Math.min(d, Math.floor(plan.hem / cloth.t)); let r = d - 1 - Math.floor(rows / (plan.W < 600 ? 3 : 2));
     let last = -1; const at = now() + wait, step = still() ? 0 : 620 / d;
     for (let c = 0; c < d; c++) {
       const q = r * d + c; cloth.toggle(q, 'X', still() ? undefined : at + c * step); if (last >= 0) cloth.link(last, q); last = q;
@@ -125,7 +130,7 @@
       if (c % 5 > 2 && turn > d - rows && turn < d - 1) r = turn;
     }
     soon(still() ? 1200 : 1500 + wait);
-  });
+  }
 
   /* ---------- hands ---------- */
   // A stroke that starts on a clean knot breaks knots; one that starts on a broken knot puts them back.
@@ -236,9 +241,9 @@
 
   window.decoder = QEC.load('qec/stabilizer_qec.wasm').then(eng => {
     cloth.useEngine(eng); ready = true;
-    if (!still()) nameTimer = setTimeout(mendName, 2600);
+    if (eager) mendName(); else if (!still()) nameTimer = setTimeout(mendName, 2600);
     return eng;
   });
-  window.decoder.catch(() => { root.classList.add('no-decoder'); again.hidden = breaker.hidden = true; tell('The blanket is a real error-correcting code. Its decoder didn’t load this time, so for now it’s just a blanket.'); });
+  window.decoder.catch(() => { clearInterval(waiting); root.classList.add('no-decoder'); again.hidden = breaker.hidden = true; tell('The blanket is a real error-correcting code. Its decoder didn’t load this time, so for now it’s just a blanket.'); });
   window.heroCloth = cloth;
 })();

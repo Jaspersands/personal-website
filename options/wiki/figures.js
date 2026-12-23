@@ -5,7 +5,14 @@ window.Figures = (() => {
   let api, $, $$, el, esc, icon;
   const make = {};
   const clock = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  const plural = (n, one, many = one + 's') => `${n === 1 ? 'one' : n} ${n === 1 ? one : many}`;
+  const spell = n => 'none one two three four five six seven eight nine ten'.split(' ')[n] || String(n);
+  // how far along a slider is, for the blue part of its track
+  const fill = s => s.style.setProperty('--at', ((s.value - s.min) / (s.max - s.min)) * 100 + '%');
+  addEventListener('input', e => {
+    if (e.target.type === 'range') fill(e.target);
+  });
+  const cap = text => text[0].toUpperCase() + text.slice(1);
+  const plural = (n, one, many = one + 's') => `${spell(n)} ${n === 1 ? one : many}`;
   const loaded = new Map();
   const script = src => {
     if (!loaded.has(src))
@@ -135,8 +142,8 @@ window.Figures = (() => {
       }
       say(
         lit
-          ? `<b>${lit === 1 ? 'One check has' : lit + ' checks have'} lit up.</b> ${lit === 1 ? 'It knows' : 'They know'} that something nearby has changed, but not what. ${patrol ? 'SyndromeBot is on its way.' : 'SyndromeBot is on a break.'}`
-          : `<b>${n === 1 ? 'One qubit is' : n + ' qubits are'} broken and no check has noticed.</b>`
+          ? `<b>${cap(plural(lit, 'check has', 'checks have'))} lit up.</b> ${lit === 1 ? 'It knows' : 'They know'} that something nearby has changed, but not what. ${patrol ? 'SyndromeBot is on its way.' : 'SyndromeBot is on a break.'}`
+          : `<b>${cap(plural(n, 'qubit is', 'qubits are'))} broken and no check has noticed.</b>`
       );
     }
     function wait() {
@@ -211,7 +218,7 @@ window.Figures = (() => {
         now.disabled = false;
         now.textContent = 'Start again';
         say(
-          `<b>All 48 checks are satisfied. The stored qubit is now wrong. SyndromeBot has not noticed.</b>${touched.length ? ` It added ${plural(touched.length, 'error')} of its own to your ${n === 1 ? 'one' : n}, and together they reach from one side to the other.` : ''}`,
+          `<b>All 48 checks are satisfied. The stored qubit is now wrong. SyndromeBot has not noticed.</b>${touched.length ? ` It added ${plural(touched.length, 'error')} of its own to your ${spell(n)}, and together they reach from one side to the other.` : ''}`,
           true
         );
         return;
@@ -369,6 +376,7 @@ window.Figures = (() => {
       <p class="chart-title">How often SyndromeBot gets it wrong</p><ol class="bars">${D.map(d => `<li><span class="bar-name">${d} × ${d} patch</span><span class="bar"></span><span class="bar-num"></span></li>`).join('')}</ol><p class="fig-readout" role="status"></p>`;
     $('figcaption', f).innerHTML =
       '<b>Figure 2.</b> Five thousand broken patches of each size, repaired on your device whenever the noise is changed. Each qubit is flipped with the chance shown.';
+    fill($('input', stage));
     const input = $('input', stage),
       out = $('output', stage),
       bars = $$('.bar', stage),
@@ -460,6 +468,7 @@ window.Figures = (() => {
       star = $('.star', svg);
     side.innerHTML = `<div class="row" role="group" aria-label="Number of values, p"><span class="row-label">Values, <i>p</i></span>${[5, 7, 11, 13, 17].map(n => `<button class="btn square" type="button" data-p="${n}" aria-pressed="${n === p}">${n}</button>`).join('')}</div>
       <label class="slider"><span>Step, <i>θ</i></span><input type="range" min="1" max="10" value="4" aria-label="Step, theta"><output>4</output></label><p class="fig-readout" aria-live="polite"></p>`;
+    fill($('input', side));
     const input = $('input', side),
       out = $('output', side),
       read = $('.fig-readout', side);
@@ -511,6 +520,7 @@ window.Figures = (() => {
       input.max = p - 1;
       k = Math.min(k, p - 1);
       input.value = k;
+      fill(input);
       out.textContent = k;
       show();
     });
@@ -544,18 +554,22 @@ window.Figures = (() => {
     const say = $('.sum', side),
       thetas = $('.thetas', side),
       total = () => used.reduce((a, t) => a + t * t, 0);
+    // the way from one hour to another: a shallow curve for a short hop, a lane inside the dial for a long one
+    const at = (hour, r) =>
+      pt(hour, p, r)
+        .map(v => v.toFixed(1))
+        .join(' ');
     const arc = (a, b) => {
-      const span = Math.abs(b - a) / p,
-        n = Math.max(6, Math.ceil(span * 40)),
-        lift = 18 + 30 * Math.min(1, span);
-      let o = '';
-      for (let i = 0; i <= n; i++) {
-        const t = i / n,
-          r = 96 - lift * Math.sin(Math.PI * t),
-          g = (2 * Math.PI * (a + (b - a) * t)) / p - Math.PI / 2;
-        o += (i ? 'L' : 'M') + (r * Math.cos(g)).toFixed(1) + ' ' + (r * Math.sin(g)).toFixed(1);
+      const span = (b - a) / p;
+      if (span <= 0.5) {
+        const bend = 96 * Math.cos(Math.PI * span) - Math.min(26, 6 + 80 * span);
+        return `M${at(a, 96)}Q${at((a + b) / 2, bend)} ${at(b, 96)}`;
       }
-      return o;
+      const steps = Math.ceil(span * 72);
+      return Array.from({ length: steps + 1 }, (_, i) => {
+        const t = i / steps;
+        return (i ? 'L' : 'M') + at(a + (b - a) * t, 96 - 26 * Math.sin(Math.PI * t));
+      }).join('');
     };
     function dial() {
       const big = p > 20;
@@ -601,8 +615,8 @@ window.Figures = (() => {
       say.innerHTML = !n
         ? `Every copy adds its label to the total. Get the hand back to 0 on a clock with ${p} hours, using as few copies as possible.`
         : z
-          ? `<b>${sum()}, which is zero.</b> ${n === best ? `${n === 2 ? 'Two' : 'Three'} copies, and it cannot be done with fewer.` : `It took ${n} copies. It can be done with ${best}.`}${n < p ? ` Adding ones takes ${p}.` : ''}`
-          : `${sum()}${total() >= p ? `, which is ${total() % p}` : ''}. ${n === 1 ? 'One copy' : n + ' copies'} so far.`;
+          ? `<b>${sum()}, which is zero.</b> ${n === best ? `${n === 2 ? 'Two' : 'Three'} copies, and it cannot be done with fewer.` : `It took ${spell(n)} copies. It can be done with ${spell(best)}.`}${n < p ? ` Adding ones takes ${p}.` : ''}`
+          : `${sum()}${total() >= p ? `, which is ${total() % p}` : ''}. ${cap(plural(n, 'copy', 'copies'))} so far.`;
       f.classList.toggle('zeroed', !!z);
     }
     function play(list, ms) {
@@ -671,6 +685,7 @@ window.Figures = (() => {
       pick.setAttribute('x', ((n - 1) % 42) * 10 - 1);
       pick.setAttribute('y', Math.floor((n - 1) / 42) * 10 - 1);
       input.value = n;
+      fill(input);
       out.textContent = n;
       read.innerHTML = `<b>No. ${n}.</b> Ruled out.`;
     };
@@ -730,7 +745,7 @@ window.Figures = (() => {
         return;
       }
       const x = 46 + i * 62;
-      cursor.innerHTML = `<line x1="${x}" x2="${x}" y1="14" y2="232"/>`;
+      cursor.innerHTML = `<line x1="${x}" x2="${x}" y1="24" y2="232"/>`;
       tip.innerHTML = `<b>Distance ${D[i]}</b><br><span class="key s1"></span>Cultivated ${A[i].toFixed(3)}<br><span class="key s2"></span>Injected ${B[i] === null ? 'not run' : B[i].toFixed(3)}`;
       tip.hidden = false;
       const s = svg.getBoundingClientRect(),
@@ -739,7 +754,7 @@ window.Figures = (() => {
         px = x * k;
       const left = px + tip.offsetWidth + 16 < b.width ? px + 12 : px - tip.offsetWidth - 12;
       tip.style.left = Math.max(0, left) + 'px';
-      tip.style.top = s.top - b.top + (i < 2 ? 62 : 104) * k + 'px';
+      tip.style.top = s.top - b.top + (i < 2 ? 44 : 86) * k + 'px';
     };
     const at = e => {
       const r = svg.getBoundingClientRect();
@@ -966,10 +981,10 @@ window.Figures = (() => {
         hours = (new Date(B[1].replace(' ', 'T')) - new Date(A[1].replace(' ', 'T'))) / 36e5,
         gap = i - j - 1,
         days = Math.floor(hours / 24);
-      const wa = new Set(A[2].toLowerCase().match(/[\w'’-]+/g)),
-        wb = new Set(B[2].toLowerCase().match(/[\w'’-]+/g)),
+      const wa = new Set(A[2].toLowerCase().match(/[\p{L}\p{N}'’-]+/gu)),
+        wb = new Set(B[2].toLowerCase().match(/[\p{L}\p{N}'’-]+/gu)),
         lit = (t, other) =>
-          esc(t).replace(/[\w'’-]+(?![^&]*;)/g, w => (other.has(w.toLowerCase()) ? w : `<mark>${w}</mark>`));
+          esc(t).replace(/[\p{L}\p{N}'’-]+(?![^&\s]*;)/gu, w => (other.has(w.toLowerCase()) ? w : `<mark>${w}</mark>`));
       const time =
           hours < 1
             ? plural(Math.max(1, Math.round(hours * 60)), 'minute')
@@ -989,9 +1004,9 @@ window.Figures = (() => {
   /* ---------- giving ---------- */
   const THANKS = {
     job: 'Thank you. This is the largest of the amounts available.',
-    interview: 'Thank you. Jasper Sands will be the one who has read this page.',
+    interview: 'Thank you. You have already done the background reading.',
     question: 'Thank you. An answer will be attempted.',
-    secret: 'Thank you. It will be kept, but not in a private repository.'
+    secret: 'Thank you. You and Jasper are now even.'
   };
   make.appeal = f => {
     const to = $('.give-to', f),
@@ -1024,13 +1039,15 @@ window.Figures = (() => {
         });
     }
     $$('.turn-slot:empty', node).forEach(s => {
-      const b = el('<button class="btn" type="button" aria-pressed="false">Turn the page around</button>');
+      const b = el('<button class="btn" type="button">Turn the page around</button>'),
+        cell = s.closest('td'),
+        note = $('.infobox-caption', cell),
+        first = note.innerHTML;
       s.append(b);
       b.onclick = () => {
-        const im = $('img', s.closest('td')),
-          on = im.classList.toggle('turned');
-        b.setAttribute('aria-pressed', on);
+        const on = $('img', cell).classList.toggle('turned');
         b.textContent = on ? 'Turn it back' : 'Turn the page around';
+        note.innerHTML = on ? 'The report, turned around. The result is still not on it.' : first;
       };
     });
   }

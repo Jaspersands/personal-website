@@ -57,7 +57,7 @@
   } };
 
   /* the duck. fibreglass over a wire frame, and it knows it is good */
-  art.duck = { box: [-2.7, -0.05, 2.9, 5.2], draw(g, C, r, L) {
+  art.duck = { box: [-2.7, -0.05, 2.9, 5.2], draw(g, C, r, L, v) {
     const y = '#FFC72C', sh = C('#D98A1E', 0.6), hi = C('#FFE27A', 1), m = C(y, 0.92);
     rect(g, C('#B9A79C', 0.8), -2.2, 0, 4.4, 0.34); rect(g, C('#8D7F86', 0.4), -2.2, 0, 4.4, 0.1); rect(g, C('#B9A79C', 0.95), -2.0, 0.34, 4, 0.12);
     const body = [[-2.45, 2.85], [-2.15, 1.5], [-1.2, 0.62], [0.4, 0.46], [1.7, 0.95], [2.15, 1.95], [1.75, 2.85], [0.7, 3.0], [-0.3, 2.42], [-1.35, 2.42], [-2.0, 3.05]];
@@ -70,7 +70,7 @@
     dot(g, C('#FFFFFF', 1), 1.42, 4.02, 0.2, 0.25); dot(g, C('#22222B', 0.6), 1.47, 4.0, 0.135, 0.175); dot(g, C('#FFFFFF', 1), 1.51, 4.07, 0.05); stroke(g, sh, 0.045, [[1.18, 4.38], [1.4, 4.5], [1.62, 4.42]], 1);
     /* seams and one repair */
     g.globalAlpha = 0.35; stroke(g, sh, 0.025, [[-0.1, 0.5], [0.05, 1.3]], 1); stroke(g, sh, 0.025, [[0.3, 2.95], [0.4, 2.4]], 1); g.globalAlpha = 1; rect(g, C('#F6D88A', 0.95), -1.95, 2.0, 0.36, 0.26); for (const p of [[-1.92, 2.03], [-1.63, 2.03], [-1.92, 2.22], [-1.63, 2.22]]) dot(g, sh, p[0], p[1], 0.018);
-    rrect(g, C('#FFFFFF', 0.98), -1.9, 0.5, 3.6, 0.52, 0.05); g.strokeStyle = C('#1F5FA8', 0.9); g.lineWidth = 0.035; g.beginPath(); g.roundRect(-1.86, 0.54, 3.52, 0.44, 0.04); g.stroke(); R.text(g, 'WhatTheDuck', -0.1, 0.63, 0.42, '900 $ Overpass, sans-serif', C('#1F5FA8', 0.9));
+    const px = v ? -2.68 : -0.72; rrect(g, C('#FFFFFF', 0.98), px, 0.5, 3.6, 0.56, 0.05); g.strokeStyle = C('#1F5FA8', 0.9); g.lineWidth = 0.035; g.beginPath(); g.roundRect(px + 0.05, 0.55, 3.5, 0.46, 0.04); g.stroke(); R.text(g, 'WhatTheDuck', px + 1.8, 0.645, 0.42, '900 $ Overpass, sans-serif', C('#1F5FA8', 0.9));
   } };
 
   /* ================= the place ================= */
@@ -85,7 +85,7 @@
   for (const [X, f, v] of [[1.5, 0.42, 1], [4.6, 0.62, 0], [7.4, 0.36, 2], [17, 0.5, 2], [20.4, 0.74, 1], [23, 0.4, 0], [33.4, 0.66, 0], [36, 0.42, 2], [37.8, 0.54, 3], [13.4, 0.34, 3], [40, 0.36, 1], [26, 0.32, 2], [-1, 0.34, 0]]) put('saguaro', O + X, f, { v, flip: v === 1 && X > 10 });
   R.scatter([['sage', 0, 2], ['sage', 0, 2], ['prickly', 0, 1, 0.8], ['agave', 0, 1, 0.8], ['rock', 0, 1, 0.7], ['ocotillo', 0, 0, 0.7]], O - 3, E + 1, 0.3, 0.8, 74, 51);
   for (let i = 0; i < 11; i++) put('verge', O - 2 + i * 4, 0.852, { v: 4 }); for (let i = 0; i < 11; i++) put('verge', O - 1 + i * 4, 1.15, { v: 4 });
-  put('billboard', O + 13.4, 0.8, { s: 1.0, only: 'tall', order: 2 }); put('duck', O + 31.3, 0.8, { s: 0.94, Xd: O + 29.8, order: 2 });
+  put('billboard', O + 12.95, 0.8, { s: 0.72, only: 'tall', order: 2 }); put('duck', O + 29.6, 0.8, { s: 0.8, only: 'tall', order: 2 }); put('duck', O + 26.15, 0.8, { v: 1, s: 0.94, only: 'wide', order: 2 });
   /* front: rocks and sharp plants, tumbleweed */
   R.scatter([['agave', 0, 1, 1], ['prickly', 0, 1, 0.9], ['sage', 0, 2, 1], ['rock', 0, 1, 0.8], ['sage', 0, 2, 1.1]], O + 0.5, E - 1, 1.5, 3.3, 62, 91, { z: -0.35 });
   R.scatter([['rock', 0, 1, 0.3], ['sage', 0, 2, 0.6]], O, E, 1.2, 1.6, 30, 17);

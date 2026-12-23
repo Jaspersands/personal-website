@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper Sands: a case study</title>
+<meta name="claude:search" content="Jasper Sands's personal website, typeset as a LaTeX research paper with a sample size of one. It covers their quantum computing work, thesis, projects, jobs, essays, bicycle tours and contact details, with a formal theory of ketchup in Section 5. Readers can break a live surface code, read values off a plot, count electrons alongside a neural network, and preview any citation. Black on white, with LaTeX's own green, red and cyan link boxes.">
+<meta name="description" content="Jasper Sands works on quantum error correction and quantum algorithms at Columbia, Diraq and UNSW Sydney. This is a paper about them. n = 1.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23f00' stroke-width='3' d='M3.500 3.500h25v25h-25z'/%3E%3Cpath fill='%23000' d='M17.600 7.500v14.300c0 1.300.5 1.600 3 1.700v1.300h-9.300v-1.300c2.600-.1 3.100-.4 3.100-1.700V11.600c0-1-.3-1.300-1.200-1.300-.6 0-1.300.1-2.100.3V9.200c2.200-.3 3.900-.9 5.300-1.700z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/roman10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roman17.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roman10-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/roman12-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+
+<a class="skip" href="#introduction">Skip to the introduction</a>
+
+<nav id="outline" aria-label="Contents">
+  <p class="toc-title" id="toc-title">Contents</p>
+  <ol class="toc">
+    <li><a href="#abstract"><span class="t">Abstract</span></a></li>
+    <li><a href="#introduction"><b>1</b><span class="t">Introduction</span></a></li>
+    <li><a href="#main-result"><b>2</b><span class="t">Main result <i>the arXiv paper</i></span></a></li>
+    <li><a href="#apparatus"><b>3</b><span class="t">Apparatus <i>projects, thesis</i></span></a></li>
+    <li><a href="#negative-results"><b>4</b><span class="t">Negative results <i>Q-Search</i></span></a></li>
+    <li><a href="#diet"><b>5</b><span class="t">Diet <i>ketchup</i></span></a></li>
+    <li><a href="#field-work"><b>6</b><span class="t">Field work <i>bikes, rings, triathlon</i></span></a></li>
+    <li><a href="#related-work"><b>7</b><span class="t">Related work <i>more projects, essays</i></span></a></li>
+    <li><a href="#appointments"><b>8</b><span class="t">Prior appointments <i>jobs</i></span></a></li>
+    <li><a href="#limitations"><b>9</b><span class="t">Limitations</span></a></li>
+    <li><a href="#future-work"><b>10</b><span class="t">Future work <i>contact</i></span></a></li>
+    <li><a href="#references"><span class="t">References</span></a></li>
+    <li><a href="#photographs"><b>A</b><span class="t">Supplementary photographs</span></a></li>
+    <li><a href="#reviews"><b>B</b><span class="t">Reviews</span></a></li>
+    <li><a href="#author"><span class="t">About the author <i>school</i></span></a></li>
+  </ol>
+  <ul class="toc-links">
+    <li><a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+    <li><a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a></li>
+    <li><a href="mailto:jaspersands02@gmail.com">Email</a></li>
+    <li><a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></li>
+  </ul>
+</nav>
+
+<main id="paper" class="flat">
+
+<p class="stamp" aria-hidden="true">jaspersands.com v111&ensp;[hum.an]&ensp;23 Dec 2026</p>
+
+<header class="top" id="top">
+  <h1>Jasper Sands: a case study</h1>
+  <p class="author">Jasper Sands<sup>1,2<a class="r fm" href="#note-0" id="mark-0" aria-label="Footnote: corresponding author">∗</a></sup></p>
+  <p class="affil"><span class="whole"><sup>1</sup>Department of Computer Science,</span> <span class="whole">Columbia University</span></p>
+  <p class="affil"><sup>2</sup>Diraq and UNSW Sydney</p>
+  <p class="affil mail"><a class="u tt" href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p>
+  <p class="affil where"><a class="u" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a> <a class="u" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a> <a class="u" href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a> <a class="u" href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a> <a class="u" href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></p>
+  <p class="date">December 23, 2026</p>
+</header>
+<div class="fn" role="note" id="note-0"><p><sup>∗</sup>Corresponding author, and only author. Available from July 2027.</p></div>
+
+<h2 class="abs-head" id="abstract">Abstract</h2>
+<p class="abs">We study a single subject, who is also the author. The subject is a master’s student in computer science at Columbia University, now writing a thesis in Sydney, and works mostly on helping quantum computers remember things. The main results are an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class, joint with Muhammad Imran&nbsp;[<a class="c" href="#ref-1">1</a>]; a simulator and decoder that reproduces 27.5&nbsp;million shots of Google’s quantum memory experiments bit for bit&nbsp;[<a class="c" href="#ref-2">2</a>]; a simulated fault-tolerant computer that has factored&nbsp;143&nbsp;[<a class="c" href="#ref-3">3</a>]; and a list of 966 ideas for quantum speedups, none of which survived&nbsp;[<a class="c" href="#ref-4">4</a>]. We also give a formal treatment of ketchup and report on about 6,200 miles of field work by bicycle. The main open problem is a full-time position in quantum computing or AI research from July 2027.</p>
+<p class="abs kw"><i>Keywords:</i> quantum error correction, hidden subgroups, spin qubits, negative results, ketchup.</p>
+
+<h2 id="introduction"><span class="no">1</span>Introduction</h2>
+<p class="ni">Qubits make mistakes constantly, and one cannot look at them to check, because looking ruins them. The usual remedy is to spread one good qubit over a whole grid of mediocre ones and to put small checks between the neighbors. A check can tell that something nearby has changed. It cannot tell what. When something goes wrong a couple of checks light up, and from those lights one has to work out what happened. This is called <em>decoding</em>. If the guess is right, nobody ever learns that there was a problem. If it is wrong, the thing being protected is now broken.</p>
+<p><a class="r" href="#figure-1">Figure&nbsp;1</a> shows the standard arrangement, a <em>surface code</em>. The reader may damage it.</p>
+
+<figure class="fig" id="figure-1" data-place="t">
+  <div class="plate" id="patch"><img src="img/figure-1.svg" width="214" height="231" alt="A five by five grid of qubits drawn as circles, with grey and white tiles between them. The middle qubit is filled in black and the two tiles diagonally beside it are marked minus one."></div>
+  <figcaption><span class="lab">Figure 1:</span> <b>Live.</b> A distance-5 surface code. Circles are qubits and tiles are checks; only the white ones notice flips. Flip any qubit, then <a class="r act" id="patch-decode" role="button" tabindex="0">decode</a> or <a class="r act" id="patch-clear" role="button" tabindex="0">start again</a>. <span class="status" id="patch-status">One qubit has been flipped. Two checks have noticed.</span></figcaption>
+</figure>
+
+<p>The author works on decoding, and on what a quantum computer is good for (<a class="r" href="#main-result">Section&nbsp;2</a>), what it costs to run (<a class="r" href="#ft-algorithms">Section&nbsp;3.2</a>), how to read a qubit (<a class="r" href="#thesis">Section&nbsp;3.3</a>), and what quantum computers are not good for, where we have the most data (<a class="r" href="#negative-results">Section&nbsp;4</a>). Our contributions<sup><a class="r fm" href="#note-1" id="mark-1" aria-label="Footnote 1">1</a></sup> are as follows.</p>
+<div class="fn" role="note" id="note-1"><p><sup>1</sup>We write “we” throughout, as is customary. There is one of us.</p></div>
+<ul class="itemize">
+  <li>A theorem with a proof (<a class="r" href="#main-result">Section&nbsp;2</a>).</li>
+  <li>A decoder, a computer that does not exist, and a network that counts electrons (<a class="r" href="#apparatus">Section&nbsp;3</a>).</li>
+  <li>Nine hundred and sixty-six negative results (<a class="r" href="#negative-results">Section&nbsp;4</a>).</li>
+  <li>To our knowledge, the first complete theory of ketchup (<a class="r" href="#diet">Section&nbsp;5</a>).</li>
+</ul>
+<p>The sample size is one. This limits the generality of our conclusions, which we state anyway. Readers in a hurry are referred to the <a class="u" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">résumé</a> and to <a class="r" href="#future-work">Section&nbsp;10</a>.<sup><a class="r fm" href="#note-2" id="mark-2" aria-label="Footnote 2">2</a></sup></p>
+<div class="fn" role="note" id="note-2"><p><sup>2</sup>Readers who print things will find that this one prints, on Letter and on A4.</p></div>
+
+<h2 id="main-result"><span class="no">2</span>Main result</h2>
+<p class="ni">This section reports joint work with Muhammad Imran, <em>Polynomial sequences and hidden subgroups in nilpotent groups</em>&nbsp;[<a class="c" href="#ref-1">1</a>], posted on 14&nbsp;December 2026 as <a class="u" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv:2612.21838</a>. The theorem below is proved there. The theorems of <a class="r" href="#diet">Section&nbsp;5</a> are not.</p>
+<p>Shor’s algorithm factors numbers by finding a hidden repeating pattern. It works because order does not matter in that problem: <span class="m"><i>a</i></span> then <span class="m"><i>b</i></span> is the same as <span class="m"><i>b</i></span> then <span class="m"><i>a</i></span>. The <em>hidden subgroup problem</em> asks for such patterns in general, and it becomes hard once order does matter. <em>Nilpotent</em> groups lie in between. In them order matters, but the damage done by swapping things fades to nothing after a fixed number of steps. That number is the <em>class</em> of the group.</p>
+
+<div class="thm" id="theorem-1"><p><b>Theorem 1</b> (Imran and Sands&nbsp;[<a class="c" href="#ref-1">1</a>])<b>.</b> <em>For every fixed class, there is an exact polynomial-time quantum algorithm for the hidden subgroup problem in nilpotent groups of that class, given the primes that divide the order of the group. The primes may be arbitrarily large.</em></p></div>
+<div class="proof"><p><i>Proof.</i> See&nbsp;[<a class="c" href="#ref-1">1</a>]; it takes 28 pages. <span class="qed"></span></p></div>
+
+<p>Here <em>exact</em> means that the algorithm returns the right answer with probability one. An earlier exact algorithm, by Imran and Ivanyos, needed the primes to be bounded.</p>
+<p>The idea can be explained with small numbers. The algorithm works with copies of a quantum state, and each copy arrives with an unwanted label, a number modulo a prime&nbsp;<span class="m"><i>p</i></span>. Copies have to be combined until their labels cancel to zero. If a copy can only be used or not used, and every label happens to be&nbsp;1, this takes <span class="m"><i>p</i></span>&nbsp;copies. The way out is to change the group. The problem is lifted to a larger group, made of polynomial sequences, in which a copy can also be <em>stretched</em>: <span class="m"><i>u</i>(<i>n</i>)</span> becomes <span class="m"><i>u</i>(<i>θn</i>)</span>. Stretching visits the same values in a different order, so the secret stays intact, but it multiplies the label by a power of&nbsp;<span class="m"><i>θ</i></span>. Suppose that the power is&nbsp;<span class="m"><i>θ</i><sup>2</sup></span> and that <span class="m"><i>p</i> = 5</span>. One copy as it is and one copy stretched by&nbsp;2 give</p>
+<div class="eq" id="equation-1"><span class="m">1<sup>2</sup> + 2<sup>2</sup> = 5 ≡ 0&emsp;(mod 5),</span><span class="eqno">(1)</span></div>
+<p class="ni">so two copies do the work of five. For the Heisenberg group with every label equal to&nbsp;1, the old way needs <span class="m"><i>p</i></span>&nbsp;copies and this way never needs more than three (<a class="r" href="#figure-2">Figure&nbsp;2</a>).</p>
+
+<figure class="fig" id="figure-2" data-place="t">
+  <div class="plate" id="stars"><img src="img/figure-2.svg" width="468" height="134" alt="Left, five labels of one arranged around a circle of five points. Right, a pentagon and a five-pointed star on the same five points, with labels one and four."></div>
+  <figcaption><span class="lab">Figure 2:</span> <b>Live.</b> Making zero out of ones, modulo <span class="m"><i>p</i></span>. (a)&nbsp;If a copy can only be used or not used, it takes <span class="m"><i>p</i></span>&nbsp;of them. (b)&nbsp;If a copy can be stretched, two or three will do. Stretching by <span class="m"><i>θ</i></span> visits the same <span class="m"><i>p</i></span>&nbsp;points in steps of <span class="m"><i>θ</i></span> and multiplies the label by&nbsp;<span class="m"><i>θ</i><sup>2</sup></span>. <span class="status" id="stars-status">For <span class="m"><i>p</i> = 5</span>, two copies replace five.</span></figcaption>
+</figure>
+
+<div class="rem" id="remark-2"><p><i>Remark</i> 2 (Provenance). One step in&nbsp;[<a class="c" href="#ref-1">1</a>] was inspired by a manuscript produced by the author’s AI-driven Q-Search project (<a class="r" href="#negative-results">Section&nbsp;4</a>). The paper does not rely on anything in that manuscript, and Imran and Sands have not verified its claims.</p></div>
+
+<h2 id="apparatus"><span class="no">3</span>Apparatus</h2>
+<h3 id="stabilizer-qec"><span class="no">3.1</span>stabilizer-qec</h3>
+<p class="ni"><a class="u" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">stabilizer-qec</a>&nbsp;[<a class="c" href="#ref-2">2</a>] is a simulator for error-corrected quantum computers, together with the decoders that clean up after them. It is written in Rust. It covers rotated and XZZX surface codes, IBM’s gross code and lattice surgery, and it decodes by sparse-blossom matching (plain or correlated), BP+OSD or Union-Find. It is running in <a class="r" href="#figure-1">Figure&nbsp;1</a>.</p>
+<p>The instrument was calibrated in two ways. It agrees with Stim and PyMatching edge for edge and shot for shot. We then took the raw measurements from every one of Google’s Willow and Sycamore memory experiments, 27.5&nbsp;million shots in all, and rebuilt each of them. They match bit for bit. Below about 3.2%&nbsp;noise a larger grid protects better; above it, a larger grid is only more places to break.<sup><a class="r fm" href="#note-3" id="mark-3" aria-label="Footnote 3">3</a></sup></p>
+<div class="fn" role="note" id="note-3"><p><sup>3</sup>Measured with exact matching under phenomenological noise. With Union-Find the threshold is 2.7%.</p></div>
+
+<h3 id="ft-algorithms"><span class="no">3.2</span>ft-algorithms</h3>
+<p class="ni">It is harder to run an algorithm on a computer that is busy fixing its own mistakes. To find out how much harder, <a class="u" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft-algorithms</a>&nbsp;[<a class="c" href="#ref-3">3</a>] measures how often each logical operation fails, in 316 circuit-level experiments on stabilizer-qec, and builds a simulated machine out of the answers. Algorithms then run on that machine one fault at a time, magic-state factories included. It has done phase estimation for H<sub>2</sub>, HeH<sup>+</sup> and LiH, and it has factored numbers as large as&nbsp;143. The factors are 11 and&nbsp;13.</p>
+<p><a class="r" href="#figure-3">Figure&nbsp;3</a> shows what a larger code buys. At distance&nbsp;9 the machine almost never lands on a right answer. By distance&nbsp;17, supplied with cultivated magic states, it does as well as a machine with no noise at all.</p>
+
+<figure class="fig" id="figure-3" data-place="t">
+  <div class="plate" id="plot"><img src="img/figure-3.svg" width="330" height="226" alt="Line plot of the share of runs that land on a right answer against code distance 9 to 19. Cultivated magic states rise from 0.006 to 0.790, reaching the noiseless line at 0.79. Injected magic states rise from 0.003 and level off near 0.61."></div>
+  <figcaption><span class="lab">Figure 3:</span> <b>Live.</b> Shor’s algorithm for <span class="m"><i>N</i> = 35</span> at 0.1%&nbsp;noise: the share of runs that land on a right answer peak, against code distance. <span class="status" id="plot-status">Touch a point to read it.</span></figcaption>
+</figure>
+
+<p>The same machinery reproduces the code distance of&nbsp;25 that Gidney gave for RSA-2048 in 2025, under that paper’s noise projection, and the distance of&nbsp;31 that Lee et&nbsp;al. gave for FeMoco. With the noise that was actually measured, one RSA-2048 shot needs a distance of 27 to&nbsp;29.</p>
+
+<h3 id="thesis"><span class="no">3.3</span>Thesis: reading silicon qubits</h3>
+<p class="ni">Before a silicon qubit can be used it has to be found. This means staring at grainy pictures, called <em>charge-stability maps</em>, and counting the stripes in them, one per electron. People do this by hand. The author’s thesis is about teaching a neural network to do the staring. It is being written at Diraq and UNSW Sydney, supervised by Dr.&nbsp;Nard Dumoulin Stuyck with Dr.&nbsp;Henry Yuen of Columbia, and it continues work by Vallabhapurapu et&nbsp;al.&nbsp;[<a class="c" href="#ref-5">5</a>].</p>
+<p><a class="r" href="#figure-4">Figure&nbsp;4</a> is a compact reimplementation, trained on synthetic maps only. On 2,000 synthetic maps that it had never seen, it counts the lines exactly 99.65% of the time. An old-fashioned line counter gets 75.4%.</p>
+
+<figure class="fig" id="figure-4" data-place="t">
+  <div class="plate" id="map"><img src="img/figure-4.svg" width="236" height="237" alt="A grainy grey square with several dark, nearly vertical lines that fade toward the top."></div>
+  <figcaption><span class="lab">Figure 4:</span> <b>Live.</b> Synthetic charge-stability map. Each dark line is one electron. Count them, then <a class="r act" id="map-count" role="button" tabindex="0">ask the network</a> or <a class="r act" id="map-next" role="button" tabindex="0">fetch another map</a>. <span class="status" id="map-status">An old-fashioned line counter will be asked too. Score after no maps: 0&nbsp;to&nbsp;0.</span></figcaption>
+</figure>
+
+<h2 id="negative-results"><span class="no">4</span>Negative results</h2>
+<p class="ni">Negative results are underreported. We report&nbsp;966.</p>
+<p>Quantum computers beat ordinary ones at a few things, such as factoring. <a class="u" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Q-Search</a>&nbsp;[<a class="c" href="#ref-4">4</a>] is an open, AI-assisted search for more of those things. It writes down every idea that fails, and why, so that nobody has to fail the same way twice. As of 12&nbsp;November 2026 it had ruled out 966&nbsp;ideas and run 796&nbsp;experiments, with 24 proof debts still open. No speedup is claimed. For completeness, all breakthroughs to date are listed in <a class="r" href="#table-1">Table&nbsp;1</a>.</p>
+
+<figure class="tab" id="table-1" data-place="h">
+  <table class="bt">
+    <thead><tr><th scope="col">Problem</th><th scope="col">Speedup</th><th scope="col">Date</th></tr></thead>
+    <tbody><tr class="void"><td colspan="3"><span class="sr">There are no entries.</span></td></tr></tbody>
+  </table>
+  <figcaption><span class="lab">Table 1:</span> Breakthroughs.</figcaption>
+</figure>
+
+<p>One further negative result was obtained by hand. With Kate Bonner we studied a correction for noisy adiabatic simulation that is exact on paper&nbsp;[<a class="c" href="#ref-6">6</a>]. On a real chip, IBM’s Heron&nbsp;r2, it was a net loss. We continue to recommend it on paper.</p>
+
+<h2 id="diet"><span class="no">5</span>Diet</h2>
+<p class="ni">“One might go as far as to say I was the pickiest eater of all time”&nbsp;[<a class="c" href="#ref-7">7</a>]. This section makes that statement precise, and then derives the recovery from it. Quotations are from&nbsp;[<a class="c" href="#ref-7">7</a>], the standard reference.</p>
+<h3 id="ketchup"><span class="no">5.1</span>Theory</h3>
+<div class="thm" id="axiom-3"><p><b>Axiom 3</b> (No middle ground)<b>.</b> <em>“I know all the foods I like, and anything I don’t like, I hate”</em>&nbsp;[<a class="c" href="#ref-7">7</a>].</p></div>
+<p>Write <span class="m"><i>F</i></span> for the set of all foods, <span class="m"><i>L</i></span> for those the author likes and <span class="m"><i>H</i></span> for those the author hates. <a class="r" href="#axiom-3">Axiom&nbsp;3</a> says that</p>
+<div class="eq" id="equation-2"><span class="m"><i>F</i> = <i>L</i> ∪ <i>H</i>,&emsp;<i>L</i> ∩ <i>H</i> = ∅.</span><span class="eqno">(2)</span></div>
+<p class="ni">There is no third set. In particular, membership in <span class="m"><i>H</i></span> can be decided without tasting.</p>
+<div class="thm" id="lemma-4"><p><b>Lemma 4</b> (Lunch)<b>.</b> <em>Let <span class="m"><i>x</i></span> be a school lunch. Then <span class="m"><i>x</i> ∈ {cheese pizza, pepperoni pizza}</span>.</em></p></div>
+<div class="proof"><p><i>Proof.</i> “Without fail”&nbsp;[<a class="c" href="#ref-7">7</a>]. <span class="qed"></span></p></div>
+<p class="overfull">The menu for a typical school week is thus <span class="m rigid">(pizza, pizza, pizza, pizza, pizza)</span>, whose mean is pizza and whose variance is zero.</p>
+
+<figure class="fig photo" id="figure-5" data-place="t">
+  <img src="img/ketchup.jpg" width="815" height="730" alt="Jasper as a small child at a dark wooden table, looking up. Behind is a plate of apple slices and banana. In front is a plate of ketchup, partly used.">
+  <figcaption><span class="lab">Figure 5:</span> The cases of apple and banana in the proof of <a class="r" href="#theorem-5">Theorem&nbsp;5</a>.</figcaption>
+</figure>
+
+<div class="thm" id="theorem-5"><p><b>Theorem 5</b> (Ketchup)<b>.</b> <em>Every food can be dipped in ketchup.</em></p></div>
+<div class="proof"><p><i>Proof.</i> By exhaustion: “I used to dip EVERYTHING in ketchup”&nbsp;[<a class="c" href="#ref-7">7</a>].<sup><a class="r fm" href="#note-4" id="mark-4" aria-label="Footnote 4">4</a></sup> Apples and bananas are treated in <a class="r" href="#figure-5">Figure&nbsp;5</a>. Soup is left to the reader. <span class="qed"></span></p></div>
+<div class="fn" role="note" id="note-4"><p><sup>4</sup>Capitals in the original.</p></div>
+<div class="thm" id="corollary-6"><p><b>Corollary 6.</b> <em>Ketchup can be dipped in ketchup.</em></p></div>
+<div class="proof"><p><i>Proof.</i> Ketchup is a food. Apply <a class="r" href="#theorem-5">Theorem&nbsp;5</a>. <span class="qed"></span></p></div>
+<div class="thm" id="corollary-7"><p><b>Corollary 7.</b> <em>Ketchup is neither a food nor a sauce.</em></p></div>
+<div class="proof"><p><i>Proof.</i> Consider the chicken and the steak. By <a class="r" href="#theorem-5">Theorem&nbsp;5</a> they were dipped in ketchup. However, “They could NOT be touching other foods or have any sauce on them”&nbsp;[<a class="c" href="#ref-7">7</a>]. <span class="qed"></span></p></div>
+<div class="thm" id="theorem-8"><p><b>Theorem 8</b> (Reform)<b>.</b> <em>The author likes every food. That is, <span class="m"><i>L</i> = <i>F</i></span> and <span class="m"><i>H</i> = ∅</span>.</em></p></div>
+<div class="proof"><p><i>Proof.</i> By <a class="r" href="#corollary-6">Corollary&nbsp;6</a>, ketchup is a food. By <a class="r" href="#corollary-7">Corollary&nbsp;7</a>, it is not. From a contradiction, everything follows. <span class="qed"></span></p></div>
+<p>In particular, the author likes vegetables&nbsp;[<a class="c undef" href="#photo-7" data-line="173" aria-label="Undefined citation">?</a>].</p>
+
+<h3 id="experiment"><span class="no">5.2</span>Experiment</h3>
+<p class="ni"><a class="r" href="#theorem-8">Theorem&nbsp;8</a> has since been confirmed. The first positive result is shown in <a class="r" href="#figure-6">Figure&nbsp;6</a>. Doses were then raised (<a class="r" href="#table-2">Table&nbsp;2</a>), with the following result: “At any dinner I was at, there were no leftovers”&nbsp;[<a class="c" href="#ref-7">7</a>].</p>
+
+<figure class="fig photo" id="figure-6" data-place="t">
+  <img src="img/lettuce.jpg" width="843" height="999" alt="Jasper at a restaurant table, unsmiling and looking away from a burrito bowl that appears to contain only lettuce.">
+  <figcaption><span class="lab">Figure 6:</span> First exposure to lettuce. The subject held the bowl unaided.</figcaption>
+</figure>
+
+<figure class="tab wide" id="table-2" data-place="t">
+  <table class="bt">
+    <thead><tr><th scope="col">Regimen</th><th scope="col">Dose</th><th scope="col">Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Cheese or pepperoni pizza</td><td>Every school lunch</td><td>See <a class="r" href="#lemma-4">Lemma&nbsp;4</a></td></tr>
+      <tr><td>Sour Patch Kids and Nutella bagels</td><td>Two cross-continental bicycle tours</td><td>Arrived, twice</td></tr>
+      <tr><td>“a bowl of triple steak with no other ingredients”</td><td>Standing order</td><td>Superseded (<a class="r" href="#figure-6">Figure&nbsp;6</a>)</td></tr>
+      <tr><td>Everything</td><td>4,000 to 8,000 calories a day, in training</td><td>“there were no leftovers”</td></tr>
+      <tr><td>Steak, as a food challenge</td><td>One sitting</td><td>“They’d never seen anyone eat the steak this fast”&nbsp;[<a class="c" href="#ref-8">8</a>]</td></tr>
+      <tr><td>A second food challenge</td><td>One sitting</td><td>“Stomach has never felt worse”&nbsp;[<a class="c" href="#ref-8">8</a>]</td></tr>
+      <tr><td>Dry oat bran</td><td>“everywhere I go”</td><td>“I stand by it”</td></tr>
+    </tbody>
+  </table>
+  <figcaption><span class="lab">Table 2:</span> Regimens, doses and outcomes. Quotations are from&nbsp;[<a class="c" href="#ref-7">7</a>] unless marked.</figcaption>
+</figure>
+
+<p>The theorem has an equivalent form, “I love food, I’m so excited to eat tomorrow”&nbsp;[<a class="c" href="#ref-7">7</a>], which has been published twice: once framed on a wall, and once on a shirt. The original condition was rated “2.5/10, would not recommend”&nbsp;[<a class="c" href="#ref-7">7</a>]. The rating was later corrected to 1.5/10.</p>
+
+<h2 id="field-work"><span class="no">6</span>Field work</h2>
+<h3 id="cycling"><span class="no">6.1</span>Cycling</h3>
+<p class="ni">Four long tours have been completed, all of them self-supported: tent, food, tools and water on the bicycle (<a class="r" href="#figure-7">Figure&nbsp;7</a>). They come to about 6,200&nbsp;miles (<a class="r" href="#table-3">Table&nbsp;3</a>). The fuel for the first two is reported in <a class="r" href="#table-2">Table&nbsp;2</a>, and the author’s feelings about it in <a class="r" href="#figure-9">Figure&nbsp;9</a>.</p>
+
+<figure class="tab" id="table-3" data-place="h">
+  <table class="bt num">
+    <thead><tr><th scope="col">Year</th><th scope="col">From</th><th scope="col">To</th><th scope="col" class="n">Miles</th></tr></thead>
+    <tbody>
+      <tr><td>2018</td><td>Amsterdam</td><td>Barcelona</td><td class="n">1,500</td></tr>
+      <tr><td>2019</td><td>Savannah</td><td>Los Angeles</td><td class="n">3,200</td></tr>
+      <tr><td>2021</td><td colspan="2">Montana Rockies</td><td class="n">1,000</td></tr>
+      <tr><td>2025</td><td>Jasper<sup>a</sup></td><td>Banff</td><td class="n">500</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="3">Total</td><td class="n">6,200</td></tr></tfoot>
+  </table>
+  <p class="tnote"><sup>a</sup> The town. No relation.</p>
+  <figcaption><span class="lab">Table 3:</span> Bicycle tours. Miles are approximate.</figcaption>
+</figure>
+
+<figure class="fig photo" id="figure-7" data-place="t">
+  <img src="img/icefields.jpg" width="1400" height="938" alt="Seen from behind, Jasper rides a loaded touring bicycle down a long mountain road toward a turquoise lake and glaciated peaks.">
+  <figcaption><span class="lab">Figure 7:</span> Icefields Parkway, 2025. The laboratory is on the bicycle.</figcaption>
+</figure>
+
+<h3 id="gymnastics"><span class="no">6.2</span>Gymnastics</h3>
+<p class="ni">Twelve years, with Stanford Boys Gymnastics and then as captain of the WashU club team (<a class="r" href="#figure-8">Figure&nbsp;8</a>). The outcome is stated in&nbsp;[<a class="c" href="#ref-7">7</a>]: “After twelve years as a gymnast, both my ankles had been destroyed.” We regard the experiment as complete.</p>
+
+<h3 id="triathlon"><span class="no">6.3</span>Triathlon</h3>
+<p class="ni">Two trials were run in 2025. In the first, Oceanside Ironman&nbsp;70.3, the subject reached the endpoint (<a class="r" href="#photo-1">Figure&nbsp;A.1</a>) in 5&nbsp;hours 18&nbsp;minutes. The second, Lake Placid Ironman, was stopped early owing to a stress fracture. Long swims in the ocean were added as an extension study and were well tolerated: “It’s definitely the least stimulating thing I do”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
+
+<figure class="fig photo" id="figure-8" data-place="t">
+  <img src="img/rings.jpg" width="1400" height="927" alt="Jasper on the still rings in a maroon singlet, in a dark arena.">
+  <figcaption><span class="lab">Figure 8:</span> Still rings, collegiate meet. The ankles are safe at this point.</figcaption>
+</figure>
+
+<h2 id="related-work"><span class="no">7</span>Related work</h2>
+<h3 id="collaborations"><span class="no">7.1</span>Collaborations</h3>
+<p class="ni"><a class="u" href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">WhatTheDuck</a>&nbsp;[<a class="c" href="#ref-10">10</a>] was the overall winner at iQuHACK&nbsp;2026, MIT’s quantum hackathon, and took the NVIDIA Ecosystem Award as well. It estimates how much money a bank could lose on a bad day (see also the shirt in <a class="r" href="#photo-8">Figure&nbsp;A.8</a>). Ordinary sampling needs about <span class="m">1/<i>ε</i><sup>2</sup></span> samples to reach an error of&nbsp;<span class="m"><i>ε</i></span>. Quantum amplitude estimation needs about <span class="m">1/<i>ε</i></span>, and the measurements agreed. The author wrote the GPU state preparation, the threshold oracle and the bisection search. The name is correct.</p>
+<p>If a language model can guess the next word, there is no need to store it. With Mike Azure we stored only the surprises&nbsp;[<a class="c" href="#ref-11">11</a>], and files became 5 to 16 times smaller on average and 39 times smaller at best. This beats gzip and zstd on size. It is also so slow that the reader should keep using gzip. With John&nbsp;C.&nbsp;Papciak we placed bits of bacterial DNA and antibiotic-resistance labels in a shared hyperbolic space&nbsp;[<a class="c" href="#ref-12">12</a>]. Slides survive from two talks, on matrix product states&nbsp;[<a class="c" href="#ref-13">13</a>] and on quantum signal processing&nbsp;[<a class="c" href="#ref-14">14</a>].</p>
+<p>Two other hackathons in 2026 ended in Audience Favorite (Harmoniqs Quantum Design) and Runner-Up (Qualcomm Snapdragon).</p>
+
+<h3 id="minor-works"><span class="no">7.2</span>Minor works</h3>
+<p class="ni">Software with no scientific purpose is collected in <a class="r" href="#table-4">Table&nbsp;4</a>.</p>
+<figure class="tab wide" id="table-4" data-place="t">
+  <table class="bt">
+    <thead><tr><th scope="col">Title</th><th scope="col">Description</th></tr></thead>
+    <tbody>
+      <tr><td><a class="u" href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></td><td>Wordle, except that the word is a quantum circuit. Five gates, six guesses, a new one every day.</td></tr>
+      <tr><td><a class="u" href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></td><td>Picks a Formula&nbsp;1 fantasy lineup under the budget cap. It has no favorite driver.</td></tr>
+      <tr><td><a class="u" href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></td><td>The same, with more climbing.</td></tr>
+      <tr><td><a class="u" href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></td><td>Reads a screenshot of a Crossplay board and suggests moves. The ethics are out of scope.</td></tr>
+      <tr><td>QubitYield</td><td>Puts a price on a better quantum processor. The data are fictional.</td></tr>
+      <tr><td>ASLingo</td><td>Teaches sign language. From the README: “FIRST PLACE BABY!!!!”</td></tr>
+    </tbody>
+  </table>
+  <figcaption><span class="lab">Table 4:</span> Minor works.</figcaption>
+</figure>
+
+<h3 id="essays"><span class="no">7.3</span>Essays</h3>
+<p class="ni">The author also writes at <a class="u tt" href="https://sasperjands.substack.com" target="_blank" rel="noopener">sasperjands.substack.com</a>. <a class="u" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener"><em>Humanity was never the goal</em></a>&nbsp;[<a class="c" href="#ref-9">9</a>] is about evolution, AI, and what comes after people. It has about 8,500 words and 25&nbsp;footnotes.<sup><a class="r fm" href="#note-5" id="mark-5" aria-label="Footnote 5">5</a></sup> <a class="u" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener"><em>Memoir of a reformed picky eater</em></a>&nbsp;[<a class="c" href="#ref-7">7</a>] covers the material of <a class="r" href="#diet">Section&nbsp;5</a> with less rigor and more feeling. <a class="u" href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener"><em>Bonus food photos for all my super fans</em></a>&nbsp;[<a class="c" href="#ref-8">8</a>] is the evidence.</p>
+<div class="fn" role="note" id="note-5"><p><sup>5</sup>None of them has a footnote.<sup><a class="r fm" href="#note-6" id="mark-6" aria-label="Footnote 6">6</a></sup></p></div>
+<div class="fn" role="note" id="note-6"><p><sup>6</sup>It can be done.</p></div>
+
+<h2 id="appointments"><span class="no">8</span>Prior appointments</h2>
+<p class="ni">Paid positions are listed in <a class="r" href="#table-5">Table&nbsp;5</a> and research positions in <a class="r" href="#table-6">Table&nbsp;6</a>. The author has been a teaching assistant for Introduction to Quantum Computing at Columbia, and for Parallel and Concurrent Programming and Reverse Engineering and Malware Analysis at WashU. The author also ran Columbia’s quantum algorithms reading group, which got through all 33 chapters of Andrew Childs’ notes.</p>
+<figure class="tab wide" id="table-5" data-place="t">
+  <table class="bt when">
+    <thead><tr><th scope="col">Dates</th><th scope="col">Company</th><th scope="col">Work</th></tr></thead>
+    <tbody>
+      <tr><td>May–Aug 2026</td><td>Smack Technologies</td><td>Physics and sensor simulation underneath AI pipelines. Made corpus generation 64 times faster, with simulator error bounded at 0.55%.</td></tr>
+      <tr><td>May–Jul 2024</td><td>Highnote</td><td>Security monitoring for a company that issues payment cards. Over a terabyte of logs a day, more than 100 alarms.</td></tr>
+      <tr><td>May–Jul 2023</td><td>Mindtrip</td><td>Internal tools for an AI travel startup. They saved about 250 engineering hours a month.</td></tr>
+      <tr><td>May–Jul 2020</td><td>Bugcrowd</td><td>Read bug reports from hackers all over the world and worked out which ones were real.</td></tr>
+      <tr><td>Jan–Jul 2020</td><td>Sparkiverse</td><td>Taught children to program, at first in a room and then in Minecraft.</td></tr>
+    </tbody>
+  </table>
+  <figcaption><span class="lab">Table 5:</span> Paid positions.</figcaption>
+</figure>
+<figure class="tab wide" id="table-6" data-place="t">
+  <table class="bt when">
+    <thead><tr><th scope="col">Dates</th><th scope="col">Laboratory</th><th scope="col">Work</th></tr></thead>
+    <tbody>
+      <tr><td>Sep 2026–May 2027</td><td>Diraq and UNSW Sydney</td><td>Thesis (<a class="r" href="#thesis">Section&nbsp;3.3</a>).</td></tr>
+      <tr><td>Sep 2025–Jun 2026</td><td>Cidon Systems Research Lab, Columbia</td><td>Spam and phishing detection, with Dr.&nbsp;Asaf Cidon and Barracuda Networks.</td></tr>
+      <tr><td>Sep–Dec 2025</td><td><a class="u" href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>, Columbia</td><td>Estimating crop losses where there is little history, for an open insurance toolkit, with Dr.&nbsp;Eugene Wu.</td></tr>
+      <tr><td>May–Dec 2025</td><td>CRIS Lab, Columbia</td><td>Fewer hallucinations in generative models of proteins, with Dr.&nbsp;Venkat Venkatasubramanian.</td></tr>
+      <tr><td>Sep 2024–Jun 2025</td><td>Computer Vision &amp; AI Lab, WashU</td><td>Pipelines that parsed billions of forum posts, with Dr.&nbsp;Umar Iqbal.</td></tr>
+      <tr><td>Sep 2024–May 2025</td><td><a class="u" href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Foster Care Policy Database</a>, WashU</td><td>LLaMA-3, fine-tuned to answer questions about foster-care rules from over 50,000 policy documents.</td></tr>
+    </tbody>
+  </table>
+  <figcaption><span class="lab">Table 6:</span> Research positions.</figcaption>
+</figure>
+
+<h2 id="limitations"><span class="no">9</span>Limitations</h2>
+<p class="ni">The sample size is one, and the sample was not random. There was no control group, since withholding ketchup would have been unethical. The subject is also the author; we disclose the conflict and proceed. <a class="r" href="#diet">Section&nbsp;5</a> lies outside “my areas of mediocre expertise, computer science, math, and physics”&nbsp;[<a class="c" href="#ref-9">9</a>]. That the results generalize rests on a single remark: “I eat, sleep, and scroll just like any other human”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
+<p>Finally, the subject does not hold still. “You are a new person every single second (this is my official position on anything I’ve said in the past)”&nbsp;[<a class="c" href="#ref-9">9</a>]. The person studied in this paper is therefore no longer available. A close successor is; see <a class="r" href="#future-work">Section&nbsp;10</a>.</p>
+
+<h2 id="future-work"><span class="no">10</span>Future work</h2>
+<p class="ni">We close with the main open problem.</p>
+<div class="thm" id="problem-9"><p><b>Open problem 9</b> (Employment)<b>.</b> <em>Find a full-time position in quantum computing or AI research, starting in July 2027.</em></p></div>
+<p>Positions are known to exist. We ask for a constructive proof. Partial results are welcome.</p>
+<table class="contact" id="contact">
+  <tbody>
+    <tr><th scope="row">Email</th><td><a class="u tt" href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a><br><a class="u tt" href="mailto:js6908@columbia.edu">js6908@columbia.edu</a></td></tr>
+    <tr><th scope="row">Code</th><td><a class="u tt" href="https://github.com/Jaspersands" target="_blank" rel="noopener">github.com/Jaspersands</a></td></tr>
+    <tr><th scope="row">LinkedIn</th><td><a class="u tt" href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">linkedin.com/in/jaspersands</a></td></tr>
+    <tr><th scope="row">Essays</th><td><a class="u tt" href="https://sasperjands.substack.com" target="_blank" rel="noopener">sasperjands.substack.com</a></td></tr>
+    <tr><th scope="row">Record</th><td><a class="u" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a>&ensp;<a class="u" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">Curriculum vitae</a></td></tr>
+  </tbody>
+</table>
+<p>Correspondence concerning the Minnesota Vikings, Lego, Harry Potter, Formula&nbsp;1 or Star Wars is read with the same care.</p>
+
+<p class="run"><b>Acknowledgments.</b> We thank Muhammad Imran, who is responsible for half of <a class="r" href="#main-result">Section&nbsp;2</a> and none of <a class="r" href="#diet">Section&nbsp;5</a>. Nard Dumoulin Stuyck and Henry Yuen supervise the thesis and were not consulted about ketchup. We also thank “my eleven loyal subscribers”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
+<p class="run"><b>Funding.</b> This work was supported by “a student’s salary ($0)”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
+<p class="run"><b>Competing interests.</b> The author stands to benefit from a favorable reading of this paper.</p>
+<p class="run"><b>Consent.</b> The subject consented, in writing and at length [<a class="c" href="#ref-7">7</a>, <a class="c" href="#ref-8">8</a>, <a class="c" href="#ref-9">9</a>].</p>
+<p class="run"><b>Data availability.</b> The code behind <a class="r" href="#apparatus">Sections&nbsp;3</a> and&nbsp;<a class="r" href="#negative-results">4</a> is public&nbsp;[<a class="c" href="#ref-2">2</a>, <a class="c" href="#ref-3">3</a>, <a class="c" href="#ref-4">4</a>]. The data behind <a class="r" href="#lemma-4">Lemma&nbsp;4</a> are not: “I wish I had receipts for this”&nbsp;[<a class="c" href="#ref-7">7</a>].</p>
+<p class="run"><b>Obligations of the reader.</b> “You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await”&nbsp;[<a class="c" href="#ref-7">7</a>].</p>
+
+<h2 class="star" id="history">Submission history</h2>
+<table class="history">
+  <tbody>
+    <tr><th scope="row">v1</th><td>October 2017</td><td>A page whose README is only its own name.</td></tr>
+    <tr><th scope="row">v2</th><td>September 2020</td><td>JaspersCoolDirt.</td></tr>
+    <tr><th scope="row">v3–v110</th><td>June–December 2026</td><td>The previous website, in 108 revisions.</td></tr>
+    <tr><th scope="row">v111</th><td>23 December 2026</td><td>Fixed a typo. Rewrote everything else.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="star" id="cite">How to cite this person</h2>
+<div class="bibtex" id="bib-person">
+<pre>@misc{sands2026jasper,
+  title  = {Jasper Sands: a case study},
+  author = {Sands, Jasper},
+  year   = {2026},
+  note   = {v111, n = 1},
+  url    = {https://jaspersands.com}
+}</pre>
+<p class="copy ni"><a class="r act" role="button" tabindex="0" data-copy="bib-person">copy</a></p>
+</div>
+<p class="ni keep" id="cite-paper">How to cite the theorem:</p>
+<div class="bibtex" id="bib-paper">
+<pre>@misc{imran2026polynomial,
+  title  = {Polynomial sequences and hidden
+            subgroups in nilpotent groups},
+  author = {Imran, Muhammad and
+            Sands, Jasper},
+  year   = {2026},
+  eprint = {2612.21838},
+  archivePrefix = {arXiv}
+}</pre>
+<p class="copy ni"><a class="r act" role="button" tabindex="0" data-copy="bib-paper">copy</a></p>
+</div>
+
+<h2 class="star" id="references">References</h2>
+<ol class="bib">
+  <li id="ref-1">Muhammad Imran and Jasper Sands. <em>Polynomial sequences and hidden subgroups in nilpotent groups</em>. 14&nbsp;December 2026. 28&nbsp;pages. <a class="u" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv:2612.21838</a>, <a class="u" href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a>.</li>
+  <li id="ref-2">Jasper Sands. <em>stabilizer-qec</em>. Software, in Rust. <a class="u tt" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">qcompiler.jaspersands.com</a>. Also <a class="u" href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">code</a>, <a class="u" href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">report</a>, <a class="u" href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">package</a> and <a class="u doi" href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">doi:10.5281/zenodo.23212075</a>.</li>
+  <li id="ref-3">Jasper Sands. <em>ft-algorithms</em>. Software. <a class="u tt" href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft.jaspersands.com</a>. Also <a class="u" href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">code</a>, <a class="u" href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">report</a>, <a class="u" href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">package</a> and <a class="u doi" href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">doi:10.5281/zenodo.23792569</a>.</li>
+  <li id="ref-4">Jasper Sands. <em>Q-Search</em>. Software, and a list of 966 regrets. <a class="u tt" href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">qsearch.jaspersands.com</a>. Also <a class="u" href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">code</a>.</li>
+  <li id="ref-5">Vallabhapurapu et&nbsp;al. <a class="u" href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">arXiv:2607.20871</a>, 2026. The work that the thesis continues. Not by the author.</li>
+  <li id="ref-6">Jasper Sands, with Kate Bonner. Noise-aware adiabatic simulation. 2025. <a class="u" href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">PDF</a>, <a class="u" href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">code</a>.</li>
+  <li id="ref-7">Jasper Sands. <em>Memoir of a reformed picky eater</em>. For people who want to learn a little too much about me. Substack, 17&nbsp;September 2026. <a class="u" href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Read</a>.</li>
+  <li id="ref-8">Jasper Sands. <em>Bonus food photos for all my super fans</em>. An add on to&nbsp;[<a class="c" href="#ref-7">7</a>]. Substack, 17&nbsp;September 2026. <a class="u" href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Read</a>.</li>
+  <li id="ref-9">Jasper Sands. <em>Humanity was never the goal</em>. Humans will have to get over humans. Substack, 4&nbsp;December 2026. <a class="u" href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Read</a>.</li>
+  <li id="ref-10"><em>WhatTheDuck</em>. Winning entry, MIT iQuHACK&nbsp;2026, State Street and Classiq challenge. <a class="u" href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a>, <a class="u" href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">slides</a>.</li>
+  <li id="ref-11">Jasper Sands, with Mike Azure. LLM-based lossless compression. 2025. <a class="u" href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">PDF</a>, <a class="u" href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">code</a>.</li>
+  <li id="ref-12">Jasper Sands, with John&nbsp;C. Papciak. HyperAMR. 2025. <a class="u" href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">PDF</a>.</li>
+  <li id="ref-13">Jasper Sands. Matrix product states. Talk. <a class="u" href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">Slides</a>.</li>
+  <li id="ref-14">Jasper Sands. Quantum signal processing via QSVT. Talk. <a class="u" href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">Slides</a>.</li>
+</ol>
+
+<figure class="fig photo" id="figure-9" data-place="t">
+  <img src="img/sour-patch.jpg" width="900" height="1117" alt="Jasper hugging a shoulder-high red Sour Patch Kid statue, eyes closed.">
+  <figcaption><span class="lab">Figure 9:</span> “My one true love”&nbsp;[<a class="c" href="#ref-7">7</a>]. This figure belongs to <a class="r" href="#cycling">Section&nbsp;6.1</a> and has been moved here by <span class="latex" aria-label="LaTeX">L<span>A</span>T<span>E</span>X</span> for reasons of its own.</figcaption>
+</figure>
+
+<h2 id="photographs"><span class="no">A</span>Supplementary photographs</h2>
+<p class="ni">Most of the photographs in this appendix support no particular claim.</p>
+<div class="gallery">
+  <div class="row">
+    <figure class="fig photo" style="--r:2.1212" id="photo-1"><img src="img/oceanside.jpg" width="1120" height="528" loading="lazy" alt="Jasper crossing a triathlon finish line on a red and black carpet, arms thrown wide, in front of a crowd."><figcaption><span class="lab">Figure A.1:</span> The endpoint. See <a class="r" href="#triathlon">Section&nbsp;6.3</a>.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="fig photo" style="--r:0.6447" id="photo-2"><img src="img/bread.jpg" width="568" height="881" loading="lazy" alt="A baby in a blue sweater biting into a bread roll bigger than their fist."><figcaption><span class="lab">Figure A.2:</span> The author, with a bread roll for scale.</figcaption></figure>
+    <figure class="fig photo" style="--r:0.7503" id="photo-3"><img src="img/yogurt.jpg" width="700" height="933" loading="lazy" alt="A toddler in green corduroy with a yogurt mustache."><figcaption><span class="lab">Figure A.3:</span> Yogurt. A sample was retained on the upper lip.</figcaption></figure>
+    <figure class="fig photo" style="--r:0.9081" id="photo-4"><img src="img/first-pizza.jpg" width="800" height="881" loading="lazy" alt="Jasper as a child at a table by a window, eating small triangles of pizza."><figcaption><span class="lab">Figure A.4:</span> The earliest data point for <a class="r" href="#lemma-4">Lemma&nbsp;4</a>.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="fig photo" style="--r:1.3400" id="photo-5"><img src="img/carnivore.jpg" width="800" height="597" loading="lazy" alt="Jasper as a child gnawing on a rack of ribs in front of a mural."><figcaption><span class="lab">Figure A.5:</span> “I was practically carnivorous until college”&nbsp;[<a class="c" href="#ref-8">8</a>].</figcaption></figure>
+    <figure class="fig photo" style="--r:1.3333" id="photo-6"><img src="img/laptop.jpg" width="1200" height="900" loading="lazy" alt="Jasper as a small child in a racing-car T-shirt, typing on a big black laptop, with a page of handwritten homework beside it."><figcaption><span class="lab">Figure A.6:</span> An early manuscript is visible at lower left. It times a hamster on the way to broccoli. “Then I did it again with cheese.” The results are not in the photograph.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="fig photo" style="--r:1.4085" id="photo-7"><img src="img/food-groups.jpg" width="1100" height="781" loading="lazy" alt="A takeout tray with broccoli, chicken, an apple, a banana and chocolate milk. Two hands hold a knife and fork upright."><figcaption><span class="lab">Figure A.7:</span> “All five food groups: chicken, broccoli, apple, banana, chocolate milk”&nbsp;[<a class="c" href="#ref-8">8</a>]. The broccoli is genuine.</figcaption></figure>
+    <figure class="fig photo" style="--r:1.3333" id="photo-8"><img src="img/cheesecake.jpg" width="1100" height="825" loading="lazy" alt="Jasper with no expression at all beside a homemade cheesecake on a stove, wearing a Silicon Valley Bank Risk Management Team shirt."><figcaption><span class="lab">Figure A.8:</span> “I’m so proud of this cheesecake I made”&nbsp;[<a class="c" href="#ref-8">8</a>]. The expression shown is pride.</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="fig photo" style="--r:0.8782" id="photo-9"><img src="img/frozen-pizzas.jpg" width="800" height="911" loading="lazy" alt="Jasper solemnly holding a stack of three frozen pizzas in a shop."><figcaption><span class="lab">Figure A.9:</span> Three specimens.</figcaption></figure>
+  </div>
+</div>
+
+<h2 id="reviews"><span class="no">B</span>Reviews</h2>
+<p class="ni">As predicted in&nbsp;[<a class="c" href="#ref-9">9</a>], “reviews mixed”.</p>
+<p class="run"><b>Reviewer 1.</b> The paper is clear and I believe it is correct. I enjoyed the bicycle. Accept.</p>
+<p class="run keep"><b>Reviewer 2.</b> I have four concerns.</p>
+<ol class="enum">
+  <li>The sample size is one. I would have expected at least two.</li>
+  <li>The proof of <a class="r" href="#theorem-5">Theorem&nbsp;5</a> leaves soup to the reader. I have tried it, and I do not believe that the authors have.</li>
+  <li>The same proof would work with mustard. The paper does not mention mustard.</li>
+  <li>There is one sentence about vegetables, and it has no reference.</li>
+</ol>
+<p class="ni">Major revisions.</p>
+<p class="run keep"><b>Author response.</b> We thank both reviewers for their time.</p>
+<ol class="enum">
+  <li>We have increased the sample size from one to one.</li>
+  <li>The reviewer is correct.</li>
+  <li>Mustard is now mentioned, in <a class="r" href="#reviews">Appendix&nbsp;B</a>.</li>
+  <li>A reference has been added.</li>
+</ol>
+
+<section class="bio" id="author" aria-label="About the author">
+  <img src="img/portrait.jpg" width="560" height="615" loading="lazy" alt="Jasper smiling, in a navy sweater over a light blue collar.">
+  <p class="ni"><b>Jasper Sands</b> received the BS degree in computer science and economics from Washington University in St.&nbsp;Louis in&nbsp;2025, by way of DIS Copenhagen, and expects the MS degree in computer science, on the quantum computing track, from Columbia University in&nbsp;2027. Outside the laboratory Jasper joined the Columbia Autonomous Racing Club in its founding semester, worked on voter registration drives with WashU Votes, and tutored mathematics and reading with St.&nbsp;Louis Tutor&nbsp;Me. Research interests include quantum error correction, quantum algorithms and dinner. Email: <a class="u tt" href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a>.</p>
+</section>
+
+</main>
+
+<div id="bar"><span class="now" aria-hidden="true">Jasper Sands: a case study</span><button type="button" id="contents-button" aria-expanded="false" aria-controls="outline"><span>Contents</span></button></div>
+<div id="card" role="dialog" aria-label="Preview" hidden></div>
+
+<script src="hyphen.js" defer></script>
+<script src="tex.js" defer></script>
+<script src="qec/engine.js" defer></script>
+<script src="qec/sessions.js" defer></script>
+<script src="figures.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

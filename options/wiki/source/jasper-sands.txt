@@ -18,11 +18,12 @@
 | education = [[Washington University in St. Louis|WashU]] (BS)<br />Columbia University (MS, due 2027)
 | occupation = Master's student
 | known_for = [[Surface code|Error correction]]<br />[[Polynomial sequences and hidden subgroups in nilpotent groups|Hidden subgroups]]<br />[[Ketchup]]
-| notable_works = [[stabilizer-qec]]<br />[[ft-algorithms]]<br />[[WhatTheDuck]]
+| notable_works = [[Polynomial sequences and hidden subgroups in nilpotent groups|A paper]]<br />[[stabilizer-qec]]<br />[[ft-algorithms]]<br />[[WhatTheDuck]]
 | years_active = 12 ([[Gymnastics and triathlon|gymnastics]])
 | distance = 6,200 miles, by [[Cycling tours of Jasper Sands|bicycle]]
 | record = 0–966 ([[Q-Search]])
 | favorite_food = Ezzo pepperoni pizza at Katie's ("Unbeaten")
+| salary = "a student's salary ($0)"
 | employer = [[Vacant]] (from July 2027)
 | header_scientific = Scientific career
 | fields = Quantum computing, AI
@@ -53,7 +54,7 @@ An undated photograph shows Sands at a laptop. Sands has captioned it "I was get
 Sands's oldest public repository dates from October 2017. It holds one page, and a README that consists entirely of the repository's own name. A later one, from September 2020, is called JaspersCoolDirt.<ref name="github">{{cite web |title=Jaspersands |url=https://github.com/Jaspersands |website=GitHub |access-date=23 December 2026}}</ref> There are no secondary sources on the dirt.
 
 == Education ==
-Sands studied computer science and economics at Washington University in St. Louis (WashU) from August 2021 to May 2025, with a spring in 2024 at DIS Copenhagen.<ref name="cv" /> While there Sands was a teaching assistant for two courses, Parallel & Concurrent Programming and Reverse Engineering & Malware Analysis, and captained the club [[Gymnastics and triathlon|gymnastics]] team. Sands also tutored math and reading for St. Louis Tutor Me and worked on voter registration drives with WashU Votes.
+Sands studied computer science and economics at Washington University in St. Louis (WashU) from August 2021 to May 2025, with the spring of 2024 at DIS Copenhagen.<ref name="cv" /> While there Sands was a teaching assistant for two courses, Parallel & Concurrent Programming and Reverse Engineering & Malware Analysis, and captained the club [[Gymnastics and triathlon|gymnastics]] team. Sands also tutored math and reading for St. Louis Tutor Me and worked on voter registration drives with WashU Votes.
 
 Sands entered the master's program in computer science at Columbia University in September 2025, on the quantum computing track, and is due to finish in May 2027.<ref name="cv" /> At Columbia Sands has been a teaching assistant for Intro to Quantum Computing, a founding-semester member of the Autonomous Racing Club, and the organizer of the quantum algorithms reading group, which read Andrew Childs's lecture notes week by week and finished all 33 chapters. It is unusual for a reading group to finish.{{citation needed|date=June 2026}}
 
@@ -80,9 +81,9 @@ Before a silicon qubit can be used, somebody has to find it. This means staring 
 
 === Other research ===
 Sands has also worked in the following groups.<ref name="cv" />
-{| class="wikitable"
+{| class="wikitable stack"
 |+ Research positions
-! scope="col" | Dates !! scope="col" | Group !! scope="col" | With !! scope="col" | Subject
+! scope="col" | Dates !! scope="col" | Group !! scope="col" class="with" | With !! scope="col" | Subject
 |-
 | Sep 2024 – May 2025 || Foster Care Policy Database, WashU || || Taught LLaMA-3 to answer questions about foster-care rules, over 50,000 policy documents<ref name="foster">{{cite web |title=fosterTuning |url=https://github.com/Jaspersands/fosterTuning |website=GitHub |access-date=23 December 2026}}</ref>
 |-
@@ -99,8 +100,9 @@ Sands has also worked in the following groups.<ref name="cv" />
 Smaller write-ups cover compressing text with a language model (it makes files 5 to 16 times smaller, very slowly), a correction for quantum simulation that is exact on paper and made things worse on a real IBM chip, and bacterial DNA in hyperbolic space. They are described in the [[List of works by Jasper Sands|list of works]].
 
 == Career ==
-{| class="wikitable"
-|+ Employment<ref name="cv" />
+Sands has had five jobs outside a university. The sixth is vacant.<ref name="cv" />
+{| class="wikitable stack"
+|+ Employment
 ! scope="col" | Dates !! scope="col" | Employer !! scope="col" | Position !! scope="col" | Notes
 |-
 | Jan – Jul 2020 || Sparkiverse || Programming instructor || Taught children to code. When COVID hit, moved class onto Zoom and custom Minecraft servers.
@@ -145,7 +147,7 @@ Sands is willing to talk about the Minnesota Vikings, Lego, Harry Potter, Formul
 {{Main|Sasper Jands}}
 Sands has published essays on Substack since September 2026, at an address that spells the author's name wrong on purpose. The longest, [[Humanity was never the goal]], is about evolution, AI and what comes after people. The other two are about what Sands has eaten.<ref name="substack">{{cite web |last=Sands |first=Jasper |title=Jasper |url=https://sasperjands.substack.com |publisher=Substack |access-date=23 December 2026}}</ref>
 
-Editors citing these essays should be aware of Sands's position on past statements, which is "You are a new person every single second (this is my official position on anything I've said in the past)."<ref name="humanity" />
+Editors citing these essays should first read the [[Jasperpedia:About#Disclaimer|general disclaimer]], which Sands supplied.
 
 == In popular culture ==
 Sands's remark "I love food, I'm so excited to eat tomorrow." was framed and hung on a wall by a roommate, who later had it printed on a shirt.<ref name="memoir" /> It is the only one of Sands's works known to be available as clothing.

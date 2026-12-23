@@ -12,7 +12,7 @@
   color-scheme: only light;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--teal); scroll-padding: 20px 0 calc(var(--counter) + 20px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { overflow-x: hidden; overflow-x: clip; background: var(--teal); scroll-padding: 20px 0 calc(var(--counter) + 20px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); background: var(--teal); font: 400 16.5px/1.5 var(--sans); padding-bottom: calc(var(--counter) + env(safe-area-inset-bottom)); position: relative; overflow-x: clip; }
 img, svg { max-width: 100%; height: auto; display: block; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
@@ -35,6 +35,9 @@ html.picky .full, html.picky .sauce { display: none; }
 .counter__top { height: calc(var(--counter) - 13px); padding-bottom: env(safe-area-inset-bottom); box-sizing: content-box; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-inline: 12px;
   background: url(table/table.svg) 0 0 / 400px, var(--teal); }
 html.picky .counter__top { background: #fff; }
+html.picky .chrome { height: 13px; background: linear-gradient(#fff 11px, #000 11px); }
+html.picky .menu-btn { background: #fff !important; color: #000 !important; font: 700 17px/1 Arial, Helvetica, sans-serif; text-transform: none; border: 2px solid #000 !important; border-radius: 0; box-shadow: none; padding: 0 22px !important; }
+html.picky .pad__sheet { background: #fff !important; box-shadow: 0 0 0 2px #000; transform: none; } html.picky .pad__head { color: #000; } html.picky .pad__lines { filter: grayscale(1) brightness(0); }
 .counter button { border: 0; background: none; padding: 0; }
 .counter__links { display: none; }
 
@@ -48,7 +51,6 @@ html.picky .counter__top { background: #fff; }
 .pad__lines { display: block; padding: 3px 5px; }
 .pad__label { position: absolute; right: -4px; bottom: 5px; font: 400 17px/1 var(--thin); text-transform: uppercase; letter-spacing: .02em; color: var(--ink); }
 .pad__label { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.pad__count { }
 .pad::after { content: attr(data-count); position: absolute; left: 54px; top: 12px; min-width: 30px; height: 30px; padding: 2px 7px 0; border-radius: 15px; background: #fff; color: var(--ink); font: 400 21px/28px var(--thin); text-align: center; box-shadow: 0 2px 3px rgba(10,50,50,.45); }
 .pad:not([data-count])::after { display: none; }
 
@@ -68,7 +70,8 @@ html.picky .counter__top { background: #fff; }
 @keyframes slap { from { transform: translateY(-60px) rotate(30deg); opacity: 0; } }
 
 /* ── ketchup ── */
-.ketchup-layer { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 40; pointer-events: none; }
+/* clipped to the page: a squirt over the right edge must not make the page wider, or phones zoom the counter out of sight */
+.ketchup-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; overflow: clip; z-index: 40; pointer-events: none; }
 .ketchup-layer canvas { position: absolute; display: block; max-width: none; }
 .catcher { position: fixed; inset: 0; z-index: 50; cursor: none; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; outline: 0 !important; box-shadow: none !important; }
 .held { position: fixed; z-index: 70; left: 0; top: 0; pointer-events: none; will-change: transform; }
@@ -78,6 +81,14 @@ html.picky .counter__top { background: #fff; }
 .holding p { margin: 0; }
 .holding button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 7px; background: var(--butter); color: var(--ink); font-weight: 700; }
 .wiper { position: fixed; z-index: 75; left: 0; top: 0; width: 230px; height: 230px; margin: -115px; pointer-events: none; will-change: transform; }
+
+/* ── the switch: the old page stays put underneath while the plate grows over it, and each thing keeps its color until it lands ── */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(*) { animation-duration: .98s; }
+.switching .counter { view-transition-name: counter; }
+.switching::view-transition-old(*):not(:only-child) { animation-duration: .4s; animation-delay: .22s; animation-fill-mode: both; }
+.switching::view-transition-new(*):not(:only-child) { animation-duration: .4s; animation-delay: .22s; animation-fill-mode: both; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 
 /* ── panels that come out from the counter ── */
 dialog { color: var(--ink); border: 0; padding: 0; max-width: none; max-height: none; background: transparent; }
@@ -94,9 +105,10 @@ dialog::backdrop { background: rgba(16,58,56,.55); }
 .jump__list i, .contents i { flex: 1; height: 5px; background: radial-gradient(circle, currentColor 1.2px, transparent 1.5px) 0 0 / 8px 5px repeat-x; opacity: .7; }
 .jump__list b { font: 500 15.5px/1.2 var(--sans); text-transform: none; letter-spacing: 0; }
 .jump__list a:hover span, .jump__list a:focus-visible span { color: var(--cherry); }
-.jump__links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 10px 0 0; }
+.jump__links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 10px 0 0; } .jump__links a:first-child { margin-right: 20px; }
 .jump__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; }
-.jump__sound { margin: 0; }
+.jump__sound { margin: 0; display: flex; flex-wrap: wrap; gap: 0 28px; }
+.noise { margin: 0; } .noise button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; } .noise--counter { display: none; }
 .jump__sound button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; background: none; border: 0; padding: 0; font-weight: 600; }
 .mini { position: relative; width: 44px; height: 24px; border-radius: 12px; background: #8a7a74; }
 .mini::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
@@ -113,7 +125,7 @@ dialog::backdrop { background: rgba(16,58,56,.55); }
 .check__front { background: var(--check); }
 .check__top { display: flex; justify-content: space-between; align-items: baseline; padding-right: 74px; }
 .check__top h2 { margin: 0; font: 800 23px/1.1 var(--sans); text-transform: uppercase; letter-spacing: -.01em; }
-.check__no { color: #B3161B; font: 400 24px/1 var(--thin); letter-spacing: .04em; }
+.check__no { color: #B3161B; font: 400 23px/1 var(--thin); letter-spacing: .03em; white-space: nowrap; }
 .check__row { display: grid; grid-template-columns: 1fr 1fr 1.4fr; margin: 12px 0 0; border: 1.5px solid; }
 .check__row > div { padding: 3px 6px 2px; height: 50px; } .check__row > div + div { border-left: 1.5px solid; }
 .check__row dt { font: 600 13px/1 var(--sans); } .check__row dd { margin: 2px 0 0; height: 28px; }
@@ -136,13 +148,15 @@ dialog::backdrop { background: rgba(16,58,56,.55); }
 .check__order p { margin: 0; display: flex; flex-wrap: wrap; gap: 0 18px; }
 .check__order a { display: inline-flex; align-items: center; min-height: 40px; color: #17467a; font-weight: 600; }
 .check__order > div { border-bottom: 1px solid rgba(31,110,67,.42); padding-bottom: 2px; }
-.check__buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.check__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.check__buttons .big { grid-column: 1 / -1; }
 .check__buttons button { min-height: 46px; padding: 0 16px; border: 2px solid var(--check-green); background: transparent; color: #16512f; font-weight: 700; border-radius: 5px; }
 .check__buttons .big { background: var(--check-green); color: #fff; }
 .check__buttons button:hover { background: #fff; color: #16512f; } .check__buttons .big:hover { background: #16512f; color: #fff; }
-.check__back { min-height: 430px; color: var(--ink); padding: 70px 24px 24px; display: flex; flex-direction: column; justify-content: space-between; }
-.check__secret { margin: 0; font: 500 20px/1.45 var(--sans); }
-.check__back a { font-weight: 700; font-size: 18px; color: var(--ink); display: inline-block; padding: 10px 0; }
+/* the writing sits on the ruled lines */
+.check__back { min-height: 430px; color: var(--ink); padding: 70px 24px 24px; background-position: 0 66px, 0 0; display: flex; flex-direction: column; } .check__back .check__buttons { margin-top: auto; } .check__back .check__buttons button { background-color: var(--check); } .check__back .check__buttons button:hover { background-color: #fff; }
+.check__secret { margin: 0; font: 500 20px/34px var(--sans); } .check__secret + p { margin: 29px 0 20px; }
+.check__back a { font: 700 18px/34px var(--sans); color: var(--ink); display: inline-block; padding: 5px 0; }
 .check.turning { animation: turn .5s ease-in-out; }
 @keyframes turn { 50% { transform: rotateY(90deg); } }
 .torn { position: absolute; inset: 0; pointer-events: none; }
@@ -162,10 +176,19 @@ dialog::backdrop { background: rgba(16,58,56,.55); }
 @media (min-width: 1000px) {
   :root { --counter: 66px; }
   .menu-btn { display: none; }
-  .counter__links { display: flex; justify-content: center; gap: 4px; flex: 1; }
-  .counter__links a { font: 400 23px/1 var(--thin); letter-spacing: .015em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 13px 9px 9px; border-radius: 6px; background: var(--teal); }
-  .counter__links a:hover, .counter__links a[aria-current] { background: var(--ink); color: #fff; }
-  html.picky .counter__links a { background: #fff; } html.picky .counter__links a:hover { background: var(--ink); }
+  .counter__links { display: flex; margin: 0 auto; background: var(--cherry); border-radius: 9px; padding: 0 9px; box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--cherry), 0 3px 0 2px rgba(20,60,60,.45); }
+  .counter__links a { font: 400 23px/1 var(--thin); letter-spacing: .02em; text-transform: uppercase; color: #fff; text-decoration: none; padding: 13px 10px 9px; white-space: nowrap; }
+  .counter__links a:hover, .counter__links a[aria-current] { background: #fff; color: var(--cherry-dark); }
+  html.picky .counter__links { background: #fff; box-shadow: none; } html.picky .counter__links a { color: #000; font: 400 17px/1 Arial, Helvetica, sans-serif; text-transform: none; padding: 14px 12px; } html.picky .counter__links a:hover, html.picky .counter__links a[aria-current] { background: #000; color: #fff; }
+}
+@media (min-width: 1000px) and (max-width: 1040px) { .counter__links { padding: 0 6px; } .counter__links a { font-size: 22px; padding-inline: 8px; } }
+@media (max-width: 345px) { .menu-btn { padding: 2px 16px 0 !important; } .counter__top { gap: 4px; padding-inline: 6px; } }
+/* a chrome plate with a toggle on it, where the counter has room between the check and the sections */
+@media (min-width: 1300px) {
+  .noise--counter { display: block; position: absolute; right: calc(50% + 398px); top: 5px; }
+  .counter .noise--counter button { height: 44px; padding: 0 10px 0 12px; gap: 9px; border-radius: 5px; font: 400 19px/1 var(--thin); letter-spacing: .02em; text-transform: uppercase; color: var(--ink); background: linear-gradient(#fff, #cfd8d9 45%, #a9b5b7 52%, #dfe6e6); box-shadow: inset 0 0 0 1px rgba(60,75,80,.55), 0 2px 4px rgba(10,50,50,.45); }
+  .noise--counter .mini { width: 38px; height: 22px; background: #5d4a43; } .noise--counter .mini::after { width: 16px; height: 16px; } .noise--counter [aria-checked="true"] > .mini::after { transform: translateX(16px); }
+  html.picky .counter .noise--counter button { background: #fff; box-shadow: none; font: 400 17px/1 Arial, Helvetica, sans-serif; letter-spacing: 0; text-transform: none; color: #000; }
 }
 @media (min-width: 1380px) {
   .pad { width: 150px; }

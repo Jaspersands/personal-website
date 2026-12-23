@@ -4,7 +4,7 @@
   const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const doc = document.documentElement, bar = $('.bar'), next = $('.next'), back = $('.back'), track = $('.track'), tab = $('.tab');
-  const wide = matchMedia('(min-width: 960px)');
+  const wide = matchMedia('(min-width: 960px), (min-width: 640px) and (max-height: 520px)');
 
   const PAGES = $$('.spread').filter(s => !s.classList.contains('lost')), IDS = PAGES.map(s => s.id), lost = $('#lost');
   const SHORT = { cover: 'Cover', contents: 'Contents', leftovers: 'Leftovers', 'previous-builds': 'Jobs', notes: 'Essays', 'missing-a-piece': 'The end' };
@@ -16,7 +16,7 @@
   try { Object.assign(memory, JSON.parse(localStorage.getItem('bricks') || '{}')); } catch (_) {}
   const keep = () => { try { localStorage.setItem('bricks', JSON.stringify(memory)); } catch (_) {} };
 
-  let stage = null, noGL = false, page = null, mode = 'flat', step = 0, N = 0, raining = false, turning = 0;
+  let stage = null, noGL = false, page = null, mode = 'flat', step = 0, N = 0, raining = false, turning = 0, job = 0;
   const loaded = {};
   const script = src => loaded[src] || (loaded[src] = new Promise((ok, no) => { const s = el('script'); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); }));
 
@@ -25,7 +25,7 @@
   const foot = el('div', 'foot'), say = el('p', 'say'), tools = el('div', 'tools'); say.setAttribute('aria-live', 'polite'); foot.append(say, tools);
   const sound = el('button', 'sound'); sound.type = 'button';
   const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arrow.setAttribute('class', 'arrow'); arrow.setAttribute('aria-hidden', 'true');
-  const spin = el('p', 'spin'); spin.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#17130F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17C12 9 32 9 36 17M36 17l1-8M36 17l-8-1.500M36 27C32 35 12 35 8 27M8 27l-1 8M8 27l8 1.500"/></svg><span>Drag to<br>turn it</span>';
+  const spin = el('p', 'spin'); spin.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#17130F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17C12 9 32 9 36 17M36 17l1-8M36 17l-8-1.500M36 27C32 35 12 35 8 27M8 27l-1 8M8 27l8 1.500"/></svg><span>Drag to<br>turn it</span><small class="sr">Or hold Shift and press the left and right arrow keys.</small>';
   const showSound = () => { sound.textContent = memory.sound ? 'Sound on' : 'Sound off'; sound.setAttribute('aria-pressed', memory.sound); };
   sound.addEventListener('click', () => { memory.sound = !memory.sound; Sound.set(memory.sound); keep(); showSound(); if (memory.sound) { Sound.click(2); setTimeout(() => Sound.click(1), 90); } });
   showSound();
@@ -39,7 +39,7 @@
     const m = new Map();
     for (const b of list) {
       const o = { ...(b[5] || {}) }; for (const k of OWN) delete o[k]; const spun = { ...o }; delete spun.turn; delete spun.rot;
-      const key = b[0] + b[1] + JSON.stringify(spun, (k, v) => typeof v === 'function' ? undefined : v);
+      const key = o.kind || b[0] + b[1] + JSON.stringify(spun, (k, v) => typeof v === 'function' ? undefined : v);
       if (m.has(key)) m.get(key).n++; else m.set(key, { key, n: 1, b: [b[0], b[1], 0, 0, 0, o] });
     }
     return [...m.values()];
@@ -47,9 +47,9 @@
   const LOOK = { yaw: 32, pitch: 30 };
   function measure(b) { const f = Render.build([b]).info[0], y = LOOK.yaw * Math.PI / 180, p = LOOK.pitch * Math.PI / 180, w = f.hi[0] - f.lo[0], h = f.hi[1] - f.lo[1], d = f.hi[2] - f.lo[2]; return [w * Math.cos(y) + d * Math.sin(y), h * Math.cos(p) + (w * Math.sin(y) + d * Math.cos(y)) * Math.sin(p)]; }
   function partsOf(model, n) {
-    const id = model.title + n + wide.matches; if (pics.has(id)) return pics.get(id);
-    let list = kinds(model.steps[n - 1].bricks); const more = list.length > 7 ? list.length - 6 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, 6);
-    const W = wide.matches ? 150 : 84, H = wide.matches ? 84 : 50, top = wide.matches ? 26 : 15;
+    const roomy = wide.matches && innerHeight > 520, scale = roomy ? clamp(Math.min(innerWidth / 1440, innerHeight / 860), 0.7, 1.600) : 0, id = model.title + n + scale.toFixed(1); if (pics.has(id)) return pics.get(id);
+    let list = kinds(model.steps[n - 1].bricks); const more = list.length > 7 && !model.steps[n - 1].all ? list.length - 6 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, 6);
+    const W = roomy ? 150 * scale : 84, H = roomy ? 84 * scale : 50, top = roomy ? 26 * scale : 15;
     for (const k of list) k.size = measure(k.b);
     const fits = list.map(k => Math.min(W / k.size[0], H / k.size[1])), common = clamp(Math.min(top, ...fits), top * 0.42, top);
     const figs = list.map((k, i) => { const u = Math.min(common, fits[i]), w = Math.ceil(k.size[0] * u) + 6, h = Math.ceil(k.size[1] * u) + 6; const f = el('figure'); f.append(stage.r.picture([k.b], w, h, Math.min(2, devicePixelRatio || 1) * 1.250, { ...LOOK, pad: 3, max: u, ink: clamp(u * 0.075, 0.8, 1.350), shadow: 0 }), el('figcaption', '', k.n + '×')); return f; });
@@ -80,10 +80,10 @@
     else if (mode === 'build' && !reading()) t = 'Next';
     else if (mode === 'done' && !reading() && !wide.matches) t = 'Read about it';
     else t = f ? short(f) : 'Front cover';
-    if (page === lost) t = 'Contents';
+    if (page === lost) t = 'Front cover';
     if (next.textContent !== t) next.textContent = t;
     const full = f && t === short(f) ? `Next: ${title($('#' + f))}` : ''; if (full) next.setAttribute('aria-label', `${t}. ${title($('#' + f))}`); else next.removeAttribute('aria-label');
-    tab.toggleAttribute('aria-current', page.id === 'contents');
+    if (page.id === 'contents') tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
   }
   function count() {
     const n = mode === 'build' ? step : mode === 'done' ? N : 0; track.style.visibility = N ? '' : 'hidden';
@@ -97,16 +97,16 @@
     const s = stage.model.steps[n - 1]; stepno.textContent = n; say.textContent = s.say; const list = partsOf(stage.model, n); parts.replaceChildren(...list);
     parts.setAttribute('aria-label', 'Pieces for this step: ' + kinds(s.bricks).reduce((t, k) => t + k.n, 0)); page.classList.add('building');
   }
-  function tidy() { tools.textContent = ''; if (stage) { if (stage.leave) stage.leave(); stage.leave = null; stage.toy = null; stage.tickers.clear(); } }
+  function tidy() { tools.textContent = ''; if (stage) { if (stage.leave) stage.leave(); stage.leave = null; stage.toy = null; stage.tickers.clear(); stage.swap(null); stage.clean(); } say.setAttribute('aria-live', 'polite'); }
   function build(n) {
-    tidy(); raining = false; mode = 'build'; const was = step; step = n; put(n); if (n < N) tools.append(button('Build it all', all)); count(); label();
+    job++; tidy(); raining = false; mode = 'build'; const was = step; step = n; put(n); if (n < N) tools.append(button('Build it all', all)); count(); label();
     stage.resize(); point(n); stage.go(n); if (was === 0) stage.eye = { ...stage.goal, centre: stage.goal.centre.slice() };
     if (n < N) soon(() => { if (mode === 'build' && step === n && stage.model) partsOf(stage.model, n + 1); });
   }
   function start() {                                     // take the finished one apart, then step 1
-    tidy(); arrow.innerHTML = ''; const wait = stage.burst(), here = page, tk = ++turning; mode = 'build'; step = 0; say.textContent = ''; count(); label();
+    tidy(); arrow.innerHTML = ''; const wait = stage.burst(), here = page, tk = ++job; mode = 'build'; step = 0; say.textContent = ''; count(); label();
     soon(() => { if (stage && here === page && N) partsOf(stage.model, 1); });
-    setTimeout(() => { if (here !== page || tk !== turning) return; stage.rest(0); build(1); }, wait);
+    setTimeout(() => { if (here !== page || tk !== job) return; stage.rest(0); build(1); }, wait);
   }
   function all() {
     tidy(); raining = true; arrow.innerHTML = ''; const here = page; say.textContent = 'Stand back.'; parts.replaceChildren(); page.classList.add('raining');
@@ -114,11 +114,11 @@
     setTimeout(() => { if (here === page && raining) done(); }, end + 420);
   }
   function done(quiet) {
-    tidy(); raining = false; mode = quiet ? 'show' : 'done'; step = quiet ? 0 : N; page.classList.remove('building', 'raining'); arrow.innerHTML = '';
-    if (stage) { if (!quiet) stage.finish(); stage.resize(); stage.rest(N, false); }
+    job++; tidy(); raining = false; mode = quiet ? 'show' : 'done'; step = quiet ? 0 : N; page.classList.remove('building', 'raining'); arrow.innerHTML = '';
+    if (stage) { if (!quiet) stage.finish(); stage.resize(); stage.rest(stage.N, false); }
     if (!quiet && N && !memory.built.includes(page.id)) { memory.built.push(page.id); keep(); mark(); }
     const toy = window.Toys && Toys[page.id]; say.textContent = '';
-    if (stage && toy) { say.textContent = toy.say || ''; stage.leave = toy.play(stage, { tools, say, button, el, page }) || null; }
+    if (stage && toy) { say.textContent = quiet ? [N ? pieces() : '', toy.hello].join(' ').trim() : toy.done || toy.hello; stage.leave = toy.play(stage, { tools, say, button, el, page, script, quiet }) || null; }
     else if (N) say.textContent = pieces();
     count(); label();
   }
@@ -132,20 +132,20 @@
     const tk = ++turning, dir = page && IDS.indexOf(s.id) < IDS.indexOf(page.id) ? -1 : 1; raining = false;
     if (!first && !still.matches) await wipe(s, dir); if (tk !== turning) return;
     if (page) { tidy(); page.classList.remove('now', 'building', 'raining', 'live'); } if (stage) stage.close(); arrow.innerHTML = '';
-    page = s; lost.hidden = s !== lost; s.classList.add('now'); document.body.classList.toggle('on-cover', s.id === 'cover');
-    doc.style.setProperty('--page', readVar(s, '--page')); doc.style.setProperty('--read', readVar(s, '--read')); doc.style.background = readVar(s, '--page'); $('meta[name=theme-color]').content = readVar(s, '--page');
+    page = s; lost.hidden = s !== lost; $$('.spread.now').forEach(x => x.classList.remove('now')); s.classList.add('now'); document.body.className = 'on-' + s.id;
+    doc.style.setProperty('--page', readVar(s, '--page')); doc.style.setProperty('--read', readVar(s, '--read')); doc.style.setProperty('--tab', s.dataset.tab || readVar(s, '--read')); doc.style.background = readVar(s, '--page'); $('meta[name=theme-color]').content = readVar(s, '--page');
     scrollTo(0, 0); step = 0; N = 0; mode = 'flat'; back.disabled = s.id === 'cover';
     if (s.dataset.model || s.dataset.heap) await furnish(s, tk); count(); label();
     if (!first) { const h = $('h1', s); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
     if (window.Reading) Reading.open(s.id, { wide, script });
   }
   async function furnish(s, tk) {
-    const b = $('.build', s); $('.top', b).after(desk); b.append(foot, arrow, sound); $('.room', b).append(spin); say.textContent = ''; tools.textContent = '';
-    if (!stage && !noGL) try { stage = new Stage(); stage.onflick = d => (d > 0 ? go : goBack)(); stage.onturn = () => { spin.classList.add('gone'); memory.turned = 1; keep(); }; } catch (e) { noGL = true; }
-    spin.classList.toggle('gone', !!memory.turned || noGL); sound.hidden = noGL;
+    const b = $('.build', s); $('.top', b).after(desk); b.append(foot, arrow, sound, spin); $('span', spin).innerHTML = s.dataset.heap ? 'Give it<br>a stir' : 'Drag to<br>turn it'; say.textContent = ''; tools.textContent = '';
+    if (!stage && !noGL) try { stage = new Stage(); stage.onflick = d => (d > 0 ? go : goBack)(); stage.onturn = () => { spin.classList.add('gone'); memory[page.dataset.heap ? 'stirred' : 'turned'] = 1; keep(); }; } catch (e) { noGL = true; }
+    spin.classList.toggle('gone', !!memory.turned || !!s.dataset.heap || noGL); sound.hidden = noGL; if (stage) stage.oncalm = s.dataset.heap ? () => { if (!memory.stirred) spin.classList.remove('gone'); } : null;
     if (noGL) { say.textContent = 'The building part needs WebGL, and your browser would rather not. Here’s one I made earlier.'; mode = 'flat'; return; }
-    const name = s.dataset.model || 'heap'; await script('models/' + name + '.js'); if (tk !== turning) return;
-    const model = Models[name]; N = s.dataset.heap ? 0 : model.steps.length; stage.again = () => { const n = mode === 'build' ? step : N; stage.set = null; stage.open(b, $('.room', b), model, n); if (mode !== 'build') done(true); };
+    const name = s.dataset.model || 'heap'; await script('models/' + name + '.js'); if (s.dataset.heap) await script('pile.js'); if (tk !== turning) return;
+    const model = Models[name]; s.style.setProperty('--digits', String(model.steps.length).length); N = s.dataset.heap ? 0 : model.steps.length; stage.again = () => { const n = mode === 'build' ? step : N; stage.set = null; stage.open(b, $('.room', b), model, n); if (mode !== 'build') done(true); };
     stage.open(b, $('.room', b), model, model.steps.length); s.classList.add('live'); done(true); if (s.dataset.heap) mode = 'flat';
   }
   let screen = null;
@@ -157,11 +157,11 @@
     return Promise.race([inn.finished.catch(() => {}), new Promise(r => setTimeout(r, 400))]).then(() => { setTimeout(() => screen.animate([{ transform: 'none' }, { transform: `translateX(${dir * -102}%)` }], { duration: 260, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }), 60); });
   }
   const hash = () => decodeURIComponent(location.hash.slice(1));
-  const to = id => { if (hash() === id) open(id); else location.hash = id; };
+  const to = id => { if (hash() === id || id === 'cover' && !hash()) open(id); else location.hash = id; };
 
   /* ---------- next, back ---------- */
   function go() {
-    if (!page) return; if (page === lost) return to('contents');
+    if (!page) return; if (page === lost) return to('cover');
     if (!reading()) {
       if (raining) return done();
       if (mode === 'show') return start();
@@ -181,7 +181,8 @@
   next.addEventListener('click', go); back.addEventListener('click', goBack);
   addEventListener('hashchange', () => open(hash()));
   addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(input|select|textarea)$/i.test(e.target.tagName) || (e.target.closest && e.target.closest('[data-arrows]'))) return;
+    if (e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && /^Arrow(Left|Right)$/.test(e.key) && page && page.classList.contains('live') && !/^(input|select|textarea)$/i.test(e.target.tagName) && getSelection().isCollapsed) { e.preventDefault(); return stage.nudge(e.key === 'ArrowLeft' ? 24 : -24); }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(input|select|textarea)$/i.test(e.target.tagName) || (e.target.closest && e.target.closest('[data-arrows], .toybox'))) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); goBack(); }
   });
   let was = false; addEventListener('scroll', () => { const r = reading(); if (r !== was) { was = r; label(); } }, { passive: true });
@@ -196,6 +197,8 @@
   /* the foot of every reading page points at the next one */
   PAGES.forEach((s, i) => { const r = $('.read', s), n = PAGES[i + 1]; if (!r || !n) return; const a = el('a', 'onward'); a.href = '#' + n.id; a.style.setProperty('--c', getComputedStyle(n).getPropertyValue('--page')); if (n.dataset.bag) a.append(el('i', '', n.dataset.bag)); const t = el('span'); t.append(el('small', '', n.dataset.bag ? 'Next bag' : 'Next page'), title(n)); a.append(t); r.append(a); });
 
+  try { history.scrollRestoration = 'manual'; } catch (_) {}
+  if (document.readyState !== 'complete') addEventListener('load', () => requestAnimationFrame(() => scrollTo(0, 0)));   // the browser went looking for the #name
   mark(); open(hash(), true);
   window.Booklet = { go, goBack, to, get state() { return { page: page && page.id, mode, step, N }; }, get stage() { return stage; } };
   console.log('You found the instructions for the instructions. Every brick here is made of arrays: try Booklet.stage.model.steps[0].bricks');

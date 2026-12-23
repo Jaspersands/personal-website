@@ -63,17 +63,17 @@
       for (let i = 1; i < g.length; i++) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', g[i]); p.setAttribute('transform', tf); svg.appendChild(p); strokes.push(p); }
       x += (g[0] + 1.300 + r() * .7) * s;
     }
-    svg.setAttribute('viewBox', `-1 -3 ${(x + 2).toFixed(1)} 21`); svg.setAttribute('aria-hidden', 'true'); svg.style.transform = 'skewX(-7deg)';
+    svg.setAttribute('viewBox', `-1 -3 ${Math.max(x + 2, opt.min || 0).toFixed(1)} 21`); svg.setAttribute('aria-hidden', 'true'); svg.style.transform = 'skewX(-7deg)';
     if (opt.fit) { svg.setAttribute('preserveAspectRatio', opt.fit + 'YMid meet'); svg.style.width = '100%'; }
     el.replaceChildren(svg);
     if (opt.animate && !calm.matches && strokes[0] && strokes[0].animate) {
       let t = opt.delay || 0; const speed = opt.speed || .42;            // grid units per millisecond
       for (const p of strokes) {
-        const L = p.getTotalLength() || 1, d = Math.max(26, L / speed);
+        const L = p.getTotalLength() || 1, d = Math.max(opt.least || 26, L / speed);
         p.style.strokeDasharray = `${L + 1} ${L + 3}`; p.style.strokeDashoffset = L + 2;
         const a = p.animate([{ strokeDashoffset: L + 2 }, { strokeDashoffset: 0 }], { duration: d, delay: t, easing: 'ease-in-out', fill: 'forwards' });
         a.onfinish = () => { p.style.strokeDasharray = p.style.strokeDashoffset = ''; a.cancel(); };
-        t += d + 16;
+        t += d + (opt.gap || 16);
       }
       return t;
     }

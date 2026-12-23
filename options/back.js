@@ -2,7 +2,7 @@
    It is only for comparing the sites. Moving into one? Delete its script tag and this is gone. */
 (() => {
   'use strict';
-  const tag = document.currentScript, spot = tag.dataset.spot || 'top right', home = tag.getAttribute('src').replace('back.js', 'index.html') + (tag.dataset.n ? '#n' + tag.dataset.n : ''), host = document.createElement('div');
+  const tag = document.currentScript || document.querySelector('script[src$="back.js"]'), spot = tag.dataset.spot || 'top right', home = tag.getAttribute('src').replace('back.js', 'index.html') + (tag.dataset.n ? '#n' + tag.dataset.n : ''), host = document.createElement('div');
   const [y, x] = spot.split(' ');
   host.attachShadow({ mode: 'open' }).innerHTML = `<style>
     :host { all: initial; position: fixed; ${y}: calc(.5rem + env(safe-area-inset-${y})); ${x}: .5rem; z-index: 2147483000; }
