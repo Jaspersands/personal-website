@@ -210,8 +210,13 @@ const doc = new Document({
       // ---------- research ----------
       heading('Research'),
       entryLine(
+        [link('Polynomial Sequences and Hidden Subgroups in Nilpotent Groups',
+              'https://arxiv.org/abs/2612.21838', { bold: true }), run(', with Muhammad Imran')],
+        [link('arXiv:2612.21838', 'https://arxiv.org/abs/2612.21838')], 42
+      ),
+      entryLine(
         [b('Diraq / UNSW Sydney'), DOT(), i('MS Thesis Research')],
-        'Sep 2026 – May 2027', 42
+        'Sep 2026 – May 2027'
       ),
       bullet([run(
         'Automating silicon spin qubit characterization under Dr. Nard Dumoulin Stuyck, replacing ' +
@@ -266,8 +271,8 @@ const doc = new Document({
       )]),
       entryLine([b('Highnote'), DOT(), i('Cybersecurity Engineer Intern')], 'May – Jul 2024'),
       bullet([run(
-        'Built the company-wide SIEM for a card-issuing fintech: AWS, GCP and Datadog logs in one ' +
-        'Elasticsearch cluster (1 TB/day), 100+ detections.'
+        'Built a card-issuing fintech’s company-wide SIEM: AWS, GCP and Datadog logs in ' +
+        'Elasticsearch (1 TB/day), 100+ detections.'
       )]),
 
       entryLine([b('Mindtrip'), DOT(), i('Software Engineer Intern')], 'May – Jul 2023'),
