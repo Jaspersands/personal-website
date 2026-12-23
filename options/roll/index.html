@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper’s camera roll</title>
+<meta name="claude:search" content="Jasper Sands's personal website as a camera roll: a full-bleed wall of real snapshots, screenshots and live toys, with captions. Photos of bike tours, gymnastics and a long history of picky eating sit next to a quantum error correction demo, a new paper, a thesis on silicon qubits, side projects, essays, jobs and contact details. Tap any picture and it hangs on a painted wall with the story next to it.">
+<meta name="description" content="Jasper Sands: quantum computers and food, mostly, in the form of a camera roll.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d3202a' d='M0 0h31v31H0z'/%3E%3Cpath fill='%23f3ef2b' d='M33 0h31v31H33z'/%3E%3Cpath fill='%231c2b55' d='M0 33h31v31H0z'/%3E%3Cpath fill='%238cc63f' d='M33 33h31v31H33z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main id="wall">
+<ul class="wall">
+<li class="hi" data-k="work food outside words small"><h1>Jasper Sands</h1><p>I work on quantum computers and I used to be an extremely picky eater. Both of those are covered below.</p></li>
+<li class="photo" data-k="work words" style="--w:2;--h:2;--pw:2;--ph:2;--c:#1c2b55;--i:#fff;--p:50% 20%"><a href="#me" id="t-me" aria-label="Me"><img src="img/t/portrait.jpg" width="760" height="834" alt=""><span class="bar" style="top:80%">me, looking employable</span></a></li>
+<li class="live" data-k="work" style="--w:2;--h:2;--pw:1;--ph:2;--c:#bfe0f7;--i:#111318"><a href="#patch" id="t-patch" aria-label="What I do all day"><canvas data-toy="patch" aria-hidden="true"></canvas><span class="bar" style="top:82%">everything is fine</span></a></li>
+<li class="photo" data-k="work words" style="--w:2;--h:2;--pw:2;--ph:2;--c:#d3202a;--i:#fff;--p:50% 8%"><a href="#paper" id="t-paper" aria-label="We wrote a paper"><img src="img/t/doc-paper.jpg" width="620" height="802" alt=""><span class="bar" style="top:58%">WE WROTE A PAPER</span></a></li>
+<li class="photo" data-k="outside" style="--w:3;--h:2;--pw:3;--ph:2;--c:#2f7f86;--i:#fff"><a href="#banff" id="t-banff" aria-label="Jasper to Banff"><img src="img/t/bike-icefields.jpg" width="760" height="509" alt=""><span class="bar" style="top:84%">Jasper to Banff. no relation</span></a></li>
+<li class="live" data-k="work" style="--w:1;--h:1;--pw:1;--ph:1;--c:#ff9ec4;--i:#111318"><a href="#trick" id="t-trick" aria-label="The trick in the paper"><canvas data-toy="trick" aria-hidden="true"></canvas><span class="bar" style="top:74%">same dots, different order</span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:2;--pw:1;--ph:2;--c:#f0efe9;--i:#111318;--p:50% 0"><a href="#qec" id="t-qec" aria-label="stabilizer-qec"><img src="img/t/shot-qcompiler.jpg" width="360" height="783" alt=""><span class="bar" style="top:64%">checked Google’s homework</span></a></li>
+<li class="photo" data-k="food" style="--w:2;--h:2;--pw:2;--ph:2;--c:#d3202a;--i:#fff;--p:60% 30%"><a href="#sour-patch" id="t-sour-patch" aria-label="My one true love"><img src="img/t/sour-patch.jpg" width="760" height="943" alt=""></a></li>
+<li class="live" data-k="work" style="--w:2;--h:2;--pw:1;--ph:1;--c:#111318;--i:#fff"><a href="#stripes" id="t-stripes" aria-label="My thesis"><canvas data-toy="stripes" aria-hidden="true"></canvas><span class="bar" style="top:84%">how many stripes</span></a></li>
+<li class="words" data-k="words" style="--w:2;--h:1;--pw:2;--ph:1;--c:#111318;--i:#fff"><a href="#humanity" id="t-humanity" aria-label="Humanity was never the goal"><span class="in"><b>Humanity was never the goal</b><span>an essay, with 25 footnotes</span></span></a></li>
+<li class="live" data-k="work" style="--w:2;--h:1;--pw:2;--ph:1;--c:#ff9a2e;--i:#111318"><a href="#ft" id="t-ft" aria-label="ft-algorithms"><canvas data-toy="ft" aria-hidden="true"></canvas></a></li>
+<li class="photo" data-k="outside" style="--w:2;--h:2;--pw:2;--ph:1;--c:#5c1424;--i:#fff;--p:50% 42%"><a href="#rings" id="t-rings" aria-label="Gymnastics"><img src="img/t/rings.jpg" width="760" height="503" alt="" loading=lazy><span class="bar" style="top:76%">RIP my ankles</span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:2;--pw:1;--ph:2;--c:#ffffff;--i:#111318;--p:50% 0"><a href="#qsearch" id="t-qsearch" aria-label="Q-Search"><img src="img/t/shot-qsearch.jpg" width="360" height="783" alt="" loading=lazy><span class="bar" style="top:60%">it did not work</span></a></li>
+<li class="film" data-k="food" style="--w:2;--h:1;--pw:2;--ph:1;--c:#111318;--i:#fff;--p:50% 42%"><a href="#film" id="t-film" aria-label="Eating: the motion picture"><img src="img/t/kid-ketchup.jpg" width="480" height="430" alt="" loading=lazy><span class="in"><b>EATING</b><span>the motion picture</span></span><span class="play" aria-hidden="true"></span></a></li>
+<li class="words duck" data-k="work" style="--w:1;--h:1;--pw:1;--ph:1;--c:#ffd21f;--i:#111318"><a href="#duck" id="t-duck" aria-label="WhatTheDuck"><span class="in"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M14 62c4 26 22 38 48 38 28 0 46-14 46-36 0-12-8-10-14-4-8 8-20 8-28 2 8-6 12-14 12-24 0-15-12-26-27-26S24 23 24 38c0 8 3 14 8 19-8-2-14 0-18 5z" fill="#fff" stroke="#111318" stroke-width="5" stroke-linejoin="round"/><path d="M25 34 6 38c-3 1-3 5 0 6l20 3z" fill="#ff7a1a" stroke="#111318" stroke-width="5" stroke-linejoin="round"/><circle cx="43" cy="32" r="4.5" fill="#111318"/></svg><b>WhatTheDuck</b></span></a></li>
+<li class="photo" data-k="food" style="--w:1;--h:2;--pw:1;--ph:2;--c:#14508f;--i:#fff;--p:50% 60%"><a href="#triple-steak" id="t-triple-steak" aria-label="My Chipotle order of triple steak"><img src="img/t/triple-steak.jpg" width="480" height="897" alt="" loading=lazy></a></li>
+<li class="photo" data-k="outside" style="--w:2;--h:2;--pw:2;--ph:1;--c:#8f1d22;--i:#fff"><a href="#oceanside" id="t-oceanside" aria-label="Oceanside 70.3"><img src="img/t/oceanside.jpg" width="760" height="358" alt="" loading=lazy><span class="bar" style="top:80%">5 hours 18 minutes later</span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:2;--pw:1;--ph:2;--c:#d9583b;--i:#111318;--p:50% 0"><a href="#qwordle" id="t-qwordle" aria-label="QWordle"><img src="img/t/shot-qwordle.jpg" width="360" height="783" alt="" loading=lazy><span class="bar" style="top:58%">wordle, but quantum, sorry</span></a></li>
+<li class="live" data-k="outside" style="--w:2;--h:1;--pw:2;--ph:1;--c:#f3ef2b;--i:#111318"><a href="#miles" id="t-miles" aria-label="Four trips, about 6,200 miles"><span class="in"><svg viewBox="0 0 360 172" class="lines" aria-hidden="true"><g stroke="#111318" stroke-width="7" stroke-linecap="round"><path d="M16 26h154"/><path d="M16 66h328"/><path d="M16 106h103"/><path d="M16 146h51"/></g><g font-size="17" font-weight="700" fill="#111318"><text x="180" y="32">1,500 miles</text><text x="250" y="93">3,200 miles</text><text x="129" y="112">1,000 miles</text><text x="77" y="152">500 miles</text></g></svg></span></a></li>
+<li class="photo" data-k="food small" style="--w:2;--h:2;--pw:2;--ph:2;--c:#14508f;--i:#fff;--p:60% 40%"><a href="#kid-laptop" id="t-kid-laptop" aria-label="First day at work"><img src="img/t/kid-laptop.jpg" width="480" height="360" alt="" loading=lazy><span class="bar" style="top:82%">first day at work</span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:2;--pw:1;--ph:2;--c:#111318;--i:#fff;--p:50% 0"><a href="#f1" id="t-f1" aria-label="F1 Fantasy Helper"><img src="img/t/shot-f1.jpg" width="360" height="783" alt="" loading=lazy><span class="bar" style="top:66%">no favorite driver</span></a></li>
+<li class="words" data-k="food words" style="--w:2;--h:1;--pw:2;--ph:1;--c:#8cc63f;--i:#111318"><a href="#memoir" id="t-memoir" aria-label="Memoir of a reformed picky eater"><span class="in"><b>Memoir of a reformed picky eater</b><span>an essay, with ketchup</span></span></a></li>
+<li class="photo" data-k="food" style="--w:1;--h:1;--pw:1;--ph:1;--c:#111318;--i:#fff;--p:50% 12%"><a href="#tomahawk" id="t-tomahawk" aria-label="34oz Tomahawk Ribeye"><img src="img/t/tomahawk.jpg" width="480" height="744" alt="" loading=lazy></a></li>
+<li class="photo" data-k="food small" style="--w:1;--h:1;--pw:1;--ph:1;--c:#7a2a16;--i:#fff"><a href="#kid-ketchup" id="t-kid-ketchup" aria-label="Ketchup"><img src="img/t/kid-ketchup.jpg" width="480" height="430" alt="" loading=lazy><span class="bar" style="top:80%">yes, that’s ketchup</span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:2;--pw:1;--ph:2;--c:#ffd21f;--i:#111318;--p:50% 0"><a href="#tdf" id="t-tdf" aria-label="Tour de France Fantasy Helper"><img src="img/t/shot-tdf.jpg" width="360" height="783" alt="" loading=lazy><span class="bar" style="top:60%">same but with climbing</span></a></li>
+<li class="photo" data-k="food" style="--w:2;--h:2;--pw:2;--ph:2;--c:#b98a4a;--i:#111318;--p:30% 50%"><a href="#cheesecake" id="t-cheesecake" aria-label="I made this"><img src="img/t/cheesecake.jpg" width="760" height="570" alt="" loading=lazy><span class="bar" style="top:72%">I MADE this</span></a></li>
+<li class="live" data-k="work" style="--w:1;--h:1;--pw:1;--ph:1;--c:#e9e9ee;--i:#111318"><a href="#deleted" id="t-deleted" aria-label="Recently deleted"><canvas data-toy="deleted" aria-hidden="true"></canvas></a></li>
+<li class="words num" data-k="work words" style="--w:1;--h:1;--pw:1;--ph:1;--c:#1e4a3a;--i:#fff"><a href="#jobs" id="t-jobs" aria-label="People who have paid me"><span class="in"><b>People who have paid me</b><span>5</span></span></a></li>
+<li class="photo" data-k="food outside" style="--w:1;--h:2;--pw:1;--ph:2;--c:#ff9ec4;--i:#111318;--p:22% 40%"><a href="#candy" id="t-candy" aria-label="Can’t get enough of the sour patch"><img src="img/t/candy.jpg" width="480" height="640" alt="" loading=lazy></a></li>
+<li class="photo" data-k="work words" style="--w:1;--h:1;--pw:1;--ph:1;--c:#e6e1f5;--i:#111318;--p:50% 8%"><a href="#hyperamr" id="t-hyperamr" aria-label="HyperAMR"><img src="img/t/doc-hyperamr.jpg" width="620" height="802" alt="" loading=lazy><span class="bar" style="top:70%">bacteria, curved room</span></a></li>
+<li class="photo" data-k="food" style="--w:2;--h:2;--pw:2;--ph:1;--c:#2f9fc0;--i:#111318;--p:50% 62%"><a href="#five-food-groups" id="t-five-food-groups" aria-label="All five food groups"><img src="img/t/five-food-groups.jpg" width="480" height="341" alt="" loading=lazy><span class="bar" style="top:78%">all five food groups</span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:2;--pw:1;--ph:2;--c:#bfe5d8;--i:#111318;--p:50% 0"><a href="#crossplay" id="t-crossplay" aria-label="CrossplayAI"><img src="img/t/shot-crossplay.jpg" width="360" height="783" alt="" loading=lazy><span class="bar" style="top:58%">not cheating (?)</span></a></li>
+<li class="words num" data-k="work words" style="--w:1;--h:1;--pw:1;--ph:1;--c:#bfe0f7;--i:#111318"><a href="#labs" id="t-labs" aria-label="People who have let me near their data"><span class="in"><b>People who have let me near their data</b><span>6</span></span></a></li>
+<li class="photo" data-k="work words" style="--w:1;--h:1;--pw:1;--ph:1;--c:#d9d2c3;--i:#111318;--p:50% 6%"><a href="#compression" id="t-compression" aria-label="Practical LLM-based lossless compression"><img src="img/t/doc-compression.jpg" width="620" height="802" alt="" loading=lazy><span class="bar" style="top:70%">smaller, slower</span></a></li>
+<li class="photo" data-k="food" style="--w:1;--h:1;--pw:1;--ph:1;--c:#3f7d20;--i:#fff;--p:50% 30%"><a href="#lettuce" id="t-lettuce" aria-label="Lettuce"><img src="img/t/first-lettuce.jpg" width="480" height="683" alt="" loading=lazy><span class="bar" style="top:82%">not pictured: joy</span></a></li>
+<li class="words num" data-k="work words" style="--w:1;--h:1;--pw:1;--ph:1;--c:#f3ef2b;--i:#111318"><a href="#school" id="t-school" aria-label="People who have graded me"><span class="in"><b>People who have graded me</b><span>2</span></span></a></li>
+<li class="photo" data-k="work words" style="--w:2;--h:1;--pw:2;--ph:1;--c:#e8552d;--i:#111318"><a href="#adiabatic" id="t-adiabatic" aria-label="Perfect on paper"><img src="img/t/doc-adiabatic-slides.jpg" width="620" height="349" alt="" loading=lazy><span class="bar" style="top:68%">made it worse</span></a></li>
+<li class="photo" data-k="food small" style="--w:1;--h:1;--pw:1;--ph:1;--c:#ff9a2e;--i:#111318;--p:50% 40%"><a href="#kid-first-pizza" id="t-kid-first-pizza" aria-label="First photo I can find of me eating pizza"><img src="img/t/kid-first-pizza.jpg" width="480" height="528" alt="" loading=lazy><span class="bar" style="top:80%">pizza no. 1</span></a></li>
+<li class="words" data-k="food words" style="--w:2;--h:1;--pw:2;--ph:1;--c:#ff9ec4;--i:#111318"><a href="#photos-essay" id="t-photos-essay" aria-label="Bonus food photos for all my super fans"><span class="in"><b>Bonus food photos for all my super fans</b><span>the evidence</span></span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:1;--pw:1;--ph:1;--c:#157053;--i:#fff;--p:72% 50%"><a href="#mps" id="t-mps" aria-label="A talk about matrix product states"><img src="img/t/doc-mps.jpg" width="620" height="349" alt="" loading=lazy><span class="bar" style="top:72%">a talk</span></a></li>
+<li class="photo" data-k="food" style="--w:1;--h:1;--pw:1;--ph:1;--c:#7c9a4e;--i:#111318;--p:50% 60%"><a href="#salad" id="t-salad" aria-label="Breaking news"><img src="img/t/salad-lunch.jpg" width="480" height="633" alt="" loading=lazy><span class="bar" style="top:84%">SALAD. AT LUNCH.</span></a></li>
+<li class="photo" data-k="food" style="--w:2;--h:2;--pw:2;--ph:2;--c:#d3202a;--i:#fff;--p:50% 40%"><a href="#frozen-pizzas" id="t-frozen-pizzas" aria-label="Katie’s found in NYC!"><img src="img/t/frozen-pizzas.jpg" width="760" height="866" alt="" loading=lazy><span class="bar" style="top:84%">do not speak to me</span></a></li>
+<li class="photo" data-k="work" style="--w:1;--h:1;--pw:1;--ph:1;--c:#1f6fd0;--i:#fff;--p:0% 50%"><a href="#qsvt" id="t-qsvt" aria-label="A talk about quantum signal processing"><img src="img/t/doc-qsvt.jpg" width="620" height="349" alt="" loading=lazy><span class="bar" style="top:72%">another talk</span></a></li>
+<li class="photo" data-k="food small" style="--w:1;--h:1;--pw:1;--ph:1;--c:#8a5a10;--i:#fff"><a href="#carnivore" id="t-carnivore" aria-label="I was practically carnivorous until college"><img src="img/t/kid-carnivore.jpg" width="480" height="358" alt="" loading=lazy></a></li>
+<li class="photo" data-k="food small" style="--w:2;--h:2;--pw:2;--ph:2;--c:#a9c6e8;--i:#111318;--p:50% 42%"><a href="#kid-bread" id="t-kid-bread" aria-label="The oldest one"><img src="img/t/kid-bread.jpg" width="568" height="881" alt="" loading=lazy><span class="bar" style="top:84%">the beginning</span></a></li>
+<li class="photo" data-k="food small" style="--w:1;--h:1;--pw:1;--ph:1;--c:#1e4a3a;--i:#fff;--p:50% 40%"><a href="#kid-yogurt" id="t-kid-yogurt" aria-label="Yogurt my day 1 fr"><img src="img/t/kid-yogurt.jpg" width="480" height="640" alt="" loading=lazy></a></li>
+<li class="words" data-k="work words outside food" style="--w:2;--h:1;--pw:2;--ph:1;--c:#ff9a2e;--i:#111318"><a href="#hello" id="t-hello" aria-label="Say hello"><span class="in"><b>Say hello</b><span>jaspersands02@gmail.com</span></span></a></li>
+<li class="photo" data-k="food" style="--w:1;--h:1;--pw:1;--ph:1;--c:#1c2b55;--i:#fff;--p:50% 92%"><a href="#lettuce-one" id="t-lettuce-one" aria-label="No commentary necessary…"><img src="img/t/lettuce-snap.jpg" width="480" height="882" alt="" loading=lazy></a></li>
+</ul>
+</main>
+<nav class="tabs" aria-label="Show">
+  <button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="work" aria-pressed="false">Work</button><button type="button" data-f="food" aria-pressed="false">Food</button><button type="button" data-f="outside" aria-pressed="false">Outside</button><button type="button" data-f="words" aria-pressed="false">Words</button>
+  <span class="zoom"><button type="button" id="smaller" aria-label="Smaller pictures">−</button><button type="button" id="bigger" aria-label="Bigger pictures">+</button></span>
+</nav>
+<div class="views" id="views">
+<article class="view photo" id="me" style="--c:#1c2b55;--i:#fff" aria-labelledby="h-me">
+<figure><img data-src="img/f/portrait.jpg" src="img/t/portrait.jpg" width="944" height="1036" alt="Jasper smiling, in a navy sweater over a light blue collar"></figure>
+<div class="say"><h2 id="h-me" tabindex="-1">Me</h2><p>I’m a master’s student in computer science at Columbia, on the quantum computing track, and I’m spending this year in Sydney writing my thesis. I mostly work on getting quantum computers to remember things, which they’re terrible at.</p><p>From July 2027 I’d like a full-time job in quantum computing or AI research. If you have one lying around, my <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">résumé</a> is one page and my <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a> is two.</p><p>Everything on this wall opens. The ones that move can be poked.</p></div>
+</article>
+<article class="view live" id="patch" style="--c:#bfe0f7;--i:#111318" aria-labelledby="h-patch">
+<figure><canvas data-toy="patch" data-big role="img" aria-label="A checkerboard of square tiles with dots on the corners"></canvas></figure><div class="ctl"><p><span class="says" aria-live="polite">Nothing is broken yet.</span></p></div>
+<div class="say"><h2 id="h-patch" tabindex="-1">What I do all day</h2><p>Qubits make mistakes constantly, and you can’t look at them to check, because looking ruins them. So you spread one good qubit over a whole grid of mediocre ones and put little checks between the neighbors. When something goes wrong a couple of checks light up, and from those lights you have to work out what happened.</p><p><b>Tap the dots to break them.</b> Three in a row is usually fine. Four in a row, starting from the left edge, is not.</p></div>
+</article>
+<article class="view photo" id="paper" style="--c:#d3202a;--i:#fff" aria-labelledby="h-paper">
+<figure><img data-src="img/f/doc-paper.jpg" src="img/t/doc-paper.jpg" width="1100" height="1424" alt="The first page of the paper, Polynomial sequences and hidden subgroups in nilpotent groups"></figure>
+<div class="say"><h2 id="h-paper" tabindex="-1">We wrote a paper</h2><p><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Polynomial sequences and hidden subgroups in nilpotent groups</a>, by Muhammad Imran and me. 28 pages, December 2026.</p><p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: a then b is the same as b then a. Ours is for a family of problems where order does matter, up to a point. (The family is called nilpotent groups, if you’d like to ruin a dinner party.) It’s exact, which means it gives the right answer with probability one.</p><p>One step was inspired by a manuscript my AI search project wrote. We don’t rely on it and haven’t verified it, so it got a citation and a raised eyebrow.</p></div>
+</article>
+<article class="view photo" id="banff" style="--c:#2f7f86;--i:#fff" aria-labelledby="h-banff">
+<figure><img data-src="img/f/bike-icefields.jpg" src="img/t/bike-icefields.jpg" width="1500" height="1005" alt="A loaded touring bike seen from behind, rolling down a mountain road toward a turquoise lake and glaciers"></figure>
+<div class="say"><h2 id="h-banff" tabindex="-1">Jasper to Banff</h2><p>In 2025 I rode from Jasper to Banff. No relation. This is the Icefields Parkway, about 500 miles in total with the tent, the food, the tools and the water on the bike.</p><p>It’s the fourth of these trips. The other three are <a href="#miles">over here</a>.</p></div>
+</article>
+<article class="view live" id="trick" style="--c:#ff9ec4;--i:#111318" aria-labelledby="h-trick">
+<figure><canvas data-toy="trick" data-big role="img" aria-label="A ring of dots joined into a star"></canvas></figure><div class="ctl"><p><span class="says" aria-live="polite">Same dots, different order.</span></p></div>
+<div class="say"><h2 id="h-trick" tabindex="-1">The trick in the paper</h2><p>Every measurement leaves behind a number you don’t want, and you need a few copies whose numbers cancel to zero. If you can only use a copy or not use it, and you’re counting mod 101, that could take 101 copies.</p><p>So we swap the problem for a bigger one where a copy can be <i>stretched</i>: instead of visiting the dots one at a time, you visit every second one, or every third. You still see all the same dots, so the secret survives. But stretching by 10 multiplies that annoying number by 100, and 1 + 100 is 101, which is zero. Two copies.</p></div>
+</article>
+<article class="view photo" id="qec" style="--c:#f0efe9;--i:#111318" aria-labelledby="h-qec">
+<figure><img data-src="img/f/shot-qcompiler.jpg" src="img/t/shot-qcompiler.jpg" width="643" height="1398" alt="Screenshot of the stabilizer-qec site, headed Keeping a qubit alive"></figure>
+<div class="say"><h2 id="h-qec" tabindex="-1">stabilizer-qec</h2><p>I wrote a simulator for error-corrected quantum computers in Rust, along with the decoders that work out what went wrong. To check it, I took the raw measurements from Google’s Willow and Sycamore memory experiments, all 27.5 million shots, and rebuilt every one. It matches bit for bit.</p><p>Below about 3.2% noise, a bigger grid protects you better. Above it, a bigger grid is just more places to break.</p><p><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">The site</a>, <a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">the report</a>, <a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">the code</a>, or <code>pip install stabilizer-qec</code>.</p></div>
+</article>
+<article class="view photo" id="sour-patch" style="--c:#d3202a;--i:#fff" aria-labelledby="h-sour-patch">
+<figure><img data-src="img/f/sour-patch.jpg" src="img/t/sour-patch.jpg" width="1128" height="1400" alt="Jasper, eyes closed, hugging a shoulder-high red Sour Patch Kid statue"></figure>
+<div class="say"><h2 id="h-sour-patch" tabindex="-1">“My one true love”</h2><p>“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella bagels.”</p></div>
+</article>
+<article class="view live" id="stripes" style="--c:#111318;--i:#fff" aria-labelledby="h-stripes">
+<figure><canvas data-toy="stripes" data-big role="img" aria-label="A grainy grey picture with a few diagonal stripes, circled in red pen"></canvas></figure><div class="ctl"><p><span class="says" aria-live="polite">One moment, it’s squinting.</span></p></div>
+<div class="say"><h2 id="h-stripes" tabindex="-1">My thesis</h2><p>Before you can use a silicon qubit you have to find it, which means staring at grainy pictures and counting stripes, one per electron. People do this by hand. My thesis, at Diraq and UNSW in Sydney, is teaching a neural network to do the staring. (Supervised by Dr. Nard Dumoulin Stuyck, with Dr. Henry Yuen back at Columbia.)</p><p>These pictures are synthetic. The red pen is a small network running in your browser right now. On 2,000 synthetic pictures it had never seen, it counted right 99.65% of the time. An old-fashioned line counter gets 75.4%.</p></div>
+</article>
+<article class="view words" id="humanity" style="--c:#111318;--i:#fff" aria-labelledby="h-humanity">
+
+<div class="say"><h2 id="h-humanity" tabindex="-1">Humanity was never the goal</h2><p>Evolution, AI, and why I don’t think we get to be in charge forever. About 8,500 words and 25 footnotes. Bring a snack.</p><p>“This essay is, in a way, a very lossy backup of my brain. Please do not restore from it.”</p><p><a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Read it on Substack</a>, December 2026.</p></div>
+</article>
+<article class="view live" id="ft" style="--c:#ff9a2e;--i:#111318" aria-labelledby="h-ft">
+<figure><canvas data-toy="ft" data-big role="img" aria-label="A chart. At grid size 9 a run is right 0.6% of the time, at 11 29%, at 13 70%, at 15 78%, at 17 and 19 79%"></canvas></figure>
+<div class="say"><h2 id="h-ft" tabindex="-1">ft-algorithms</h2><p>What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. It has factored numbers as big as 143. (It’s 11 × 13. You’re welcome.)</p><p>The dots are factoring 35 on bigger and bigger grids, and how often a run lands on a right answer. A machine with no noise at all tops out at 79%.</p><p><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">The site</a>, <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">the report</a>, <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">the code</a>.</p></div>
+</article>
+<article class="view photo" id="rings" style="--c:#5c1424;--i:#fff" aria-labelledby="h-rings">
+<figure><img data-src="img/f/rings.jpg" src="img/t/rings.jpg" width="1400" height="927" alt="Jasper holding a position on the still rings in a dark arena, in a maroon singlet"></figure>
+<div class="say"><h2 id="h-rings" tabindex="-1">Gymnastics</h2><p>Twelve years of it: Stanford Boys Gymnastics, then captain of the WashU club team. This is still rings at a college meet.</p><p>“After twelve years as a gymnast, both my ankles had been destroyed.”</p></div>
+</article>
+<article class="view photo" id="qsearch" style="--c:#ffffff;--i:#111318" aria-labelledby="h-qsearch">
+<figure><img data-src="img/f/shot-qsearch.jpg" src="img/t/shot-qsearch.jpg" width="643" height="1398" alt="Screenshot of the Q-Search site: Looking for quantum speedups, and keeping every idea that fails"></figure>
+<div class="say"><h2 id="h-qsearch" tabindex="-1">Q-Search</h2><p>Quantum computers beat ordinary ones at a few things, like factoring. Q-Search looks for more of those things, with a lot of help from AI, and writes down every idea that fails and why, so nobody has to fail the same way twice.</p><p>The score so far is 966 ideas ruled out, 0 breakthroughs. They’re all in <a href="#deleted">Recently deleted</a>.</p><p><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">The site</a>, <a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">the code</a>.</p></div>
+</article>
+<article class="view film" id="film" style="--c:#111318;--i:#fff" aria-labelledby="h-film">
+<figure><div class="reel"></div></figure>
+<div class="say"><h2 id="h-film" tabindex="-1">Eating: the motion picture</h2><p><span class="says" aria-live="polite"></span></p></div>
+</article>
+<article class="view words" id="duck" style="--c:#ffd21f;--i:#111318" aria-labelledby="h-duck">
+<figure><div class="poster duck"><svg viewBox="0 0 120 110" aria-hidden="true"><path d="M14 62c4 26 22 38 48 38 28 0 46-14 46-36 0-12-8-10-14-4-8 8-20 8-28 2 8-6 12-14 12-24 0-15-12-26-27-26S24 23 24 38c0 8 3 14 8 19-8-2-14 0-18 5z" fill="#fff" stroke="#111318" stroke-width="5" stroke-linejoin="round"/><path d="M25 34 6 38c-3 1-3 5 0 6l20 3z" fill="#ff7a1a" stroke="#111318" stroke-width="5" stroke-linejoin="round"/><circle cx="43" cy="32" r="4.5" fill="#111318"/></svg></div></figure>
+<div class="say"><h2 id="h-duck" tabindex="-1">WhatTheDuck</h2><p>We won MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day. Yes, it’s really called WhatTheDuck.</p><p>It’s quantum, so ten times the precision costs ten times the work and not a hundred. I wrote the state preparation, the threshold oracle and the search, on GPUs.</p><p><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">The code</a>. The same year there was an Audience Favorite at the Harmoniqs hackathon and a runner-up at Qualcomm’s.</p></div>
+</article>
+<article class="view photo" id="triple-steak" style="--c:#14508f;--i:#fff" aria-labelledby="h-triple-steak">
+<figure><img data-src="img/f/triple-steak.jpg" src="img/t/triple-steak.jpg" width="802" height="1500" alt="Jasper staring into the distance with a bowl that contains only steak; the photo is captioned um"></figure>
+<div class="say"><h2 id="h-triple-steak" tabindex="-1">“My Chipotle order of triple steak”</h2><p>“My Chipotle order was a bowl of triple steak with no other ingredients…”</p><p>“Maybe I was just early on the keto wave.”</p></div>
+</article>
+<article class="view photo" id="oceanside" style="--c:#8f1d22;--i:#fff" aria-labelledby="h-oceanside">
+<figure><img data-src="img/f/oceanside.jpg" src="img/t/oceanside.jpg" width="1120" height="528" alt="Jasper crossing a finish line with both arms thrown wide"></figure>
+<div class="say"><h2 id="h-oceanside" tabindex="-1">Oceanside 70.3</h2><p>Swim, bike, run, 5 hours and 18 minutes, 2025. Lake Placid was the same year, until a stress fracture had other ideas.</p><p>I also do long ocean swims. “It’s definitely the least stimulating thing I do.”</p></div>
+</article>
+<article class="view photo" id="qwordle" style="--c:#d9583b;--i:#111318" aria-labelledby="h-qwordle">
+<figure><img data-src="img/f/shot-qwordle.jpg" src="img/t/shot-qwordle.jpg" width="643" height="1398" alt="Screenshot of QWordle, an empty grid of six guesses"></figure>
+<div class="say"><h2 id="h-qwordle" tabindex="-1">QWordle</h2><p>Wordle, except the word is a quantum circuit. Five gates, six guesses, a new one every day.</p><p><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">Play today’s</a></p></div>
+</article>
+<article class="view live" id="miles" style="--c:#f3ef2b;--i:#111318" aria-labelledby="h-miles">
+<figure><svg viewBox="0 0 360 172" class="lines big" aria-hidden="true"><g stroke="#111318" stroke-width="7" stroke-linecap="round"><path d="M16 26h154"/><path d="M16 66h328"/><path d="M16 106h103"/><path d="M16 146h51"/></g><g font-size="17" font-weight="700" fill="#111318"><text x="180" y="32">1,500 miles</text><text x="250" y="93">3,200 miles</text><text x="129" y="112">1,000 miles</text><text x="77" y="152">500 miles</text></g></svg></figure>
+<div class="say"><h2 id="h-miles" tabindex="-1">Four trips, about 6,200 miles</h2><p><b>1,500 miles</b>, Amsterdam to Barcelona, 2018.<br><b>3,200 miles</b>, Savannah to Los Angeles, 2019.<br><b>1,000 miles</b>, the Montana Rockies, 2021.<br><b>500 miles</b>, Jasper to Banff, 2025.</p><p>All of it self-supported, which is a nice way of saying I carried everything.</p></div>
+</article>
+<article class="view photo" id="kid-laptop" style="--c:#14508f;--i:#fff" aria-labelledby="h-kid-laptop">
+<figure><img data-src="img/f/kid-laptop.jpg" src="img/t/kid-laptop.jpg" width="1500" height="1125" alt="Jasper as a small kid in a racing-car T-shirt, typing on a large black laptop"></figure>
+<div class="say"><h2 id="h-kid-laptop" tabindex="-1">First day at work</h2><p>“I was getting ready for our technological future from a young age”</p></div>
+</article>
+<article class="view photo" id="f1" style="--c:#111318;--i:#fff" aria-labelledby="h-f1">
+<figure><img data-src="img/f/shot-f1.jpg" src="img/t/shot-f1.jpg" width="643" height="1398" alt="Screenshot of the F1 Fantasy Helper, a table of teams and prices"></figure>
+<div class="say"><h2 id="h-f1" tabindex="-1">F1 Fantasy Helper</h2><p>Picks a Formula 1 fantasy team under the budget cap. It has no favorite driver.</p><p><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">Try it</a></p></div>
+</article>
+<article class="view words" id="memoir" style="--c:#8cc63f;--i:#111318" aria-labelledby="h-memoir">
+
+<div class="say"><h2 id="h-memoir" tabindex="-1">Memoir of a reformed picky eater</h2><p>How I went from eating almost nothing to eating everything on the table, including yours.</p><p>“I know all the foods I like, and anything I don’t like, I hate.”</p><p><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Read it on Substack</a>, September 2026.</p></div>
+</article>
+<article class="view photo" id="tomahawk" style="--c:#111318;--i:#fff" aria-labelledby="h-tomahawk">
+<figure><img data-src="img/f/tomahawk.jpg" src="img/t/tomahawk.jpg" width="967" height="1500" alt="A workout app screenshot titled 34oz Tomahawk Ribeye, still hungry tbh, with two photos of Jasper eating a steak"></figure>
+<div class="say"><h2 id="h-tomahawk" tabindex="-1">34oz Tomahawk Ribeye</h2><p>Yes, I logged it as a workout. 12 minutes and 24 seconds, 48 calories.</p><p>“Food challenge heaven. They’d never seen anyone eat the steak this fast”</p></div>
+</article>
+<article class="view photo" id="kid-ketchup" style="--c:#7a2a16;--i:#fff" aria-labelledby="h-kid-ketchup">
+<figure><img data-src="img/f/kid-ketchup.jpg" src="img/t/kid-ketchup.jpg" width="815" height="730" alt="Jasper as a small kid with a plate of apple and banana slices and a separate plate of ketchup"></figure>
+<div class="say"><h2 id="h-kid-ketchup" tabindex="-1">Ketchup</h2><p>“I used to dip EVERYTHING in ketchup, including the apples and bananas you see in the background…”</p></div>
+</article>
+<article class="view photo" id="tdf" style="--c:#ffd21f;--i:#111318" aria-labelledby="h-tdf">
+<figure><img data-src="img/f/shot-tdf.jpg" src="img/t/shot-tdf.jpg" width="643" height="1398" alt="Screenshot of the Tour de France Fantasy Helper, a table of riders"></figure>
+<div class="say"><h2 id="h-tdf" tabindex="-1">Tour de France Fantasy Helper</h2><p>The same thing as the Formula 1 one, with more climbing.</p><p><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Try it</a></p></div>
+</article>
+<article class="view photo" id="cheesecake" style="--c:#b98a4a;--i:#111318" aria-labelledby="h-cheesecake">
+<figure><img data-src="img/f/cheesecake.jpg" src="img/t/cheesecake.jpg" width="1500" height="1125" alt="Jasper, completely deadpan, next to a homemade cheesecake on the stove"></figure>
+<div class="say"><h2 id="h-cheesecake" tabindex="-1">I made this</h2><p>“I’m so proud of this cheesecake I made. Cheesecake used to be a very scary thing to see on my plate.”</p><p>“Just because I became an adventurous eater doesn’t mean I became an adventurous cook.”</p></div>
+</article>
+<article class="view live" id="deleted" style="--c:#e9e9ee;--i:#111318" aria-labelledby="h-deleted">
+<figure><canvas data-toy="deleted" data-big role="img" aria-label="A grid of 966 tiny crosses"></canvas></figure><div class="ctl"><p><span class="says" aria-live="polite">Items here stay deleted. Go on, try.</span></p></div>
+<div class="say"><h2 id="h-deleted" tabindex="-1">Recently deleted</h2><p>These are Q-Search’s 966 ideas for new quantum speedups. Each one got attacked until it broke.</p></div>
+</article>
+<article class="view words" id="jobs" style="--c:#1e4a3a;--i:#fff" aria-labelledby="h-jobs">
+
+<div class="say"><h2 id="h-jobs" tabindex="-1">People who have paid me</h2><p><b>Smack Technologies</b>, AI intern, summer 2026. I built the physics and sensor simulations under their AI, and made corpus generation 64 times faster.</p><p><b>Highnote</b>, security engineering, summer 2024. I built the security monitoring for a company that issues payment cards. Over a terabyte of logs a day, more than 100 alarms.</p><p><b>Mindtrip</b>, software engineering, summer 2023. I built the tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month and an unknown number of heart rates.</p><p><b>Bugcrowd</b>, application security, summer 2020. I read bug reports from hackers all over the world and worked out which ones were real.</p><p><b>Sparkiverse</b>, 2020. I taught kids to code. When COVID hit, class moved into Minecraft.</p></div>
+</article>
+<article class="view photo" id="candy" style="--c:#ff9ec4;--i:#111318" aria-labelledby="h-candy">
+<figure><img data-src="img/f/candy.jpg" src="img/t/candy.jpg" width="1125" height="1500" alt="Jasper with both hands behind the head, grinning at bowls of candy in a sweet shop"></figure>
+<div class="say"><h2 id="h-candy" tabindex="-1">“Can’t get enough of the sour patch”</h2><p>Nothing to add. It’s all in the face.</p></div>
+</article>
+<article class="view photo" id="hyperamr" style="--c:#e6e1f5;--i:#111318" aria-labelledby="h-hyperamr">
+<figure><img data-src="img/f/doc-hyperamr.jpg" src="img/t/doc-hyperamr.jpg" width="1100" height="1424" alt="First page of the HyperAMR paper"></figure>
+<div class="say"><h2 id="h-hyperamr" tabindex="-1">HyperAMR</h2><p>Bits of bacterial DNA and the antibiotics they shrug off, filed together in a curved space that has more room the further out you go.</p><p>With John C. Papciak, 2025. <a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">The write-up</a>.</p></div>
+</article>
+<article class="view photo" id="five-food-groups" style="--c:#2f9fc0;--i:#111318" aria-labelledby="h-five-food-groups">
+<figure><img data-src="img/f/five-food-groups.jpg" src="img/t/five-food-groups.jpg" width="1300" height="923" alt="A takeout tray of broccoli and chicken with an apple, a banana and a bottle of chocolate milk; Jasper holds a knife and fork upright"></figure>
+<div class="say"><h2 id="h-five-food-groups" tabindex="-1">All five food groups</h2><p>“Pretty much what I had for every lunch and dinner of freshman and sophomore year. All five food groups: chicken, broccoli, apple, banana, chocolate milk”</p></div>
+</article>
+<article class="view photo" id="crossplay" style="--c:#bfe5d8;--i:#111318" aria-labelledby="h-crossplay">
+<figure><img data-src="img/f/shot-crossplay.jpg" src="img/t/shot-crossplay.jpg" width="643" height="1398" alt="Screenshot of the Crossplay move finder"></figure>
+<div class="say"><h2 id="h-crossplay" tabindex="-1">CrossplayAI</h2><p>Show it a screenshot of your Crossplay board and it suggests moves. Whether that’s cheating is between you and your opponent.</p><p><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">Try it</a></p></div>
+</article>
+<article class="view words" id="labs" style="--c:#bfe0f7;--i:#111318" aria-labelledby="h-labs">
+
+<div class="say"><h2 id="h-labs" tabindex="-1">People who have let me near their data</h2><p><b>Diraq and UNSW</b>, Sydney: my thesis, 2026 to 2027.</p><p><b>Cidon Systems Research Lab</b>, Columbia: phishing and spam detection with Dr. Asaf Cidon and Barracuda Networks.</p><p><b>Desdr</b>, Columbia: working out crop losses for insurance where there’s barely any history, with Dr. Eugene Wu.</p><p><b>CRIS Lab</b>, Columbia: stopping protein models from making things up, with Dr. Venkat Venkatasubramanian.</p><p><b>Foster Care Policy Database</b>, WashU: a language model that had to learn 50,000 foster-care documents.</p><p><b>Computer Vision &amp; AI Lab</b>, WashU: billions of forum posts, with Dr. Umar Iqbal.</p></div>
+</article>
+<article class="view photo" id="compression" style="--c:#d9d2c3;--i:#111318" aria-labelledby="h-compression">
+<figure><img data-src="img/f/doc-compression.jpg" src="img/t/doc-compression.jpg" width="1100" height="1424" alt="First page of the compression paper"></figure>
+<div class="say"><h2 id="h-compression" tabindex="-1">Practical LLM-based lossless compression</h2><p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip.</p><p>With Mike Azure, 2025. <a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">The write-up</a>, <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">the code</a>.</p></div>
+</article>
+<article class="view photo" id="lettuce" style="--c:#3f7d20;--i:#fff" aria-labelledby="h-lettuce">
+<figure><img data-src="img/f/first-lettuce.jpg" src="img/t/first-lettuce.jpg" width="843" height="1200" alt="Jasper, glum, holding a burrito bowl full of lettuce"></figure>
+<div class="say"><h2 id="h-lettuce" tabindex="-1">Lettuce</h2><p>“Pictured: Jasper with his first ever Chipotle including an ingredient other than steak”</p></div>
+</article>
+<article class="view words" id="school" style="--c:#f3ef2b;--i:#111318" aria-labelledby="h-school">
+
+<div class="say"><h2 id="h-school" tabindex="-1">People who have graded me</h2><p><b>Columbia</b>, MS in computer science, quantum computing track, until May 2027.</p><p><b>WashU</b> in St. Louis, BS in computer science and economics, 2021 to 2025, with a spring in Copenhagen.</p><p>I’ve graded back, too: teaching assistant for Intro to Quantum Computing, for Parallel and Concurrent Programming, and for Reverse Engineering and Malware Analysis. I also ran Columbia’s quantum algorithms reading group. We got through all 33 chapters.</p></div>
+</article>
+<article class="view photo" id="adiabatic" style="--c:#e8552d;--i:#111318" aria-labelledby="h-adiabatic">
+<figure><img data-src="img/f/doc-adiabatic-slides.jpg" src="img/t/doc-adiabatic-slides.jpg" width="1100" height="619" alt="Title slide: Noise-aware ansatz design, for digitized adiabatic quantum computing on IBM Heron hardware"></figure>
+<div class="say"><h2 id="h-adiabatic" tabindex="-1">Perfect on paper</h2><p>We had a correction that was perfect on paper. We ran it on a real IBM chip and it made things worse.</p><p>With Kate Bonner, 2025. <a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">The paper</a>, <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">the code</a>.</p></div>
+</article>
+<article class="view photo" id="kid-first-pizza" style="--c:#ff9a2e;--i:#111318" aria-labelledby="h-kid-first-pizza">
+<figure><img data-src="img/f/kid-first-pizza.jpg" src="img/t/kid-first-pizza.jpg" width="1090" height="1200" alt="Jasper as a small kid eating triangles of pizza at a table by a window"></figure>
+<div class="say"><h2 id="h-kid-first-pizza" tabindex="-1">“First photo I can find of me eating pizza”</h2><p>“For every single lunch at my middle school and high school cafeteria, I had cheese or pepperoni pizza (my very, very favorite foods in the world). Without fail. I wish I had receipts for this”</p></div>
+</article>
+<article class="view words" id="photos-essay" style="--c:#ff9ec4;--i:#111318" aria-labelledby="h-photos-essay">
+
+<div class="say"><h2 id="h-photos-essay" tabindex="-1">Bonus food photos for all my super fans</h2><p>The evidence. A lot of the pictures on this wall came from there.</p><p>“Maybe went a bit overkill here but it’s my substack so whatever”</p><p><a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">See it on Substack</a>, September 2026.</p></div>
+</article>
+<article class="view photo" id="mps" style="--c:#157053;--i:#fff" aria-labelledby="h-mps">
+<figure><img data-src="img/f/doc-mps.jpg" src="img/t/doc-mps.jpg" width="819" height="461" alt="Title slide: Matrix Product States for Efficient Representation of Quantum Many-Body Systems"></figure>
+<div class="say"><h2 id="h-mps" tabindex="-1">A talk about matrix product states</h2><p>How to write down a quantum state that shouldn’t fit in your computer, and when that stops working. <a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">The slides</a>.</p></div>
+</article>
+<article class="view photo" id="salad" style="--c:#7c9a4e;--i:#111318" aria-labelledby="h-salad">
+<figure><img data-src="img/f/salad-lunch.jpg" src="img/t/salad-lunch.jpg" width="598" height="788" alt="Jasper leaning back at an outdoor table behind a salad"></figure>
+<div class="say"><h2 id="h-salad" tabindex="-1">Breaking news</h2><p>“The world was unprepared for the change it was about to experience”</p></div>
+</article>
+<article class="view photo" id="frozen-pizzas" style="--c:#d3202a;--i:#fff" aria-labelledby="h-frozen-pizzas">
+<figure><img data-src="img/f/frozen-pizzas.jpg" src="img/t/frozen-pizzas.jpg" width="1141" height="1300" alt="Jasper solemnly presenting a stack of three frozen pizzas in a shop"></figure>
+<div class="say"><h2 id="h-frozen-pizzas" tabindex="-1">“Katie’s found in NYC!”</h2><p>The best news I’ve ever had in a frozen aisle.</p><p>“my favorite food ever: Ezzo Pepperoni Pizza at Katie’s Pizza and Pasta. Unbeaten”</p></div>
+</article>
+<article class="view photo" id="qsvt" style="--c:#1f6fd0;--i:#fff" aria-labelledby="h-qsvt">
+<figure><img data-src="img/f/doc-qsvt.jpg" src="img/t/doc-qsvt.jpg" width="819" height="461" alt="Title slide: Quantum Signal Processing via QSVT"></figure>
+<div class="say"><h2 id="h-qsvt" tabindex="-1">A talk about quantum signal processing</h2><p>Many quantum algorithms turn out to be one idea wearing different hats. <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">The slides</a>.</p></div>
+</article>
+<article class="view photo" id="carnivore" style="--c:#8a5a10;--i:#fff" aria-labelledby="h-carnivore">
+<figure><img data-src="img/f/kid-carnivore.jpg" src="img/t/kid-carnivore.jpg" width="800" height="597" alt="Jasper as a kid gnawing a rack of ribs in front of a mural"></figure>
+<div class="say"><h2 id="h-carnivore" tabindex="-1">“I was practically carnivorous until college”</h2><p>“My go-to order at restaurants was plain chicken or plain steak, ideally alone on the plate. They could NOT be touching other foods or have any sauce on them.”</p></div>
+</article>
+<article class="view photo" id="kid-bread" style="--c:#a9c6e8;--i:#111318" aria-labelledby="h-kid-bread">
+<figure><img data-src="img/f/kid-bread.jpg" src="img/t/kid-bread.jpg" width="568" height="881" alt="Jasper as a baby in a blue sweater, biting into a bread roll bigger than a fist"></figure>
+<div class="say"><h2 id="h-kid-bread" tabindex="-1">The oldest one</h2><p>“Under one year old. Don’t worry. I’ve always loved bread”</p></div>
+</article>
+<article class="view photo" id="kid-yogurt" style="--c:#1e4a3a;--i:#fff" aria-labelledby="h-kid-yogurt">
+<figure><img data-src="img/f/kid-yogurt.jpg" src="img/t/kid-yogurt.jpg" width="768" height="1024" alt="Jasper as a toddler with a yogurt mustache"></figure>
+<div class="say"><h2 id="h-kid-yogurt" tabindex="-1">“Yogurt my day 1 fr”</h2><p>No notes.</p></div>
+</article>
+<article class="view words" id="hello" style="--c:#ff9a2e;--i:#111318" aria-labelledby="h-hello">
+
+<div class="say"><h2 id="h-hello" tabindex="-1">Say hello</h2><p><a class="mail" href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p><p>I’m also on <a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a>, <a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a>, at an address that isn’t a typo.</p><p>I’m looking for a full-time job in quantum computing or AI research from July 2027. I’m also happy to talk about the Vikings, Lego, Harry Potter, Formula 1 or Star Wars.</p><p>“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</p></div>
+</article>
+<article class="view photo" id="lettuce-one" style="--c:#1c2b55;--i:#fff" aria-labelledby="h-lettuce-one">
+<figure><img data-src="img/f/lettuce-snap.jpg" src="img/t/lettuce-snap.jpg" width="579" height="1064" alt="Jasper at a burrito counter, unsmiling; the photo is captioned First time getting lettuce (no more just steak)"></figure>
+<div class="say"><h2 id="h-lettuce-one" tabindex="-1">“No commentary necessary…”</h2><p>There’s some on the photo anyway.</p></div>
+</article>
+
+<div class="keys"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button><a href="#wall" id="close">Back to the wall</a></div>
+</div>
+<script src="toys.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
