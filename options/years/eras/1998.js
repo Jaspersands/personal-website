@@ -15,6 +15,7 @@
     add(`<div class="webmaster">${at}<figure><img src="img/laptop-98.gif" width="240" height="180" alt="Jasper as a small kid at a big black laptop"><figcaption>the webmaster (actual photo)</figcaption></figure>${at}</div>`, $('.brand'), 'append');
     add(`<div class="works" role="img" aria-label="Under construction"><img class="sign" src="img/98/sign.png" alt=""><span class="barrier"><img src="img/98/barricade.png" alt=""></span><img class="sign" src="img/98/sign.png" alt=""></div>`, $('.brand'), 'append');
     add(`<p class="news"><span class="new"><img src="img/98/new.png" alt="NEW!"></span><a href="#paper">I wrote a paper!</a></p>`, $('.brand'), 'append');
+    add('<li class="tenth"><a href="#guestbook">Guestbook</a></li>', $('.menu ul'), 'append');
 
     for (const sec of $$('main > section')) add(document.createElement('hr'), sec, 'before');
 

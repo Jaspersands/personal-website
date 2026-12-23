@@ -98,7 +98,7 @@ html:not(.js) .tabs { display: none; }
 .js .say { display: contents; } .js .view h2 { grid-area: head; } .js .view .body { grid-area: text; } .js .view .ctl { grid-area: ctl; } .js .view figure { grid-area: pic; }
 .js .view .body { align-self: end; } .js .view.on figure { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .keys { display: none; }
-.js .keys { position: absolute; inset: auto 0 0 var(--pic); display: flex; align-items: center; gap: .25rem; min-height: var(--keys); padding: 0 calc(var(--pad) - .75rem) env(safe-area-inset-bottom); background: var(--c); color: var(--i); view-transition-name: keys; }
+.js .keys { position: absolute; inset: auto 0 0 var(--pic); display: flex; align-items: center; gap: .25rem; min-height: var(--keys); padding: 0 calc(var(--pad) - .75rem) env(safe-area-inset-bottom); background: var(--c); color: var(--i); }
 .js .on:has(> :is(.flat, .film, .pano).on) > .keys { left: 0; }
 .keys button { border: 0; background: none; min-width: 3.25rem; min-height: 3.25rem; font-size: 1.75rem; font-weight: 500; line-height: 1; } .keys button:hover, .keys a:hover { background: var(--i); color: var(--c); }
 .keys #pause { font-size: 1.125rem; font-weight: 700; padding: 0 .75rem; } .keys a { margin-left: auto; font-weight: 700; min-height: 3rem; display: flex; align-items: center; padding: 0 .75rem; white-space: nowrap; }

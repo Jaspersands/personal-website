@@ -29,7 +29,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
 <div id="stage" aria-hidden="true">
   <canvas id="back"></canvas>
   <canvas id="front"></canvas>
-  <div id="blink"></div>
+  <canvas id="blink"></canvas>
 </div>
 
 <main id="road">
@@ -57,6 +57,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <li><a href="#q-search">Q-Search</a></li>
         <li><a href="#whattheduck">WhatTheDuck</a></li>
         <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#newsstand">Older write-ups</a></li>
         <li><a href="#essay">Writing</a></li>
         <li><a href="#jobs">Jobs</a></li>
         <li><a href="#school">School</a></li>
@@ -78,9 +79,9 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign enamel">
         <img class="portrait" src="img/portrait.jpg" width="480" height="527" alt="Jasper smiling, in a navy sweater over a light blue collar">
         <h3>Hi, I’m Jasper</h3>
-        <p>I work on quantum computers. They go wrong all day long, and they can’t pull over. So I work on ways to patch them while they run.</p>
+        <p>I work on quantum computers, which go wrong all day long and can’t pull over. So I look for ways to patch them while they run.</p>
         <p>I’m a master’s student at Columbia and my thesis is in Sydney, so we have some ground to cover. There’s a giant duck on the way. I’ll explain when we get there.</p>
-        <p><a href="#paper">My new paper</a> is on a billboard 6,040 miles up this road. Tapping is faster.</p>
+        <p><a href="#paper">My new paper</a> is on a billboard 6,040 miles up this road. The&nbsp;link is&nbsp;faster.</p>
       </div>
     </article>
 
@@ -108,8 +109,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <dl class="menu">
           <div><dt><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></dt><dd>Wordle with a five-gate quantum circuit for a word. Six tries, fresh daily.</dd></div>
           <div><dt><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></dt><dd>Fits a Formula 1 fantasy team into the budget cap. Same math as packing panniers.</dd></div>
-          <div><dt><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></dt><dd>For picking cyclists who don’t carry their own tent. Rebuilt from Marek Šulik’s site.</dd></div>
-          <div><dt><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></dt><dd>Reads a screenshot of your Crossplay board and suggests moves. A tailwind, basically.</dd></div>
+          <div><dt><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></dt><dd>For picking cyclists who don’t carry their own tent. Rebuilt from a site by Marek Šulik.</dd></div>
+          <div><dt><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></dt><dd>Suggests moves from a screenshot of your Crossplay board. A tailwind, basically.</dd></div>
         </dl>
       </div>
     </article>
@@ -139,9 +140,9 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <img class="still" src="img/stops/school.webp" width="1280" height="640" loading="lazy" alt="Drawing: live oaks hung with Spanish moss over a white fence at noon.">
       <div class="sign marker">
         <h3>School</h3>
-        <p><strong>Columbia University.</strong> Master’s in computer science on the quantum computing track, September 2025 to May 2027.</p>
+        <p><strong>Columbia University.</strong> Master’s in computer science on the quantum computing track, September 2025 to May&nbsp;2027.</p>
         <p><strong>Washington University in St. Louis.</strong> Bachelor’s in computer science and economics, 2021 to 2025. Spring 2024 in Copenhagen.</p>
-        <p>Columbia’s quantum algorithms reading group set out from chapter 1 in September 2025, Jasper in front. It reached chapter 33 by June.</p>
+        <p>In September 2025 Jasper led Columbia’s quantum algorithms reading group out of chapter&nbsp;1. By June, after 33, they had run out of chapters.</p>
         <p>Teaching assistant for Intro to Quantum Computing, Parallel &amp; Concurrent Programming, and Reverse Engineering &amp; Malware Analysis.</p>
       </div>
     </article>
@@ -162,10 +163,11 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
     <article class="stop" id="stabilizer-qec" data-x="163" data-xt="159.2" data-name="stabilizer-qec" data-at="red signs in the wheat">
       <img class="still" src="img/stops/stabilizer-qec.webp" width="1280" height="640" loading="lazy" alt="Drawing: wheat fields, big clouds, a barn, and a red sign by the road that says stabilizer-qec.">
       <div class="sign rhyme">
+        <p class="verse"><span>A qubit slips.</span> <span>You mustn’t peek.</span> <span>A look destroys</span> <span>the thing you seek.</span> <span>So ask the neighbors.</span></p>
         <h3>stabilizer-qec</h3>
-        <p class="lead">A simulator, in Rust, for quantum computers that fix their own mistakes, and the decoder that works out what broke.</p>
-        <p>You can’t see a slow leak, so you hold the tube under water and look for bubbles. You can’t look at a qubit either, because looking ruins it. So you keep a crowd of them, with checks in between, and see which checks light up.</p>
-        <p>To test it I took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments, 27.5 million shots, and worked out which checks lit up. Same answer as Google, bit for bit.</p>
+        <p class="lead">A simulator, in Rust, for quantum computers that fix their own mistakes. It comes with its own decoder.</p>
+        <p>You can’t see a slow leak, so you hold the tube under water and look for bubbles. Look at qubits and you ruin them, so you put checks in between and see which light up. The decoder works back to the leak.</p>
+        <p>Test ride: the raw measurements from 550 of Google’s Willow and Sycamore memory experiments, 27.5 million shots. It found the same checks lit as Google did, bit for bit.</p>
         <p class="links"><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Try it</a> <a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code</a> <a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI</a></p>
       </div>
     </article>
@@ -175,7 +177,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign tower">
         <h3>ft-algorithms</h3>
         <p>How far does a quantum computer get if it breaks down the whole way? I ran 316 simulated experiments to learn how often its basic operations fail. Then I built a pretend one that fails that often, repairs itself as it goes, and still has to run Shor’s factoring algorithm.</p>
-        <p>The biggest number I’ve given it is 143. The answer is on the tower.</p>
+        <p>The biggest number it has carried so far is 143. The answer is on&nbsp;the&nbsp;tower.</p>
         <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">See it run</a> <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a> <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI</a></p>
       </div>
     </article>
@@ -185,8 +187,8 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign bleached">
         <p class="shout"><b>966</b> ideas.<br>None of them worked.</p>
         <h3>Q-Search</h3>
-        <p>An open, AI-assisted hunt for jobs a quantum computer could do faster than an ordinary one. Every dead end gets a sign with the reason on it, so the next person can turn around early.</p>
-        <p>The count on 12 November 2026 was 966. No breakthrough yet.</p>
+        <p>An open, AI-assisted hunt for problems a quantum computer could solve faster than an ordinary one. Every dead end gets a sign with the reason on it, so the next person can turn around early.</p>
+        <p>This billboard was last repainted on 12&nbsp;November 2026. No&nbsp;breakthrough&nbsp;yet.</p>
         <p class="links"><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">See the dead ends</a> <a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">Code</a></p>
       </div>
     </article>
@@ -196,7 +198,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign duck">
         <h3>WhatTheDuck</h3>
         <p>The duck, as promised. It’s a quantum algorithm that estimates how much money a bank could lose on a bad day. With it my team won the State Street and Classiq challenge at iQuHACK 2026, MIT’s quantum hackathon, and NVIDIA’s award on top.</p>
-        <p>Normally an answer ten times sharper takes a hundred times the work. The quantum route takes about ten times, and our simulations came close to that.</p>
+        <p>Normally an answer ten times sharper takes a hundred times the work. The quantum route takes about ten, and our simulations came close to that.</p>
         <p class="links"><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a> <a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">Slides</a></p>
       </div>
     </article>
@@ -207,9 +209,9 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <h3>Jobs, by exit</h3>
         <ul>
           <li><b class="tab">2026</b><h4>Smack Technologies</h4><p>Physics and sensor simulations for their AI. Corpus generation now goes 64 times faster.</p></li>
-          <li><b class="tab">2024</b><h4>Highnote</h4><p>Security monitoring for a payment-card company. Over a terabyte of logs a day, 100+ speed cameras.</p></li>
-          <li><b class="tab">2023</b><h4>Mindtrip</h4><p>Tools for an AI travel startup. They saved about 250 hours a month. By bike, that’s Savannah to Los Angeles.</p></li>
-          <li><b class="tab">2020</b><h4>Bugcrowd</h4><p>Checked bug reports from security researchers all over the world. On a bike you just swallow them.</p></li>
+          <li><b class="tab">2024</b><h4>Highnote</h4><p>Security monitoring at a payment-card company. Over a terabyte of logs a day, 100+ speed traps.</p></li>
+          <li><b class="tab">2023</b><h4>Mindtrip</h4><p>Tools that saved an AI travel startup about 250 engineering hours a month. By bike, that’s Savannah to Los Angeles.</p></li>
+          <li><b class="tab">2020</b><h4>Bugcrowd</h4><p>Checked security bug reports from all over the world. On a bike you just swallow them.</p></li>
           <li><b class="tab">2020</b><h4>Sparkiverse</h4><p>Taught kids to code. When COVID hit, we took a detour through Zoom and Minecraft.</p></li>
         </ul>
       </div>
@@ -220,7 +222,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign arena">
         <figure><img src="img/rings.jpg" width="1100" height="728" loading="lazy" alt="Jasper holding a support on the still rings in a maroon singlet, in a dark arena"><figcaption>Still rings, collegiate meet</figcaption></figure>
         <h3>Twelve years of gymnastics</h3>
-        <p>First with Stanford Boys Gymnastics, later as captain of the WashU club team. You don’t use your ankles on the rings. Then you let go.</p>
+        <p>First with Stanford Boys Gymnastics, later as captain of the WashU club team. You don’t need your ankles on the rings. Then&nbsp;you&nbsp;let&nbsp;go.</p>
       </div>
     </article>
 
@@ -229,7 +231,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign finish">
         <figure><img src="img/oceanside.jpg" width="1120" height="528" loading="lazy" alt="Jasper crossing the finish line at Oceanside with both arms thrown wide, crowd along the barriers"></figure>
         <h3>Oceanside 70.3 in 5:18</h3>
-        <p>A swim, a ride and a run, in 2025. The ride is the part where you sit down. Lake Placid, same year: road closed, stress fracture. I do long ocean swims too: “It’s definitely the least stimulating thing I do.”</p>
+        <p>A swim, a ride and a run: 70.3 miles, in 2025. The ride is the part where you sit down. Ironman Lake Placid, same year: road closed, stress fracture. And then there are the long ocean swims. “It’s definitely the least stimulating thing I do.”</p>
       </div>
     </article>
   </section>
@@ -287,14 +289,19 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <div class="sign news">
         <h3>Back issues</h3>
         <ul class="papers">
-          <li><h4>Text compression with language models</h4><p>A headline leaves out the words you can guess. We did that to whole files, with a language model guessing: 5 to 16 times smaller, nothing lost. Gzip gets there long before us. With Mike Azure.</p><p class="links"><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Write-up</a> <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></p></li>
-          <li><h4>Noise-aware adiabatic ansatz</h4><p>Our correction was exact on paper. In a simulator with a real IBM chip’s noise, it made things worse. We regret the correction. With Kate Bonner.</p><p class="links"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Write-up</a> <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></p></li>
-          <li><h4>HyperAMR</h4><p>Bits of bacterial DNA and antibiotic-resistance labels on one hyperbolic map. Don’t try to fold it. With John C. Papciak.</p><p class="links"><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">Write-up</a></p></li>
+          <li><h4>Text compression</h4><p>A headline skips the words you can guess. We let a language model do that to whole files: 5 to 16 times smaller, nothing lost. Gzip is home long before it. With Mike Azure.</p><p class="links"><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Write-up</a> <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></p></li>
+          <li><h4>Noise-aware adiabatic ansatz</h4><p>Our correction for rushed quantum simulations was exact on paper. In a simulator with a real IBM chip’s noise, it made things worse. We regret the correction. With Kate Bonner.</p><p class="links"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Write-up</a> <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></p></li>
+          <li><h4>HyperAMR</h4><p>Bits of bacterial DNA and antibiotic-resistance labels on one hyperbolic map. Don’t try to fold it. With John&nbsp;C.&nbsp;Papciak.</p><p class="links"><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">Write-up</a></p></li>
         </ul>
-        <h4>Labs</h4>
-        <p>Columbia: spam and phishing with Asaf Cidon, crop losses with Eugene Wu (<a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>), and protein models that make less up with Venkat Venkatasubramanian. WashU: a model that <a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">answers questions about foster-care rules</a>, and billions of forum posts with Umar Iqbal.</p>
-        <h4>Talks</h4>
-        <p class="links"><a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">Matrix product states</a> <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">Quantum signal processing</a></p>
+        <h4>Classifieds: labs and talks</h4>
+        <ul class="ads">
+          <li><b>Wanted:</b> spam and phishing emails, for catching. With Asaf Cidon, Columbia.</li>
+          <li><b>Lost:</b> crops, amount to be estimated. With Eugene Wu, Columbia (<a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>).</li>
+          <li><b>Wanted:</b> protein models that make less up. With Venkat Venkatasubramanian, Columbia.</li>
+          <li><b>Found:</b> billions of forum posts. Parsed with Umar Iqbal, WashU.</li>
+          <li><b>Answered:</b> <a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">questions about foster-care rules</a>, by a language model. WashU.</li>
+          <li><b>Talks:</b> <a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">matrix product states</a> and <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">quantum signal processing</a>. Slides only.</li>
+        </ul>
       </div>
     </article>
 
@@ -302,10 +309,10 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <img class="still" src="img/stops/paper.webp" width="1280" height="640" loading="lazy" alt="Drawing: a lit rooftop billboard for the paper, with a train crossing a bridge behind it.">
       <div class="sign bulbs">
         <h3>Polynomial sequences and hidden subgroups in nilpotent groups</h3>
-        <p class="by">Muhammad Imran and Jasper Sands, December 2026</p>
+        <p class="by">Muhammad Imran and Jasper Sands</p>
         <p class="links"><a class="big" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Read it on arXiv</a> <a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a></p>
-        <p>In this city, three blocks up and two across gets you to the same corner as two across and three up. Shor’s factoring algorithm finds hidden patterns in problems like that. Ours finds them where the order of the turns matters, up to a point. It’s exact, too: the right answer with probability one.</p>
-        <p class="small">In full: an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. <a href="#clock">The trick fits on the street clock</a>, next block.</p>
+        <p>Three blocks up, two across: same corner as two across, three up. Shor’s factoring algorithm finds hidden patterns in problems like that. Ours finds them where the order matters, up to a point. It’s exact: the right answer with probability one.</p>
+        <p class="small">In full, an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. December&nbsp;2026.</p>
       </div>
     </article>
 
@@ -313,10 +320,10 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <img class="still" src="img/stops/clock.webp" width="1280" height="640" loading="lazy" alt="Drawing: a green street clock with only five hours on it, outside a bookshop.">
       <div class="sign clockface">
         <h3>The trick, on a clock</h3>
-        <p>Every copy of the quantum state comes with a number you didn’t pack. You need copies whose numbers add up to zero. Here each one is a 1 and the clock has five hours. Get the hand back to 0.</p>
+        <p>Every copy of the quantum state has a number strapped to it. The numbers only come off when they add up to zero. Say each one is a 1 and the clock has five hours. Get the hand back to&nbsp;0.</p>
         <div id="toy"></div>
-        <p>The long way round is five copies. Our shortcut goes through a bigger problem, where a copy can be stretched. Stretch it by 2 and its number is multiplied by 4. So 1² + 2² = 5, which is 0 here. Two copies.</p>
-        <p class="small">Remember the billboard in the desert? One step in the paper was inspired by a manuscript Q-Search’s AI wrote. We haven’t verified it, and the paper doesn’t rely on it.</p>
+        <p>The long way round takes five copies. Our shortcut goes through a bigger problem, where stretching a copy by 2 multiplies its number by 4. So 1² + 2² = 5, which is 0 here. Two copies.</p>
+        <p class="small">Remember the billboard in the desert? One step in the paper was inspired by a manuscript that Q-Search produced. We haven’t verified its claims, and the paper doesn’t rely on it.</p>
       </div>
     </article>
   </section>
@@ -329,9 +336,9 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
       <img class="still" src="img/stops/thesis.webp" width="1280" height="640" loading="lazy" alt="Drawing: a green and cream ferry crosses Sydney Harbour at sunrise, gum trees on the near shore.">
       <div class="sign wharf">
         <h3>The thesis</h3>
-        <p>Long roads make you count stripes. So does a silicon qubit: each stripe in its picture is one electron, and somebody has to count them before anything else can happen. My thesis teaches a neural network to count.</p>
+        <p>Long roads make you count stripes. So do silicon qubits: every stripe in the picture is one electron, and nothing starts until they’re all counted. My thesis hands the counting to a neural network.</p>
         <div id="stripes"></div>
-        <p class="small">At Diraq and UNSW Sydney until May 2027, with Dr. Nard Dumoulin Stuyck there and Dr. Henry Yuen at Columbia. It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">work by Vallabhapurapu and others</a><span id="theirs" hidden>, and the network you’re racing is my small copy of theirs</span>.</p>
+        <p class="small">At Diraq and UNSW Sydney until May 2027, supervised by Dr. Nard Dumoulin Stuyck here and Dr. Henry Yuen at Columbia. It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">work by Vallabhapurapu and others</a><span id="theirs" hidden>, and the network you’re racing is my small copy of theirs</span>.</p>
       </div>
     </article>
 
@@ -342,7 +349,7 @@ setTimeout(function () { document.documentElement.classList.remove('waiting'); }
         <p>Full time, in quantum computing or AI research. For interviews within 3,200 miles I can bring my own transport.</p>
         <p class="mail"><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p>
         <p class="links"><a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a> <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a> <a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a> <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></p>
-        <p>I can also do a hundred miles on the Minnesota Vikings, Lego, Harry Potter or Formula 1.</p>
+        <p>I can also talk for a hundred miles about the Minnesota Vikings, Lego, Harry Potter or Formula 1.</p>
       </div>
     </article>
 

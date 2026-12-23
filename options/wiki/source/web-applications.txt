@@ -21,6 +21,7 @@
 |}
 
 == QWordle ==
+[[File:qwordle.svg|thumb|alt=Two rows of five letter tiles strung on a wire. In the first, H, T, X, S, Z, two tiles are green and one is yellow. In the second, H, X, Y, X, Z, all five are green|An example solved in two guesses. The answer, HXYXZ, is not in most dictionaries.]]
 QWordle is a version of Wordle in which the word is a quantum circuit made of five gates.<ref name="qwordle">{{cite web |title=QWordle |url=https://qwordle.jaspersands.com |access-date=23 December 2026}}</ref> The player has six guesses. There is a new puzzle every day and there are three levels of difficulty. A large vocabulary is of no help.
 
 == F1 Fantasy Helper ==

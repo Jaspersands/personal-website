@@ -139,13 +139,13 @@
     for (const c of crumbs) { c.X += c.vx * dt; c.vz -= 9 * dt; c.z += c.vz * dt; if (c.z < 0.02) continue; ctx.globalAlpha = 1 - c.t / 0.7; ctx.fillStyle = C(c.col, 1, 0.3); ctx.beginPath(); ctx.arc(V.x(c.X, 1), V.y(c.X, 1, c.z), c.r * V.U, 0, TAU); ctx.fill(); } ctx.globalAlpha = 1;
   }
 
-  /* a cockatoo sits down on the helmet once you have really arrived */
+  /* a cockatoo sits down on the helmet once you have really arrived; where the last sign stands on the right, it comes in from the left */
   const bird = { u: 0, gone: 0 };
   function drawBird(ctx, dt) {
     const here = cam > END - 1.4 && rider.still > 0.9 && rider.face > 0; bird.u = R.calm ? +here : clamp(bird.u + (here ? dt / 1.5 : -dt / 0.7)); if (!bird.u) return;
     const U = V.U, u = smooth(0, 1, bird.u), y0 = (V.y(cam - 0.53, 1) + V.y(cam + 0.53, 1)) / 2, hx = V.ax + (R.perch ? R.perch[0] : 0.2) * U, hy = y0 - (R.perch ? R.perch[1] : 1.86) * U + 0.045 * U;
-    const x = lerp(here ? hx + 4.4 * U : hx + 3.4 * U, hx, u), y = hy - Math.sin((1 - u) * 1.5) * 1.5 * U, C = R.painter(V.P, 1), flap = u > 0.985 ? 0 : 1;
-    ctx.save(); ctx.translate(x, y); ctx.scale(-0.4 * U, -0.4 * U); if (flap) R.cockatooFly(ctx, C, t * 15); else R.cockatoo(ctx, C, -1, Math.sin(t * 0.8) > 0.55 ? 1 : 0.35, Math.sin(t * 0.5) * 0.2); ctx.restore();
+    const from = mode === 'signs' ? -1 : 1, x = hx + from * (here ? 4.4 : 3.4) * U * (1 - u), y = hy - Math.sin((1 - u) * 1.5) * 1.5 * U, C = R.painter(V.P, 1), flap = u > 0.985 ? 0 : 1;
+    ctx.save(); ctx.translate(x, y); ctx.scale(-0.4 * U * from, -0.4 * U); if (flap) R.cockatooFly(ctx, C, t * 15); else R.cockatoo(ctx, C, -1, Math.sin(t * 0.8) > 0.55 ? 1 : 0.35, Math.sin(t * 0.5) * 0.2); ctx.restore();
   }
 
   /* the bell: tap Jasper */
@@ -186,17 +186,23 @@
     const e = u < k ? u * u / (2 * k * (1 - k)) : u > 1 - k ? 1 - (1 - u) * (1 - u) / (2 * k * (1 - k)) : (u - k / 2) / (1 - k);
     const a = auto; a.y = u >= 1 && a.p !== undefined ? a.p : toP(lerp(a.x0, a.x1, e)); window.scrollTo(0, a.y); if (u >= 1) { auto = null; if (a.done) a.done(); }
   }
-  function blink(x, then) {
-    const c = css(R.light(x).sky[2]); blinkEl.style.background = c; if (R.calm) { then(); return; }
-    blinking = true; blinkEl.style.transition = 'opacity .16s linear'; blinkEl.style.opacity = 1;
-    setTimeout(() => { then(); const t0 = performance.now(); while (R.prepare(V, cam, 20) && performance.now() - t0 < 260); requestAnimationFrame(() => { blinkEl.style.transition = 'opacity .38s ease-out'; blinkEl.style.opacity = 0; blinking = false; }); }, 190);
+  /* a long jump is a dissolve: the picture of where you were stays up while the new place is painted underneath, then fades */
+  function blink(then) {
+    if (R.calm) { then(); return; }
+    blinking = true; const g = blinkEl.getContext('2d'); blinkEl.width = back.width; blinkEl.height = back.height; g.drawImage(back, 0, 0); if (mode === 'signs') g.drawImage(front, 0, 0);
+    blinkEl.style.transition = 'opacity .16s linear'; blinkEl.style.opacity = 1;
+    setTimeout(() => {
+      then(); const t0 = performance.now(); while (R.prepare(V, cam, 20) && performance.now() - t0 < 260);
+      requestAnimationFrame(() => requestAnimationFrame(() => { blinkEl.style.transition = 'opacity .45s ease-in-out'; blinkEl.style.opacity = 0; blinking = false; }));       // two frames: the new picture has to be there first
+    }, 190);
   }
+  blinkEl.addEventListener('transitionend', () => { if (blinkEl.style.opacity === '0') blinkEl.width = 1; });      // give the memory back
   function put(x) { cam = x; vel = 0; mouth = x + 0.27; window.scrollTo(0, toP(x)); idle = 0; }
   function go(id, focus) {
     const s = byId(id), p = s ? s.top : 0, x = toX(p), d = x - cam, done = () => { if (s && focus) focusSign(s); };
     auto = null; if (Math.abs(d) < 0.3) { window.scrollTo(0, p); done(); return; }
     if (Math.abs(d) < 23) { rideTo(x, clamp(Math.abs(d) / 7.5, 0.9, 3.2), { p, done }); return; }
-    const from = clamp(x - Math.sign(d) * 7, 0, END); blink(x, () => { put(from); rideTo(x, 1.7, { p, done }); });
+    const from = clamp(x - Math.sign(d) * 7, 0, END); blink(() => { put(from); rideTo(x, 1.7, { p, done }); });
   }
   function focusSign(s) { const h = $('h3', s.sign); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   const ahead = () => stops.find((q) => q.top > scrolled() + 8), rideHome = () => { auto = null; rideTo(0, 21, { p: 0, rush: 1 }); };
@@ -225,7 +231,7 @@
     const goal = toX(scrolled()), was = mouth, camWas = cam;
     if (!blinking) {
       if (R.calm) { cam = goal; vel = 0; }
-      else if (Math.abs(goal - cam) > 45) { const from = clamp(goal - Math.sign(goal - cam) * 6, 0, END); blink(goal, () => { cam = from; vel = 0; mouth = cam + 0.27; idle = 0; }); }   // somebody dragged the scrollbar
+      else if (Math.abs(goal - cam) > 45) { const from = clamp(goal - Math.sign(goal - cam) * 6, 0, END); blink(() => { cam = from; vel = 0; mouth = cam + 0.27; idle = 0; }); }   // somebody dragged the scrollbar
       else follow(goal, dt);
     }
     const quietNow = Math.abs(vel) < 0.02 && Math.abs(lift - wantedLift()) < 0.5 && !auto && ding > 0.6 && !rider.hop && Math.abs(cam - camWas) < 1e-4;
@@ -313,7 +319,7 @@
   for (const s of stops) s.el.addEventListener('scroll', () => { const d = s.el.scrollTop; if (!d) return; s.el.scrollTop = 0; if (riding && s.over) { cancel(); window.scrollBy(0, d); } });
   /* tabbing to a link further down a long sign scrolls the sign to it */
   for (const s of stops) s.el.addEventListener('focusin', (e) => {
-    if (!riding || !s.over || !e.target.matches(':focus-visible')) return; const box = s.el.getBoundingClientRect(), r = e.target.getBoundingClientRect(); s.el.scrollTop = 0;
+    if (!riding || !s.over || !e.target.matches(':focus-visible')) return; s.el.scrollTop = 0; const box = s.el.getBoundingClientRect(), r = e.target.getBoundingClientRect();       // first undo what the browser scrolled by itself, then measure
     if (r.bottom > box.bottom - 14 || r.top < box.top + 14) { const off = clamp(scrolled() - s.top, 0, s.over) + (r.top + r.height / 2) - (box.top + box.height / 2); cancel(); window.scrollTo(0, s.top + clamp(off, 0, s.over)); }
   });
 

@@ -125,10 +125,11 @@ html { scroll-behavior: smooth; }
     & #outside .body { display: grid; grid-template-columns: repeat(3, 1fr); } & #outside #bike { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; padding: 0; } & #bike .photo { grid-row: 1 / 9; position: relative; } & #bike .duo, & #bike .photo img { height: 100%; min-height: 560px; object-fit: cover; } & #bike .photo figcaption { position: absolute; left: 0; bottom: 0; z-index: 2; } & #outside #bike > *:not(figure) { margin-left: 56px; margin-right: max(40px, calc(50vw - 660px)); } & #bike h3 { align-self: end; font-size: 48px; padding-top: 40px; } & #bike .tours { margin-bottom: 44px; } & #outside .item:not(#bike) { background: #a02760; padding-bottom: 22px; } & #outside .item:not(#bike) .photo img { height: 330px; object-fit: cover; } & #outside #triathlon { background: #8c1f52; } & #outside #rings { background: #a02760; } & .sourpatch img { object-position: 50% 24%; }
   }
   @media (min-width: 760px) and (max-width: 1100px) { & .brand { column-gap: 0; grid-template-columns: 34px 220px minmax(0, 1fr) 0; } & .brand > *:not(.portrait) { margin-left: 64px; } & .portrait { width: 220px; } & .portrait .disc { width: 220px; height: 220px; } & .portrait img { width: 200px; height: 200px; } & #work .body { grid-template-columns: 1fr; } & #idea .body { grid-template-columns: 1fr; } & #patch { margin: 0 auto; } & h1 { font-size: 9.4vw; margin-left: 60px !important; } & .tagline { font-size: 25px; } & #writing .item { padding: 30px 24px; } & #fun .item { padding: 30px 22px; } & .menu ul { flex-wrap: wrap; } }
-  & p, & li { text-wrap: pretty; } & figcaption, & .pull p, & .last { text-wrap: balance; }
+  & p, & li { text-wrap: pretty; } & h3, & figcaption, & legend, & .pull p, & .last { text-wrap: balance; }
+  @media (hover: hover) { & #zero label:hover input:not(:checked) + span { background: rgba(0, 0, 0, .46); } }
   /* phones: no chip, tag or word left alone on a line */
   @media (max-width: 759px) {
-    & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; } & #zero label { margin: 0; } & #zero span { min-width: 0; }
+    & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; } & #zero label { margin: 0; } & #zero span { min-width: 0; padding: 0; }
     & #projects .item .links { display: flex; flex-wrap: wrap; gap: 0 6px; } & #projects .item .links a { margin-right: 0; padding: 0 12px; }
   }
   @media (max-width: 379px) { & #projects .item .links a { padding: 0 10px; } }

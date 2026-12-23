@@ -78,11 +78,13 @@ html { scroll-behavior: smooth; }
     & #contact .slogan { font-size: 104px; }
   }
   @media (max-width: 380px) { & .greeting { letter-spacing: .05em; } }
-  & p, & li { text-wrap: pretty; } & figcaption, & .pull p, & .last { text-wrap: balance; }
+  & p, & li { text-wrap: pretty; } & h3, & figcaption, & legend, & .pull p, & .last { text-wrap: balance; }
+  & h3 .one { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: .95em; }
+  @media (hover: hover) { & #zero label:hover input:not(:checked) + span { border-color: var(--rust); color: var(--rust); } }
   /* phones: no chip, tag or word left alone on a line */
   @media (max-width: 759px) {
     & #zero { padding: 18px 14px 10px; } & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; } & #zero label { margin: 0; } & #zero span { min-width: 0; height: auto; aspect-ratio: 1; border-radius: 50%; padding: 0; }
-    & .links { gap: 0 10px; }
+    & .links { gap: 0 15px; } & .links a::after { margin-left: .25em; }
   }
   @media (max-width: 379px) { & #zero fieldset { grid-template-columns: repeat(3, 44px); gap: 8px; } & .links { gap: 0 16px; } & #projects .item .links a::after { display: none; } }
   @media (max-width: 1000px) { & .menu ul::after { content: ""; flex: 0 0 48px; } }

@@ -32,7 +32,7 @@
     function tell() {
       const sum = total(), n = used.length, at = sum % p, list = used.map((t) => t * t).join(' + ');
       let t;
-      if (!n) t = 'The hand is at 0. Every copy you add moves it.';
+      if (!n) t = 'The hand is at 0. Each copy moves it.';
       else if (at) t = `${list}${n > 1 ? ` = ${sum}` : ''}. The hand is at ${at}.`;
       else if (n === CLOCKS[p].best) t = `${list} = ${sum}, which is 0 here. ${Word(n)} copies. That’s the trick.`;
       else if (used.every((u) => u === 1)) t = `Zero again, but it took all ${word(n)} copies. Try stretching.`;
@@ -47,7 +47,7 @@
       for (const b of hours.querySelectorAll('button')) b.setAttribute('aria-pressed', +b.textContent === p);
       tell(); turn(); if (box.isConnected) box.dispatchEvent(new Event('resized', { bubbles: true }));
     }
-    hours.append($('span', { textContent: 'Hours on the clock' }));
+    hours.append($('span', { textContent: 'Hours' }));
     for (const q of Object.keys(CLOCKS)) hours.append($('button', { type: 'button', textContent: q, onclick() { set(+q); } }));
     const wrap = $('div', { className: 'clocktoy' }); wrap.append(face, adds, say, hours); box.append(wrap); set(5);
   }
@@ -68,9 +68,9 @@
     });
   }
   function stripeToy(box) {
-    let map = null, rng = null, net = null, busy = false;
+    let map = null, rng = null, net = null, busy = false; const TURN = 'Your turn in front. How many stripes?';
     const cv = $('canvas', { width: 256, height: 256 }), g = cv.getContext('2d'), say = $('p', { className: 'say' }), nums = $('div', { className: 'nums' });
-    cv.setAttribute('role', 'img'); say.setAttribute('aria-live', 'polite'); say.textContent = 'You do one. How many stripes?';
+    cv.setAttribute('role', 'img'); say.setAttribute('aria-live', 'polite'); say.textContent = TURN;
     const small = $('canvas', { width: 128, height: 128 }), sg = small.getContext('2d');
     function draw(lines) {
       const im = sg.createImageData(128, 128);
@@ -80,7 +80,7 @@
     }
     function deal() {
       do map = window.CSMGen.generate(rng, 'clean'); while (map.label.n < 1 || map.label.n > 5);
-      draw(); cv.setAttribute('aria-label', 'A grainy synthetic picture with a few slanted stripes in it'); say.textContent = 'You do one. How many stripes?'; ask();
+      draw(); cv.setAttribute('aria-label', 'A grainy synthetic picture with a few slanted stripes in it'); say.textContent = TURN; ask();
     }
     function ask() {
       nums.textContent = '';
@@ -91,11 +91,11 @@
       try { if (!net) { await script('csm/csm-decode.js'); net = await openNet(); } lines = await net(map); its = lines.length; } catch (e) { net = null; }
       draw(lines);
       const s = (k) => (k === 1 ? '1 stripe' : `${k} stripes`), you = mine === n ? 'You got it' : `You said ${mine}`;
-      say.textContent = its === null ? `There ${n === 1 ? 'is' : 'are'} ${s(n)}. ${you}. (The network didn’t load, so it gets no points.)` : `There ${n === 1 ? 'is' : 'are'} ${s(n)}. ${you}. ${its === n ? (mine === n ? 'So did the network.' : 'The network got it.') : `The network said ${its}. It happens.`}`;
+      say.textContent = its === null ? `There ${n === 1 ? 'is' : 'are'} ${s(n)}. ${you}. The network didn’t load, so it goes down as “did not start”.` : `There ${n === 1 ? 'is' : 'are'} ${s(n)}. ${you}. ${its === n ? (mine === n ? 'So did the network.' : 'The network got it.') : `The network said ${its}. It happens.`}`;
       nums.textContent = ''; const again = $('button', { type: 'button', textContent: 'Another one', onclick: deal }); nums.append(again); again.focus({ preventScroll: true }); busy = false;
     }
     const side = $('div'); side.append(say, nums); const wrap = $('div', { className: 'stripetoy' }); wrap.append(cv, side);
-    const note = $('p', { className: 'small', textContent: 'These pictures are synthetic. On 2,000 it had never seen, the network counted 99.65% exactly right. An old-fashioned line counter gets 75.4%.' });
+    const note = $('p', { className: 'small', textContent: 'The pictures are synthetic. Out of 2,000 new ones, the network got 99.65% exactly right. An old-fashioned line counter, tuned on the same maps, got 75.4%.' });
     const theirs = document.getElementById('theirs'); theirs.hidden = false;                   // whose network this is
     ask(); box.append(wrap, note);
     return () => { if (rng) return; rng = 1; script('csm/csm-gen.js').then(() => { rng = window.CSMGen.makeRng(20260907); deal(); }).catch(() => { wrap.remove(); note.remove(); theirs.hidden = true; }); };

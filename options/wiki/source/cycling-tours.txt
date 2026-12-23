@@ -4,7 +4,7 @@
 | name = Cycling tours of Jasper Sands
 | image = bike-icefields-tall.jpg
 | alt = Jasper from behind on a loaded touring bike in a neon yellow shirt, riding toward a turquoise lake and glaciated mountains
-| caption = Icefields Parkway, Jasper to Banff, 2025. Jasper is behind the camera and also in front of it.
+| caption = Jasper leaving Jasper (Icefields Parkway, 2025)
 | tours = 4
 | distance = {{convert|6200|mi}}
 | years = 2018, 2019, 2021, 2025
@@ -12,37 +12,24 @@
 | cargo = Tent, food, tools, water
 | fuel = Sour Patch Kids, Nutella bagels
 }}
-The '''cycling tours of [[Jasper Sands]]''' are four self-supported bicycle tours made between 2018 and 2025, with a combined distance of about {{convert|6200|mi}}.<ref name="site">{{cite web |last=Sands |first=Jasper |title=Jasper Sands |url=https://jaspersands.com/ |website=jaspersands.com |access-date=23 December 2026}}</ref> Self-supported means that the tent, the food, the tools and the water all travel on the bike, along with Sands.
+The '''cycling tours of [[Jasper Sands]]''' are four self-supported bicycle tours made between 2018 and 2025, with a combined distance of about {{convert|6200|mi}}.<ref name="site">{{cite web |last=Sands |first=Jasper |title=Jasper Sands |url=https://jaspersands.com/ |website=jaspersands.com |access-date=23 December 2026}}</ref>{{circular reference}} Self-supported means that the tent, the food, the tools and the water all travel on the bike, along with Sands.
 
 == List of tours ==
-{| class="wikitable sortable"
-|+ Tours<ref name="site" />
-! scope="col" | Year !! scope="col" | From !! scope="col" | To !! scope="col" class="num" | Miles !! scope="col" class="num" | km
-|-
-| 2018 || Amsterdam || Barcelona || 1,500 || 2,400
-|-
-| 2019 || Savannah || Los Angeles || 3,200 || 5,100
-|-
-| 2021 || Montana Rockies || Montana Rockies || 1,000 || 1,600
-|-
-| 2025 || Jasper || Banff || 500 || 800
-|}
 {{Living figure|miles}}
 
-The sources give only the end points. Everything between Amsterdam and Barcelona is unreferenced, and has been removed.
+The sources give only the end points.<ref name="site" /> Everything between Amsterdam and Barcelona is unreferenced, and has been removed.
 
 === Amsterdam to Barcelona (2018) ===
-The first tour covered 1,500 miles in Europe while Sands was in high school. It is one of the two "cross-continental bike trips" mentioned in Sands's memoir.<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref>
+The first tour took place while Sands was in high school. It is one of the two "cross-continental bike trips" mentioned in Sands's memoir.<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref>
 
 === Savannah to Los Angeles (2019) ===
-The longest tour, at 3,200 miles, began near one ocean and ended near another. The bicycle could not have been ridden much farther in that direction.
+The longest tour began near one ocean and ended near another. The bicycle could not have been ridden much farther in that direction.
 
 === Montana (2021) ===
-The third tour covered 1,000 miles in the Montana Rockies. It is the only one with no recorded destination.
+The third tour took place in the Montana Rockies. It is the only one with no recorded destination.
 
 === Jasper to Banff (2025) ===
-[[File:bike-icefields.jpg|thumb|center|wide|alt=A two-lane road running downhill between dark pines toward a turquoise lake under glaciated peaks, with Jasper on a loaded bicycle on the shoulder|Jasper leaving Jasper]]
-The most recent tour covered 500 miles from Jasper, Alberta, to Banff. It is the only one in which the rider and the starting point have the same name, and remains a source of confusion on the [[Jasper|disambiguation page]].
+The most recent tour ran from Jasper, Alberta, to Banff. It is the only one in which the rider and the starting point have the same name, and remains a source of confusion on the [[Jasper|disambiguation page]].
 
 == Fuel ==
 "During two cross-continental bike trips in high school," Sands has written, "I lived entirely on Sour Patch Kids and Nutella bagels."<ref name="memoir" /> The two trips come to 4,700 miles, which makes this the longest distance known to have been covered on that combination.{{original research inline|date=September 2026}}

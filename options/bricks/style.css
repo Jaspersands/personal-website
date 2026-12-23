@@ -11,8 +11,9 @@ html { background: #55BFF2; color: var(--ink); -webkit-text-size-adjust: 100%; t
 body {
   margin: 0; color: var(--ink); overflow-x: clip;
   font: 500 17px/1.6 "M PLUS Rounded 1c", "Arial Rounded MT Bold", ui-rounded, "Hiragino Maru Gothic ProN", system-ui, sans-serif;
-  touch-action: pan-y; font-feature-settings: "palt"; -webkit-font-smoothing: antialiased;
+  touch-action: pan-y pinch-zoom; font-feature-settings: "palt"; -webkit-font-smoothing: antialiased;
 }
+.zoomed :is(body, .stage, .grip) { touch-action: auto; }     /* pinched in to read: the finger moves the page, not the bricks */
 ::selection { background: var(--hot); color: #fff; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -109,9 +110,9 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .js #contents { padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom)); }
 
 /* ---------- a building page ---------- */
-.stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .stage:active { cursor: grabbing; }
-.grip { display: none; position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 5 / 4; max-height: 100%; transform: translateY(-50%); pointer-events: auto; touch-action: none; }
+.grip { display: none; position: absolute; left: 0; right: 0; top: 50%; aspect-ratio: 5 / 4; max-height: 100%; transform: translateY(-50%); pointer-events: auto; touch-action: pinch-zoom; }
 @media (pointer: coarse) { .grip { display: block; } }
 .top, .room, .desk, .foot { position: relative; pointer-events: none; }
 .top { display: flex; align-items: center; gap: 14px; padding: 14px 120px 0 var(--side); min-height: 74px; }
@@ -149,6 +150,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .building .spin { display: none; }
 /* back.js pins a little house to the top right corner while this site sits among the others. Step aside for it. No script tag, no effect */
 @media (max-width: 959px) { body:has(> script[src$="back.js"]) :is(.bag:not(.building) .sound) { top: 50px; } body:has(> script[src$="back.js"]) .building .sound { right: 58px; } body:has(> script[src$="back.js"]) .desk { padding-top: 12px; } }
+@media (min-width: 560px) and (max-width: 959px) and (min-height: 521px) { body:has(> script[src$="back.js"]) .cover h1 { font-size: calc((100vw - 136px) / 6.180); } }
 @media (max-width: 345px) { body:has(> script[src$="back.js"]) .building .sound { right: 52px; font-size: 13px; } }
 @media (min-width: 960px), (min-width: 640px) and (max-height: 520px) { body:has(> script[src$="back.js"]) .index li:first-child a { padding-right: 64px; } }
 .spin { position: absolute; right: var(--side); top: 84px; pointer-events: none; display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 14px; line-height: 1.1; transition: opacity .3s; }
@@ -427,7 +429,7 @@ html:not(.js) .live-only, .no-bricks .live-only { display: none; }      /* no bo
   .top { padding: 10px 100px 0 var(--side); min-height: 0; gap: 12px; } .bagno { font-size: 70px; } .top h1, .flat h1 { font-size: 27px; }
   .sound, body:has(> script[src$="back.js"]) .bag .sound { right: 10px; top: 2px; font-size: 14px; } .spin { display: none; }
   .foot { padding-bottom: 4px; min-height: 0; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 6px 12px; } .say { font-size: 16px; flex: 1 1 200px; } .tools, .tools .row { flex-wrap: nowrap; } .tools .b { font-size: 15px; } .tools .row .b { padding: 0 9px; } .tools .n { min-width: 1.200em; } .tools .lab { display: none; }
-  .room, .building .room { margin: 0 var(--side); } .building .room { margin-left: 45%; margin-top: -26px; }
+  .room, .building .room { margin: 0 var(--side); } .building .room { margin-left: 45%; margin-top: -26px; } #thesis.building .room { margin: 10px var(--side) 0 45%; }
   .building .top { min-height: 30px; padding-top: 8px; } .building .bagno, .building .top h1, .building .normal { font-size: 15px; }
   .building .desk { position: absolute; left: 0; top: 32px; width: 48.500%; padding: 0 0 0 var(--side); } .parts { padding: 5px 7px; min-height: 0; gap: 3px 8px; } .parts figure { flex-direction: row; align-items: flex-end; gap: 2px; } .parts figcaption { font-size: 15px; } .parts .off::after { inset: 0 22px 0 0; }
   .stepno, .stepno.two { font-size: 62px; top: calc(100% + 9px); } .building .foot { flex-wrap: nowrap; } .building .say { flex: 1 1 0; }

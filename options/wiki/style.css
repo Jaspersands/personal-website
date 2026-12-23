@@ -1503,6 +1503,17 @@ li.target {
   white-space: nowrap;
 }
 
+.wikitable td:empty::before {
+  content: "–";
+  color: var(--muted);
+}
+
+@media (min-width: 1000px) {
+  .wikitable caption {
+    white-space: nowrap;
+  }
+}
+
 .wikitable .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -2244,6 +2255,7 @@ abbr[title] {
   padding-top: 4px;
 }
 
+.revs.plain li,
 html:not(.js) .revs li {
   grid-template-columns: auto 5.2em 1fr;
 }
@@ -2284,6 +2296,14 @@ html:not(.js) .revs li {
 
 .btn:active {
   background: var(--mat-2);
+}
+
+.btn:disabled {
+  border-color: var(--line-2);
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+  cursor: default;
 }
 
 .btn.go {
@@ -2355,14 +2375,16 @@ html:not(.js) .revs li {
 /* ---------- personal appeal ---------- */
 .banner {
   position: relative;
-  display: none;
   margin: 14px 0 6px;
   border: 1px solid var(--line-2);
   background: var(--mat);
 }
 
-.js .banner.show {
-  display: block;
+/* data-appeal is set before anything is drawn if the reader has closed it on an earlier visit */
+.banner[hidden],
+:root[data-appeal] .banner,
+html:not(.js) .notice-close {
+  display: none;
 }
 
 .notice-link {
@@ -3029,6 +3051,12 @@ a.btn.go:visited {
   margin: 0 0 8px !important;
 }
 
+/* the message in Figure 1 is two to four lines long, and the buttons below it should stay where they are */
+.fig-patch.live .fig-status {
+  min-height: calc(6.4em + 20px);
+  align-content: center;
+}
+
 .fig-patch:not(.live) .fig-status {
   min-height: 0;
   text-align: center;
@@ -3285,7 +3313,7 @@ input[type="range"]::-moz-range-thumb {
 
 .sum {
   display: block;
-  min-height: 3.2em;
+  min-height: calc(4.8em + 20px);
   font-size: 1.06em;
 }
 
@@ -3580,8 +3608,13 @@ input[type="range"]::-moz-range-thumb {
   color: var(--link);
 }
 
-.guess .btn {
-  min-width: 40px;
+.guess {
+  display: grid;
+  grid-template-columns: repeat(5, 48px);
+}
+
+.guess[hidden] {
+  display: none;
 }
 
 .tally table {
@@ -3589,10 +3622,6 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .idea-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 0 24px;
-  align-items: center;
   margin-top: 8px;
 }
 
@@ -3763,7 +3792,7 @@ input[type="range"]::-moz-range-thumb {
     width: 100%;
   }
   .fig-status {
-    min-height: 0;
+    min-height: 5.6em;
   }
 }
 
@@ -4093,14 +4122,14 @@ input[type="range"]::-moz-range-thumb {
     align-items: center;
   }
   h1 {
-    font-size: 31px;
+    font-size: calc(var(--body) * 1.82);
     line-height: 1.25;
   }
   .short-desc {
     display: block;
     margin: 2px 0 0;
     color: var(--muted);
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
     line-height: 1.4;
   }
   .langs {
@@ -4199,7 +4228,7 @@ input[type="range"]::-moz-range-thumb {
   }
   .redirected {
     padding-top: 6px;
-    font-size: 14px;
+    font-size: max(13px, var(--body) * 0.83);
   }
 
   .body {
@@ -4231,7 +4260,7 @@ input[type="range"]::-moz-range-thumb {
   .hatnote {
     padding: 0;
     margin: 10px 0;
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
     line-height: 1.45;
   }
   .ambox {
@@ -4248,6 +4277,11 @@ input[type="range"]::-moz-range-thumb {
     display: none;
   }
   .ambox.folded .issues {
+    margin: 0;
+    list-style: none;
+  }
+  .ambox.folded .issues li:not(:last-child),
+  .ambox.folded .issues .date {
     display: none;
   }
   .ambox .learn {
@@ -4261,7 +4295,7 @@ input[type="range"]::-moz-range-thumb {
     float: none;
     width: 100%;
     margin: 6px 0 18px;
-    font-size: 16px;
+    font-size: max(13px, var(--body) * 0.94);
   }
   .infobox th[scope="row"] {
     width: 7.4em;
@@ -4291,7 +4325,7 @@ input[type="range"]::-moz-range-thumb {
   }
   .thumb figcaption {
     padding: 9px 12px 10px;
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .thumb.stone img {
     width: 60%;
@@ -4303,7 +4337,7 @@ input[type="range"]::-moz-range-thumb {
     margin: 12px 0 16px;
   }
   .reviews {
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .shortcut {
     display: none;
@@ -4327,7 +4361,7 @@ input[type="range"]::-moz-range-thumb {
     max-height: calc(46vw - 18px);
   }
   .gallery figcaption {
-    font-size: 14.5px;
+    font-size: max(13px, var(--body) * 0.86);
   }
 
   /* sections that open and close */
@@ -4344,7 +4378,7 @@ input[type="range"]::-moz-range-thumb {
     display: block;
     flex: 1;
     min-width: 0;
-    font-size: 25px;
+    font-size: calc(var(--body) * 1.47);
     line-height: 1.25;
   }
   .sec-btn {
@@ -4413,7 +4447,7 @@ input[type="range"]::-moz-range-thumb {
     margin: 12px 0 2px;
   }
   .body h3 {
-    font-size: 19px;
+    font-size: calc(var(--body) * 1.12);
     line-height: 1.35;
   }
   .sec-body {
@@ -4433,7 +4467,7 @@ input[type="range"]::-moz-range-thumb {
     background: none;
     padding: 0;
     color: var(--link);
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .is-main .sec,
   .is-main .sec:last-of-type {
@@ -4507,7 +4541,7 @@ input[type="range"]::-moz-range-thumb {
     margin-top: 3px;
   }
   .wikitable {
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .wikitable th,
   .wikitable td {
@@ -4523,19 +4557,9 @@ input[type="range"]::-moz-range-thumb {
     padding: 5px 18px 5px 7px;
     background-position: right 5px center;
   }
-  /* five columns, on a screen with room for four */
-  #cycling-tours .wikitable :is(th, td) {
-    padding: 6px 4px;
-  }
-  #cycling-tours .sort-btn {
-    width: calc(100% + 8px);
-    margin: -6px -4px;
-    padding: 5px 14px 5px 4px;
-    background-position: right 3px center;
-  }
   .reflist {
     margin-left: 1.9em !important;
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .reflist li {
     margin-bottom: 0.7em;
@@ -4547,7 +4571,7 @@ input[type="range"]::-moz-range-thumb {
     border: 0;
     background: none;
     padding: 0;
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .navbox table,
   .navbox tbody,
@@ -4583,7 +4607,7 @@ input[type="range"]::-moz-range-thumb {
     margin-top: 2px !important;
   }
   .cats {
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   /* three more things to read, at the foot of the page */
   .related {
@@ -4642,37 +4666,33 @@ input[type="range"]::-moz-range-thumb {
     min-width: 0;
   }
   .related .words span {
-    font-size: 14.5px;
+    font-size: max(13px, var(--body) * 0.86);
     color: var(--muted);
   }
 
   .banner {
-    margin: 4px 0 18px;
+    margin: 12px 0 0;
   }
   .notice-link {
-    min-height: 128px;
+    min-height: 100px;
   }
   .banner img {
-    width: 122px;
+    width: 100px;
   }
   .notice-text {
-    padding: 12px 34px 12px 14px;
-    font-size: 20px;
-    line-height: 1.25;
+    padding: 9px 40px 9px 13px;
+    font-size: 17.5px;
+    line-height: 1.2;
   }
   .notice-go {
-    display: block;
-    margin: 6px 0 0;
+    margin: 0 0 0 3px;
   }
   .is-main .banner {
-    margin-top: 12px;
+    margin-bottom: 12px;
   }
   .letter .appeal {
-    float: none;
-    display: block;
-    width: 100%;
-    max-width: 360px;
-    margin: 14px 0 18px;
+    width: min(36%, 150px);
+    margin: 5px 0 8px 14px;
   }
   .is-project .sec:first-of-type {
     border-top: 1px solid var(--line-2);
@@ -4770,13 +4790,13 @@ input[type="range"]::-moz-range-thumb {
     padding: 6px 10px 8px;
   }
   .reply {
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .utc {
     display: none;
   }
   .sig {
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
     color: var(--muted);
   }
   .revs li {
@@ -4812,7 +4832,7 @@ input[type="range"]::-moz-range-thumb {
   }
   .all .desc {
     display: block;
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
     line-height: 1.4;
   }
   .source-box {
@@ -4826,7 +4846,7 @@ input[type="range"]::-moz-range-thumb {
     max-width: none;
   }
   .fig figcaption {
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .fig-star,
   .fig-zero,
@@ -4842,7 +4862,6 @@ input[type="range"]::-moz-range-thumb {
     width: min(100%, 340px);
     margin: 0 auto;
   }
-  .idea-row,
   .diff-pair {
     grid-template-columns: 1fr;
   }
@@ -4852,6 +4871,17 @@ input[type="range"]::-moz-range-thumb {
   }
   .fig .btn.square {
     min-width: 48px;
+  }
+  .fig-patch.live .fig-status {
+    min-height: calc(7.25em + 20px);
+    font-size: calc(var(--body) * 0.9);
+    line-height: 1.45;
+  }
+  .fig-csm .fig-side {
+    margin-top: 10px;
+  }
+  .guess {
+    grid-template-columns: repeat(5, 1fr);
   }
   .check {
     min-height: 44px;
@@ -4877,7 +4907,7 @@ input[type="range"]::-moz-range-thumb {
     left: 12px;
     right: 12px;
     top: auto;
-    bottom: 16px;
+    bottom: 68px;
     max-width: none;
     background: var(--text);
     color: var(--bg);
@@ -4918,7 +4948,7 @@ input[type="range"]::-moz-range-thumb {
   .site-footer {
     margin-top: 24px;
     padding: 0 0 28px;
-    font-size: 14.5px;
+    font-size: max(13px, var(--body) * 0.86);
     color: var(--muted);
   }
   .last-edited {
@@ -4929,7 +4959,7 @@ input[type="range"]::-moz-range-thumb {
     padding: 0 16px;
     background: var(--mat-2);
     color: var(--text) !important;
-    font-size: 15px;
+    font-size: max(13px, var(--body) * 0.88);
   }
   .last-edited span {
     flex: 1;
@@ -4951,6 +4981,13 @@ input[type="range"]::-moz-range-thumb {
     min-width: 44px;
     padding: 12px 0;
   }
+  /* "CV" is narrower than a finger; the room it is given for that does not count as a gap */
+  .footer-links a[href$="cv.pdf"] {
+    margin-right: -8px;
+  }
+  html:not(.js) .toc {
+    margin: 0 16px;
+  }
   .body a[href^="#"] {
     -webkit-touch-callout: none;
   }
@@ -4963,9 +5000,6 @@ input[type="range"]::-moz-range-thumb {
   }
   .infobox th[scope="row"] {
     width: 7em;
-  }
-  #cycling-tours .wikitable {
-    font-size: 14px;
   }
   .tl-head {
     font-size: 13px;

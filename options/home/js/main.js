@@ -64,6 +64,13 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) show(false, true); });
   menu.addEventListener('focusout', e => { if (!sheet.hidden && e.relatedTarget && !menu.contains(e.relatedTarget)) show(false); });
   sheet.addEventListener('click', e => { if (e.target.closest('a')) show(false); });
+  // While you read on, the button gets out of the way of the words. Scroll up a little, or reach the end, and it is back.
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY; if (Math.abs(y - lastY) < 10) return;
+    menu.classList.toggle('away', y > lastY && y > 120 && sheet.hidden && !menu.contains(document.activeElement) && y + innerHeight < document.documentElement.scrollHeight - 60); lastY = y;
+  }, { passive: true });
+  menu.addEventListener('focusin', () => menu.classList.remove('away'));
 
   /* ---------- the patches under the chart ---------- */
   $$('#bars li').forEach(li => {

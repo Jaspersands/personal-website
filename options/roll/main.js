@@ -73,21 +73,27 @@
     if (now) { const c = now.querySelector('canvas'); if (c && toys.has(c)) toy(c).stop(); if (now.id === 'film') film.stop(); now.classList.remove('on'); }
     now = v; views.classList.toggle('on', !!v); $('wall').inert = bar.inert = !!v; root.style.overflow = v ? 'hidden' : ''; frame.content = v ? v.style.getPropertyValue('--c') : yellow; if (kit) pause(!!v);
     if (!v) { document.title = home; return; }
-    eager(v); v.classList.add('on'); v.scrollTop = 0; for (const p of ['--c', '--i', '--ar']) views.style.setProperty(p, v.style.getPropertyValue(p));
+    v.classList.add('on'); v.scrollTop = 0; for (const p of ['--c', '--i', '--ar']) views.style.setProperty(p, v.style.getPropertyValue(p));
     if (v.scrollHeight > v.clientHeight + 2 && !v.querySelector('a, button')) v.tabIndex = 0; else v.removeAttribute('tabindex');
     document.title = v.dataset.name; const c = v.querySelector('canvas'); if (c && kit) start(c); if (v.id === 'film') film.start();
   }
-  let marked = [], last = null; const mark = pairs => { marked.forEach(([el]) => { el.style.viewTransitionName = ''; }); marked = pairs.filter(([el]) => el); marked.forEach(([el, name]) => { el.style.viewTransitionName = name; }); };
-  function show(id, way = 1, still = false) {
-    const v = view(id); if (v === now) return;
+  let marked = [], last = null; const keys = views.querySelector('.keys'), mark = pairs => { marked.forEach(([el]) => { el.style.viewTransitionName = ''; }); marked = pairs.filter(([el]) => el); marked.forEach(([el, name]) => { el.style.viewTransitionName = name; }); };
+  /* Safari sometimes doesn't paint the bar with the arrows again after an animation, and then there is no way back. Taking it out and putting it in again helps every time */
+  const repaint = () => { if (keys.contains(document.activeElement)) return; keys.style.display = 'none'; keys.offsetWidth; keys.style.display = ''; };
+  /* goal = where we are going. It differs from now only while a photo is still on its way (the page waits a moment for it before it moves), and somebody may well tap again in the meantime */
+  let goal = null;
+  async function show(id, way = 1, still = false) {
+    const v = view(id); if (v === goal) return; goal = v;
+    still ||= calm.matches || !document.startViewTransition; if (v) eager(v); const coming = v && !still && loaded(v); if (coming) { await coming; if (v !== goal) return; }
+    if (v === now) return;
     const from = now, a = tile((v || from).id), li = a.parentElement, flies = !li.hidden, big = w => w.classList.contains('flat') ? w : w.querySelector('figure'), words = w => w.classList.contains('flat') ? [a.querySelector('.in b'), w.querySelector('h2')] : [];
     if (!v && flies) { const r = li.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) { root.style.overflow = ''; li.scrollIntoView({ block: 'center', behavior: 'instant' }); } }
     const change = () => { swap(v); if (v) v.querySelector('h2').focus({ preventScroll: true }); else (flies ? a : tabs.find(t => t.dataset.f === filter)).focus({ preventScroll: true }); };
-    if (still || calm.matches || !document.startViewTransition || !(from && v) && !flies) { mark([]); change(); return; }
-    const [b, h] = words(v || from), onWall = [[a, 'pic'], [b, 'head']], open = w => [[big(w), 'pic'], [h, 'head']];
-    mark(from && v ? [[from, 'page']] : v ? onWall : open(from)); root.style.setProperty('--go', way);
-    const t = document.startViewTransition(async () => { mark([]); change(); mark(from && v ? [[v, 'page']] : v ? open(v) : onWall); if (v) await loaded(v); }), hush = () => {};
-    last = t; t.ready.catch(hush); t.updateCallbackDone.catch(hush); t.finished.catch(hush).finally(() => { if (last === t) mark([]); });
+    if (still || !(from && v) && !flies) { mark([]); change(); return; }
+    const [b, h] = words(v || from), onWall = [[a, 'pic'], [b, 'head']], open = w => [[big(w), 'pic'], [h, 'head'], [keys, 'keys']], page = w => [[w, 'page'], [keys, 'keys']];
+    mark(from && v ? page(from) : v ? onWall : open(from)); root.style.setProperty('--go', way);
+    const t = document.startViewTransition(() => { mark([]); change(); mark(from && v ? page(v) : v ? open(v) : onWall); }), hush = () => {};
+    last = t; t.ready.catch(hush); t.updateCallbackDone.catch(hush); t.finished.catch(hush).finally(() => { if (last === t) { mark([]); repaint(); setTimeout(repaint, 350); } });
   }
   const rename = id => { try { history.replaceState(null, '', '#' + id); } catch { location.replace('#' + id); } };
   /* leaving = on the way back to the wall, whatever the last address was · slid = the phone's own swipe has already moved the page, so don't move it again */
@@ -102,7 +108,7 @@
   function close() { leaving = opened && history.length > 1; opened = false; if (leaving) history.back(); else { rename('wall'); show(null); } }
   $('close').addEventListener('click', e => { e.preventDefault(); close(); });
   views.addEventListener('click', e => { const a = e.target.closest('.body a[href^="#"]'); if (a) { e.preventDefault(); move(a.hash.slice(1)); } });
-  function go(d) { if (now.id === 'film' && film.step(d)) return; const ids = items.filter(i => !i.hidden).map(i => i.firstElementChild.hash.slice(1)), k = ids.indexOf(now.id); move(ids[(k + d + ids.length) % ids.length], d); }
+  function go(d) { if (now.id === 'film' && film.step(d)) return; const ids = items.filter(i => !i.hidden).map(i => i.firstElementChild.hash.slice(1)), k = ids.indexOf((goal || now).id); move(ids[(k + d + ids.length) % ids.length], d); }
   $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
   addEventListener('keydown', e => { if (!now || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
   let sx = 0, sy = 0, st = 0; views.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = e.touches.length > 1 ? 0 : e.timeStamp; }, { passive: true });
@@ -123,6 +129,6 @@
     return { start() { i = 0; rolling = !calm.matches; knob.hidden = false; draw(); }, stop() { clearTimeout(timer); knob.hidden = true; }, step };
   })();
 
-  read();
+  slid = true; read();      // an address with a picture in it opens that picture straight away
   window.wallReady = true;
 })();

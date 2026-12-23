@@ -75,8 +75,9 @@ p.ni, p.run, p.cont, header p, .thm p, .proof p, .rem p, .fn p, .tnote { text-in
 em em, .thm em i { font-style: normal; }
 b, strong, th { font-weight: 700; }
 
-/* A paragraph that tex.js has set: every line is one unbreakable run, and only .bk may break. */
-.set { white-space: nowrap; text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+/* A paragraph that tex.js has set: every line is one unbreakable run, and only .bk may break. Some lines are tracked
+   by a hundredth of an em, which would otherwise cost them their ligatures. */
+.set { white-space: nowrap; text-align: left; hyphens: manual; -webkit-hyphens: manual; font-variant-ligatures: common-ligatures; }
 .bk { white-space: normal; }
 .hy::after { content: "-"; content: "-" / ""; }
 .overfullrule { display: inline-block; width: calc(var(--u) * 5); height: calc(var(--u) * 9.6); margin-right: calc(var(--u) * -5); vertical-align: calc(var(--u) * -2.6); background: #000; }
@@ -138,13 +139,14 @@ h2 + h3 { margin-top: calc(var(--u) * -.6); }
 /* ------------------------------------------------------------------ lists */
 ul, ol { margin: 0; padding: 0; list-style: none; }
 .itemize, .enum { margin: calc(var(--u) * 8.95) 0; padding-left: calc(var(--u) * 21.8); }
-.itemize li, .enum li { position: relative; margin: calc(var(--u) * 5) 0; text-align: justify; }
+.itemize li, .enum li { position: relative; margin: calc(var(--u) * 5) 0; }
+:where(.itemize li, .enum li, .bib li, .fnp) { text-align: justify; }            /* until it is set, and not a point more specific than .set */
 .itemize li::before { content: "•"; position: absolute; left: calc(var(--u) * -10.9); }
 .enum { counter-reset: item; }
 .enum li { counter-increment: item; }
 .enum li::before { content: counter(item) "."; position: absolute; right: 100%; margin-right: .5em; }
 .bib { counter-reset: item; padding-left: calc(var(--u) * 22.6); }
-.bib li { counter-increment: item; position: relative; margin: calc(var(--u) * 7) 0; text-align: justify; }
+.bib li { counter-increment: item; position: relative; margin: calc(var(--u) * 7) 0; }
 .bib li::before { content: "[" counter(item) "]"; position: absolute; right: 100%; margin-right: .5em; }
 li.cont { counter-increment: none; }
 li.cont::before { content: none !important; }
@@ -192,6 +194,9 @@ th:last-child, td:last-child { padding-right: 0; }
 pre { margin: 0; font: calc(var(--u) * 9.4) / calc(var(--u) * 12) var(--mono); white-space: pre; overflow-x: auto; hyphens: none; }
 .bibtex { position: relative; margin: calc(var(--u) * 6) 0 calc(var(--u) * 10); }
 .copy { position: absolute; right: 2px; bottom: 0; }
+.sheets .pair { display: flex; justify-content: space-between; margin-top: calc(var(--u) * 17.67); }
+.sheets .pair > * { width: calc(var(--u) * 222); }
+.sheets .pair h2 { margin-top: 0; }
 
 /* ------------------------------------------------------------------ footnotes */
 .fn { margin: calc(var(--u) * 5) 0; font: calc(var(--u) * 8.97) / calc(var(--u) * 10.9) var(--small); }
@@ -222,14 +227,13 @@ html:not(.sheets) .js-fn { display: none; }
 .qubit:focus-visible .ring { stroke: #000; stroke-width: 3; }
 .hit { fill: transparent; stroke: none; }
 
-.fnp { display: block; text-align: justify; }
+.fnp { display: block; }
 
 /* photographs of different shapes, all the same height in a row, as subfigures are */
 .gallery .row { display: flex; gap: calc(var(--u) * 12); margin: calc(var(--u) * 8.95) 0 calc(var(--u) * 14); }
 .gallery .row figure { flex: var(--r) 1 0; min-width: 0; margin: 0; }
 .gallery figcaption { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 9.96); line-height: calc(var(--u) * 11.95); }
-.gallery .row figure:only-child { flex: none; width: calc(var(--u) * 320); margin: 0 auto; }
-.gallery .row #photo-9 { width: calc(var(--u) * 142); }
+.gallery .row #photo-9 { flex: none; width: calc(var(--u) * 142); margin: 0 auto; }
 
 /* the author, as the IEEE prints them */
 .bio { display: flow-root; margin: calc(var(--u) * 24) 0 0; }
@@ -259,13 +263,14 @@ html:not(.sheets) .abs { line-height: calc(var(--u) * 13.478); }
 html:not(.sheets) .gallery figcaption { line-height: calc(var(--u) * 12.836); }
 html:not(.sheets) pre { line-height: calc(var(--u) * 12.194); }
 html:not(.sheets) figure { margin: calc(var(--u) * 17) 0; }
-html:not(.sheets) .photo img, html:not(.sheets) .gallery .row figure:only-child { width: 100% !important; }
+html:not(.sheets) .photo img, html:not(.sheets) .gallery .row #photo-9 { width: 100% !important; }
 
 html:not(.sheets) #patch { width: min(100%, 400px); }
 html:not(.sheets) #plot { width: min(100%, 520px); }
 html:not(.sheets) #map { width: min(100%, 400px); }
 html:not(.sheets) .bt { width: 100%; font-size: calc(var(--u) * 9.4); line-height: calc(var(--u) * 12.194); }
 html:not(.sheets) #table-1 .bt, html:not(.sheets) #table-3 .bt { width: auto; min-width: 74%; }
+html:not(.sheets) .bib li { text-align: left; hyphens: manual; -webkit-hyphens: manual; }      /* too narrow to justify addresses */
 html:not(.sheets) .fn, html:not(.sheets) .bio p { font-size: calc(var(--u) * 9.3); line-height: calc(var(--u) * 12.194); }
 
 @media (min-width: 701px) {
@@ -279,7 +284,7 @@ html:not(.sheets) .fn, html:not(.sheets) .bio p { font-size: calc(var(--u) * 9.3
   :where(.flat) .itemize, :where(.flat) .enum { padding-left: 1.7em; }
   :where(.flat) .itemize li::before { left: -1em; }
   :where(.flat) .bib { padding-left: 0; }
-  :where(.flat) .bib li { padding-left: 2.05em; text-align: left; hyphens: manual; -webkit-hyphens: manual; }     /* too narrow to justify addresses */
+  :where(.flat) .bib li { padding-left: 2.05em; }
   :where(.flat) .bib li::before { right: auto; left: 0; }
   :where(.flat, #card) th, :where(.flat, #card) td { padding: 0 6px; }
   :where(.flat, #card) :is(.when, .when thead, .when tbody, .when tr, .when td) { display: block; }

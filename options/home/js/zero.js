@@ -14,14 +14,14 @@
   const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
   const word = k => WORD[k] || String(k), Word = k => word(k)[0].toUpperCase() + word(k).slice(1);
 
-  let p = 5, shown = -1, mode = 'ones', ones = 0, theta = [1, 0, 0], pen = [1, 1, 1], won = 0, walk = null, raf = 0, W = 0, dpr = 1;
+  let p = 5, shown = -1, mode = 'ones', ones = 0, theta = [1, 0, 0], pen = [1, 1, 1], won = 0, walk = null, raf = 0, W = 0, dpr = 1, tick = 0;
   const sliders = [0, 1, 2].map(i => $('s' + i)), outs = [0, 1, 2].map(i => $('o' + i));
   const total = () => (mode === 'ones' ? ones : theta.reduce((a, t) => a + t * t, 0));
 
   /* ---------- drawing ---------- */
   const at = (k, R) => { const a = TAU * k / p - Math.PI / 2; return [W / 2 + R * Math.cos(a), W / 2 + R * Math.sin(a)]; };
   function draw(T) {
-    raf = 0; let moving = false;
+    raf = 0; let moving = false; const dt = Math.min(50, Math.max(0, T - tick)); tick = T;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, W);
     const big = p > 20, dot = big ? W * 0.0085 : W * (p > 9 ? 0.042 : 0.052), R = W / 2 - W * 0.085; ctx.lineJoin = ctx.lineCap = 'round';
     const line = (hops, step, colour, width) => {
@@ -38,7 +38,7 @@
       // Three ribbons of different widths, so that two copies with the same stretch still show.
       theta.forEach((t, i) => {
         if (!t) return;
-        if (pen[i] < 1) { pen[i] = Math.min(1, pen[i] + 1 / 34); moving = true; }
+        if (pen[i] < 1) { pen[i] = Math.min(1, pen[i] + dt / 570); moving = true; }
         line(p * pen[i], t, [C.blush, C.white, C.tomato][i], wide * [1, 0.62, 0.34][i]);
       });
     }
@@ -87,17 +87,18 @@
   function stretch(i, v) { if (theta[i] === v) return; theta[i] = v; pen[i] = reduced.matches ? 1 : 0; sliders[i].value = v; outs[i].textContent = v; report(); }
   $('mode-ones').addEventListener('click', () => setMode('ones'));
   $('mode-stretch').addEventListener('click', () => setMode('stretch'));
-  $('one-more').addEventListener('click', () => { clearInterval(walk); ones = ones >= p ? 1 : ones + 1; report(); });
-  $('one-rest').addEventListener('click', () => {
+  const on = (id, type, act, off) => $(id).addEventListener(type, e => Blanket.onView(box, $(id), () => act(e), off));
+  on('one-more', 'click', () => { clearInterval(walk); ones = ones >= p ? 1 : ones + 1; report(); }, 0.4);        // pressed over and over, so it stays put if it can
+  on('one-rest', 'click', () => {
     clearInterval(walk); if (reduced.matches) { ones = p; report(); return; }
     walk = setInterval(() => { ones++; report(); if (ones >= p) clearInterval(walk); }, Math.max(16, Math.min(150, 1300 / p)));
   });
   sliders.forEach((s, i) => s.addEventListener('input', () => stretch(i, +s.value)));
-  $('zero-show').addEventListener('click', () => {
+  on('zero-show', 'click', () => {
     shown = (shown + 1) % ANSWERS[p].length; won = 0; theta = [0, 0, 0]; ANSWERS[p][shown].forEach((v, i) => stretch(i, v));
     if (ANSWERS[p].length > 1) $('zero-show').textContent = 'Show me another';
   });
-  $('primes').addEventListener('change', e => setPrime(+e.target.value));
+  on('primes', 'change', e => setPrime(+e.target.value));
 
   addEventListener('resize', () => { if (box.clientWidth !== W) size(); });
   if (document.fonts) document.fonts.ready.then(wake);

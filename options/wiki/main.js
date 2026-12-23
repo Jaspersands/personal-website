@@ -99,11 +99,23 @@
   }
 
   /* ---------- getting from page to page ---------- */
+  const PICTURE = /^#?(.+)-picture-(\d+)$/;
   let current = $('.article.current') || byId.get('jasper-sands').node,
-    trail = [{ hash: location.hash, y: 0 }],
+    trail = [{ hash: location.hash, y: 0 }], // where the reader has been: address, height, the link that was followed
     at = 0,
     pressed = false,
+    bounced = false,
+    settle = null, // scrolls to where this page was opened, once more if need be
     lastY = 0;
+  const bar = () => (phone.matches ? 62 : 10); // what the header covers, and a little air
+  // does this element have the ring that people who use the keyboard see?
+  const ringed = n => {
+    try {
+      return n.matches(':focus-visible');
+    } catch (e) {
+      return false;
+    }
+  };
   try {
     history.scrollRestoration = 'manual';
   } catch (e) {
@@ -119,8 +131,16 @@
 
   const go = hash => {
     hash = hash.replace(/^#/, '');
+    bounced = false;
     if (location.hash.slice(1) === hash) {
       arrive(hash);
+      return;
+    }
+    if (PICTURE.test(trail[at].hash) && location.hash === trail[at].hash) {
+      // a link in the caption of an open picture: the new page takes the place of the picture
+      trail[at] = { hash: '#' + hash, y: 0 };
+      pressed = true;
+      location.replace('#' + hash);
       return;
     }
     remember(hash);
@@ -132,21 +152,36 @@
     }
   };
   function remember(hash) {
+    const link = document.activeElement;
     trail[at].y = scrollY;
+    trail[at].link = link && current.contains(link) && ringed(link) ? link : null;
     trail = trail.slice(0, at + 1);
     trail.push({ hash: '#' + hash, y: 0 });
     at++;
     pressed = true;
   }
   addEventListener('hashchange', () => {
+    const h = location.hash;
     if (pressed) {
       pressed = false;
-      arrive(location.hash.slice(1));
+      arrive(h.slice(1));
+      return;
+    }
+    if (h === trail[at].hash) {
+      // put back by this script: after the menu was closed there is nothing left to do, after a picture the article is still there
+      if (!bounced) arrive(h.slice(1), trail[at].y);
+      bounced = false;
       return;
     }
     // no link was pressed, so this is the back or forward button
     trail[at].y = lastY;
-    const h = location.hash;
+    if (at > 0 && trail[at - 1].hash === h && somethingOpen()) {
+      // back closes a menu or a footnote and leaves the article alone
+      closeAll();
+      bounced = true;
+      history.forward();
+      return;
+    }
     if (at > 0 && trail[at - 1].hash === h) {
       at--;
       arrive(h.slice(1), trail[at].y);
@@ -170,7 +205,9 @@
     closeAll();
     let node,
       target = null,
+      shot = null,
       m;
+    const wasOpen = viewer.open;
     if (!hash) hash = 'jasper-sands';
     if (hash === 'special-random') {
       const pool = real.filter(a => a.node !== current);
@@ -185,6 +222,10 @@
       node = $('#' + CSS.escape(hash)) || pages[m[1]](m[2]);
     else if ((m = hash.match(/^category-(.+)$/))) node = pages.category(m[1]);
     else if ((m = hash.match(/^search-(.+)$/))) node = pages.search(m[1].replace(/-/g, ' '));
+    else if ((m = hash.match(PICTURE)) && byId.has(m[1])) {
+      node = byId.get(m[1]).node;
+      shot = $$('a.zoom', node)[m[2] - 1] || null;
+    }
     if (!node) {
       const t = document.getElementById(hash);
       node = t?.closest('.article');
@@ -204,12 +245,29 @@
       }
     }
     const changed = node !== current;
+    if (wasOpen && !shot) viewer.close();
     show(node);
-    if (y !== null) scrollTo(0, y);
-    else if (target) reveal(target, true);
-    else scrollTo(0, 0);
-    if (changed || target)
-      (target && /^H\d$/.test(target.tagName) ? ((target.tabIndex = -1), target) : node).focus({ preventScroll: true });
+    const spot = shot || target;
+    settle = y !== null ? () => scrollTo(0, y) : spot ? () => reveal(spot, !shot) : () => scrollTo(0, 0);
+    if (shot) {
+      // the article stays where it is behind the picture
+      if (changed) settle();
+      openPicture(shot);
+      return;
+    }
+    if (wasOpen && !changed && y !== null) {
+      track();
+      return;
+    }
+    settle();
+    // the keyboard goes on from the place that was asked for, and after Back from the link that led away
+    const link = y !== null ? trail[at].link : null;
+    if (link && node.contains(link) && link.getClientRects().length) link.focus({ preventScroll: true });
+    else if (changed || target) {
+      const goal = !target ? node : target.matches('.ref') ? $('a', target) : target.matches('h2, h3, h4, li') ? target : node;
+      if (!goal.matches('a, .article')) goal.tabIndex = -1;
+      goal.focus({ preventScroll: true });
+    }
     track();
   }
   let arrivedFrom = null;
@@ -222,6 +280,9 @@
     }
     root.classList.remove('booting');
     document.title = (node.dataset.title || 'Jasperpedia') + ' - Jasperpedia';
+    const [day, time] = (node.dataset.edited || '14 December 2026, 07:48').split(', ');
+    $('.last-edited span').textContent = `Last edited on ${day}`;
+    $('.edited').textContent = `This page was last edited on ${day}, at ${time}.`;
     $$('.redirected', node).forEach(n => n.remove());
     if (arrivedFrom) {
       $('.sub-row', node)?.append(el(`<p class="redirected">(Redirected from ${esc(arrivedFrom)})</p>`));
@@ -254,9 +315,8 @@
     if (sec) setFold(sec, true);
     const d = t.closest('details:not([open])');
     if (d) d.open = true;
-    const bar = phone.matches ? 62 : 10;
     const box = (t.closest('.heading') || t).getBoundingClientRect();
-    const mid = /-(ref|note)-/.test(t.id) ? innerHeight * 0.3 : bar;
+    const mid = /-(ref|note)-/.test(t.id) || t.matches('.zoom') ? innerHeight * 0.3 : bar();
     scrollTo(0, box.top + scrollY - mid);
     $$('.target').forEach(n => n.classList.remove('target'));
     if (mark && /-(ref|note)-/.test(t.id)) t.classList.add('target');
@@ -280,6 +340,13 @@
     }
     const h = a.getAttribute('href');
     if (!h || h[0] !== '#') return;
+    if (a.matches('.skip')) {
+      // "Jump to the article" means the one that is open
+      e.preventDefault();
+      scrollTo(0, $('.page-head', current).getBoundingClientRect().top + scrollY - bar());
+      current.focus({ preventScroll: true });
+      return;
+    }
     const ref = a.closest('.ref');
     if (ref && !hover.matches) {
       e.preventDefault();
@@ -371,13 +438,13 @@
         .then(([c, w]) => {
           const all = w[id] === 'all' || !w[id],
             re = all ? null : new RegExp(w[id], 'i'),
-            hits = all ? [] : c.filter(x => re.test(x[2]));
+            hits = all ? [] : c.filter(x => x[2] && re.test(x[2]));
           $('.history', n).innerHTML =
             (all
               ? `<p>This page has the same history as the rest of Jasperpedia. See <a href="#history-jasper-sands">Jasper Sands: Revision history</a>.</p>`
               : hits.length
-                ? `<p>${hits.length === 1 ? 'One' : hits.length} of the 108 revisions of Sands’s actual website ${hits.length === 1 ? 'concerns' : 'concern'} the subject of this article. ${hits.length === 1 ? 'It is' : 'They are'} given here word for word.</p><ol class="revs plain">${hits.map(x => `<li><time>${stamp(x[1])}</time> <code>${x[0]}</code> <span class="msg">(${esc(x[2])})</span></li>`).join('')}</ol>`
-                : `<p>None of the 108 edit summaries of Sands’s actual website mentions the subject of this article.</p><p>Jasperpedia regards this as an oversight.</p>`) +
+                ? `<p>${['', 'One', 'Two', 'Three', 'Four'][hits.length] || hits.length} of the revisions listed on Jasperpedia ${hits.length === 1 ? 'concerns' : 'concern'} the subject of this article. ${hits.length === 1 ? 'It is' : 'They are'} given here word for word.</p><ol class="revs plain">${hits.map(x => `<li><time>${stamp(x[1])}</time> <code>${x[0]}</code> <span class="msg">(${esc(x[2])})</span></li>`).join('')}</ol>`
+                : `<p>None of the revisions listed on Jasperpedia mentions the subject of this article.</p><p>Jasperpedia regards this as an oversight.</p>`) +
             (all ? '' : '<p><a href="#history-jasper-sands">Selected revisions of the whole website</a></p>');
         })
         .catch(() => {
@@ -448,7 +515,8 @@
       );
     },
     search(q) {
-      return results(q);
+      // the address has no room for a colon or an accent, so the words are shown the way they were typed
+      return results(slug(typed) === slug(q) ? typed : q);
     }
   };
   function addTools(node, id) {
@@ -468,7 +536,8 @@
     goBtn = $('.search-close');
   let entries = null,
     marked = -1,
-    shownItems = [];
+    shownItems = [],
+    typed = '';
   function index() {
     if (entries) return entries;
     entries = articles.map(a => ({
@@ -493,8 +562,11 @@
     s
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[‘’]/g, "'")
       .toLowerCase()
       .trim();
+  // finds a word by its beginning: "age" is in "ages" and not in "bagel"
+  const starts = w => new RegExp(`(^|[^\\p{L}\\p{N}])(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gu');
   function find(q) {
     // titles that start with it, then words that start with it, then anything that contains it
     const n = clean(q);
@@ -509,7 +581,7 @@
               ? 1
               : t.split(/[\s:(#-]+/).some(w => w.startsWith(n))
                 ? 2
-                : t.includes(n)
+                : n.length > 3 && t.includes(n)
                   ? 3
                   : 9;
         if (!e.own) s += 0.5;
@@ -533,9 +605,10 @@
           title = clean(e.title);
         let score = 0;
         for (const w of terms) {
-          const c = t.split(w).length - 1;
-          if (!c && !title.includes(w)) return null;
-          score += Math.min(c, 12) + (title.includes(w) ? 20 : 0);
+          const c = (t.match(starts(w)) || []).length,
+            named = starts(w).test(title);
+          if (!c && !named) return null;
+          score += Math.min(c, 12) + (named ? 20 : 0);
         }
         return { e, score, terms };
       })
@@ -581,7 +654,11 @@
     if (e) {
       if (e.from) arrivedFrom = e.from;
       go(e.id);
-    } else if (q) go('search-' + (slug(q) || 'nothing'));
+    } else if (q) lookUp(q);
+  }
+  function lookUp(q) {
+    typed = q;
+    go('search-' + (slug(q) || 'nothing'));
   }
   function markItem(i) {
     const all = $$('.search-item', listBox);
@@ -630,7 +707,7 @@
       go(exact.id);
     } else {
       closeSearch();
-      go('search-' + (slug(q) || 'nothing'));
+      lookUp(q);
     }
   });
   function openSearch() {
@@ -701,17 +778,20 @@
     return p[b.length];
   }
   function snippet(text, terms) {
-    const low = clean(text);
-    let i = Math.max(0, low.indexOf(terms[0]));
+    const first = starts(terms[0]).exec(clean(text)),
+      i = first ? first.index + first[1].length : 0;
     const from = i < 80 ? 0 : text.indexOf(' ', i - 80) + 1;
     let s = text.slice(from, from + 240);
     s = s.slice(0, s.lastIndexOf(' '));
-    let out = esc(s);
+    // which letters to mark, found in the simplified text, which has the same length
+    const lit = new Set(),
+      low = clean(s);
     for (const t of terms)
-      out = out.replace(
-        new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'gi'),
-        '<mark>$1</mark>'
-      );
+      for (const m of low.matchAll(starts(t)))
+        for (let k = 0; k < m[2].length; k++) lit.add(m.index + m[1].length + k);
+    const out = [...Array(s.length).keys()]
+      .map(k => (lit.has(k) && !lit.has(k - 1) ? '<mark>' : '') + esc(s[k]) + (lit.has(k) && !lit.has(k + 1) ? '</mark>' : ''))
+      .join('');
     return (from ? '… ' : '') + out + ' …';
   }
 
@@ -753,6 +833,8 @@
     root.classList.toggle('locked', !scrim.hidden && phone.matches && except !== sheet);
   }
   scrim.onclick = () => closeAll();
+  const somethingOpen = () =>
+    menu.classList.contains('open') || look.classList.contains('open') || !sheet.hidden || !!$('.toc.open');
   menuBtn.onclick = () => {
     const o = !menu.classList.contains('open');
     closeAll(o ? menu : null);
@@ -805,14 +887,7 @@
       )
     )
       return;
-    if (
-      menu.classList.contains('open') ||
-      look.classList.contains('open') ||
-      !sheet.hidden ||
-      $('.toc.open') ||
-      $('.tools details[open], .langs[open]')
-    )
-      closeAll();
+    if (somethingOpen() || $('.tools details[open], .langs[open]')) closeAll();
     listBox.hidden = true;
   });
   addEventListener('keydown', e => {
@@ -1052,7 +1127,7 @@
       if ($('.learn', box)) return;
       box.classList.add('folded');
       const b = el('<button class="learn" type="button" aria-expanded="false">Learn more</button>');
-      $('.more', box).after(b);
+      $('.issues', box).after(b);
       b.onclick = () => {
         const shut = box.classList.toggle('folded');
         b.textContent = shut ? 'Learn more' : 'Show less';
@@ -1089,10 +1164,35 @@
       allLabel(a);
     }
   }
+  // A phone that is turned gets the other layout. What was at the top of the screen before is there afterwards too.
+  let topmost = null,
+    turnedTo = -1;
+  function lookUpTop() {
+    if (Math.abs(scrollY - turnedTo) < 3) return; // turned, and not moved since
+    for (const dy of [6, 30, 60, 110]) {
+      const n = document
+        .elementFromPoint(innerWidth / 2, bar() + dy)
+        ?.closest('.article.current :is(p, li, tr, h1, h2, h3, figure, blockquote, .ambox, .hatnote)');
+      if (!n) continue;
+      topmost = { n, top: n.getBoundingClientRect().top, y: scrollY };
+      return;
+    }
+  }
   phone.addEventListener('change', () => {
+    const was = topmost;
     closeAll();
     foldFor(current);
     placeNotice(current);
+    if (was && was.y > 60 && current.contains(was.n)) {
+      const sec = was.n.closest('.sec');
+      if (sec) setFold(sec, true);
+      const back = () => {
+        scrollBy(0, was.n.getBoundingClientRect().top - Math.min(Math.max(was.top, bar()), innerHeight * 0.4));
+        turnedTo = scrollY;
+      };
+      back();
+      requestAnimationFrame(back);
+    }
     track();
   });
 
@@ -1135,6 +1235,7 @@
       requestAnimationFrame(() => {
         due = false;
         track();
+        lookUpTop();
       });
     },
     { passive: true }
@@ -1203,23 +1304,15 @@
 
   /* ---------- the personal appeal ---------- */
   const notice = $('#notice');
-  if (!looks.appeal) notice.classList.add('show');
   function placeNotice(a) {
-    // above the title on a computer, after the introduction on a phone
-    const off = looks.appeal || a.id === 'appeal' || a.classList.contains('is-special');
-    notice.classList.toggle('show', !off);
-    if (off) return;
-    const lead = $('.lead', a);
-    if (phone.matches && lead && !a.classList.contains('is-main')) {
-      // never between a sentence that ends in a colon and the list that follows it
-      const last = lead.lastElementChild;
-      if (/:\s*$/.test(last.textContent)) last.before(notice);
-      else lead.after(notice);
-    } else $('.page', a).prepend(notice);
+    // above the title of whatever is open, except on the page it leads to and on pages that are not articles
+    notice.hidden = a.id === 'appeal' || a.classList.contains('is-special');
+    if (!notice.hidden && !looks.appeal && notice.parentElement !== $('.page', a)) $('.page', a).prepend(notice);
   }
   $('.notice-close').onclick = () => {
     keep('appeal', 'read');
-    notice.classList.remove('show');
+    root.dataset.appeal = 'read';
+    current.focus({ preventScroll: true });
     notify('The appeal has been hidden. It can still be found in the main menu.', 'info');
   };
 
@@ -1303,6 +1396,7 @@
     big.classList.toggle('turned', im.classList.contains('turned'));
     viewer.classList.toggle('single', set.length < 2);
   }
+  // An open picture has an address, article-picture-3, so that Back puts the picture away and not the article.
   addEventListener(
     'click',
     e => {
@@ -1310,22 +1404,36 @@
       if (!a || e.metaKey || e.ctrlKey || e.button) return;
       e.preventDefault();
       e.stopPropagation();
-      set = $$('a.zoom', current);
-      look3(set.indexOf(a));
-      hideCard(true);
-      try {
-        viewer.showModal();
-      } catch (x) {
-        viewer.setAttribute('open', '');
-      }
+      go(`${current.id}-picture-${$$('a.zoom', current).indexOf(a) + 1}`);
+      trail[at].over = true;
     },
     true
   );
+  function openPicture(a) {
+    set = $$('a.zoom', current);
+    look3(set.indexOf(a));
+    hideCard(true);
+    if (viewer.open) return;
+    try {
+      viewer.showModal();
+    } catch (x) {
+      viewer.setAttribute('open', '');
+    }
+  }
+  viewer.addEventListener('close', () => {
+    if (!PICTURE.test(trail[at].hash)) return; // the reader has gone somewhere else
+    const own = location.hash === trail[at].hash;
+    if (own && trail[at].over && at > 0) history.back();
+    else if (own) {
+      // somebody came straight to the picture, so there is nothing to go back to
+      trail[at] = { hash: '#' + current.id, y: scrollY };
+      location.replace(trail[at].hash);
+    } else if (at > 0) trail.length = at--;
+  });
   viewer.addEventListener('click', e => {
     if (e.target.closest('.v-close') || e.target.matches('.viewer, .v-stage')) viewer.close();
     else if (e.target.closest('.v-prev')) look3(pos - 1);
     else if (e.target.closest('.v-next')) look3(pos + 1);
-    else if (e.target.closest('a[href^="#"]')) viewer.close();
   });
   viewer.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') look3(pos - 1);
@@ -1349,6 +1457,47 @@
   /* ---------- shared with figures.js ---------- */
   const api = { $, $$, el, esc, icon, notify, calm, phone, loadCommits, stamp, MONTHS, go, setTurn() {} };
 
-  arrive(location.hash.slice(1), null);
+  /* ---------- loaded again: the same place, with the same sections open ---------- */
+  const PLACE = 'jasperpedia-place';
+  function leave() {
+    trail[at].y = scrollY;
+    try {
+      sessionStorage.setItem(
+        PLACE,
+        JSON.stringify({
+          at,
+          trail: trail.map(({ hash, y, over }) => ({ hash, y, over })),
+          opened: [...opened].map(([id, m]) => [id, [...m]])
+        })
+      );
+    } catch (e) {
+      /* then it starts at the top */
+    }
+  }
+  addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') leave();
+  });
+  let kept = null;
+  try {
+    kept = JSON.parse(sessionStorage.getItem(PLACE));
+    sessionStorage.removeItem(PLACE);
+  } catch (e) {
+    /* nothing kept */
+  }
+  const how = performance.getEntriesByType?.('navigation')[0]?.type;
+  if (kept && /reload|back_forward/.test(how) && kept.trail[kept.at]?.hash === location.hash) {
+    ({ trail, at } = kept);
+    kept.opened.forEach(([id, m]) => opened.set(id, new Map(m)));
+    arrive(location.hash.slice(1), trail[at].y);
+  } else arrive(location.hash.slice(1));
+  // When everything has loaded, the browser scrolls to the address in its own way, and the figures further up have found
+  // their height. So this is done once more, unless the reader is already moving.
+  let moved = false;
+  for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown'])
+    addEventListener(e, () => (moved = true), { once: true, passive: true });
+  addEventListener('load', () => {
+    for (const ms of [0, 400]) setTimeout(() => moved || settle(), ms);
+  });
   if (document.fonts?.ready) document.fonts.ready.then(track);
 })();

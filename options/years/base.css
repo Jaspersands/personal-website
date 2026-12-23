@@ -34,6 +34,7 @@ html.turning #between { visibility: visible; }
 
 /* ------------------------------------------------ the qubit grid: where things go, never what they look like */
 .grid { position: relative; width: min(300px, 100%); aspect-ratio: 1; margin: 0 auto; touch-action: manipulation; }
+.nb { white-space: nowrap; }
 .grid .q, .grid .check { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; }
 .grid .q { width: 15%; height: 15%; padding: 0; cursor: pointer; z-index: 1; -webkit-tap-highlight-color: transparent; }
 .grid .check { width: 20%; height: 20%; }

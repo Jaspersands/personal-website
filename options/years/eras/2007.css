@@ -165,10 +165,11 @@
     & #projects .item > .ball, & #fun .item > .ball { float: left; margin: 0 13px 6px 0; }
     & #projects .item > p, & #fun .item > p { clear: left; } & #projects .item > h3, & #fun .item > h3 { min-height: 58px; display: flex; align-items: center; margin-bottom: 9px; }
   }
-  & p, & li { text-wrap: pretty; } & figcaption, & .pull p, & .last { text-wrap: balance; }
+  & p, & li { text-wrap: pretty; } & h3, & figcaption, & legend, & .pull p, & .last { text-wrap: balance; }
+  @media (hover: hover) { & .grid .q:hover { filter: brightness(1.13) saturate(1.1); } & #zero label:hover input:not(:checked) + span { color: #b85c00; border-color: #e9a45a; background: linear-gradient(#fff 0, #fff6ea 49%, #ffe3c2 50%, #fff3e2 100%); } }
   /* phones: no chip, tag or word left alone on a line */
   @media (max-width: 759px) {
-    & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } & #zero label { margin: 0; } & #zero label span { min-width: 0; }
+    & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } & #zero label { margin: 0; } & #zero label span { min-width: 0; padding: 0; }
     & .links { gap: 6px; } & .links a { padding: 0 11px; }
   }
   @media (max-width: 379px) { & .links a { padding: 0 8px; } & .menu a { padding: 0 9px; } }

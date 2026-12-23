@@ -40,7 +40,7 @@ A stub is an article that is too short to be useful. There are two, [[Ketchup]] 
 The Jasperpedia logo is a polished pebble of red jasper, an opaque stone whose color comes from iron. The bands were drawn by a program written for this page. No such pebble exists, and it would not be hard to find a similar one.
 
 == What is real ==
-The facts, quotations, photographs and links are real. So is the [[Special:History/Jasper Sands|page history]], which is taken from the code of Sands's actual website. The decoder in [[Surface code]] is Sands's own work, and the neural network in [[Charge-stability map]] is Sands's small copy of one by Vallabhapurapu and others. Both run in the reader's browser. The editors on the [[Talk:Jasper Sands|talk page]] are invented.
+The facts, quotations, photographs and links are real. So is the [[Special:History/Jasper Sands|page history]], which is taken from the code of Sands's website. The decoder in [[Surface code]] is Sands's own work, and the neural network in [[Charge-stability map]] is Sands's small copy of one by Vallabhapurapu and others. Both run in the reader's browser. The editors on the [[Talk:Jasper Sands|talk page]] are invented.
 
 Jasperpedia does not count its readers or follow them around.
 

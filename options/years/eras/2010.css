@@ -182,9 +182,11 @@
     & #contact { padding: 50px 58px 34px; } & .post { width: 128px; height: 154px; margin: -10px -12px 10px 24px; } & #contact .ask { font-size: 20px; }
   }
   @media (min-width: 760px) and (max-width: 1000px) { & #idea { padding: 34px 44px 30px; } & #idea .body { grid-template-columns: 1fr; gap: 16px; } & #idea #patch { width: 440px; margin: 0 auto; } }
-  & p, & li { text-wrap: pretty; } & figcaption, & .pull p, & .last { text-wrap: balance; }
+  & p, & li { text-wrap: pretty; } & h3, & figcaption, & legend, & .pull p, & .last { text-wrap: balance; }
+  @media (hover: hover) { & .grid .q:hover { filter: brightness(1.12); } & #zero label:hover input:not(:checked) + span { background: linear-gradient(#ffffff, #f5ebd2 70%, #c9b68f 88%, #98855c); } & .links a:hover, & .places a:hover { filter: brightness(1.22); } }
   /* phones: no chip, tag or word left alone on a line */
   @media (max-width: 759px) { & #projects .item .links a { padding: 0 10px; } }
+  @media (min-width: 760px) and (max-width: 1000px) { & #projects .item .links { gap: 6px; } & #projects .item .links a { padding: 0 7px; } }
   @media (max-width: 379px) { & #projects .item .links { gap: 7px; } & #projects .item .links a { padding: 0 7px; } }
   @media (prefers-reduced-motion: reduce) { & *, & *::before, & *::after { animation: none !important; transition: none !important; } }
 }

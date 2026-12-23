@@ -49,7 +49,7 @@
   <div class="build hello">
     <h1>What’s in the box</h1>
     <figure class="portrait"><img src="pictures/portrait.webp" width="760" height="834" alt="Jasper smiling, in a navy sweater over a light blue collar"></figure>
-    <p class="hi">Hi, I’m Jasper. I work on quantum computers, which are brilliant at a few things and terrible at remembering anything. I mostly work on the remembering.</p>
+    <p class="hi">Hi, I’m Jasper. I work on quantum computers. Imagine building with bricks that change color by themselves. My job is finding out which ones did, without looking at them.</p>
   </div>
   <ol class="index">
     <li style="--c:#A6DC52"><a href="#bike"><i>1</i><img src="pictures/small-bike.webp" width="408" height="252" alt=""><span><b>Touring bike</b> Four tours, twelve years of gymnastics, one triathlon, nearly two</span></a></li>
@@ -65,8 +65,8 @@
     <li style="--c:#55BFF2"><a href="#missing-a-piece"><i></i><img src="pictures/mini-gap.webp" width="381" height="243" alt=""><span><b>Missing a piece?</b> Looking for a job from July 2027. Email, résumé, CV, GitHub, LinkedIn</span></a></li>
   </ol>
   <div class="therest">
-    <p>I’m doing a master’s at Columbia and writing my thesis in Sydney, where I’m teaching a neural network to read measurements of silicon qubits so a person doesn’t have to squint at them. Before that: twelve years of gymnastics, about 6,200 miles on a loaded bicycle, and a long career in picky eating (retired).</p>
-    <p><b>I’m looking for a full-time job in quantum computing or AI research starting July 2027.</b> Write to <a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a>, or read <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">the résumé</a>.</p>
+    <p>I’m a master’s student at Columbia, writing my thesis (bag 4) in Sydney until May 2027. The first two bags are about me: long bike trips, twelve years of gymnastics, and a childhood of refusing dinner. The quantum computers start in bag 3.</p>
+    <p><b>I’m available from July 2027, for a full-time job in quantum computing or AI research.</b> Write to <a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a>, or read <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">the résumé</a>.</p>
     <p class="how live-only">Open a bag, press Build it, and keep pressing Next until it looks like the picture. Each one comes with a page to read, and you can skip straight to that.</p>
   </div>
 </section>
@@ -102,7 +102,7 @@
     <p>Twelve years of gymnastics: Stanford Boys Gymnastics, then captain of the club team at WashU. Rings are kind to your ankles right up to the last second.</p>
     <blockquote>“After twelve years as a gymnast, both my ankles had been destroyed.”</blockquote>
     <h2>After the bike, the triathlon</h2>
-    <p>Oceanside 70.3 in 5 hours 18 minutes, in 2025. Lake Placid the same year, until a stress fracture had other ideas. I also go for long swims in the ocean.</p>
+    <p>Oceanside 70.3 in 5 hours 18 minutes, in 2025. Lake Placid, the same year, was cut short by a cracked part (stress fracture). I also go for long swims in the ocean.</p>
     <blockquote>“It’s definitely the least stimulating thing I do.”</blockquote>
   </article>
 </section>
@@ -142,16 +142,16 @@
   </div>
   <article class="read">
     <h2>Keeping one qubit alive</h2>
-    <p class="lead">Qubits make mistakes constantly, and you can’t look at them to check, because looking ruins them. So you spread one good qubit over a whole grid of mediocre ones and put little checks between the neighbors.</p>
-    <p>A check can tell that something nearby changed. It can’t tell what. When something goes wrong a couple of checks light up, and from those lights you have to work out what happened. That’s called decoding. Guess right and nobody ever knows there was a problem. Guess wrong and you’ve broken the thing you were protecting.</p>
-    <p class="live-only">The brick board does this for real. Drag across a few yellow studs to flip them and watch which lamps come on. It’s only ever the ends.</p>
+    <p class="lead">Qubits flip over by themselves, and you can’t look to see whether they have, because looking spoils them. So you never rely on one. You build one good qubit out of a whole plate of bad ones, and you put tiles in between.</p>
+    <p>The tiles are called checks. When a stud beside a tile flips, its lamp comes on. The tile can’t say which stud it was. Working that out from the lamps is called decoding. Turn back the wrong studs and all the lamps go off, the model looks perfect, and it’s the wrong model.</p>
+    <p class="live-only">The brick board does this for real. Drag across a few yellow studs to flip them and watch which lamps come on. It’s only ever the ends, because two flips next to one check cancel out.</p>
     <blockquote>“SEUs (stray cosmic rays flipping computer bits, funniest part of our&nbsp;universe)”</blockquote>
     <h2>stabilizer-qec</h2>
-    <p>I wrote a simulator for error-corrected quantum computers in Rust, along with the decoders that work out what went wrong. <span class="live-only">Press <b>Fix it</b> on the board and one of them goes to work, right in your browser.</span></p>
-    <p>To check it, I took the raw measurements from Google’s Willow and Sycamore memory experiments and rebuilt every one. It matches bit for bit.</p>
-    <p class="big"><b>27.5 million</b> shots, rebuilt</p>
-    <p>Below about 3.2% noise, a bigger grid protects you better. Above it, a bigger grid is just more places to break.</p>
-    <p>For people who do this too: rotated and XZZX surface codes, IBM’s gross code, lattice surgery. Sparse-blossom matching (plain and correlated), BP+OSD and Union-Find. The matching agrees with Stim and PyMatching edge for edge and shot for shot. The 3.2% is exact matching with phenomenological noise; Union-Find gets 2.7%.</p>
+    <p>A simulator for quantum computers that correct their own errors, plus the decoders that read the lamps. I wrote it in Rust. <span class="live-only">The board up there runs on it. Press <b>Fix it</b> and you’re using one of the decoders.</span></p>
+    <p>To test it I took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments and worked out, shot by shot, which lamps had come on. Then I compared that with Google’s own answer. Nothing was missing and nothing was left over.</p>
+    <p class="big"><b>27.5 million</b> shots, every bit the same</p>
+    <p>It matters how bad the studs are. In a simple model of the noise the limit is about 3.2%, and it’s called the threshold. Below it, a bigger plate protects you better. Above it, a bigger plate has more studs to go wrong.</p>
+    <p>For people who do this too: rotated and XZZX surface codes, IBM’s gross code, lattice surgery. Sparse-blossom matching (plain and correlated), BP+OSD and Union-Find. The error models match Stim’s edge for edge, and the matching agrees with PyMatching shot for shot. The 3.2% is exact matching with phenomenological noise; Union-Find gets 2.7%.</p>
     <ul class="links">
       <li><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Try it at qcompiler.jaspersands.com</a></li>
       <li><a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code on GitHub</a></li>
@@ -169,8 +169,8 @@
     <div class="room"><img class="still" src="pictures/still-fridge.webp" width="709" height="752" alt="A dilution refrigerator made of bricks: five gold plates hanging from a white frame, cables looped between them, and one small chip at the bottom" loading="lazy"></div>
   </div>
   <article class="read">
-    <h2>My thesis: squinting, automated</h2>
-    <p class="lead">Before you can use a silicon qubit you have to find it, which means staring at grainy pictures and counting stripes, one per electron. People do this by hand. My thesis, at Diraq and UNSW in Sydney, is teaching a neural network to do the staring.</p>
+    <h2>My thesis: the parts count</h2>
+    <p class="lead">A qubit in silicon starts out as a tiny box with a few electrons in it, and before you can use it you need to know how many. You count them in a grainy picture. One stripe, one electron. People do this by hand. My thesis, at Diraq and UNSW in Sydney, is about having a neural network do the counting.</p>
     <section class="toybox" id="stripes" aria-labelledby="stripes-h">
       <h3 id="stripes-h">You against the network</h3>
       <p>Count the long upright stripes. One stripe is one electron, and some of them are faint.</p>
@@ -179,7 +179,7 @@
       <div class="keys" id="map-keys" hidden></div>
       <p class="credit">The maps are synthetic. The network is my small copy of one by Vallabhapurapu and colleagues.</p>
     </section>
-    <p>My thesis carries on from <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">a paper by Vallabhapurapu and colleagues</a>, where two small networks read how many electrons sit in a pair of quantum dots. I trained a small copy of theirs on synthetic maps only. On 2,000 more that it had never seen, it got the number exactly right 99.65% of the time. An old-fashioned line counter gets 75.4%, and that’s after tuning. No real device was measured, or annoyed.</p>
+    <p>My thesis carries on from <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">a paper by Vallabhapurapu and colleagues</a>, where two small networks read how many electrons sit in a pair of quantum dots. I trained a small copy of theirs on synthetic maps only. On 2,000 more that it had never seen, it got the number exactly right 99.65% of the time. An old-fashioned line counter gets 75.4%, and that’s after tuning it on the same maps. No real device was measured, or annoyed.</p>
     <p>The thesis runs from September 2026 to May 2027, supervised by Dr. Nard Dumoulin Stuyck (Diraq and UNSW) with Dr. Henry Yuen (Columbia).</p>
   </article>
 </section>
@@ -192,8 +192,8 @@
   </div>
   <article class="read">
     <h2>Shor’s algorithm on a machine that keeps breaking</h2>
-    <p class="lead">What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments on the simulator from <a href="#surface-code">bag 3</a> to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time.</p>
-    <p>The project is called ft-algorithms. The bricks on the conveyor are magic states, which is the real name for them.</p>
+    <p class="lead">Shor’s algorithm factors numbers. Here it runs in a factory where something is always going wrong. I ran 316 experiments on the simulator from <a href="#surface-code">bag 3</a> to learn how often the basic operations fail, built a pretend quantum computer that fails that often, and made it do the job anyway.</p>
+    <p>The project is called ft-algorithms. The bricks on the conveyor are magic states, which is the real name for them. How often one comes out bad, I took from published designs.</p>
     <figure class="chart">
       <figcaption><b>Bigger codes, better odds.</b> Share of runs that land on a right answer for 35, with 0.1% noise.</figcaption>
       <!--shor-->
@@ -203,13 +203,13 @@
       <ul class="key"><li><i style="--k:#EC2A85"></i>Cultivated magic states</li><li><i style="--k:#F1F1EC"></i>Injected magic states</li><li><i class="dash"></i>No noise at all: .79</li></ul>
     </figure>
     <h2>143 studs</h2>
-    <p>The biggest number it has factored is 143. Slide until the studs make a full rectangle.</p>
+    <p>The biggest number I’ve run it on is 143. You can do that one by hand. Slide until the studs make a full rectangle.</p>
     <section class="toybox" id="studs143" aria-label="Factor 143 by hand">
       <div class="studs" aria-hidden="true"></div>
       <label class="slide"><span>Studs in a row</span> <input type="range" min="7" max="20" value="7" step="1"></label>
       <p class="ask" aria-live="polite">3 left over.</p>
     </section>
-    <p>It does phase estimation for H<sub>2</sub>, HeH<sup>+</sup> and LiH too. And it reproduces two published estimates: the code distance of 25 in Gidney’s 2025 RSA-2048 paper, using that paper’s noise projection, and the 31 that Lee et al. give for FeMoco. With the noise I actually measured, one RSA-2048 shot needs distance 27 to 29.</p>
+    <p>It does phase estimation for H<sub>2</sub>, HeH<sup>+</sup> and LiH too. And it reproduces two published estimates: the code distance of 25 in Gidney’s 2025 RSA-2048 paper, using that paper’s noise projection, and the 31 that Lee et al. give for FeMoco. Stretch the error rates from my own 316 experiments out that far, and one RSA-2048 shot needs distance 27 to 29.</p>
     <ul class="links">
       <li><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">See it at ft.jaspersands.com</a></li>
       <li><a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code on GitHub</a></li>
@@ -232,10 +232,10 @@
       <p>By Muhammad Imran and Jasper Sands. New, 14&nbsp;December 2026. 28 pages, <a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">arXiv:2612.21838</a> (<a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a>).</p>
     </header>
     <h3 class="like2">Right every single time</h3>
-    <p class="lead">Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: a then b is the same as b then a. Muhammad Imran and I wrote one for a family of problems where order does matter, up to a point. (It’s nilpotent groups of fixed class, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
+    <p class="lead">Shor’s algorithm factors numbers by finding a pattern that repeats. It counts on the order of the steps not mattering, so that a then b gives you the same thing as b then a. Anyone who has put the roof on before the furniture knows that isn’t always so. Muhammad Imran and I wrote an algorithm for a family of problems where the order does matter, up to a point. (They’re called nilpotent groups of fixed class.) It’s exact, which means it gives the right answer with probability one.</p>
     <h3 class="like2">The trick, in bricks</h3>
-    <p>Every copy of the quantum state carries a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and you’re counting mod 5, so 5 is zero and so is 10. One copy is one stud. Five studs, five copies.</p>
-    <p>Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy. Stretch it by 2 and its number is multiplied by 4. By 3, and it’s 9. So a stretched copy is a square brick.</p>
+    <p>Every copy of the quantum state comes with a number, and you need copies whose numbers add up to zero. Say every number is 1 and you’re counting mod 5, so 5 is zero and so is 10. One copy is one stud. Five studs, five copies.</p>
+    <p>We move the whole problem onto a bigger baseplate (a bigger group), and there you’re allowed to stretch a copy. Stretch it by 2 and its 1 turns into a 4. By 3, and it’s a 9. So a stretched copy is a square brick.</p>
     <section class="toybox" id="zero" aria-labelledby="zero-h">
       <h4 id="zero-h">Make zero with three bricks or fewer</h4>
       <p id="zero-is">This many studs count as zero:</p>
@@ -254,7 +254,7 @@
     <p>In the paper the pegs are the values of a polynomial sequence, u(n), and a stretched copy walks them as u(θn).</p>
     <h3 class="like2">The careful version</h3>
     <p>An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class, in polynomial time. Somebody has to hand you the primes that divide the size of the group, but they can be as large as you like. (In the earlier exact algorithm, by Imran and Ivanyos, they had to stay bounded.) It doesn’t do every group, and nobody’s passwords are in danger.</p>
-    <p>One step was inspired by a manuscript that <a href="#leftovers">my AI search project, Q-Search</a>, produced. We don’t rely on anything in it and haven’t verified its claims, so it got a citation and a raised eyebrow.</p>
+    <p>One step was inspired by a manuscript from <a href="#leftovers">Q-Search</a>, my AI search project (it’s in with the leftover parts). We haven’t verified its claims, and nothing in the paper is built on them.</p>
   </article>
 </section>
 
@@ -265,8 +265,8 @@
     <div class="room"><img class="still" src="pictures/still-duck.webp" width="901" height="511" alt="A round yellow duck in a red bow tie, floating on a blue brick pond with two lily pads" loading="lazy"></div>
   </div>
   <article class="read">
-    <h2>Yes, it’s really called WhatTheDuck</h2>
-    <p class="lead">We won the State Street and Classiq challenge at MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day.</p>
+    <h2>WhatTheDuck</h2>
+    <p class="lead">It estimates how much money a bank could lose on a bad day. It won the State Street and Classiq challenge at iQuHACK 2026, MIT’s quantum hackathon, and NVIDIA’s award on top. The duck does none of the work.</p>
     <p>The usual way is to simulate a lot of days. To get within ε you need about 1/ε² of them. With quantum amplitude estimation it’s about 1/ε, and our simulations came close to that. I wrote the GPU state preparation, the threshold oracle and the bisection search, in CUDA-Q. The win also got the team into the NYU Abu Dhabi hackathon in 2027.</p>
     <ul class="links">
       <li><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code on GitHub</a></li>
@@ -276,10 +276,10 @@
     <p>Audience Favorite at the Harmoniqs Quantum Design Hackathon, and <span class="nw">Runner-Up</span> at the Qualcomm Snapdragon Hackathon, both in 2026. QubitYield, from Columbia’s <span class="nw">Lab-to-Market</span> Quantum &amp; AI hackathon, puts a price on a better quantum processor. (Fictional data, simulated results.)</p>
     <h2>Also in this bag</h2>
     <ul class="minis">
-      <li><img src="pictures/mini-qwordle.webp" width="505" height="256" alt="" loading="lazy"><p><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a> Wordle, except the word is a quantum circuit. Five gates, six guesses, a new one every day.</p></li>
-      <li><img src="pictures/mini-racer.webp" width="440" height="222" alt="" loading="lazy"><p><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a> Picks a Formula 1 fantasy team under the budget cap. It has no favorite driver.</p></li>
-      <li><img src="pictures/mini-climb.webp" width="471" height="349" alt="" loading="lazy"><p><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a> The same thing with more climbing, rebuilt from Marek Šulik’s site.</p></li>
-      <li><img src="pictures/mini-tiles.webp" width="490" height="202" alt="" loading="lazy"><p><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a> Show it a screenshot of your Crossplay board and it suggests moves. Whether that’s cheating is between you and your opponent.</p></li>
+      <li><img src="pictures/mini-qwordle.webp" width="505" height="256" alt="" loading="lazy"><p><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a> Guess the quantum circuit. Five gates, six tries, and a new one every day.</p></li>
+      <li><img src="pictures/mini-racer.webp" width="440" height="222" alt="" loading="lazy"><p><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a> Builds a Formula 1 fantasy team that fits under the budget cap.</p></li>
+      <li><img src="pictures/mini-climb.webp" width="471" height="349" alt="" loading="lazy"><p><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a> Same instructions, two wheels. Rebuilt from Marek Šulik’s site.</p></li>
+      <li><img src="pictures/mini-tiles.webp" width="490" height="202" alt="" loading="lazy"><p><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a> Looks at a screenshot of your Crossplay board and suggests where the tiles go.</p></li>
       <li><img src="pictures/mini-podium.webp" width="377" height="308" alt="" loading="lazy"><p><b>ASLingo</b> An app for learning sign language, made for a class by three of us in fall 2024. The README says “FIRST PLACE BABY!!!!”, in capitals.</p></li>
       <li><img src="pictures/mini-dirt.webp" width="368" height="219" alt="" loading="lazy"><p><b>JaspersCoolDirt</b> A public repository of mine from September 2020. My oldest one, from October 2017, holds one file: a README that is only its own name.</p></li>
     </ul>
@@ -294,7 +294,7 @@
   </div>
   <article class="read">
     <h2>966 ideas, none of which worked</h2>
-    <p class="lead">Quantum computers beat ordinary ones at a few things, like factoring. Q-Search looks for more of those things, with a lot of help from AI, and writes down every idea that fails, and why, so nobody has to fail the same way twice.</p>
+    <p class="lead">There’s a short list of jobs where a quantum computer beats an ordinary one, like factoring. Q-Search tries to add to it, with a lot of help from AI. Every idea that doesn’t fit goes on the pile, with a note on why.</p>
     <dl class="score4">
       <div><dt>Ideas ruled out</dt><dd>966</dd></div>
       <div><dt>Experiments</dt><dd>796</dd></div>
@@ -319,11 +319,11 @@
   <article class="read">
     <h2>Jobs</h2>
     <dl class="jobs">
-      <div><dt><i>2026</i> Smack Technologies</dt><dd>AI intern, May to August. Built physics and sensor simulations for their AI, and made corpus generation 64 times faster. One shortcut in the simulator costs at most 0.55%, checked against an independent source.</dd></div>
-      <div><dt><i>2024</i> Highnote</dt><dd>Cybersecurity engineer intern, May to July. Built the security monitoring for a company that issues payment cards. Over a terabyte of logs a day, more than 100 alarms.</dd></div>
-      <div><dt><i>2023</i> Mindtrip</dt><dd>Software engineer intern, May to July. Built the tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month and an unknown number of heart rates.</dd></div>
-      <div><dt><i>2020</i> Bugcrowd</dt><dd>Associate application security engineer, May to July. Read bug reports from hackers all over the world and worked out which ones were real.</dd></div>
-      <div><dt><i>2020</i> Sparkiverse</dt><dd>Programming instructor, January to July. Taught kids to code. When COVID hit, class moved into Minecraft.</dd></div>
+      <div><dt><i>2026</i> Smack Technologies</dt><dd>AI intern, May to August. Physics and sensor simulation for their AI. Also got corpus generation to run 64 times faster. One shortcut in the simulator costs at most 0.55%, checked against an independent source.</dd></div>
+      <div><dt><i>2024</i> Highnote</dt><dd>Cybersecurity engineer intern, May to July. Security monitoring for a company that issues payment cards: more than 100 alarms, wired to over a terabyte of logs a day.</dd></div>
+      <div><dt><i>2023</i> Mindtrip</dt><dd>Software engineer intern, May to July. Engineers were editing the live database by hand. I built them the right tools, which saved about 250 hours a month.</dd></div>
+      <div><dt><i>2020</i> Bugcrowd</dt><dd>Associate application security engineer, May to July. Sorted security reports from all over the world into two piles, real and not.</dd></div>
+      <div><dt><i>2020</i> Sparkiverse</dt><dd>Programming instructor, January to July. Taught kids to code. When COVID hit, class moved to Zoom and our own Minecraft servers. Also bricks.</dd></div>
     </dl>
     <p class="big">The top step is free from <b>July 2027</b>. <a href="#missing-a-piece">Do you have something that fits?</a></p>
     <h2>School</h2>
@@ -342,7 +342,7 @@
     </dl>
     <h2>Write-ups and talks</h2>
     <dl class="plain">
-      <div><dt><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Compression with a language model</a></dt><dd>With Mike Azure, 2025. If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></dd></div>
+      <div><dt><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Compression with a language model</a></dt><dd>With Mike Azure, 2025. Flat-packs text. A language model guesses each next word, so you only pack the ones it wouldn’t have guessed. 5 to 16 times smaller, and much slower to unpack than gzip. <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></dd></div>
       <div><dt><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Noise-aware adiabatic ansatz</a></dt><dd>With Kate Bonner. We had a correction that fit perfectly on paper. In a simulator as noisy as a real IBM chip, it made things worse. <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></dd></div>
       <div><dt><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">HyperAMR</a></dt><dd>With John C. Papciak, 2025. Puts bits of bacterial DNA and antibiotic-resistance labels in the same hyperbolic space.</dd></div>
       <div><dt>Talks</dt><dd><a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">Matrix product states</a>, and <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">quantum signal processing via QSVT</a>.</dd></div>
@@ -362,19 +362,19 @@
     <div class="essay">
       <h2><a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a></h2>
       <p class="when">“Humans will have to get over humans”, 4&nbsp;December 2026</p>
-      <p>Evolution, AI, and why I don’t think we get to be in charge forever. About 8,500 words and 25 footnotes. Bring a snack.</p>
+      <p>Evolution, AI, and what gets built after us. About 8,500 words and 25 footnotes.</p>
       <blockquote>“This essay is, in a way, a very lossy backup of my brain. Please do not restore from it.”</blockquote>
     </div>
     <div class="essay">
       <h2><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></h2>
       <p class="when">“For people who want to learn a little too much about me”, 17&nbsp;September 2026</p>
-      <p>How I went from eating almost nothing to eating everything on the table, including yours.</p>
+      <p>Bag 2, the long version.</p>
       <blockquote>“One might go as far as to say I was the pickiest eater of all time”</blockquote>
     </div>
     <div class="essay">
       <h2><a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></h2>
       <p class="when">“An add on to Memoir of a reformed picky eater”, 17&nbsp;September 2026</p>
-      <p>The evidence.</p>
+      <p>Bag 2, photographed.</p>
       <figure class="stack"><img src="pictures/frozen-pizzas.webp" width="760" height="866" alt="Jasper solemnly presenting a stack of three frozen pizzas in a shop" loading="lazy"><figcaption>“Katie’s found in NYC!”</figcaption></figure>
     </div>
     <p>The readership is “my eleven loyal subscribers”. There is a target.</p>
@@ -387,7 +387,7 @@
   <div class="build service">
     <h1>Missing a piece?</h1>
     <img class="gap" src="pictures/still-gap.webp" width="799" height="511" alt="A small wall of colored bricks with one brick missing in the middle" loading="lazy">
-    <p class="lead">I’m looking for a full-time job in quantum computing or AI research starting July 2027. If your team has a gap about this shape, write to me.</p>
+    <p class="lead">From July 2027 I’m looking for a full-time job in quantum computing or AI research. If your team has a gap about this shape, write to me.</p>
     <p class="mail"><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p>
     <ul class="links">
       <li><a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
@@ -396,7 +396,7 @@
       <li><a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></li>
     </ul>
-    <p>The Columbia address is <a href="mailto:js6908@columbia.edu">js6908@columbia.edu</a>. Also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1.</p>
+    <p>The Columbia address is <a href="mailto:js6908@columbia.edu">js6908@columbia.edu</a>. Letters about Lego are answered first. The Vikings, Harry Potter and Formula 1 also do well.</p>
   </div>
   <div class="read win">
     <h2>Win!</h2>
@@ -434,6 +434,6 @@
 <script src="reading.js"></script>
 <script src="booklet.js"></script>
 <script>if (!window.Booklet) document.documentElement.classList.remove("js")</script>
-<script src="../back.js" data-n="7"></script>
+<script src="../back.js" data-n="7" data-spot="bottom right" data-off="100" data-wide="top right"></script>
 </body>
 </html>

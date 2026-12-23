@@ -49,7 +49,7 @@
     setTimeout(() => {
       const lost = !!r.logical; broken.fill(0); session.clear(); buttons.forEach((b, i) => paint(i)); lights();
       box.classList.add(lost ? 'lost' : 'won'); busy = false;
-      say.textContent = lost ? 'It guessed wrong. The lights are off, so it has no idea.' : 'Fixed. Nobody will ever know.';
+      say.textContent = lost ? 'It guessed wrong. All the checks are quiet, so it thinks it got it right.' : 'Fixed. Good as new.';
     }, 1100);
   });
   clear.addEventListener('click', () => {

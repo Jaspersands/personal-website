@@ -31,7 +31,8 @@
 | thesis = [[Charge-stability map|Automation of silicon spin qubit measurements using machine learning]] (in progress)
 | supervisors = Nard Dumoulin Stuyck<br />Henry Yuen
 | header_contact = Contact
-| website = [https://jaspersands.com jaspersands.com]
+| website = This one
+| resume = [https://jaspersands.com/assets/jaspersands_resume.pdf Short], [https://jaspersands.com/assets/jaspersands_cv.pdf long]
 | email = [mailto:jaspersands02@gmail.com jaspersands02@gmail.com]
 | code = [https://github.com/Jaspersands github.com/Jaspersands]
 }}
@@ -40,7 +41,7 @@
 
 In December 2026 Muhammad Imran and Sands posted "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" to arXiv. It gives an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.<ref name="paper">{{cite arXiv |last=Imran |first=Muhammad |last2=Sands |first2=Jasper |date=14 December 2026 |title=Polynomial sequences and hidden subgroups in nilpotent groups |eprint=2612.21838}}</ref> Sands also wrote [[stabilizer-qec]], a simulator and decoder for error-corrected quantum computers; [[ft-algorithms]], which runs Shor's algorithm on a simulated quantum computer that keeps breaking; and [[Q-Search]], which has ruled out 966 ideas for new quantum speedups and confirmed none.<ref name="qsearch">{{cite web |last=Sands |first=Jasper |title=Q-Search |url=https://qsearch.jaspersands.com/ |access-date=23 December 2026}}</ref>
 
-Outside computing, Sands was a [[Gymnastics and triathlon|gymnast]] for twelve years, has [[Cycling tours of Jasper Sands|cycled about 6,200 miles]] with a tent on the bike, and finished the Oceanside 70.3 triathlon in 5:18.<ref name="site">{{cite web |last=Sands |first=Jasper |title=Jasper Sands |url=https://jaspersands.com/ |website=jaspersands.com |access-date=23 December 2026}}</ref> Sands had not tried rice before college.<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref>
+Outside computing, Sands was a [[Gymnastics and triathlon|gymnast]] for twelve years, has [[Cycling tours of Jasper Sands|cycled about 6,200 miles]] with a tent on the bike, and finished the Oceanside 70.3 triathlon in 5:18.<ref name="site">{{cite web |last=Sands |first=Jasper |title=Jasper Sands |url=https://jaspersands.com/ |website=jaspersands.com |access-date=23 December 2026}}</ref>{{circular reference}} Sands had not tried rice before college.<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref>
 
 Sands is due to become available for full-time work in July 2027.{{efn|In quantum computing or AI research. See the [[Jasperpedia:Personal appeal|personal appeal]], or write to jaspersands02@gmail.com.}}
 
@@ -67,13 +68,13 @@ Shor's algorithm factors numbers by finding a hidden repeating pattern. It can d
 
 === Error correction ===
 {{Main|Surface code|stabilizer-qec|ft-algorithms}}
-Qubits make mistakes constantly, and nobody can look at them to check, because looking ruins them. The remedy is to spread one good qubit over a grid of mediocre ones and put small checks between the neighbors. When something goes wrong a couple of checks light up, and a program called a decoder has to work out from the lights what happened. Sands has written several decoders and, in Rust, a simulator to try them in.<ref name="qec-code">{{cite web |last=Sands |first=Jasper |title=quantum-simulator-qec |url=https://github.com/Jaspersands/quantum-simulator-qec |website=GitHub |access-date=23 December 2026}}</ref>
+The remedy for a bad memory is to spread one good qubit over a grid of mediocre ones and put small checks between the neighbors. When something goes wrong a couple of checks light up, and a program called a decoder has to work out from the lights what happened. Sands has written several decoders and, in Rust, a simulator to try them in.<ref name="qec-code">{{cite web |last=Sands |first=Jasper |title=quantum-simulator-qec |url=https://github.com/Jaspersands/quantum-simulator-qec |website=GitHub |access-date=23 December 2026}}</ref>
 
-To test the simulator, Sands took the raw measurements from 550 of Google's Willow and Sycamore memory experiments, 27.5 million shots, and rebuilt every one. The result matches bit for bit.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref> A second project, ft-algorithms, uses the simulator to find out what it takes to run a whole algorithm on a computer that is busy fixing its own mistakes. The largest number it has been given to factor is [[143 (number)|143]].<ref name="ft-report">{{cite web |last=Sands |first=Jasper |title=ft-algorithms: report |url=https://ft.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
+To test the simulator, Sands took the raw measurements from 550 of Google's Willow and Sycamore memory experiments, 27.5 million shots, and worked out from them which checks had lit up in every shot. The answer matches Google's own, bit for bit.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref> A second project, ft-algorithms, uses the simulator to find out what it takes to run a whole algorithm on a computer that is busy fixing its own mistakes. The largest number it has been given to factor is [[143 (number)|143]].<ref name="ft-report">{{cite web |last=Sands |first=Jasper |title=ft-algorithms: report |url=https://ft.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
 
 === Failed ideas ===
 {{Main|Q-Search}}
-Q-Search looks for problems that quantum computers could solve faster than ordinary ones, and writes down every idea that fails, with the reason, so that nobody has to fail the same way twice. As of 12 November 2026 it had ruled out 966 ideas. Its verdict on its own results is "No breakthrough yet".<ref name="qsearch" />
+Q-Search looks for problems that quantum computers could solve faster than ordinary ones, and keeps a list of the ideas that fail. As of 12 November 2026 there were 966 on it. The project's verdict on its own results is "No breakthrough yet".<ref name="qsearch" />
 
 === Thesis ===
 {{Main|Charge-stability map}}
@@ -113,7 +114,7 @@ Sands has had five jobs in computing. The sixth is vacant.<ref name="cv" />
 |-
 | May – Jul 2024 || Highnote || Cybersecurity engineer intern || Built the security monitoring for a company that issues payment cards: over a terabyte of logs a day, more than 100 detections.
 |-
-| May – Aug 2026 || Smack Technologies || AI intern || Built physics and sensor simulations for the company's AI, and made corpus generation 64 times faster. Bounded the error from one simplification at 0.55%.
+| May – Aug 2026 || Smack Technologies || AI intern || Built physics and sensor simulations for the company's AI, and made corpus generation 64 times faster.
 |-
 | From Jul 2027 || [[Vacant]] || Quantum computing or AI research || Full time. [[Jasperpedia:Personal appeal|Applications from employers are open.]]
 |}
@@ -173,7 +174,6 @@ Sands's remark "I love food, I'm so excited to eat tomorrow." was framed and hun
 {{reflist}}
 
 == External links ==
-* [https://jaspersands.com Official website]
 * [https://github.com/Jaspersands Jaspersands] on GitHub
 * [https://www.linkedin.com/in/jaspersands Jasper Sands] on LinkedIn
 * [https://sasperjands.substack.com Sasper Jands] on Substack

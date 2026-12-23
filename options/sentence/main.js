@@ -39,13 +39,13 @@
   }
 
   /* ---- type size: as big as fits on one screen, until it would get hard to read ---- */
-  let size = 0, photo = 0, beside = false, raf = 0;
+  let size = 0, photo = 0, beside = '', raf = 0;
   const smallest = () => innerWidth < 700 ? 20 : Math.min(28, Math.max(22, innerWidth / 72)), ratio = f => f.getAttribute('height') / f.getAttribute('width');
   const line = f => top(handle(f.closest('.u'))) - text.getBoundingClientRect().top;   // where in the text the phrase is that a photo belongs to
   const page = () => { const c = getComputedStyle(main); return [main.clientWidth - 2 * parseFloat(c.paddingLeft), innerHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)]; };   // what the padding and the bar leave
   function set(s, p) {
     size = s; photo = p; text.style.fontSize = s + 'px'; text.style.setProperty('--photo', p ? p + 'px' : '44%');
-    if (document.body.classList.toggle('beside', beside)) return margin();
+    if (document.body.classList.toggle('beside', !!beside)) return margin();
     text.style.width = text.style.minHeight = ''; figures.forEach(f => { f.style.cssText = ''; });
   }
   function fit() {   // sets the size, and how wide the photos are when the words wrap around them
@@ -53,7 +53,7 @@
     const here = figures.filter(shown), tall = here.reduce((a, f) => a + ratio(f), 0), phone = innerWidth < 700, least = smallest();
     const spare = here.some(f => f.matches('canvas')) ? 2.9 : 0, fills = () => text.offsetHeight + spare * size > high;   // a toy talks back, which can take two lines more
     const last = here[here.length - 1], end = el => el.getBoundingClientRect().bottom, room = here.length === 1 && !last.matches('img') ? 10.5 : 8;   // ems a figure is entitled to; a toy on its own needs elbow room
-    beside = false; text.style.maxWidth = here.length && !phone ? '52em' : '';   // up to the edge of the page when a photo is there
+    beside = ''; text.style.maxWidth = here.length && !phone ? '52em' : '';   // up to the edge of the page when a photo is there
     set(least, 0); text.style.width = 'min-content'; const longest = text.offsetWidth / least; text.style.width = '';
     const even = (f, w, air) => (Math.round((w * ratio(f) / size + air) / 1.42) * 1.42 - air) * size / ratio(f) - .5;   // a photo stops where a line stops, so no line is left short under it
     const fits = tenths => {
@@ -68,27 +68,32 @@
     };
     let lo = Math.round(least * 10), hi = Math.floor(Math.min(innerWidth * .155, 168, wide / longest) * 10) + 1;
     const biggest = ok => { while (hi - lo > 1) { const mid = lo + hi >> 1; if (ok(mid)) lo = mid; else hi = mid; } ok(lo); };
-    const words = tenths => { set(tenths / 10, 0); const min = text.style.minHeight; text.style.minHeight = ''; const over = fills(); text.style.minHeight = min; return !over; }, fitted = fits(lo), aside = here.length > 0 && wide - least * 30 > 366;
-    if (fitted) {
-      biggest(fits); if (!aside || here.length < 2 || end(last) < end(stop) + 2 * size) return;
-    }   // the photos are longer than the words, or it all takes more than a screen: can the photos go next to it?
-    const s0 = size, p0 = photo; beside = aside; lo = Math.round(s0 * 10); hi = beside ? 2 * lo : lo + 1;
-    biggest(words);
-    if (fitted && size < s0 * 1.12) { beside = false; set(s0, p0); }
+    const words = tenths => { set(tenths / 10, 0); const min = text.style.minHeight; text.style.minHeight = ''; const over = fills(); text.style.minHeight = min; return !over; };
+    const fitted = fits(lo), aside = here.length > 0 && wide - least * 30 > 366;
+    if (fitted) { biggest(fits); if (!aside || here.length < 2 || end(last) < end(stop) + 2 * size) return; }
+    const s0 = size, p0 = fitted ? photo : 0;   // the photos are longer than the words, or it all takes more than a screen, so do they go next to it?
+    if (aside) {
+      beside = 'stack'; lo = Math.round(s0 * 10); hi = 2 * lo; if (words(lo)) return biggest(words);
+      beside = fitted ? '' : 'rows';
+    }
+    set(s0, p0);
   }
-  /* on a wide screen a long text gets a margin, and photos and toys move out there, next to the words they belong to;
-     two photos whose words are close together share a row, cut to the same height */
+  /* on a wide screen photos and toys can move out into a margin, next to the words they belong to: when it all fits on
+     one screen, as a stack of the same height; when it doesn't, in rows, where photos whose words are close together share one */
   function margin() {
-    const here = figures.filter(shown), [wide, high] = page(), column = Math.min(size * 35, wide - Math.max(366, wide * .32)), left = column + 44, full = Math.min(560, wide - left), gap = 20;
-    text.style.width = column + 'px'; text.style.minHeight = '';
-    const at = here.map(line), bottom = text.offsetHeight > high ? 1e6 : high + gap, photo = f => f && f.matches('img');
-    const put = (f, x, y, w) => { f.style.cssText = `width:${w}px;height:${w * ratio(f)}px;left:${left + x}px;top:${y}px`; return w * ratio(f); };
-    let low = 0;
+    const here = figures.filter(shown), [wide, high] = page(), gap = 20, tall = (f, w) => w * ratio(f), photo = f => f && f.matches('img');
+    const stack = beside === 'stack' && Math.min(wide * .3, (high - size * .3 - gap * (here.length - 1)) / here.reduce((a, f) => a + ratio(f), 0));
+    const column = stack ? wide - stack - 44 : Math.min(size * 35, wide - Math.max(366, wide * .32)), full = Math.min(560, wide - column - 44);
+    text.style.width = column + 'px';
+    const at = here.map(line), put = (f, x, y, w) => { f.style.cssText = `width:${w}px;height:${tall(f, w)}px;left:${column + 44 + x}px;top:${y}px`; };
+    let low = 0;   // where the margin is free again
     for (let i = 0; i < here.length; i++) {
-      const f = here[i], next = here[i + 1], y = Math.max(at[i], low), both = photo(f) && photo(next) ? (full - gap) / (1 / ratio(f) + 1 / ratio(next)) : 0;
+      const f = here[i], next = here[i + 1], rest = here.slice(i).reduce((a, g) => a + tall(g, stack) + gap, -gap);
+      const y = Math.max(low, stack ? Math.min(at[i] + size * .3, high - rest) : at[i]), both = !stack && photo(f) && photo(next) ? (full - gap) / (1 / ratio(f) + 1 / ratio(next)) : 0;
       if (both && at[i + 1] < y + both) { put(f, 0, y, both / ratio(f)); put(next, both / ratio(f) + gap, y, both / ratio(next)); low = y + both + gap; i++; continue; }
-      const free = (next ? at[i + 1] : bottom) - y - gap;   // how tall it may be before it runs into the next one
-      low = y + put(f, 0, y, Math.min(full, Math.max(photo(f) ? 200 : 300, Math.min(photo(f) ? 420 : full, free) / ratio(f)))) + gap;
+      const free = (next ? at[i + 1] : 1e6) - y - gap;   // how tall it may be before it runs into the next one
+      const w = stack || Math.min(full, Math.max(photo(f) ? 200 : 300, Math.min(photo(f) ? 420 : full, free) / ratio(f)));
+      put(f, 0, y, w); low = y + tall(f, w) + gap;
     }
     text.style.minHeight = low - gap + 'px';
   }

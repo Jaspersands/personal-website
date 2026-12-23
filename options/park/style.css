@@ -160,7 +160,8 @@ html.locked body > div { visibility: hidden; }      /* the little house that lea
   .small-only { display: none; }
 }
 .rider { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; will-change: transform; }
-.rider svg { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; padding: 3px; border-radius: 50%; background: var(--jasper); fill: #fff; color: #fff; box-shadow: 0 0 0 2px #fff; }
+/* a border, not a shadow: Safari leaves the shadow of a moving svg behind on the map */
+.rider svg { box-sizing: border-box; position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; padding: 3px; border: 2px solid #fff; border-radius: 50%; background: var(--jasper); fill: #fff; color: #fff; }
 .dot { position: absolute; width: 0; height: 0; z-index: 6; }
 .dot::before { content: ""; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #ffd83d; border: 3px solid #000; }
 .tag { position: absolute; z-index: 7; background: #fff; color: #111; font-size: 13px; line-height: 1.25; padding: 4px 7px; border: 1px solid #111; width: max-content; max-width: 220px; pointer-events: none; }

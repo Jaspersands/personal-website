@@ -88,7 +88,8 @@ html { scroll-behavior: smooth; }
     & h1 { font-size: 58px; } & .tagline { font-size: 23px; }
     & #idea .body { grid-template-columns: 1fr; gap: 20px; } & #idea #patch { width: 420px; margin: 0 auto; }
   }
-  & p, & li { text-wrap: pretty; } & figcaption, & .pull p, & .last { text-wrap: balance; }
+  & p, & li { text-wrap: pretty; } & h3, & figcaption, & legend, & .pull p, & .last { text-wrap: balance; }
+  @media (hover: hover) { & .grid .q:not(.bad):hover { box-shadow: 2px 2px 5px var(--lo), -2px -2px 4px var(--hi); } & #zero label:hover input:not(:checked) + span { color: var(--go); } }
   /* phones: no chip, tag or word left alone on a line */
   @media (max-width: 759px) {
     & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; } & #zero label { margin: 0; } & #zero span { min-width: 0; padding: 0; }

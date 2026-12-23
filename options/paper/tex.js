@@ -35,7 +35,8 @@ const TeX = (() => {
     jasper: 'jasper', sands: 'sands', imran: 'imran', bonner: 'bonner', azure: 'azure', papciak: 'papciak',
     diraq: 'diraq', sydney: 'sydney', nutella: 'nutella', ketchup: 'ketchup', photograph: 'pho-to-graph',
     photographs: 'pho-to-graphs', unaided: 'un-aided', bicycle: 'bi-cy-cle', decoder: 'de-coder', decoders: 'de-coders',
-    section: 'section', sections: 'sections', appendix: 'appendix', theorem: 'theorem', corollary: 'corollary'
+    section: 'section', sections: 'sections', appendix: 'appendix', theorem: 'theorem', corollary: 'corollary',
+    author: 'author', authors: 'authors', columbia: 'columbia', google: 'google'
   }).map(([word, cut]) => [word, cut.split('-').map(part => part.length)]));
 
   /** hyphenate('quantum') -> [4, 3]: the lengths of the pieces it may be cut into. */
@@ -96,10 +97,12 @@ const TeX = (() => {
    *   box   {w}                 something that cannot be divided
    *   glue  {w, y, z}           a space that can stretch by y and shrink by z
    *   pen   {w, p, flag}        a place where the line may end, at a price; w is the width of the hyphen
-   * Each one remembers the piece of the document it came from.
+   * Each one remembers the piece of the document it came from. `em` is the measure, in em.
    */
-  function itemize(el) {
+  function itemize(el, em) {
     const items = [];
+    // TeX makes the space after a sentence a third wider and three times quicker to stretch. In a narrow column that would be a hole.
+    const eager = em < 26 ? 1 : em < 38 ? 2 : 3;
     const indent = parseFloat(getComputedStyle(el).textIndent) || 0;
     if (indent) items.push({ t: 'box', w: indent });
 
@@ -134,17 +137,17 @@ const TeX = (() => {
         if (token === ' ' || token === '\u00a0') {
           const last = items[items.length - 1];
           if (!last || (last.t === 'glue' && !last.fil)) continue;
-          // TeX makes the space after a sentence a third wider, and quicker to stretch
           const before = sentenceEnd(node, a);
           const glue = { t: 'glue', w: space, y: space / 2, z: space / 3, node, a, b, size, extra: 0 };
-          if (before === '.') { glue.w += space / 3; glue.y *= 3; glue.z /= 3; glue.extra = space / 3; }
-          else if (before === ':') { glue.w += space / 3; glue.y *= 2; glue.z /= 2; glue.extra = space / 3; }
+          if (before === '.') { glue.w += space / 3; glue.y *= eager; glue.z /= 3; glue.extra = space / 3; }
+          else if (before === ':') { glue.w += space / 3; glue.y *= Math.min(eager, 2); glue.z /= 2; glue.extra = space / 3; }
           else if (before === ',') { glue.y *= 1.25; glue.z /= 1.25; }
           if (token === '\u00a0' || whole) items.push({ t: 'pen', w: 0, p: 10000 });
+          if (token === '\u00a0' && !whole) glue.tie = true;
           items.push(glue);
           continue;
         }
-        if (whole) { items.push({ t: 'box', w: measure(font, token) * size, node, a, b }); continue; }
+        if (whole) { items.push({ t: 'box', w: measure(font, token) * size, node, a, b, size }); continue; }
         // cut the token where it may be cut: after its own hyphens and dashes, or where the patterns say
         const cuts = [];
         // (an address may be cut after a stop or a slash, as \url does it, and is never hyphenated)
@@ -163,9 +166,9 @@ const TeX = (() => {
         let from = 0, done = 0;
         for (const cut of [...cuts, { at: token.length, end: true }]) {
           const head = token.slice(0, cut.at), w = measure(font, head) * size;
-          items.push({ t: 'box', w: w - done, node, a: a + from, b: a + cut.at });
+          items.push({ t: 'box', w: w - done, node, a: a + from, b: a + cut.at, size });
           if (!cut.end) items.push({
-            t: 'pen', p: cut.proper ? 400 : 50, flag: true, hyphen: cut.hyphen, node, at: a + cut.at,
+            t: 'pen', p: cut.proper ? 1000 : 50, flag: true, hyphen: cut.hyphen, node, at: a + cut.at,
             w: cut.hyphen ? measure(font, head + '-') * size - w : 0
           });
           done = w; from = cut.at;
@@ -201,9 +204,10 @@ const TeX = (() => {
 
   /**
    * The best way to break a paragraph, taken as a whole. Returns the breakpoints as {i, r}: the item where the line
-   * ends and how far its spaces must stretch (r > 0) or shrink (r < 0). Demerits are TeX's.
+   * ends and how far its spaces must stretch (r > 0) or shrink (r < 0). Demerits are TeX's. With `ties` a line may
+   * even end between "Section" and "5", which is still better than a hole.
    */
-  function breakLines(items, widthOf, { tolerance, hyphens, emergency = 0 }) {
+  function breakLines(items, widthOf, { tolerance, hyphens, ties = false, emergency = 0 }) {
     const plain = typeof widthOf === 'number', lineWidth = plain ? () => widthOf : widthOf;
     const start = { i: -1, line: 0, fit: 2, w: 0, y: 0, z: 0, cost: 0, prev: null, flag: false };
     let active = [start], w = 0, y = 0, z = 0;
@@ -211,9 +215,9 @@ const TeX = (() => {
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       const legal = it.t === 'pen' ? it.p < 10000 && (hyphens || !it.flag || !it.hyphen)
-        : it.t === 'glue' && !it.fil && i > 0 && items[i - 1].t === 'box';
+        : it.t === 'glue' && !it.fil && i > 0 && (items[i - 1].t === 'box' || (ties && it.tie));
       if (legal) {
-        const price = it.t === 'pen' ? it.p : 0, tail = it.t === 'pen' ? it.w : 0;
+        const price = it.t === 'pen' ? it.p : it.tie ? 1000 : 0, tail = it.t === 'pen' ? it.w : 0;
         const best = new Map();                                           // one per looseness, and per line while widths differ
         const still = [];
         let rescue = null;
@@ -268,13 +272,13 @@ const TeX = (() => {
   }
 
   /** Patience grows with each pass, and grows faster in the narrow column of a phone. */
-  function bestBreaks(items, width, size) {
-    const narrow = (typeof width === 'number' ? width : width(0)) / size < 26;
-    return (!narrow && breakLines(items, width, { tolerance: 100, hyphens: false }))
+  function bestBreaks(items, width, em, size) {
+    const ties = em < 38;
+    return (em >= 26 && breakLines(items, width, { tolerance: 100, hyphens: false }))
       || breakLines(items, width, { tolerance: 200, hyphens: true })
       || breakLines(items, width, { tolerance: 800, hyphens: true })
-      || breakLines(items, width, { tolerance: 2500, hyphens: true, emergency: size })
-      || breakLines(items, width, { tolerance: 1e4, hyphens: true, emergency: size * 2 });
+      || breakLines(items, width, { tolerance: 2500, hyphens: true, ties, emergency: size })
+      || breakLines(items, width, { tolerance: 1e4, hyphens: true, ties, emergency: size * 2 });
   }
 
   const span = (cls, text) => {
@@ -284,14 +288,25 @@ const TeX = (() => {
     return s;
   };
 
-  /** Write the chosen breaks back into the paragraph. Returns the number of lines. */
-  function apply(el, items, breaks, width, centred) {
+  /**
+   * Write the chosen breaks back into the paragraph. Returns the number of lines. A line that would need spaces of
+   * more than .7em is given ordinary ones and ends short; in a `ragged` paragraph they all do.
+   */
+  function apply(el, items, breaks, width, { centred, ragged }) {
     const actions = new Map();                                    // text node -> [{a, b, kind, space}]
     const push = (node, action) => { if (!actions.has(node)) actions.set(node, []); actions.get(node).push(action); };
     let from = 0;
     breaks.forEach(({ i: stop, r }, n) => {
       while (n > 0 && from < stop && (items[from].t === 'glue' || (items[from].t === 'pen' && items[from].p > -10000)) && !items[from].fil) from++;
       const one = centred && breaks.length === 1;
+      // what microtype does for pdfTeX: once the spaces have stretched enough, the letters give a little too
+      let letters = 0, stretch = 0, track = 0;
+      if (r > 1 && !ragged && !one) {
+        for (let j = from; j < stop; j++) { const it = items[j]; if (it.node && !it.atom && it.t !== 'pen') letters += (it.b - it.a) * it.size; if (it.t === 'glue') stretch += it.y; }
+        track = Math.min((r - 1) * stretch / letters, .015);                  // in em
+        r -= track * letters / stretch;
+      }
+      if (r > 0) r = ragged || one ? 0 : r > 2.2 ? 1 : r;
       for (let j = from; j <= stop; j++) {
         const it = items[j];
         if (j === stop) {
@@ -300,10 +315,10 @@ const TeX = (() => {
           else if (it.before) { const b = span('bk'); b.append(document.createElement('wbr')); it.before.before(b); }
           break;
         }
-        if (it.t === 'box' && it.node && !it.atom) push(it.node, { a: it.a, b: it.b, kind: 'text', line: n });
+        if (it.t === 'box' && it.node && !it.atom) push(it.node, { a: it.a, b: it.b, kind: 'text', line: n, track });
         if (it.t === 'glue' && it.node) {
-          const space = it.extra + (r < 0 ? r * it.z : one ? 0 : r * it.y);
-          push(it.node, { a: it.a, b: it.b, kind: 'space', line: n, space: +(space / it.size).toFixed(4) });
+          const space = it.extra + r * (r < 0 ? it.z : it.y);
+          push(it.node, { a: it.a, b: it.b, kind: 'space', line: n, track, space: +(space / it.size).toFixed(4) });
         }
         if (it.fil && items[j + 1] && items[j + 1].atom && !one) {
           // the filled space before the proof box
@@ -318,7 +333,14 @@ const TeX = (() => {
     for (const [node, list] of actions) {
       const out = document.createDocumentFragment();
       let run = null;
-      const flush = () => { if (run) { const s = span('ln', run.text); if (run.space) s.style.wordSpacing = run.space + 'em'; out.append(s); run = null; } };
+      const flush = () => {
+        if (!run) return;
+        const s = span('ln', run.text);
+        if (run.space) s.style.wordSpacing = run.space + 'em';
+        if (run.track) s.style.letterSpacing = run.track.toFixed(4) + 'em';
+        out.append(s);
+        run = null;
+      };
       for (const act of list) {
         const text = node.data.slice(act.a, act.b);
         if (act.kind === 'break') { flush(); out.append(span('bk', ' ')); continue; }
@@ -329,7 +351,7 @@ const TeX = (() => {
           continue;
         }
         if (run && (run.line !== act.line || (act.space !== undefined && run.space !== undefined && run.space !== act.space))) flush();
-        if (!run) run = { text: '', line: act.line, space: act.space };
+        if (!run) run = { text: '', line: act.line, space: act.space, track: act.track };
         run.text += act.kind === 'space' ? ' ' : text;                 // nothing breaks in a set line, so a tie is just a space
         if (act.space !== undefined) run.space = act.space;
       }
@@ -357,18 +379,19 @@ const TeX = (() => {
     const jobs = list.map(el => {
       const s = getComputedStyle(el);
       const width = el.getBoundingClientRect().width - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
-      return { el, width, beside: beside(el, width, parseFloat(s.lineHeight)), size: parseFloat(s.fontSize), centred: el.matches('figcaption, .centre'), ragged: s.textAlign !== 'justify' && !el.matches('figcaption') };
-    }).filter(job => job.width > 40 && !job.ragged);
+      const size = parseFloat(s.fontSize), em = width / size, centred = el.matches('figcaption');
+      return { el, width, size, em, beside: beside(el, width, parseFloat(s.lineHeight)), centred, ragged: centred && em < 18, skip: s.textAlign !== 'justify' && !centred };
+    }).filter(job => job.width > 40 && !job.skip);
     for (const job of jobs) job.el.style.textAlign = 'left';           // or the browser has already stretched the formulas
-    for (const job of jobs) job.items = itemize(job.el);
+    for (const job of jobs) job.items = itemize(job.el, job.em);
     for (const job of jobs) job.el.style.textAlign = '';
-    for (const job of jobs) job.breaks = bestBreaks(job.items, job.beside || job.width, job.size);
-    for (const { el, items, breaks, width, centred } of jobs) {
+    for (const job of jobs) job.breaks = bestBreaks(job.items, job.beside || job.width, job.em, job.size);
+    for (const job of jobs) {
+      const { el, items, breaks, width } = job;
       if (!breaks) continue;
-      const lines = apply(el, items, breaks, width, centred);
-      if (centred) el.classList.toggle('one', lines === 1);
-      const rigid = el.querySelector('.rigid');
-      if (rigid) markOverfull(el);
+      const lines = apply(el, items, breaks, width, job);
+      if (job.centred) el.classList.toggle('one', lines === 1);
+      if (el.querySelector('.rigid')) markOverfull(el);
     }
   }
 

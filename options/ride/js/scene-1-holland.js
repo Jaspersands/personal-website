@@ -196,7 +196,7 @@
 
   /* ---------- the lettering in the sky ---------- */
   const letters = new Map();
-  /* poster titles: lines of Krona One, drawn once. The name on the first screen stands in the sky between a windmill and its sails (depth f);
+  /* poster titles: lines of Krona One, drawn once. The name on the first screen stands in the sky just in front of a windmill (depth f);
      the names of the legs are printed over the picture (o.over), hardly moving, with a flat shade behind them */
   function title(lines, X, f, yF, win, o = {}) {
     paint(o.over ? 0.861 : f, win[0], win[1], (ctx, V, w) => {
@@ -214,7 +214,7 @@
       const dye = (c, col) => { if (c.dyed === col) return; c.dyed = col; const g = c.getContext('2d'); g.globalCompositeOperation = 'source-in'; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over'; };
       dye(im.cv, css(mix(V.P.sunC, [1, 1, 1], o.over ? 0.6 : 0.35)));
       const x = o.over ? (V.side ? 372 : V.W * (tall ? 0.045 : 0.3)) + ((win[0] + win[1]) / 2 - V.cam) * V.U * 0.075 : V.side ? 42 - V.cam * V.U * f : V.x(tall ? X : (o.Xd === undefined ? X : o.Xd), f); let y = V.yh * (tall ? yF : (o.yD === undefined ? yF : o.yD)); if (V.side) y = o.over ? 6 : 74; else if (tall) y = Math.max(y, 78); if (x > V.W || x + im.w < 0) return;
-      if (o.over) { dye(im.sh, css(mix(V.P.shade, V.P.sky[1], 0.25))); const d = Math.max(1.5, im.size * 0.032); ctx.globalAlpha = w * w * (o.shade || 0.66); ctx.drawImage(im.sh, x + d, y + d, im.w, im.h); }
+      if (o.over || o.shade) { dye(im.sh, css(mix(V.P.shade, V.P.sky[1], 0.25))); const d = Math.max(1.5, im.size * 0.032); ctx.globalAlpha = w * w * (o.shade || 0.66); ctx.drawImage(im.sh, x + d, y + d, im.w, im.h); }
       ctx.globalAlpha = w; ctx.drawImage(im.cv, x, y, im.w, im.h); ctx.globalAlpha = 1;
     }, win[2], o.order || 0);
   }
@@ -257,7 +257,7 @@
   const B = [24.6, 29.2];                                                                        // the side canal
 
   /* sky */
-  title([{ t: 'JASPER' }, { t: 'SANDS' }], -9.4, 0.175, 0.2, [-20, 5.6, 2.6], { wide: 0.56, Xd: -12.9, yD: 0.155, lh: 1.0, order: 1.5 });   // in front of the big mill, behind its sails
+  title([{ t: 'JASPER' }, { t: 'SANDS' }], -9.4, 0.175, 0.2, [-20, 5.6, 2.6], { wide: 0.56, Xd: -12.9, yD: 0.155, lh: 1.0, order: 3, shade: 0.5 });   // in front of the big mill and its sails: no vane ever hides a letter
   title([{ t: 'Amsterdam to', s: 0.6 }, { t: 'Barcelona', s: 0.6 }, { t: '2018', s: 0.38, gap: 0.12 }], 0, 0, 0.21, [30.4, 39.2, 1.4], { over: 1, wide: 0.44, yD: 0.2, lh: 1.2 });
   cloud('streak', -4, 0.05, 0.62, 1.5, [-40, 44, 8], { v: 1 }); cloud('streak', 26, 0.045, 0.12, 1.15, [-40, 44, 8], { v: 2, flip: true }); cloud('streak', 34, 0.05, 0.74, 1.3, [-40, 48, 8], { v: 0 }); cloud('streak', -30, 0.04, 0.4, 1.1, [-40, 44, 8], { v: 2 }); cloud('streak', 62, 0.05, 0.42, 1.3, [-40, 48, 8], { v: 1 });
 
@@ -275,7 +275,7 @@
   /* a low mist between the far trees and the near fields */
   paint(0.125, -30, 40, (ctx, V, w) => { const y = V.yh + V.g * 0.1, h = V.g * 0.34, gr = ctx.createLinearGradient(0, y - h, 0, y + h * 0.7), c = mix(V.P.sky[3], [1, 1, 1], 0.35); gr.addColorStop(0, css(c, 0)); gr.addColorStop(0.55, css(c, 0.62 * w)); gr.addColorStop(1, css(c, 0)); ctx.fillStyle = gr; ctx.fillRect(0, y - h, V.W, h * 1.7); }, 8);
 
-  /* the mill that stands in front of the name */
+  /* the mill that turns behind the name */
   put('mill', 14, 0.175, { win: far, Xd: 36, s: 0.94, sd: 1, order: 1 }); put('sails', 14, 0.175, { z: 15.3 * 0.94, s: 0.94, win: far, only: 'tall', order: 2, rot: (V) => -V.t * 0.32 - V.cam * 0.06 + 0.42 }); put('sails', 36, 0.175, { z: 15.3, win: far, only: 'wide', order: 2, rot: (V) => -V.t * 0.32 - V.cam * 0.06 + 0.42 });
   put('houses', -43, 0.225, { v: 0, Xd: -43 }); put('houses', -78, 0.225, { v: 1 });
   for (let i = 0; i < 7; i++) put('poplar', 44 + i * 5.2, 0.215, { v: i % 4, win: [-60, 60, 10] });

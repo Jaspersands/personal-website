@@ -51,7 +51,7 @@
   & .menu ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 560px; margin: 0 auto; padding: 5px; border: 5px outset #cccccc; background: #999999; }
   & .menu a { display: grid; place-items: center; min-height: 48px; padding: 2px; border: 4px outset #9999ff; background: #000099; color: #ffff00; text-decoration: none; font-weight: 700; font-size: 16px; line-height: 1.15; }
   & .menu a:hover { background: #cc0000; color: #ffffff; border-style: inset; }
-  & .menu a:active { border-style: inset; }
+  & .menu a:active { border-style: inset; } & .menu .tenth { display: none; }
 
   /* ---------------------------------------- every section is a table */
   & hr { height: 6px; border: 0; margin: 26px auto; max-width: 760px; overflow: hidden; background: none; position: relative; }
@@ -111,7 +111,7 @@
   & .check { background: #666699; } & .check.idle { background: #808099; }
   & .check.on { background: #ffff00; animation: blink98 .5s steps(1) infinite; }
   & .check { border-radius: 0 !important; }
-  & #zero fieldset { display: flex; flex-wrap: wrap; justify-content: center; } & #zero legend { font-weight: 700; padding: 0 0 4px; margin: 0 auto; float: left; width: 100%; }
+  & #zero fieldset { display: flex; flex-wrap: wrap; justify-content: center; } & #zero legend { font-weight: 700; padding: 0 0 4px; text-wrap: balance; margin: 0 auto; float: left; width: 100%; }
   & #zero label { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 9px; font-weight: 700; cursor: pointer; } & #zero input { width: 18px; height: 18px; margin: 0; }
 
   /* ---------------------------------------- contact and the guestbook */
@@ -141,7 +141,7 @@
     & .tagline { font-size: 27px; } & .webmaster { gap: 26px; margin-top: 16px; } & .webmaster img { width: 254px; image-rendering: pixelated; }
     & .at { width: 90px; height: 96px; font-size: 92px; line-height: 92px; }
     & .works { gap: 26px; } & .works .barrier { width: 304px; height: 116px; } & .works .barrier img { width: 304px; height: 232px; }
-    & .menu ul { grid-template-columns: repeat(5, 1fr); max-width: 740px; } & .menu li:last-child { grid-column: auto; }
+    & .menu ul { grid-template-columns: repeat(5, 1fr); max-width: 740px; } & .menu .tenth { display: block; }
     & .body { padding: 22px 26px 14px; } & h2 { font-size: 38px; }
     & #hello .body, & #thesis .body { display: grid; grid-template-columns: 220px 1fr; gap: 0 22px; align-items: center; } & #thesis .body { grid-template-columns: 270px 1fr; }
     & #fun .body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } & #fun .item { border: 3px ridge var(--e); padding: 10px; background: #000; } & #fun .item::before { display: none; } & #fun .aside, & #fun figure { align-self: center; }

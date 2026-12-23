@@ -20,7 +20,7 @@
     const b = document.createElement('button'), panel = $(id);
     b.type = 'button'; b.className = 'tab'; b.textContent = name; b.id = 'tab-' + key;
     b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', id); panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', b.id);
-    b.addEventListener('click', () => go(key)); tabs.appendChild(b);
+    b.addEventListener('click', () => Blanket.onView(box, null, () => go(key))); tabs.appendChild(b);
     return { key, b, panel };
   });
   tabs.addEventListener('keydown', e => {
@@ -69,7 +69,8 @@
 
   /* ---------- the three modes ---------- */
   function tap(q) {
-    if (!eng || cloth.busy || showing) return;
+    if (!eng) return;
+    if (cloth.busy || showing) { cloth.kick(q, 0, 2.4); return; }               // it can't take one now, but it still gives
     if (mode === 'mend') go('break', true);
     cloth.toggle(q, 'X'); cloth.kick(q, 0, 2.4);
     if (mode === 'break') {
@@ -81,8 +82,14 @@
       if (!cloth.awake()) finish();
     }
   }
+  let later = 0;
   function go(to, quiet) {
-    if (!eng || cloth.mending) return;
+    clearInterval(later); if (!eng) return;
+    // Pressed while the decoder is still stitching: finish that at once, then do what was asked.
+    if (cloth.mending) {
+      if (to === 'mend' && mode === 'mend') return;
+      cloth.hurry(); later = setInterval(() => { if (!cloth.mending) go(to, quiet); }, 20); return;
+    }
     clearTimeout(timer); showing = false; secret.fill(0); guess.fill(0); last = null;
     if (to === 'break') { mode = 'break'; tab('break'); if (!quiet) { cloth.clear(); } press(); report(); }
     if (to === 'mend') {
@@ -144,7 +151,7 @@
     }
   }
 
-  steps.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; b.dataset.do === 'solve' ? solve() : go(b.dataset.do); });
+  steps.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) Blanket.onView(box, null, () => (b.dataset.do === 'solve' ? solve() : go(b.dataset.do))); });
   document.addEventListener('logical', () => flip(true));
 
   /* ---------- start ---------- */
@@ -154,10 +161,10 @@
   window.decoder.then(e => {
     eng = e; cloth.useEngine(e);
     new IntersectionObserver(en => {
-      const seen = en[0].isIntersecting; cloth.onscreen = seen;
+      const e = en[en.length - 1], seen = e.intersectionRatio >= 0.35; cloth.onscreen = e.isIntersecting;
       // One knot goes by itself the first time you get here, so there is something to look at.
       if (seen && !met) { met = true; setTimeout(() => { if (mode === 'break' && !cloth.err.some(Boolean)) { cloth.toggle(7, 'X'); cloth.kick(7, 0, 2.4); last = 7; press(); report(); } }, still() ? 0 : 700); }
-    }, { threshold: 0.35 }).observe(box);
+    }, { threshold: [0, 0.35] }).observe(box);
   }).catch(() => {                                                             // no decoder, no toy: the three steps become three paragraphs
     steps.classList.remove('live'); box.hidden = true; say.remove(); tabs.remove();
     steps.querySelectorAll('.buttons').forEach(b => { b.hidden = true; }); list.forEach(t => ['role', 'aria-labelledby'].forEach(a => t.panel.removeAttribute(a)));

@@ -95,15 +95,16 @@ html { scroll-behavior: smooth; }
     & #contact { padding-bottom: 90px; } & #contact .body { padding: 80px 40px 60px; }
   }
   /* the last item has room to scroll out from under the fade */
-  @media (max-width: 1000px) { & .menu ul::after { content: ""; flex: 0 0 48px; } }
+  @media (max-width: 1000px) { & .menu ul::after { content: ""; flex: 0 0 48px; } & .links { gap: 7px; } & .links a { padding: 0 11px; } }
   @media (min-width: 760px) and (max-width: 1000px) { & .menu ul { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } & #fun .item, & #fun .item:nth-of-type(4) { grid-column: span 6; } & .laptop { grid-row: auto; } & .price { padding: 26px 20px; } & .price strong { font-size: 42px; } & #hello .text > [data-w="hello-1"] { font-size: 22px; } & #hello .text > [data-w="hello-2"] { font-size: 16px; } & .stat { grid-column: span 6; } & #hello .text > .job { grid-column: 1 / -1; grid-row: auto; } & .portrait img { object-position: 66% 20%; }
     & #writing .item:nth-of-type(1) { grid-column: 1 / -1; min-height: 0; } & #writing .item:nth-of-type(2) { grid-column: 1 / 7; } & #writing .item:nth-of-type(3) { grid-column: 7 / -1; } & .ketchup { grid-column: 1 / 8; grid-row: auto; min-height: 340px; } & .pull { grid-column: 8 / -1; padding: 26px 22px; } & .pull p { font-size: 29px; line-height: 1.18; }
     & #outside #bike { display: block; min-height: 0; } & #bike figure { position: relative; inset: auto; } & #bike figure img { height: 420px; object-position: 50% 70%; } & #bike > *:not(figure) { margin: 0 26px !important; padding: 0; background: none; } & #outside #bike h3 { padding-top: 22px; } & #outside #bike p { padding: 4px 0 16px; } & #bike ul { margin-bottom: 20px !important; }
     & #outside .item:not(#bike) { grid-column: 1 / -1; } }
-  & p, & li { text-wrap: pretty; } & figcaption, & .pull p, & .last { text-wrap: balance; }
+  & p, & li { text-wrap: pretty; } & h3, & figcaption, & legend, & .pull p, & .last { text-wrap: balance; }
+  @media (hover: hover) { & #zero label:hover input:not(:checked) + span { background: rgba(255, 255, 255, .2); } }
   /* phones: no chip, tag or word left alone on a line */
   @media (max-width: 759px) {
-    & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } & #zero label { margin: 0; } & #zero span { min-width: 0; }
+    & #zero fieldset { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } & #zero label { margin: 0; } & #zero span { min-width: 0; padding: 0; }
     & .links { gap: 7px; } & .links a { padding: 0 11px; }
   }
   @media (max-width: 379px) { & #zero fieldset { grid-template-columns: repeat(3, 1fr); } & .links { gap: 6px; } & .links a { padding: 0 9px; } }

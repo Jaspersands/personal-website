@@ -13,14 +13,6 @@ If everybody reading this gave me one, the appeal would be over within the hour,
 }}
 {{Appeal form}}
 
-== What I've done ==
-* '''A paper''', with Muhammad Imran: a quantum algorithm that finds a hidden pattern and is right every single time. [[Polynomial sequences and hidden subgroups in nilpotent groups|Article]], [https://arxiv.org/abs/2612.21838 arXiv].
-* '''stabilizer-qec''': a simulator for error-corrected quantum computers, and the decoders that clean up after them. [[stabilizer-qec|Article]], [https://qcompiler.jaspersands.com/ website].
-* '''ft-algorithms''': Shor's algorithm on a pretend quantum computer that keeps breaking. [[ft-algorithms|Article]], [https://ft.jaspersands.com/ website].
-* '''Q-Search''': 966 ideas for new quantum speedups, all of them wrong. I kept notes. [[Q-Search|Article]], [https://qsearch.jaspersands.com/ website].
-* '''WhatTheDuck''': we won the State Street and Classiq challenge at iQuHACK, MIT's quantum hackathon, by estimating how much money a bank could lose on a bad day. [[WhatTheDuck|Article]], [https://github.com/ShayManor/WhatTheDuck code].
-* '''Jobs''' at Smack Technologies, Highnote, Mindtrip, Bugcrowd and Sparkiverse. They are in [[Jasper Sands#Career|a table]].
-
 == Papers, please ==
 * [https://jaspersands.com/assets/jaspersands_resume.pdf Résumé] (PDF), the short one
 * [https://jaspersands.com/assets/jaspersands_cv.pdf CV] (PDF), the long one
@@ -28,6 +20,14 @@ If everybody reading this gave me one, the appeal would be over within the hour,
 * [https://www.linkedin.com/in/jaspersands LinkedIn]
 * [https://sasperjands.substack.com Substack], which is mostly about lunch
 * Email: [mailto:jaspersands02@gmail.com jaspersands02@gmail.com] or [mailto:js6908@columbia.edu js6908@columbia.edu]
+
+== What I've done ==
+* '''A paper''', with Muhammad Imran: a quantum algorithm that finds a hidden pattern and is right every single time. [[Polynomial sequences and hidden subgroups in nilpotent groups|Article]], [https://arxiv.org/abs/2612.21838 arXiv].
+* '''stabilizer-qec''': a simulator for error-corrected quantum computers, and the decoders that clean up after them. [[stabilizer-qec|Article]], [https://qcompiler.jaspersands.com/ website].
+* '''ft-algorithms''': Shor's algorithm on a pretend quantum computer that keeps breaking. [[ft-algorithms|Article]], [https://ft.jaspersands.com/ website].
+* '''Q-Search''': 966 ideas for new quantum speedups, all of them wrong. I kept notes. [[Q-Search|Article]], [https://qsearch.jaspersands.com/ website].
+* '''WhatTheDuck''': we won the State Street and Classiq challenge at iQuHACK, MIT's quantum hackathon, by estimating how much money a bank could lose on a bad day. [[WhatTheDuck|Article]], [https://github.com/ShayManor/WhatTheDuck code].
+* '''Jobs''' at Smack Technologies, Highnote, Mindtrip, Bugcrowd and Sparkiverse. They are in [[Jasper Sands#Career|a table]].
 
 == If you aren't hiring ==
 I'm also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1. If you've read [https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater the memoir], you also [[Sasper Jands#Readership|owe me a secret]].

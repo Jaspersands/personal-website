@@ -451,6 +451,7 @@
       set hover(q) { if (q !== hover) { hover = q; wake(); } }, set cursor(q) { cursor = q; wake(); }, get cursor() { return cursor; },
       set press(p) { press = p; wake(); }, set clipAt(y) { clipAt = y; },
       set onscreen(v) { onscreen = v; if (v) wake(); },
+      hurry() { if (mending) { mending.at = -1e9; advanceMend(now()); wake(); } },      // somebody can't wait: finish the mending now
       kick(q, x, y) { if (!still()) { vx[q] += x * t; vy[q] += y * t; wake(); } },
       swap(instant) { if (instant || still()) { swapped = !swapped; } else { swapAnim = { at: now(), speed: Math.max(16, d * 0.9) }; } wake(); },
       // Zoom the cloth in until its tiles are `to.t` wide, then hem it at the new size.
@@ -475,6 +476,21 @@
     return api;
   }
 
-  const Blanket = { create, checksOf, spell, GLYPHS };
+  // Pressing something should never change a picture you can't see, and on a phone the buttons sit well below the pictures.
+  // If some of the picture has gone off the top, the page comes back up to it, keeping the button in view when both fit.
+  // Then `act` runs: at once if nothing had to move, otherwise when the page gets there. `off` is how much of the
+  // picture may be missing before that happens.
+  let acting = 0;
+  function onView(pic, button, act, off = 0.05) {
+    clearTimeout(acting);
+    const p = pic.getBoundingClientRect(), H = window.innerHeight, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (-p.top <= p.height * off) { act(); return; }
+    let up = (button ? 4 : 24) - p.top;
+    if (button) { const b = button.getBoundingClientRect(), keep = H - (b.right > innerWidth - 86 ? 92 : 20) - b.bottom; if (keep < up && p.top + keep >= 0) up = keep; }
+    window.scrollTo({ top: window.scrollY - up, behavior: calm ? 'auto' : 'smooth' });
+    if (calm) act(); else acting = setTimeout(act, 420);
+  }
+
+  const Blanket = { create, checksOf, spell, GLYPHS, onView };
   if (typeof module === 'object' && module.exports) module.exports = Blanket; else root.Blanket = Blanket;
 })(typeof window !== 'undefined' ? window : globalThis);

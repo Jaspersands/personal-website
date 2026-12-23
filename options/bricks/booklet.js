@@ -49,8 +49,8 @@
   /* what a step uses. A step that only takes things away shows those, crossed out */
   function uses(model, n) { const s = model.steps[n - 1], off = !s.bricks.length && !!s.remove; return { off, bricks: off ? model.steps.slice(0, n - 1).flatMap(t => t.bricks).filter(b => b[5] && s.remove.includes(b[5].tag)) : s.bricks }; }
   function partsOf(model, n) {
-    const roomy = wide.matches && innerHeight > 520, tight = wide.matches && !roomy, scale = roomy ? clamp(Math.min(innerWidth / 1440, innerHeight / 860), 0.7, 1.600) : 0, side = tight ? clamp(innerWidth / 16, 38, 52) : 0, id = [model.title, n, side | 0, innerHeight < 620, scale.toFixed(1)].join(); if (pics.has(id)) return pics.get(id);
-    const { off, bricks } = uses(model, n), most = tight || !roomy && innerHeight < 620 ? 4 : model.steps[n - 1].all ? 99 : 7; let list = kinds(bricks); const more = list.length > most ? list.length - most + 1 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, most - 1);
+    const roomy = wide.matches && innerHeight > 520, tight = wide.matches && !roomy, scale = roomy ? clamp(Math.min(innerWidth / 1440, innerHeight / 860), 0.7, 1.600) : 0, side = tight ? clamp(innerWidth / 16, 38, 52) : 0, most = tight ? innerHeight < 370 ? 3 : 4 : !roomy && innerHeight < 620 ? 4 : model.steps[n - 1].all ? 99 : 7, id = [model.title, n, side | 0, most, scale.toFixed(1)].join(); if (pics.has(id)) return pics.get(id);
+    const { off, bricks } = uses(model, n); let list = kinds(bricks); const more = list.length > most ? list.length - most + 1 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, most - 1);
     const W = roomy ? 150 * scale : tight ? side : 84, H = roomy ? 84 * scale : tight ? side * 0.6 : 50, top = roomy ? 26 * scale : tight ? 10 : 15;      // tight: a phone on its side
     for (const k of list) k.size = measure(k.b);
     const fits = list.map(k => Math.min(W / k.size[0], H / k.size[1])), common = clamp(Math.min(top, ...fits), top * 0.42, top);
@@ -198,8 +198,8 @@
   wide.addEventListener('change', () => { pics.clear(); if (mode === 'build') put(step); label(); });
 
   /* swipe the paper to turn it. Dragging the model turns the model, unless it is a quick flick */
-  let sw = null;
-  addEventListener('pointerdown', e => { sw = e.pointerType !== 'mouse' && !e.target.closest('canvas, input, .toybox, .touch') && e.clientX > 22 && e.clientX < innerWidth - 22 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; }, { passive: true });
+  let sw = null; const lens = window.visualViewport; if (lens) lens.addEventListener('resize', () => doc.classList.toggle('zoomed', lens.scale > 1.05));
+  addEventListener('pointerdown', e => { sw = e.pointerType !== 'mouse' && !doc.classList.contains('zoomed') && !e.target.closest('canvas, input, .toybox, .touch') && e.clientX > 22 && e.clientX < innerWidth - 22 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; }, { passive: true });
   addEventListener('pointerup', e => { if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && performance.now() - sw.t < 500) (dx < 0 ? go : goBack)(); sw = null; }, { passive: true });
   addEventListener('pointercancel', () => { sw = null; }, { passive: true });
 
