@@ -38,16 +38,16 @@
     gold(g) { turned(g, W / 2, 424, 0, 900, .12, .5, 240); },
     /* Surface code, lined up with the tiles drawn on card 4. The two kinds of check have grooves at right angles. */
     lattice(g) {
-      const s = 80, x0 = -50, y0 = -40;
-      for (let j = 0; j < 13; j++) for (let i = 0; i < 10; i++) {
-        const x = x0 + i * s, y = y0 + j * s, a = (i + j) % 2 ? 0 : Math.PI / 2;
+      const s = 80, x0 = -50, y0 = -64;
+      for (let j = 0; j < 14; j++) for (let i = 0; i < 10; i++) {
+        const x = x0 + i * s, y = y0 + j * s, a = (i + j) % 2 ? Math.PI / 2 : 0;
         for (let k = 0; k < 4; k++) { const m = k * 10; g.fillStyle = code(a + (k % 2 ? .10 : -.10), .55 + .09 * k, .5); g.fillRect(x + m, y + m, s - 2 * m, s - 2 * m); }
       }
     },
     /* 143 little records, 11 across and 13 down. */
     dots(g) {
       g.fillStyle = code(.4, 0, .5); g.fillRect(0, 0, W, H);
-      const D = window.FoilDots || { x: 58, y: 64, dx: 58.4, dy: 52, r: 23 };
+      const D = { x: 66, y: 75.2, dx: 56.8, dy: 56.8, r: 23.2 };
       for (let j = 0; j < 13; j++) for (let i = 0; i < 11; i++) turned(g, D.x + i * D.dx, D.y + j * D.dy, 0, D.r, .62, .5, 40);
     },
     /* Slanted streaks, the cheap and cheerful one. */
@@ -57,23 +57,12 @@
       for (let x = -760; x < 760;) { const w = 3 + r() * r() * 34; g.fillStyle = code(1.15 + (r() - .5) * .34, .42 + r() * .3, r()); g.fillRect(x, -800, w + 1, 1600); x += w; }
       g.restore();
     },
-    /* Crushed ice, or in this case sour sugar. */
-    ice(g) { shards(g, 26, 3, .42, .92); }
+    /* 966 little squares, 23 across and 42 down, each with its grooves its own way. The ink leaves a cross open over each one. */
+    crosses(g) {
+      const r = seeded(966), w = 26, h = 17.6, x0 = W / 2 - 23 * w / 2, y0 = 416 - 42 * h / 2; g.fillStyle = code(.4, 0, .5); g.fillRect(0, 0, W, H);
+      for (let j = 0; j < 42; j++) for (let i = 0; i < 23; i++) { g.fillStyle = code(r() * Math.PI, .45 + r() * .4, r()); g.fillRect(x0 + i * w, y0 + j * h, w, h); }
+    }
   };
-
-  /* broken glass: every pixel takes the colour of its nearest seed. Flat arrays and no Math.hypot, so a phone does not notice. */
-  function shards(g, size, seed, d0, d1) {
-    const r = seeded(seed), nx = Math.ceil(W / size) + 2, ny = Math.ceil(H / size) + 2, n = nx * ny, X = new Float64Array(n), Y = new Float64Array(n), C = new Uint32Array(n);
-    const byte = v => Math.min(255, Math.max(0, Math.round(v)));
-    for (let j = 0, p = 0; j < ny; j++) for (let i = 0; i < nx; i++, p++) { X[p] = (i - 1 + .08 + .84 * r()) * size; Y[p] = (j - 1 + .08 + .84 * r()) * size; C[p] = (byte(r() * 256) | byte((d0 + (d1 - d0) * r()) * 255) << 8 | byte(r() * 255) << 16 | 255 << 24) >>> 0; }
-    const im = g.createImageData(W, H), d = new Uint32Array(im.data.buffer);
-    for (let y = 0, k = 0; y < H; y++) { const row = Math.floor(y / size) * nx; for (let x = 0; x < W; x++, k++) {
-      let b = 1e9, q = 0; const c0 = row + Math.floor(x / size);
-      for (let j = 0; j < 3; j++) for (let i = 0, p = c0 + j * nx; i < 3; i++, p++) { if (p >= n) break; const u = X[p] > x ? X[p] - x : x - X[p]; if (u >= b) continue; const v = Y[p] - y, e = u * .35 + Math.sqrt(u * u + v * v); if (e < b) { b = e; q = p; } }
-      d[k] = C[q];
-    } }
-    g.putImageData(im, 0, 0);
-  }
 
   /* what each foil is made of: metal colour, how much it leans fleck to fleck, how strong the colour is */
   const stock = {
@@ -81,7 +70,7 @@
     lattice: { metal: [.96, .97, 1.0], lean: .05, colour: 1.1, rough: .26, tint: .0 },
     dots:    { metal: [.93, .95, .98], lean: .00, colour: 1.1, rough: .30, tint: .0 },
     streaks: { metal: [.90, .94, .99], lean: -.15, colour: 1.12, rough: .24, tint: .0 },
-    ice:     { metal: [.72, 1.0, .46], lean: .50, colour: .95, rough: .20, tint: .0 }
+    crosses: { metal: [.97, .98, 1.0], lean: .45, colour: 1.1, rough: .30, tint: .0 }
   };
 
   const VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
@@ -92,7 +81,7 @@
   vec3 rainbow(float w){ if(w<0.||w>1.)return vec3(0.);
     vec3 c=vec3(3.54,2.93,2.42),x=vec3(.69,.49,.24),y=vec3(.017,.18,.145); vec3 d=c*(w-x); vec3 r=max(vec3(0.),1.-d*d-y);
     vec3 c2=vec3(3.90,3.21,3.96),x2=vec3(.11,.86,.17),y2=vec3(.84,.88,.73); vec3 d2=c2*(w-x2); return r+max(vec3(0.),1.-d2*d2-y2); }
-  /* the shop: a window up on the left, two strip lights, a pink counter below */
+  /* the shop: a window up on the left, two strip lights, a pale counter below */
   float room(vec2 r){
     float w=smoothstep(-1.2,-.35,-r.x)*smoothstep(-1.1,-.2,r.y); float g=.34+.30*r.y-.12*r.x;
     float s1=exp(-pow((r.y-.34-.25*r.x)/.13,2.)), s2=exp(-pow((r.y+.30-.25*r.x)/.16,2.));

@@ -47,11 +47,11 @@
   float h1(float n){return fract(sin(n*91.7)*4375.85);}
   float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
   float rag(float u){return ${LINE}+.012*(n1(u*9.)-.5)+.007*(n1(u*41.+7.)-.5)+.004*(n1(u*130.+3.)-.5);}
-  /* What the foil can see. b = how blurred. Strip lights on the ceiling, a window on the left, pink table below. */
+  /* What the foil can see. b = how blurred. Strip lights on the ceiling, a window on the left, pale blue table below. */
   vec3 shop(vec3 r,float b){
     float y=r.y/(.35+abs(r.z)), x=r.x/(.35+abs(r.z));
     vec3 c=mix(vec3(.17,.15,.22),vec3(.42,.40,.46),smoothstep(-.2-b,.9+b,y));
-    c=mix(c,vec3(.98,.42,.62)*.62,smoothstep(.0+b,-.75-b,y));
+    c=mix(c,vec3(.66,.76,.81)*.72,smoothstep(.0+b,-.75-b,y));
     float t1=smoothstep(.115+b,.05,abs(y-.62-.16*x)), t2=smoothstep(.085+b,.035,abs(y-1.16-.16*x));
     c+=vec3(1.,1.,.97)*(t1*1.35+t2*.95)*smoothstep(1.7,1.2,abs(x-.1))/(1.+b*2.6);
     float w=smoothstep(-1.62-b,-1.5,x)*smoothstep(-.62+b,-.72,x)*smoothstep(-.42-b,-.32,y)*smoothstep(.44+b,.34,y);

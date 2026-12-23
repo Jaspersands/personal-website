@@ -22,7 +22,7 @@
   /* ---------------------------------------------------------------- foil */
   let foil = null, foilTried = false; const later = window.requestIdleCallback || (f => setTimeout(f, 300));
   function readyFoil() { if (foilTried || calm.matches || !window.Foil) return; foilTried = true; foil = Foil.create(2); }
-  /* cut all five foils while nobody is looking, so the first shiny card does not stutter */
+  /* cut all the foils while nobody is looking, so the first shiny card does not stutter */
   function warmFoil() { readyFoil(); if (!foil) return; const kinds = cards.filter(c => c.foil).map(c => c.foil); let k = 0; const one = () => { if (k < kinds.length) { foil.warm(kinds[k++]); later(one); } }; later(one); }
   function foilOn(c) {
     if (c && c.foil) readyFoil();
@@ -63,18 +63,16 @@
     const c = cards[cur], back = side === 'back'; c.front.inert = back; c.back.inert = !back; c.front.toggleAttribute('aria-hidden', false); c.back.toggleAttribute('aria-hidden', false);
     c.front.setAttribute('aria-hidden', String(back)); c.back.setAttribute('aria-hidden', String(!back)); stage.dataset.side = side;
     nameEl.innerHTML = ''; nameEl.append(`${c.n} of ${N}, ${c.name}`); const s = document.createElement('span'); s.className = 'sr'; s.textContent = back ? ', back' : ', front'; nameEl.append(s);
-    $('#flip span').textContent = back ? 'See the front' : 'Flip it over'; caption();
+    $('#flip span').textContent = back ? 'See the front' : 'Turn it over'; caption();
   }
   /* "continued below", until you get to the bottom */
   function more(c) { const s = $('.stock', c.back); c.back.classList.toggle('more', s.scrollHeight - s.clientHeight - s.scrollTop > 14); }
   cards.forEach(c => $('.stock', c.back).addEventListener('scroll', () => more(c), { passive: true }));
   function caption() {
     const c = cards[cur]; finishEl.textContent = '';
-    if (c.id === 'essays') { const fixed = c.el.classList.contains('fixed'), b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.innerHTML = `<span>${fixed ? 'Put the error back' : 'Correct the error'}</span>`; b.onclick = () => correct(c); finishEl.append(b); if (fixed) finishEl.append(' ', Object.assign(document.createElement('span'), { textContent: 'It was worth more before.' })); }
-    else if (c.i === last18) finishEl.textContent = 'That was the last one. You have the whole set.';
-    else if (side === 'front') { const live = foil && foil.ok && !calm.matches; finishEl.textContent = live ? c.finish : c.finish.replace(/ Tilt.*/, ''); if (c.foil && live && mustAsk) finishEl.append(' ', askButton()); }   // a printed foil cannot be tilted, so do not ask
+    if (c.i === last18) finishEl.textContent = 'That was the last one. You’ve seen all eighteen.';
+    else if (side === 'front') { const live = foil && foil.ok && !calm.matches; finishEl.textContent = live ? c.finish : c.finish.replace(/(^| )Tilt.*/, ''); if (c.foil && live && mustAsk) finishEl.append(' ', askButton()); }   // a printed foil cannot be tilted, so do not ask
   }
-  function correct(c) { if (side === 'back') setSide('front'); c.el.classList.toggle('fixed'); caption(); const b = $('button', finishEl); if (b) b.focus({ preventScroll: true }); }
 
   function setSide(want, jump) {
     if (cur < 0) return; if (want !== side) { side = want; S.goal += 180 * (S.dir || 1); }
@@ -119,8 +117,8 @@
     if (calm.matches) return; const slot = topSlot.getBoundingClientRect(), inView = r.bottom > 0 && r.top < innerHeight && r.width;
     const frames = path ? path(slot) : inView ? [{ transform: rectTo({ left: r.left + 5, top: r.top + 5, width: r.width - 10, height: r.height - 10 }, slot) }, { transform: 'none' }] : [{ transform: `translateY(${innerHeight * .4}px) scale(.8)`, opacity: 0 }, { transform: 'none', opacity: 1 }];
     c.el.animate(frames, { duration: path ? 950 : 420, easing: path ? 'linear' : 'cubic-bezier(.25,1.15,.4,1)' });
-    const clear = 'rgba(255,143,188,0)', pink = 'rgba(255,143,188,1)'; hand.animate(path ? [{ backgroundColor: clear }, { backgroundColor: clear, offset: .38 }, { backgroundColor: pink, offset: .72 }, { backgroundColor: pink }] : [{ backgroundColor: clear }, { backgroundColor: pink }], { duration: path ? 950 : 260 });
-    const late = path ? 700 : 160; for (const e of [$('.pile'), $('.hand-top'), $('.hand-bar'), $('.litter'), finishEl, $('.sun', hand)]) e.animate([{ opacity: 0 }, { opacity: 0, offset: late / (late + 240) }, { opacity: 1 }], { duration: late + 240 });
+    const clear = 'rgba(202,219,226,0)', cloth = 'rgba(202,219,226,1)'; hand.animate(path ? [{ backgroundColor: clear }, { backgroundColor: clear, offset: .38 }, { backgroundColor: cloth, offset: .72 }, { backgroundColor: cloth }] : [{ backgroundColor: clear }, { backgroundColor: cloth }], { duration: path ? 950 : 260 });
+    const late = path ? 700 : 160; for (const e of [$('.pile'), $('.hand-top'), $('.hand-bar'), $('.litter'), finishEl]) e.animate([{ opacity: 0 }, { opacity: 0, offset: late / (late + 240) }, { opacity: 1 }], { duration: late + 240 });
   }
 
   function close() {
@@ -235,16 +233,6 @@
   counter.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !box.contains(e.target)) { const r = counter.getBoundingClientRect(); K.gx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); K.gy = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1); } });
   addEventListener('resize', () => { fit(); packWake(); }); document.addEventListener('visibilitychange', packWake);
   new IntersectionObserver(es => { K.onScreen = es[0].isIntersecting; if (K.onScreen) packWake(); }).observe(counter);
-
-  /* ---------------------------------------------------------------- gum */
-  const gum = $('#gum'), bubble = $('#bubble'), chew = $('#chew');
-  gum.onclick = () => {
-    const show = bubble.hidden; bubble.hidden = !show; chew.classList.toggle('chewing', show); gum.setAttribute('aria-expanded', String(show)); $('.btn span', gum).textContent = show ? 'Pop it' : 'Have another piece';
-    if (calm.matches) return;
-    if (show) bubble.animate([{ transform: 'scale(.03)' }, { transform: 'scale(.30,.27)', offset: .22 }, { transform: 'scale(.27,.30)', offset: .34 }, { transform: 'scale(.66,.62)', offset: .58 }, { transform: 'scale(.62,.65)', offset: .68 }, { transform: 'scale(1.03,1)', offset: .92 }, { transform: 'scale(1)' }], { duration: 1500, easing: 'ease-in-out' });
-    else for (let i = 0; i < 11; i++) { const f = document.createElement('i'); f.className = 'fleck'; chew.append(f); const a = i / 11 * Math.PI * 2 + .3, R = 120 + 70 * ((i * 37) % 10) / 10, k = .5 + ((i * 53) % 10) / 9; f.animate([{ transform: `translate(${Math.cos(a) * 90}px,${Math.sin(a) * 90}px) scale(${k * 1.6}) rotate(0)` }, { transform: `translate(${Math.cos(a) * R}px,${Math.sin(a) * R + 90}px) scale(${k * .5}) rotate(${i * 40}deg)`, opacity: 1, offset: .8 }, { transform: `translate(${Math.cos(a) * R}px,${Math.sin(a) * R + 130}px) scale(0)`, opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.1,.7,.6,1)' }).onfinish = () => f.remove(); }
-  };
-  bubble.onclick = () => gum.click();
 
   /* once the pack is up, fetch the binder's pictures so skipping straight there is not a page of blanks */
   addEventListener('load', () => later(() => { $$('img[loading]', binder).forEach(i => { i.loading = 'eager'; }); later(warmFoil); }));
