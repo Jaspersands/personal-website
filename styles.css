@@ -505,7 +505,9 @@ main .section, footer {
 .pubs li > a:hover { color: var(--accent); }
 .pub-meta { font-size: .8125rem; color: var(--fg-3); }
 .pub-meta a { color: var(--accent); }
+.pub-note { margin-top: .375rem; font-size: .9375rem; line-height: 1.6; color: var(--fg-2); }
 .pubs + .also { margin-top: 2rem; }
+.prose + .pubs { margin-top: 2rem; }
 
 .addr { display: flex; flex-direction: column; gap: .5rem; font-size: .875rem; margin-top: 1.5rem; }
 .addr a { color: var(--accent); border-bottom: 1px solid transparent; align-self: flex-start; }
