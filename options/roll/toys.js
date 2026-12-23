@@ -117,8 +117,9 @@ window.Toys = (() => {
     const g = c.getContext('2d'), pic = document.createElement('canvas'); pic.width = pic.height = 128; let map = null, counted = false, lines = null, pen = 1, tally = -1, job = 0, next = 0, live = null;
     function draw() {
       const W = c.width, H = c.height; if (tally < 0 && !lines && !draw.any) { g.fillStyle = '#c9cace'; g.fillRect(0, 0, W, H); return; }
-      const k = Math.max(W, H) / 128, xs = lines && lines.length ? lines.flatMap(l => [l.xs, l.xe]) : [64], mid = (Math.min(...xs) + Math.max(...xs)) / 2;
-      const ox = Math.min(0, Math.max(W - 128 * k, W / 2 - mid * k)), oy = (H - 128 * k) / 2; g.imageSmoothingEnabled = false; g.drawImage(pic, ox, oy, 128 * k, 128 * k);
+      /* the picture is square and the canvas often isn't, so it slides until the stripes are in the middle and none gets cut off */
+      const k = Math.max(W, H) / 128, on = map ? map.label.lines : lines || [], off = (size, a, b) => { const v = on.flatMap(l => [l[a], l[b]]), mid = v.length ? (Math.min(...v) + Math.max(...v)) / 2 : 64; return Math.min(0, Math.max(size - 128 * k, size / 2 - mid * k)); };
+      const ox = off(W, 'xs', 'xe'), oy = off(H, 'ys', 'ye'); g.imageSmoothingEnabled = false; g.drawImage(pic, ox, oy, 128 * k, 128 * k);
       if (!lines) return; const x = v => ox + v * k, y = v => oy + v * k, n = lines.length, upto = pen * (n + 1);
       g.strokeStyle = '#ff2b2b'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = Math.max(3, k * 1.5);
       lines.forEach((l, i) => { const f = Math.min(1, Math.max(0, upto - i)), dx = (l.xe - l.xs) * f, dy = (l.ye - l.ys) * f, b = i % 2 ? 1.1 : -1.1; if (!f) return; g.beginPath(); g.moveTo(x(l.xs - .6), y(l.ys - 2)); g.quadraticCurveTo(x(l.xs + dx / 2 + b), y(l.ys + dy / 2), x(l.xs + dx + .8), y(l.ys + dy + 2 * f)); g.stroke(); });
@@ -155,13 +156,13 @@ window.Toys = (() => {
   function ft(c, big) {
     const g = c.getContext('2d'), D = [[9, .006], [11, .288], [13, .703], [15, .775], [17, .794], [19, .79]];
     function draw() {
-      const W = c.width, H = c.height, tall = H > W * .8, k = W / (c.clientWidth || W), s = big ? Math.max(Math.min(W, H) / 620, k * .98) : W / 360, L = 22 * s, R = 22 * s, B = H - (tall ? 60 : 34) * s, top = (tall ? 90 : 46) * s, in_ = (big ? 30 : 14) * s, X = i => L + in_ + (W - L - R - in_ - 14 * s) * i / (D.length - 1), Y = v => B - (B - top) * v / .79;
+      const W = c.width, H = c.height, k = W / (c.clientWidth || W), s = big ? Math.max(W / 620, k * .98) : W / 360, L = 22 * s, R = 22 * s, B = H - (big ? 60 : 34) * s, top = (big ? 90 : 46) * s, in_ = (big ? 30 : 14) * s, X = i => L + in_ + (W - L - R - in_ - 14 * s) * i / (D.length - 1), Y = v => B - (B - top) * v / .79;
       g.fillStyle = '#ff9a2e'; g.fillRect(0, 0, W, H); g.fillStyle = g.strokeStyle = INK; g.lineWidth = 2.5 * s;
       g.setLineDash([2 * s, 7 * s]); g.lineCap = 'round'; g.beginPath(); g.moveTo(L, Y(.79)); g.lineTo(W - R, Y(.79)); g.stroke(); g.setLineDash([]);
-      g.font = `700 ${16 * s}px ${FONT}`; g.textAlign = 'left'; g.fillText('a perfect machine, 79%', L, Y(.79) - (tall ? 34 : 14) * s);
+      g.font = `700 ${16 * s}px ${FONT}`; g.textAlign = 'left'; g.fillText('a perfect machine, 79%', L, Y(.79) - (big ? 34 : 14) * s);
       g.lineWidth = 6 * s; g.lineJoin = 'round'; g.beginPath(); D.forEach(([, v], i) => g[i ? 'lineTo' : 'moveTo'](X(i), Y(v))); g.stroke();
       g.textAlign = 'center'; D.forEach(([d, v], i) => { g.fillStyle = INK; g.beginPath(); g.arc(X(i), Y(v), 9 * s, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(X(i), Y(v), 4.5 * s, 0, 7); g.fill(); g.fillStyle = INK; g.font = `500 ${15 * s}px ${FONT}`; g.fillText(d, X(i), B + 25 * s); });
-      g.font = `700 ${15 * s}px ${FONT}`; [[0, '0.6%'], [1, '29%'], [2, '70%']].forEach(([i, t]) => { g.textAlign = i ? 'left' : 'center'; g.fillText(t, X(i) + (i ? 15 * s : tall ? -11 * s : 0), Y(D[i][1]) + (i ? 14 * s : -18 * s)); });
+      g.font = `700 ${15 * s}px ${FONT}`; [[0, '0.6%'], [1, '29%'], [2, '70%']].forEach(([i, t]) => { const beside = big || i; g.textAlign = beside ? 'left' : 'center'; g.fillText(t, X(i) + (beside ? 15 * s : 0), Y(D[i][1]) + (beside ? 14 * s : -18 * s)); });
       if (big) { g.font = `500 ${16 * s}px ${FONT}`; g.textAlign = 'left'; g.fillText('grid size', L, B + 48 * s); }
     }
     return { start: draw, stop() {}, resize: draw };

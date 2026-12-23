@@ -94,7 +94,7 @@
   /* ---------------------------------------- the sidebar */
   & .sidebar { background: #f3f6fa; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.55; padding-top: 16px; }
   & .side h3 { font-size: 15px; color: #fff; background: linear-gradient(#6b98c6, var(--bar)); padding: 4px 10px 5px; margin: 0 0 9px; border-radius: 4px 4px 0 0; text-shadow: 0 1px 1px rgba(0, 0, 0, .35); }
-  & .side { margin-bottom: 20px; }
+  & .side { display: flow-root; margin-bottom: 20px; }
   & .side > p, & .side > ul, & .side > table, & .side > div { margin-left: 4px; margin-right: 4px; }
   & .side li a, & .side li button { display: inline-block; padding: 9px 4px 9px 0; }
   & .side li button { font: inherit; background: none; border: 0; color: var(--link); text-decoration: underline; cursor: pointer; min-height: 40px; }
@@ -146,6 +146,7 @@
     & .menu li:first-child a { background: #fff; color: #cc3300; }
     & .photo { float: right; margin: 4px 0 10px 16px; max-width: 240px; }
     & .item { clear: both; }
+    & #fun .body { position: relative; } & #fun .item, & #fun .aside { margin-right: 264px; } & #fun .laptop { position: absolute; right: 0; top: 4px; margin: 0; float: none; }
     & #outside .item:nth-child(even) .photo { float: left; margin: 4px 16px 10px 0; }
     & #writing .photo { float: none; margin: 0 0 14px; }
     & .toy { clear: both; }

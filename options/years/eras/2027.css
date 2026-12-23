@@ -18,7 +18,7 @@
   & h1 { margin-bottom: 15vh; } & .tagline { display: none; }
   & .greeting { font-size: clamp(39px, 11.2vw, 76px); line-height: 1.06; letter-spacing: -.022em; margin: 0 0 .62em; max-width: 9.5em; text-wrap: balance; }
   & #contact h2, & .secret { display: none; } & .ask { max-width: 27em; margin-bottom: .7em; }
-  & .email { margin: 0 0 .15em; } & .email a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); } & .places { display: flex; flex-wrap: wrap; gap: 0 1.1em; } & .places a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .email { margin: 0 0 .15em; } & .email a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); } & .places { display: flex; flex-wrap: wrap; gap: 0 1.1em; } @media (max-width: 430px) { & .places { max-width: 262px; } } & .places a { display: inline-flex; align-items: center; min-height: 44px; }
   & .menu { margin-top: auto; padding-top: 11vh; color: var(--gray); } & .menu .rest { margin: 0; } & .menu ul { display: flex; flex-wrap: wrap; gap: 0 1.1em; } & .menu li:has(a[href="#contact"]) { display: none; } & .menu a, & .menu button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; } & .menu a[aria-expanded="true"] { color: #000; text-decoration: none; }
 
   /* everything else, once you've asked for it */

@@ -542,6 +542,7 @@ const TeX = (() => {
     const rest = el.cloneNode(false);
     rest.removeAttribute('id');
     rest.classList.add('cont');
+    rest._of = el._of || el;
     rest.append(range.extractContents());
     return rest;
   }

@@ -13,7 +13,7 @@
 <link rel="preload" href="fonts/roman10-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/roman12-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.className = 'js';</script>
+<script>document.documentElement.className = innerWidth < 1262 ? 'js' : 'js docked';</script>
 </head>
 <body>
 
@@ -25,7 +25,13 @@
     <li><a href="#abstract"><span class="t">Abstract</span></a></li>
     <li><a href="#introduction"><b>1</b><span class="t">Introduction</span></a></li>
     <li><a href="#main-result"><b>2</b><span class="t">Main result <i>the arXiv paper</i></span></a></li>
-    <li><a href="#apparatus"><b>3</b><span class="t">Apparatus <i>projects, thesis</i></span></a></li>
+    <li><a href="#apparatus"><b>3</b><span class="t">Apparatus</span></a>
+      <ol class="sub">
+        <li><a href="#stabilizer-qec"><b>3.1</b><span class="t">stabilizer-qec</span></a></li>
+        <li><a href="#ft-algorithms"><b>3.2</b><span class="t">ft-algorithms</span></a></li>
+        <li><a href="#thesis"><b>3.3</b><span class="t">Thesis</span></a></li>
+      </ol>
+    </li>
     <li><a href="#negative-results"><b>4</b><span class="t">Negative results <i>Q-Search</i></span></a></li>
     <li><a href="#diet"><b>5</b><span class="t">Diet <i>ketchup</i></span></a></li>
     <li><a href="#field-work"><b>6</b><span class="t">Field work <i>bikes, rings, triathlon</i></span></a></li>
@@ -64,7 +70,7 @@
 <div class="fn" role="note" id="note-0"><p><sup>∗</sup>Corresponding author, and only author. Available from July 2027.</p></div>
 
 <h2 class="abs-head" id="abstract">Abstract</h2>
-<p class="abs">We study a single subject, who is also the author. The subject is a master’s student in computer science at Columbia University, now writing a thesis in Sydney, and works mostly on helping quantum computers remember things. The main results are an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class, joint with Muhammad Imran&nbsp;[<a class="c" href="#ref-1">1</a>]; a decoder checked bit for bit against 27.5&nbsp;million shots of Google’s quantum memory experiments&nbsp;[<a class="c" href="#ref-2">2</a>]; a simulated fault-tolerant computer, tried on numbers up to&nbsp;143&nbsp;[<a class="c" href="#ref-3">3</a>]; and a list of 966 ideas for quantum speedups, none of which survived&nbsp;[<a class="c" href="#ref-4">4</a>]. We also give a formal treatment of ketchup and report on about 6,200 miles of field work by bicycle. The main open problem is a full-time position in quantum computing or AI research from July 2027.</p>
+<p class="abs">We study a single subject, who is also the author. The subject is a master’s student in computer science at Columbia University, now writing a thesis in Sydney, and works mostly on helping quantum computers remember things. The main results are an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class, joint with Muhammad Imran&nbsp;[<a class="c" href="#ref-1">1</a>]; a simulator that agrees with Google, bit for bit, on which error checks lit up in 27.5&nbsp;million shots of Google’s quantum memory experiments&nbsp;[<a class="c" href="#ref-2">2</a>]; a simulated fault-tolerant computer, tried on numbers up to&nbsp;143&nbsp;[<a class="c" href="#ref-3">3</a>]; and a list of 966 ideas for quantum speedups, none of which survived&nbsp;[<a class="c" href="#ref-4">4</a>]. We also give a formal treatment of ketchup (<a class="r" href="#diet">Section&nbsp;5</a>) and report on about 6,200&nbsp;miles of field work by bicycle (<a class="r" href="#field-work">Section&nbsp;6</a>). The main open problem is a full-time position in quantum computing or AI research from July 2027.</p>
 <p class="abs kw"><i>Keywords:</i> quantum error correction, hidden subgroups, spin qubits, negative results, ketchup.</p>
 
 <h2 id="introduction"><span class="no">1</span>Introduction</h2>
@@ -73,7 +79,7 @@
 
 <figure class="fig" id="figure-1" data-place="t">
   <div class="plate" id="patch"><img src="img/figure-1.svg" width="214" height="231" alt="A five by five grid of qubits drawn as circles, with grey and white tiles between them. The middle qubit is filled in black and the two tiles diagonally beside it are marked minus one."></div>
-  <figcaption><span class="lab">Figure 1:</span> <b>Live.</b> A distance-5 surface code. Circles are qubits and tiles are checks; only the white ones notice flips. Flip any qubit, then <a class="r act" id="patch-decode" role="button" tabindex="0">decode</a> or <a class="r act" id="patch-clear" role="button" tabindex="0">start again</a>. <span class="status" id="patch-status">One qubit has been flipped. Two checks have noticed.</span></figcaption>
+  <figcaption><span class="lab">Figure 1:</span> <b>Live.</b> A distance-5 surface code. Circles are qubits. Tiles are checks, and only the white ones notice flips. Flip any qubit, then <a class="r act" id="patch-decode" role="button" tabindex="0">decode</a> or <a class="r act" id="patch-clear" role="button" tabindex="0">start again</a>. <span class="status" id="patch-status">One qubit has been flipped. Two checks have noticed.</span></figcaption>
 </figure>
 
 <p>The author works on decoding, and on what a quantum computer is good for (<a class="r" href="#main-result">Section&nbsp;2</a>), what it costs to run (<a class="r" href="#ft-algorithms">Section&nbsp;3.2</a>), how to read a qubit (<a class="r" href="#thesis">Section&nbsp;3.3</a>), and what quantum computers are not good for, where we have the most data (<a class="r" href="#negative-results">Section&nbsp;4</a>). Our contributions<sup><a class="r fm" href="#note-1" id="mark-1" aria-label="Footnote 1">1</a></sup> follow.</p>
@@ -84,7 +90,7 @@
   <li>Nine hundred and sixty-six negative results (<a class="r" href="#negative-results">Section&nbsp;4</a>).</li>
   <li>To our knowledge, the first complete theory of ketchup (<a class="r" href="#diet">Section&nbsp;5</a>).</li>
 </ul>
-<p>The sample size is one. This limits the generality of our conclusions, which we state anyway. Readers in a hurry are referred to the <a class="u" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">résumé</a> and to <a class="r" href="#future-work">Section&nbsp;10</a>.<sup><a class="r fm" href="#note-2" id="mark-2" aria-label="Footnote 2">2</a></sup></p>
+<p>Readers in a hurry are referred to the <a class="u" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">résumé</a> and to <a class="r" href="#future-work">Section&nbsp;10</a>.<sup><a class="r fm" href="#note-2" id="mark-2" aria-label="Footnote 2">2</a></sup></p>
 <div class="fn" role="note" id="note-2"><p><sup>2</sup>Readers who print things will find that this one prints, on Letter and on A4.</p></div>
 
 <h2 id="main-result"><span class="no">2</span>Main result</h2>
@@ -109,7 +115,7 @@
 <h2 id="apparatus"><span class="no">3</span>Apparatus</h2>
 <h3 id="stabilizer-qec"><span class="no">3.1</span>stabilizer-qec</h3>
 <p class="ni"><a class="u" href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">stabilizer-qec</a>&nbsp;[<a class="c" href="#ref-2">2</a>] is a simulator for error-corrected quantum computers, together with the decoders that clean up after them. It is written in Rust. It covers rotated and XZZX surface codes, IBM’s gross code and lattice surgery, and it decodes by sparse-blossom matching (plain or correlated), BP+OSD or Union-Find. It is running in <a class="r" href="#figure-1">Figure&nbsp;1</a>.</p>
-<p>The instrument was calibrated in two ways. The matching decoder agrees with Stim and PyMatching edge for edge and shot for shot. We then took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments, 27.5&nbsp;million shots in all, and rebuilt each of them. They match bit for bit. Below about 3.2%&nbsp;noise a larger grid protects better; above it, a larger grid is only more places to break.<sup><a class="r fm" href="#note-3" id="mark-3" aria-label="Footnote 3">3</a></sup></p>
+<p>The instrument was calibrated in two ways. Its error models match Stim’s edge for edge, and its matching agrees with PyMatching shot for shot. We then took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments, 27.5&nbsp;million shots in all, and worked out which checks had lit up in each. Google’s own answer is the same, bit for bit. Below about 3.2%&nbsp;noise a larger grid protects better; above it, a larger grid is only more places to break.<sup><a class="r fm" href="#note-3" id="mark-3" aria-label="Footnote 3">3</a></sup></p>
 <div class="fn" role="note" id="note-3"><p><sup>3</sup>Measured with exact matching under phenomenological noise. With Union-Find the threshold is 2.7%.</p></div>
 
 <h3 id="ft-algorithms"><span class="no">3.2</span>ft-algorithms</h3>
@@ -121,15 +127,15 @@
   <figcaption><span class="lab">Figure 3:</span> <b>Live.</b> Shor’s algorithm for <span class="m"><i>N</i> = 35</span> at 0.1%&nbsp;noise: the share of runs that land on a right answer peak, against code distance. <span class="status" id="plot-status">Touch a point to read it.</span></figcaption>
 </figure>
 
-<p>The same machinery reproduces the code distance of&nbsp;25 that Gidney gave for RSA-2048 in 2025, under that paper’s noise projection, and the distance of&nbsp;31 that Lee et&nbsp;al. gave for FeMoco. At the error rates measured here, one RSA-2048 shot would need a distance of 27 to&nbsp;29.</p>
+<p>The same machinery reproduces the code distance of&nbsp;25 that Gidney gave for RSA-2048 in 2025, under that paper’s noise projection, and the distance of&nbsp;31 that Lee et&nbsp;al. gave for FeMoco. Extrapolating from the error rates in our own simulations, one RSA-2048 shot would need a distance of 27 to&nbsp;29.</p>
 
 <h3 id="thesis"><span class="no">3.3</span>Thesis: reading silicon qubits</h3>
 <p class="ni">Before a silicon qubit can be used it has to be found. This means staring at grainy pictures, called <em>charge-stability maps</em>, and counting the stripes in them, one per electron. People do this by hand. The author’s thesis is about teaching a neural network to do the staring. It is being written at Diraq and UNSW Sydney, supervised by Dr.&nbsp;Nard Dumoulin Stuyck with Dr.&nbsp;Henry Yuen of Columbia, and it continues work by Vallabhapurapu et&nbsp;al.&nbsp;[<a class="c" href="#ref-5">5</a>].</p>
 <p>The network in <a class="r" href="#figure-4">Figure&nbsp;4</a> is the author’s small copy of theirs, trained on synthetic maps only. On 2,000 synthetic maps that it had never seen, it counts the lines exactly 99.65% of the time. An old-fashioned line counter, after tuning, gets 75.4%.</p>
 
 <figure class="fig" id="figure-4" data-place="t">
-  <div class="plate" id="map"><img src="img/figure-4.svg" width="236" height="237" alt="A grainy grey square with several dark, nearly vertical lines that fade toward the top."></div>
-  <figcaption><span class="lab">Figure 4:</span> <b>Live.</b> Synthetic charge-stability map. Each dark line is one electron. Count them, then <a class="r act" id="map-count" role="button" tabindex="0">ask the network</a> (a small copy of&nbsp;[<a class="c" href="#ref-5">5</a>]) or <a class="r act" id="map-next" role="button" tabindex="0">fetch another map</a>. <span class="status" id="map-status">An old-fashioned line counter will be asked too. Score after no maps: 0&nbsp;to&nbsp;0.</span></figcaption>
+  <div class="plate" id="map"><img src="img/figure-4.svg" width="236" height="237" alt="A grainy grey square with four dark upright lines. Thin branches join their upper ends."></div>
+  <figcaption><span class="lab">Figure 4:</span> <b>Live.</b> Synthetic charge-stability map. Each upright line is one electron. The branches on top are not, and neither is a line that crosses the whole picture. Count the electrons, then <a class="r act" id="map-count" role="button" tabindex="0">ask the network</a> (a small copy of&nbsp;[<a class="c" href="#ref-5">5</a>]) or <a class="r act" id="map-next" role="button" tabindex="0">fetch another map</a>. <span class="status" id="map-status">An old-fashioned line counter will be asked too. Score after no maps: 0&nbsp;to&nbsp;0.</span></figcaption>
 </figure>
 
 <h2 id="negative-results"><span class="no">4</span>Negative results</h2>
@@ -188,7 +194,7 @@
       <tr><td>Cheese or pepperoni pizza</td><td>Every school lunch</td><td>See <a class="r" href="#lemma-4">Lemma&nbsp;4</a></td></tr>
       <tr><td>Sour Patch Kids and Nutella bagels</td><td>Two cross-continental bicycle tours</td><td>Arrived, twice</td></tr>
       <tr><td>“a bowl of triple steak with no other ingredients”</td><td>Standing order</td><td>Superseded (<a class="r" href="#figure-6">Figure&nbsp;6</a>)</td></tr>
-      <tr><td>Everything</td><td>4,000 to 8,000 calories a day, in training</td><td>“there were no leftovers”</td></tr>
+      <tr><td>Everything</td><td>4,000 to 8,000 calories a day, in training</td><td>“I became a vacuum. Especially of pizza.”</td></tr>
       <tr><td>Steak, as a food challenge</td><td>One sitting</td><td>“They’d never seen anyone eat the steak this fast”&nbsp;[<a class="c" href="#ref-8">8</a>]</td></tr>
       <tr><td>A second food challenge</td><td>One sitting</td><td>“Stomach has never felt worse”&nbsp;[<a class="c" href="#ref-8">8</a>]</td></tr>
       <tr><td>Dry oat bran</td><td>“everywhere I go”</td><td>“I stand by it”</td></tr>
@@ -263,21 +269,21 @@
 <div class="fn" role="note" id="note-6"><p><sup>6</sup>It can be done.</p></div>
 
 <h2 id="appointments"><span class="no">8</span>Prior appointments</h2>
-<p class="ni">Paid positions are listed in <a class="r" href="#table-5">Table&nbsp;5</a> and research positions in <a class="r" href="#table-6">Table&nbsp;6</a>. The author has been a teaching assistant for Introduction to Quantum Computing at Columbia, and for Parallel and Concurrent Programming and Reverse Engineering and Malware Analysis at WashU. The author also ran Columbia’s quantum algorithms reading group, which got through all 33 chapters of Andrew Childs’ notes.</p>
-<figure class="tab wide" id="table-5" data-place="t">
+<p class="ni">Paid positions are listed in <a class="r" href="#table-5">Table&nbsp;5</a> and research positions in <a class="r" href="#table-6">Table&nbsp;6</a>. The author has been a teaching assistant for one course at Columbia, <em>Introduction to Quantum Computing</em>, and for two at WashU, <em>Parallel &amp; Concurrent Programming</em> and <em>Reverse Engineering &amp; Malware Analysis</em>. The author also ran Columbia’s quantum algorithms reading group, which got through all 33 chapters of Andrew Childs’ notes.</p>
+<figure class="tab wide" id="table-5" data-place="h">
   <table class="bt when">
     <thead><tr><th scope="col">Dates</th><th scope="col">Company</th><th scope="col">Work</th></tr></thead>
     <tbody>
-      <tr><td>May–Aug 2026</td><td>Smack Technologies</td><td>Physics and sensor simulation underneath AI pipelines. Made corpus generation 64 times faster, with one shortcut’s error bounded at 0.55%.</td></tr>
-      <tr><td>May–Jul 2024</td><td>Highnote</td><td>Security monitoring for a company that issues payment cards. Over a terabyte of logs a day, more than 100 alarms.</td></tr>
-      <tr><td>May–Jul 2023</td><td>Mindtrip</td><td>Internal tools for an AI travel startup. They saved about 250 engineering hours a month.</td></tr>
-      <tr><td>May–Jul 2020</td><td>Bugcrowd</td><td>Read bug reports from hackers all over the world and worked out which ones were real.</td></tr>
-      <tr><td>Jan–Jul 2020</td><td>Sparkiverse</td><td>Taught children to program, at first in a room and then in Minecraft.</td></tr>
+      <tr><td>May–Aug 2026</td><td>Smack Technologies</td><td><i>AI intern.</i> Physics and sensor simulation underneath AI pipelines. Made corpus generation 64 times faster, with one shortcut’s error bounded at 0.55%.</td></tr>
+      <tr><td>May–Jul 2024</td><td>Highnote</td><td><i>Cybersecurity engineer intern.</i> Security monitoring for a company that issues payment cards. Over a terabyte of logs a day, watched by more than 100 detection rules.</td></tr>
+      <tr><td>May–Jul 2023</td><td>Mindtrip</td><td><i>Software engineer intern.</i> Internal tools for an AI travel startup. They saved about 250 engineering hours a month.</td></tr>
+      <tr><td>May–Jul 2020</td><td>Bugcrowd</td><td><i>Associate application security engineer.</i> Read bug reports from hackers all over the world and worked out which ones were real.</td></tr>
+      <tr><td>Jan–Jul 2020</td><td>Sparkiverse</td><td><i>Programming instructor.</i> Taught children to program, at first in a room and then in Minecraft.</td></tr>
     </tbody>
   </table>
   <figcaption><span class="lab">Table 5:</span> Paid positions.</figcaption>
 </figure>
-<figure class="tab wide" id="table-6" data-place="t">
+<figure class="tab wide" id="table-6" data-place="h">
   <table class="bt when">
     <thead><tr><th scope="col">Dates</th><th scope="col">Laboratory</th><th scope="col">Work</th></tr></thead>
     <tbody>
@@ -293,7 +299,7 @@
 </figure>
 
 <h2 id="limitations"><span class="no">9</span>Limitations</h2>
-<p class="ni">The sample size is one, and the sample was not random. There was no control group, since withholding ketchup would have been unethical. The subject is also the author; we disclose the conflict and proceed. <a class="r" href="#diet">Section&nbsp;5</a> lies outside “my areas of mediocre expertise, computer science, math, and physics”&nbsp;[<a class="c" href="#ref-9">9</a>]. That the results generalize rests on a single remark: “I eat, sleep, and scroll just like any other human”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
+<p class="ni">There was no control group, since withholding ketchup would have been unethical. The subject is also the author; we disclose the conflict and proceed. <a class="r" href="#diet">Section&nbsp;5</a> lies outside “my areas of mediocre expertise, computer science, math, and physics”&nbsp;[<a class="c" href="#ref-9">9</a>]. That the results generalize rests on a single remark: “I eat, sleep, and scroll just like any other human”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
 <p>Finally, the subject does not hold still. “You are a new person every single second (this is my official position on anything I’ve said in the past)”&nbsp;[<a class="c" href="#ref-9">9</a>]. The person studied in this paper is therefore no longer available. A close successor is; see <a class="r" href="#future-work">Section&nbsp;10</a>.</p>
 
 <h2 id="future-work"><span class="no">10</span>Future work</h2>
@@ -311,11 +317,11 @@
 </table>
 <p>Correspondence concerning the Minnesota Vikings, Lego, Harry Potter or Formula&nbsp;1 is read with the same care.</p>
 
-<p class="run"><b>Acknowledgments.</b> We thank Muhammad Imran, who is responsible for half of <a class="r" href="#main-result">Section&nbsp;2</a> and none of <a class="r" href="#diet">Section&nbsp;5</a>. Nard Dumoulin Stuyck and Henry Yuen supervise the thesis and were not consulted about ketchup. We also thank “my eleven loyal subscribers”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
+<p class="run"><b>Acknowledgments.</b> We thank Muhammad Imran, who shares the credit for <a class="r" href="#main-result">Section&nbsp;2</a> and none of the blame for <a class="r" href="#diet">Section&nbsp;5</a>. Nard Dumoulin Stuyck and Henry Yuen supervise the thesis and were not consulted about ketchup. We also thank “my eleven loyal subscribers”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
 <p class="run"><b>Funding.</b> This work was supported by “a student’s salary ($0)”&nbsp;[<a class="c" href="#ref-9">9</a>].</p>
 <p class="run"><b>Competing interests.</b> The author stands to benefit from a favorable reading of this paper.</p>
 <p class="run"><b>Consent.</b> The subject consented, in writing and at length [<a class="c" href="#ref-7">7</a>, <a class="c" href="#ref-8">8</a>, <a class="c" href="#ref-9">9</a>].</p>
-<p class="run"><b>Data availability.</b> The code for <a class="r" href="#apparatus">Sections&nbsp;3</a> and&nbsp;<a class="r" href="#negative-results">4</a> is public&nbsp;[<a class="c" href="#ref-2">2</a>, <a class="c" href="#ref-3">3</a>, <a class="c" href="#ref-4">4</a>]. The data behind <a class="r" href="#lemma-4">Lemma&nbsp;4</a> are not: “I wish I had receipts for this”&nbsp;[<a class="c" href="#ref-7">7</a>].</p>
+<p class="run"><b>Data availability.</b> The code behind [<a class="c" href="#ref-2">2</a>, <a class="c" href="#ref-3">3</a>, <a class="c" href="#ref-4">4</a>, <a class="c" href="#ref-6">6</a>, <a class="c" href="#ref-10">10</a>, <a class="c" href="#ref-11">11</a>] is public. The data behind <a class="r" href="#lemma-4">Lemma&nbsp;4</a> are not: “I wish I had receipts for this”&nbsp;[<a class="c" href="#ref-7">7</a>].</p>
 <p class="run"><b>Obligations of the reader.</b> “You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await”&nbsp;[<a class="c" href="#ref-7">7</a>].</p>
 
 <h2 class="star" id="history">Submission history</h2>
@@ -427,7 +433,7 @@
 </main>
 
 <div id="bar"><span class="now" aria-hidden="true">Jasper Sands: a case study</span><button type="button" id="contents-button" aria-expanded="false" aria-controls="outline"><span>Contents</span></button></div>
-<div id="card" role="dialog" aria-label="Preview" hidden></div>
+<div id="card" role="dialog" aria-label="Preview" tabindex="-1" hidden></div>
 
 <script src="hyphen.js" defer></script>
 <script src="tex.js" defer></script>
@@ -435,6 +441,6 @@
 <script src="qec/sessions.js" defer></script>
 <script src="figures.js" defer></script>
 <script src="main.js" defer></script>
-<script src="../back.js" data-n="12" data-off="40"></script>
+<script src="../back.js" data-n="12" data-spot="bottom right" data-off="50" data-wide="top right"></script>
 </body>
 </html>

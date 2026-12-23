@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, home = document.title;
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(r => setTimeout(r, ms));
   const wall = document.querySelector('.wall'), hi = wall.querySelector('.hi'), items = all('.wall > li:not(.hi)'), views = $('views'), bar = document.querySelector('.tabs'), tabs = all('[data-f]', bar);
+  const frame = document.querySelector('meta[name=theme-color]'), yellow = frame.content;      // the phone browser's own bar takes the colour of whatever is open
   const view = id => { const v = id && $(id); return v && v.classList.contains('view') ? v : null; }, tile = id => $('t-' + id);
   let now = null, filter = '';
 
@@ -70,33 +71,35 @@
   const loaded = v => { const m = v.id !== 'film' && v.querySelector('figure img'); return m && !m.complete ? Promise.race([m.decode().catch(() => {}), wait(300)]) : null; };
   function swap(v) {
     if (now) { const c = now.querySelector('canvas'); if (c && toys.has(c)) toy(c).stop(); if (now.id === 'film') film.stop(); now.classList.remove('on'); }
-    now = v; views.classList.toggle('on', !!v); $('wall').inert = bar.inert = !!v; root.style.overflow = v ? 'hidden' : ''; if (kit) pause(!!v);
+    now = v; views.classList.toggle('on', !!v); $('wall').inert = bar.inert = !!v; root.style.overflow = v ? 'hidden' : ''; frame.content = v ? v.style.getPropertyValue('--c') : yellow; if (kit) pause(!!v);
     if (!v) { document.title = home; return; }
     eager(v); v.classList.add('on'); v.scrollTop = 0; for (const p of ['--c', '--i', '--ar']) views.style.setProperty(p, v.style.getPropertyValue(p));
     if (v.scrollHeight > v.clientHeight + 2 && !v.querySelector('a, button')) v.tabIndex = 0; else v.removeAttribute('tabindex');
     document.title = v.dataset.name; const c = v.querySelector('canvas'); if (c && kit) start(c); if (v.id === 'film') film.start();
   }
   let marked = [], last = null; const mark = pairs => { marked.forEach(([el]) => { el.style.viewTransitionName = ''; }); marked = pairs.filter(([el]) => el); marked.forEach(([el, name]) => { el.style.viewTransitionName = name; }); };
-  function show(id, way = 1) {
+  function show(id, way = 1, still = false) {
     const v = view(id); if (v === now) return;
     const from = now, a = tile((v || from).id), li = a.parentElement, flies = !li.hidden, big = w => w.classList.contains('flat') ? w : w.querySelector('figure'), words = w => w.classList.contains('flat') ? [a.querySelector('.in b'), w.querySelector('h2')] : [];
     if (!v && flies) { const r = li.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) { root.style.overflow = ''; li.scrollIntoView({ block: 'center', behavior: 'instant' }); } }
     const change = () => { swap(v); if (v) v.querySelector('h2').focus({ preventScroll: true }); else (flies ? a : tabs.find(t => t.dataset.f === filter)).focus({ preventScroll: true }); };
-    if (calm.matches || !document.startViewTransition || !(from && v) && !flies) { mark([]); change(); return; }
+    if (still || calm.matches || !document.startViewTransition || !(from && v) && !flies) { mark([]); change(); return; }
     const [b, h] = words(v || from), onWall = [[a, 'pic'], [b, 'head']], open = w => [[big(w), 'pic'], [h, 'head']];
     mark(from && v ? [[from, 'page']] : v ? onWall : open(from)); root.style.setProperty('--go', way);
     const t = document.startViewTransition(async () => { mark([]); change(); mark(from && v ? [[v, 'page']] : v ? open(v) : onWall); if (v) await loaded(v); }), hush = () => {};
     last = t; t.ready.catch(hush); t.updateCallbackDone.catch(hush); t.finished.catch(hush).finally(() => { if (last === t) mark([]); });
   }
-  const read = () => show(view(location.hash.slice(1)) ? location.hash.slice(1) : null);
-  addEventListener('hashchange', read);
   const rename = id => { try { history.replaceState(null, '', '#' + id); } catch { location.replace('#' + id); } };
+  /* leaving = on the way back to the wall, whatever the last address was · slid = the phone's own swipe has already moved the page, so don't move it again */
+  let leaving = false, slid = false; const here = () => view(location.hash.slice(1));
+  const read = () => { const v = here(); if (leaving && v) rename('wall'); show(v && !leaving ? v.id : null, 1, slid); leaving = slid = false; };
+  addEventListener('hashchange', read); addEventListener('popstate', e => { slid = !!e.hasUAVisualTransition; if (leaving && here() === now) setTimeout(read); });
   const move = (id, way) => { rename(id); show(id, way); };
   /* a picture opened from the wall closes with "back", so the browser's own back button and this one agree */
   let opened = false, soon = 0; const ahead = e => { const a = e.target.closest('.wall li > a'); return a && view(a.hash.slice(1)); };
   wall.addEventListener('click', e => { if (ahead(e)) opened = true; });
   wall.addEventListener('pointerdown', e => eager(ahead(e))); wall.addEventListener('pointerover', e => { clearTimeout(soon); const v = ahead(e); if (v) soon = setTimeout(eager, 120, v); });
-  function close() { if (opened && history.length > 1) { opened = false; history.back(); } else { rename('wall'); show(null); } }
+  function close() { leaving = opened && history.length > 1; opened = false; if (leaving) history.back(); else { rename('wall'); show(null); } }
   $('close').addEventListener('click', e => { e.preventDefault(); close(); });
   views.addEventListener('click', e => { const a = e.target.closest('.body a[href^="#"]'); if (a) { e.preventDefault(); move(a.hash.slice(1)); } });
   function go(d) { if (now.id === 'film' && film.step(d)) return; const ids = items.filter(i => !i.hidden).map(i => i.firstElementChild.hash.slice(1)), k = ids.indexOf(now.id); move(ids[(k + d + ids.length) % ids.length], d); }

@@ -43,7 +43,7 @@
     return m;
   }
   function newRound() {
-    map = deal(); round++; done = false; paint(map);
+    cancelAnimationFrame(anim); map = deal(); round++; done = false; paint(map);
     ask.textContent = 'How many stripes?'; verdict.textContent = round === 1 ? 'You against the network. It gets the same picture you do.' : awake ? 'The network has its answer. Yours?' : 'Here’s another one.';
     buttons.forEach(b => { b.disabled = false; b.classList.remove('picked'); b.removeAttribute('aria-pressed'); }); next.classList.add('off'); game.classList.remove('done');
     canvas.setAttribute('aria-label', 'A grainy synthetic picture with some faint, nearly vertical stripes');
@@ -83,7 +83,9 @@
   answers.addEventListener('click', e => { const b = e.target.closest('button'); if (b) answer(b); });
   next.addEventListener('click', () => {
     newRound(); buttons[0].focus({ preventScroll: true });
-    const top = canvas.getBoundingClientRect().top; if (top < 0) window.scrollTo({ top: scrollY + top - 40, behavior: reduced.matches ? 'auto' : 'smooth' });
+    // Back to the top of the picture, with the numbers clear of the menu button if the window allows it.
+    const top = canvas.getBoundingClientRect().top, low = buttons.filter(b => !b.hasAttribute('data-reject')).pop().getBoundingClientRect().bottom;
+    if (top < 0) window.scrollTo({ top: scrollY + top - Math.max(8, Math.min(40, innerHeight - 88 - (low - top))), behavior: reduced.matches ? 'auto' : 'smooth' });
   });
 
   /* ---------- fetched on the way here ---------- */

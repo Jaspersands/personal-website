@@ -127,6 +127,10 @@ h1 { font-size: 27.6cqw; line-height: .8; letter-spacing: -.045em; margin-left: 
 h1 span { display: block; }
 .oneliner { margin-top: 26px; font-size: 24px; line-height: 1.2; font-weight: 700; font-variation-settings: "CASL" 1; }
 .say { margin: 10px 0 14px; min-height: 6.2em; }
+@media (max-width: 599px) {                                                   /* the menu button has the last 78px of the bottom right corner */
+  .band .buttons, .snug .say { max-width: calc(100cqw - var(--in) - 86px); }
+  .snug .say { min-height: 7.75em; }
+}
 
 /* ================================================== hello */
 .hello { padding: 0 var(--in) calc(var(--t) * 1.6); scroll-margin-top: calc(var(--t) * 1.85); }        /* the photo sticks out above */

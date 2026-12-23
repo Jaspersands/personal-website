@@ -40,7 +40,7 @@ const Figures = (() => {
   /* ---------------------------------------------------------------- Figure 1: the surface code */
 
   const patch = {
-    host: null, session: null, busy: 0, bit: 0, flipped: new Set(), ring: new Set(), asked: '', lost: false,
+    host: null, session: null, busy: 0, timer: 0, bit: 0, flipped: new Set(), ring: new Set(), asked: '', lost: false,
 
     async start(host) {
       this.host = host;
@@ -60,8 +60,8 @@ const Figures = (() => {
     /** Somebody pressed a button before the decoder had arrived. The picture shows the same qubit flipped, so do it then. */
     later(what) {
       this.asked = what;
-      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
       say('patch', 'The decoder is still on its way.');
+      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
     },
 
     flip(q, quiet) {
@@ -69,19 +69,23 @@ const Figures = (() => {
       this.session.toggle(q, 'X');
       this.flipped.has(q) ? this.flipped.delete(q) : this.flipped.add(q);
       this.ring.clear();
-      if (!quiet) { this.paint(); this.report(); }
+      if (!quiet) { this.report(); this.paint(); }
     },
 
     lit() { return this.session.syndrome().reduce((s, v) => s + (v ? 1 : 0), 0); },
 
+    /** While every check is satisfied the stored bit has a definite value, and the engine knows it. In between, the last one stands. */
     report() {
-      const n = this.flipped.size, m = this.lit();
-      if (!n) { const was = this.bit; this.bit = 0; if (was) this.paint(); return say('patch', was ? 'All checks are satisfied, and the stored bit is right again.' : 'All checks are satisfied.'); }
-      say('patch', `${count(n, 'qubit has', 'qubits have')} been flipped. ${count(m, 'check has', 'checks have')} noticed.`);
+      const n = this.flipped.size, m = this.lit(), was = this.bit;
+      if (!m) this.bit = this.session.decode().logical;
+      if (!n) return say('patch', was ? 'All checks are satisfied, and the stored bit is right again.' : 'All checks are satisfied.');
+      say('patch', `${count(n, 'qubit has', 'qubits have')} been flipped. ${count(m, 'check has', 'checks have')} noticed.`
+        + (m ? '' : ` The stored bit is ${this.bit ? (was ? 'still 1' : 'now 1') : was ? 'right again' : 'still 0'}.`));
     },
 
     clear() {
       if (!this.session) return this.later('clear');
+      clearTimeout(this.timer);
       this.session.clear(); this.flipped.clear(); this.ring.clear(); this.bit = 0; this.busy = 0;
       this.paint();
       say('patch', 'All checks are satisfied.');
@@ -90,33 +94,24 @@ const Figures = (() => {
     decode() {
       if (!this.session) return this.later('decode');
       if (performance.now() < this.busy) return;
-      const lit = this.lit(), before = [...this.flipped];
-      if (!before.length) return say('patch', 'The decoder found nothing to do, and did it.');
-      const { logical, cx, cz } = this.session.decode();
+      if (!this.lit()) return say('patch', this.bit ? 'No check has noticed, so the decoder does nothing. The stored bit is still 1.' : 'The decoder found nothing to do, and did it.');
+      const { logical, cx, cz } = this.session.decode(), was = this.bit;   // the verdict covers everything flipped since the last reset
       const fix = [...cx.keys()].filter(q => cx[q]);
-      const same = fix.length === before.length && fix.every(q => this.flipped.has(q));
-      const was = this.bit, bit = logical ? 1 : 0; // the engine's verdict covers everything flipped since the last reset
+      const same = fix.length === this.flipped.size && fix.every(q => this.flipped.has(q));
       this.ring = new Set(fix);
       this.paint();
       const finish = () => {
-        if (logical) {
-          // what is left over runs from edge to edge, and every check is satisfied
-          fix.forEach(q => this.flipped.has(q) ? this.flipped.delete(q) : this.flipped.add(q));
-          this.session.applyCorrection(cx, cz);
-          this.bit = bit;
-        } else { this.session.clear(); this.flipped.clear(); this.bit = 0; }
+        // what is left over satisfies every check: nothing, a harmless loop, or a chain from edge to edge
+        fix.forEach(q => this.flipped.has(q) ? this.flipped.delete(q) : this.flipped.add(q));
+        this.session.applyCorrection(cx, cz);
+        this.bit = logical;
         this.ring.clear();
         this.paint();
+        say('patch', logical ? (was ? 'All checks are satisfied again. The stored bit is still 1.' : 'The decoder guessed wrong. The stored bit is now 1, and nobody will be told.')
+          : (same ? `The decoder flipped the same ${fix.length === 1 ? 'qubit' : (words[fix.length] || fix.length + '').toLowerCase() + ' qubits'} back.` : 'The decoder blamed the wrong qubits and was right anyway.')
+            + ` The stored bit is ${was ? 'right again' : 'intact'}.`);
       };
-      if (calm() || !fix.length) finish(); else { this.busy = performance.now() + 900; setTimeout(finish, 900); }
-      say('patch', was && logical ? (lit ? 'Those flips have been undone. The stored bit is still wrong from before.' : 'No check has noticed, so the decoder does nothing. The stored bit is still wrong.')
-        : was ? (lit ? 'The decoder guessed wrong a second time, so the stored bit is right again.' : 'No check noticed, and the stored bit is right again.')
-        : logical
-        ? (lit ? `The decoder guessed wrong. The stored bit is now ${bit}, and nobody will be told.`
-          : `No check noticed, so the decoder did nothing. The stored bit is now ${bit}.`)
-        : !lit ? 'No check noticed, and no harm was done. These flips cancel out.'
-        : same ? `The decoder flipped the same ${fix.length === 1 ? 'qubit' : words[fix.length] ? words[fix.length].toLowerCase() + ' qubits' : 'qubits'} back. The stored bit is intact.`
-        : 'The decoder blamed the wrong qubits and was right anyway. The stored bit is intact.');
+      if (calm()) finish(); else { this.busy = performance.now() + 900; this.timer = setTimeout(finish, 900); }
     },
 
     draw() {
@@ -272,9 +267,10 @@ const Figures = (() => {
 
   const plot = {
     host: null, chosen: null,
+    // distance, share of right answers, and the side of the point on which its value has room
     series: [
-      { name: 'cultivated', long: 'cultivated magic states', stroke: '#00f', fill: '#00c', shape: 'disc', data: [[9, .006], [11, .288], [13, .703], [15, .775], [17, .794], [19, .790]] },
-      { name: 'injected', long: 'injected magic states', stroke: '#f00', fill: '#c00', shape: 'square', data: [[9, .003], [11, .222], [13, .549], [15, .607], [17, .612]] }
+      { name: 'cultivated', long: 'cultivated magic states', stroke: '#00f', fill: '#00c', shape: 'disc', data: [[9, .006, 'right'], [11, .288, 'above'], [13, .703, 'above'], [15, .775, 'below'], [17, .794, 'below'], [19, .790, 'below']] },
+      { name: 'injected', long: 'injected magic states', stroke: '#f00', fill: '#c00', shape: 'square', data: [[9, .003, 'right'], [11, .222, 'under'], [13, .549, 'under'], [15, .607, 'below'], [17, .612, 'below']] }
     ],
 
     start(host) { this.host = host; this.draw(); },
@@ -295,7 +291,7 @@ const Figures = (() => {
       }
       labels.append(
         el('text', { x: (L + R) / 2, y: H - 3, 'text-anchor': 'middle', 'font-size': 9.96 }, 'code distance'),
-        el('text', { transform: `translate(8.5 ${(T + B) / 2}) rotate(-90)`, 'text-anchor': 'middle', 'font-size': 9.96 }, 'right answers'));
+        el('text', { transform: `translate(8.5 ${(T + B) / 2}) rotate(-90)`, 'text-anchor': 'middle', 'font-size': 9.96 }, 'share of right answers'));
       const box = el('rect', { x: L, y: T, width: R - L, height: B - T, fill: 'none', stroke: '#000', 'stroke-width': .5 });
       this.guide = el('path', { stroke: '#808080', 'stroke-width': .5, 'stroke-dasharray': '2 2', fill: 'none' });
       const noiseless = el('path', { d: `M${L} ${Y(.79)}H${R}`, stroke: '#000', 'stroke-width': .5, 'stroke-dasharray': '3 3' });
@@ -307,10 +303,10 @@ const Figures = (() => {
       this.points = [];
       for (const s of this.series) {
         svg.append(el('path', { d: 'M' + s.data.map(([d, v]) => `${X(d)} ${Y(v)}`).join('L'), fill: 'none', stroke: s.stroke, 'stroke-width': .6 }));
-        for (const [d, v] of s.data) {
+        for (const [d, v, side] of s.data) {
           const g = el('g', { class: 'dot', role: 'img', 'aria-label': `Distance ${d}, ${s.long}: ${v.toFixed(3)}` }, mark(s.shape, X(d), Y(v), s.fill, s.stroke), el('circle', { class: 'ring', cx: X(d), cy: Y(v), r: 5.4, fill: 'none' }));
           svg.append(g);
-          this.points.push({ g, d, v, s, x: X(d), y: Y(v) });
+          this.points.push({ g, d, v, s, side, x: X(d), y: Y(v) });
         }
       }
       // the legend sits in a box, bottom right, where the data are not
@@ -344,11 +340,11 @@ const Figures = (() => {
       const i = this.points.indexOf(p);
       if (this.chosen === i && !quiet) return;
       this.chosen = i;
-      const { L, B, T, R } = this.scale;
+      const { L, B } = this.scale, w = 25, h = 12.5;
       this.guide.setAttribute('d', `M${L} ${p.y}H${p.x}V${B}`);
-      const left = p.x > (L + R) / 2 + 20, w = 25, x = left ? p.x - w - 5 : p.x + 5, y = Math.max(T + 3, p.y - 17);
+      const [x, y] = { above: [p.x - w - 4, p.y - h - 2], under: [p.x + 5, p.y + 4], below: [p.x - w / 2, p.y + 6], right: [p.x + 7, p.y - 8] }[p.side];
       this.tag.replaceChildren(
-        el('rect', { x, y, width: w, height: 12.5, fill: '#fff', stroke: '#000', 'stroke-width': .5 }),
+        el('rect', { x, y, width: w, height: h, fill: '#fff', stroke: '#000', 'stroke-width': .5 }),
         el('text', { x: x + w / 2, y: y + 9.4, 'text-anchor': 'middle', 'font-size': 8.97 }, p.v.toFixed(3)));
       this.tag.setAttribute('visibility', 'visible');
       if (!quiet) say('plot', `Distance ${p.d}, ${p.s.long}: ${p.v.toFixed(3)}.`);
@@ -373,24 +369,28 @@ const Figures = (() => {
         say('map', 'The network could not be fetched, so this figure is only a picture.');
         throw err;
       }
-      do this.next(true); while (!(this.truth > 1 && this.truth < 6));       // the first one should be worth counting
-      if (this.asked) say('map', this.score('The network has arrived, with a new map.'));
+      this.take(CSMGen.generate(CSMGen.makeRng(462), 'clean'));              // the map in img/figure-4.svg: nothing moves when the figure wakes up
+      if (this.asked) say('map', this.score('The network has arrived.'));
     },
 
     later() {
       this.asked = true;
-      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
       say('map', this.score('The network is still on its way.'));
+      if (this.lost) { this.lost = false; this.start(this.host).catch(() => {}); }
     },
 
-    next(quiet) {
-      if (!this.csm) return this.later();
-      if (this.busy) return;
-      this.current = this.csm.newMap('clean');
-      this.truth = this.current.label.n;
+    take(map) {
+      this.current = map;
+      this.truth = map.label.n;
       this.lines = null;
       this.draw();
-      if (!quiet) say('map', this.score('A new map.'));
+    },
+
+    next() {
+      if (!this.csm) return this.later();
+      if (this.busy) return;
+      this.take(this.csm.newMap('clean'));
+      say('map', this.score('A new map.'));
     },
 
     /** The network's points first, then the old counter's. */

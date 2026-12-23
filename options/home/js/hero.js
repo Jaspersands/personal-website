@@ -23,17 +23,22 @@
   // My name is 23 knots wide and 11 tall, so it always opens on a cloth of at least 27. Phones then zoom in to nine
   // big tiles you can hit with a thumb, tablets to fifteen. Wide windows see the cloth edge to edge, cropped at the
   // top by the window, with the real hem hanging over the white band.
+  let seen = { W: 0, H: 0 };                                                    // a phone's window grows when its bars slide away; the cloth shouldn't
   function measure() {
-    const W = hero.clientWidth, H = window.innerHeight, moon = 0.52;
-    const name = (c, r) => [['JASPER', c, r], ['SANDS', c, r + 6]];
+    const W = hero.clientWidth, moon = 0.52; if (seen.W !== W || W >= 1000) seen = { W, H: window.innerHeight };
+    const H = seen.H, name = (c, r) => [['JASPER', c, r], ['SANDS', c, r + 6]];
+    const zoomed = (vis, d) => { const t = W / 27; return { W, hem: vis, h: vis + W / d * moon, intro: { d: 27, t, ox: 0, oy: vis - W }, play: { d, t: W / d, ox: 0, oy: vis - W }, name: name(2, Math.round(27 - vis / t / 2 - 5.5)) }; };
     if (W < 600) {
-      return { W, hem: W, h: W + W / 9 * moon, intro: { d: 27, t: W / 27, ox: 0, oy: 0 }, play: { d: 9, t: W / 9, ox: 0, oy: 0 }, name: name(2, 8) };
+      // The whole square, if there's room. With its bars showing a phone is hardly taller than it is wide, so there the
+      // window cuts off the top of the cloth, a row at a time, until my name and the line under it are clear of the menu button.
+      const box = hero.querySelector('.band').getBoundingClientRect(), words = hero.querySelector('h1').getBoundingClientRect().bottom - box.top;
+      const most = H - words - (W < 424 ? 127 : 96); let vis = W;
+      if (vis > most) for (vis = W / 9 * 8.5; vis > most && vis > W / 2 + 1;) vis -= W / 9;
+      hero.classList.toggle('snug', vis + words + 173 > H - 72);                // the small print would run under the button, so it's set narrower
+      return zoomed(vis, 9);
     }
     const band = hero.querySelector('.band').offsetHeight;                      // whatever the words need, the blanket gets the rest
-    if (W < 1000) {
-      const vis = Math.min(W, Math.max(W * 0.5, H - band)), t = W / 27;
-      return { W, hem: vis, h: vis + W / 15 * moon, intro: { d: 27, t, ox: 0, oy: vis - W }, play: { d: 15, t: W / 15, ox: 0, oy: vis - W }, name: name(2, Math.round(27 - vis / t / 2 - 5.5)) };
-    }
+    if (W < 1000) return zoomed(Math.min(W, Math.max(W * 0.5, H - band)), 15);
     const room = Math.max(320, H - band);
     let d = 27; while (d < 47 && W / d * 12.45 > room) d += 2;
     const t = W / d, vis = Math.max(room, t * 12.45), L = { d, t, ox: 0, oy: vis - W };
@@ -120,7 +125,7 @@
   });
 
   // The honest way to break it: a line of errors from one side to the other. No tile has an odd number of them.
-  breaker.addEventListener('click', () => { const wait = bringBack(24); if (state === 'name') mendName(); whenFree(() => breakIt(wait)); });
+  breaker.addEventListener('click', () => { const wait = bringBack(10); if (state === 'name') mendName(); whenFree(() => breakIt(wait)); });
   function breakIt(wait) {
     clearTimeout(mendTimer); clearTimeout(ambientTimer); cloth.clear();
     const d = cloth.d, rows = Math.min(d, Math.floor(plan.hem / cloth.t)); let r = d - 1 - Math.floor(rows / (plan.W < 600 ? 3 : 2));

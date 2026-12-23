@@ -73,7 +73,7 @@
       if (location.hash !== '#y' + y) try { location.replace('#y' + y); } catch (e) {}
     }
     document.querySelectorAll('.year').forEach(b => b.setAttribute('aria-current', +b.dataset.year === y));
-    soon(() => neighbours(i));
+    soon(() => neighbors(i));
   }
 
   /* Which part of the page is being read, and how far into it. Only the sections every year has:
@@ -97,7 +97,7 @@
   /* Fetch what the years on either side will need, when nothing else is going on. */
   const soon = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2500 }) : f => setTimeout(f, 700);
   const fetched = new Set();
-  function neighbours(i) {
+  function neighbors(i) {
     for (const k of [i, i + 1, i - 1, i + 2]) {
       const era = eras[years[k]]; if (!era || fetched.has(k)) continue; fetched.add(k);
       (era.fonts || []).forEach(f => document.fonts && document.fonts.load(f).catch(() => {}));

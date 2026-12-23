@@ -75,7 +75,7 @@ a:focus-visible, button:focus-visible, canvas:focus-visible { outline: 3px solid
 img.fig { margin-top: 0; padding-top: .5em; background: #f2f2f2 content-box; }   /* padding, so there is a gap even right under a floating one */
 canvas.fig { touch-action: manipulation; }
 #patch { cursor: pointer; border-radius: 0; }
-#star path { fill: none; stroke: var(--m1); stroke-width: var(--thick, 11); stroke-linejoin: round; mix-blend-mode: multiply; }
+#star path { fill: none; stroke: var(--m1); stroke-width: var(--thick, 11); stroke-linejoin: round; }
 #star path:nth-of-type(2) { stroke: var(--m2); }
 #star path:nth-of-type(3) { stroke: var(--m3); }
 .crosses { font-size: .8em; line-height: 1; color: #0868ae; }
@@ -86,8 +86,8 @@ sup { font-size: .62em; line-height: 0; vertical-align: .58em; letter-spacing: 0
 .stop::before { left: -.1em; }
 .after { color: #666; }
 
-.fig.portrait { float: right; width: 40%; max-width: 11em; margin: .2em 0 0 .7em; padding: 0; }
-@media (min-width: 700px) { .fig, img.fig, .fig.portrait { float: right; width: var(--photo, 44%); max-width: min(15em, 62vh); margin: .3em 0 .7em 1.1em; padding: 0; } }
+.fig.portrait { float: right; width: var(--photo, 40%); max-width: 44%; margin: .2em 0 0 .7em; padding: 0; }
+@media (min-width: 700px) { .fig, img.fig, .fig.portrait { float: right; width: var(--photo, 44%); max-width: min(16em, 62vh); margin: .3em 0 .5em 1.1em; padding: 0; } }
 .beside #s { max-width: none; }
 .beside .fig, .beside img.fig { position: absolute; float: none; max-width: none; margin: 0; }
 

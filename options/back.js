@@ -2,8 +2,8 @@
    It is only for comparing the sites. Moving into one? Delete its script tag and this is gone. */
 (() => {
   'use strict';
-  const tag = document.currentScript || document.querySelector('script[src$="back.js"]'), spot = (matchMedia('(min-width: 1000px)').matches && tag.dataset.wide) || tag.dataset.spot || 'top right', home = tag.getAttribute('src').replace('back.js', 'index.html') + (tag.dataset.n ? '#n' + tag.dataset.n : ''), host = document.createElement('div');
-  const [y, x] = spot.split(' '), off = +tag.dataset.off || 0;   // data-off: pixels to keep clear of a site's own bar
+  const tag = document.currentScript || document.querySelector('script[src$="back.js"]'), wide = matchMedia('(min-width: 1000px)').matches && tag.dataset.wide, spot = wide || tag.dataset.spot || 'top right', home = tag.getAttribute('src').replace('back.js', 'index.html') + (tag.dataset.n ? '#n' + tag.dataset.n : ''), host = document.createElement('div');
+  const [y, x] = spot.split(' '), off = wide ? 0 : +tag.dataset.off || 0;   // data-off: pixels to keep clear of a site's own bar
   host.attachShadow({ mode: 'open' }).innerHTML = `<style>
     :host { all: initial; position: fixed; ${y}: calc(.5rem + ${off}px + env(safe-area-inset-${y})); ${x}: .5rem; z-index: 2147483000; }
     a { box-sizing: border-box; display: grid; place-items: center; width: 46px; height: 46px; background: #fff; border: 3px solid #1b1b24; border-radius: 12px; transition: translate .25s, visibility .25s; }

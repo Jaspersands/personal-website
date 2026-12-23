@@ -21,13 +21,15 @@
     let busy = false;
     s.on(e, 'click', () => {
       if (busy) return; busy = true; e.classList.add('up');
-      const size = parseFloat(getComputedStyle(logo).fontSize), room = size * .5, letter = e.querySelector('i'), E = e.getBoundingClientRect();
-      const left = [...logo.querySelectorAll('.a')], right = [...logo.querySelectorAll('.b, .sands')], seam = left[0].getBoundingClientRect().right;
-      const dx = seam - room / 2 - E.left - size * .02, still = s.still, ms = still ? 0 : 420, hold = 1500;
+      const size = parseFloat(getComputedStyle(logo).fontSize), letter = e.querySelector('i'), still = s.still, ms = still ? 0 : 420, hold = 1500;
+      const left = [...logo.querySelectorAll('.a')], right = [...logo.querySelectorAll('.b, .sands')];
+      /* where the e would sit if it had never left: the boxes minus their paddings, and the logo's own letter-spacing */
+      letter.style.transform = 'none'; const P = left[0].getBoundingClientRect(), L = letter.getBoundingClientRect(); letter.style.transform = '';
+      const room = L.width - size * (.2 + .062), dx = P.right - size * .12 - room / 2 - L.left - size * .1, dy = P.top + size * .06 - L.top - size * .1;
       const go = (els, to) => els.map(x => x.animate([{ transform: 'none' }, { transform: to }], { duration: ms, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' }));
       const A = go(left, `translateX(${-room / 2}px)`), B = go(right, `translateX(${room / 2}px)`);
-      const home = 'translate(-.1em,.16em) rotate(74deg)', put = `translate(${dx}px,${size * .005}px) rotate(0deg)`;
-      const C = letter.animate(still ? [{ transform: put }, { transform: put }] : [{ transform: home }, { transform: `translate(${dx * .55}px,${-size * .75}px) rotate(20deg)`, offset: .55 }, { transform: put }], { duration: still ? 1 : 620, easing: 'ease-in-out', fill: 'forwards' });
+      const home = 'translate(-.1em,.16em) rotate(74deg)', put = `translate(${dx}px,${dy}px) rotate(0deg)`;
+      const C = letter.animate(still ? [{ transform: put }, { transform: put }] : [{ transform: home }, { transform: `translate(${dx * .55}px,${dy - size * .75}px) rotate(20deg)`, offset: .55 }, { transform: put }], { duration: still ? 1 : 620, easing: 'ease-in-out', fill: 'forwards' });
       s.after(620 + hold, () => { [...A, ...B].forEach(a => { a.reverse(); }); C.reverse(); s.after(380, () => e.classList.remove('up')); s.after(700, () => { [...A, ...B, C].forEach(a => a.cancel()); busy = false; }); });
     });
 
@@ -56,7 +58,7 @@
     for (const st of $$('.status')) { const mo = new MutationObserver(() => flash(st)); mo.observe(st, { childList: true, characterData: true, subtree: true }); s.undo(() => { mo.disconnect(); st.classList.remove('faded', 'now'); }); }
 
     /* ------------------------------ the cloud */
-    const tags = [['qubits', 5, 'idea'], ['pizza', 2, 'writing'], ['error correction', 4, 'idea'], ['Rust', 2, 'projects'], ['ketchup', 3, 'writing'], ['Shor’s algorithm', 3, 'projects'], ['bicycles', 4, 'outside'], ['bacteria', 1, 'projects'], ['nilpotent groups', 3, 'paper'], ['Sydney', 2, 'thesis'], ['ankles', 1, 'outside'], ['silicon', 3, 'thesis'], ['Sour Patch Kids', 2, 'outside'], ['Lego', 1, 'outside'], ['hire me', 5, 'contact'], ['footnotes', 1, 'writing'], ['ducks', 2, 'projects']];
+    const tags = [['qubits', 5, 'idea'], ['pizza', 2, 'writing'], ['ducks', 2, 'projects'], ['error correction', 4, 'idea'], ['Rust', 2, 'projects'], ['ketchup', 3, 'writing'], ['Shor’s algorithm', 3, 'projects'], ['bicycles', 4, 'outside'], ['bacteria', 1, 'projects'], ['nilpotent groups', 3, 'paper'], ['Sydney', 2, 'thesis'], ['ankles', 1, 'outside'], ['silicon', 3, 'thesis'], ['Sour Patch Kids', 2, 'outside'], ['Lego', 1, 'outside'], ['hire me', 5, 'contact'], ['footnotes', 1, 'writing']];
     add(`<div class="cloud"><h2>Popular tags</h2><p>${tags.map(([t, n, to]) => `<a class="t${n}" href="#${to}">${t}</a>`).join(' ')}</p></div>`, $('#fun'), 'before');
 
     add('<p>jaspr is still in beta. Funding to date: “a student’s salary ($0)”.</p>', $('#foot'));

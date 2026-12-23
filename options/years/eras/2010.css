@@ -181,6 +181,11 @@
     & #outside { padding: 34px 30px 20px; } & #outside .body { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; align-items: start; } & #outside .item { margin: 26px 0 0; padding: 20px 24px 12px; } & #outside .photo { max-width: 330px; margin-top: -44px; } & #outside h2 { margin-bottom: 34px; }
     & #contact { padding: 50px 58px 34px; } & .post { width: 128px; height: 154px; margin: -10px -12px 10px 24px; } & #contact .ask { font-size: 20px; }
   }
+  @media (min-width: 760px) and (max-width: 1000px) { & #idea { padding: 34px 44px 30px; } & #idea .body { grid-template-columns: 1fr; gap: 16px; } & #idea #patch { width: 440px; margin: 0 auto; } }
+  & p, & li { text-wrap: pretty; } & figcaption, & .pull p, & .last { text-wrap: balance; }
+  /* phones: no chip, tag or word left alone on a line */
+  @media (max-width: 759px) { & #projects .item .links a { padding: 0 10px; } }
+  @media (max-width: 379px) { & #projects .item .links { gap: 7px; } & #projects .item .links a { padding: 0 7px; } }
   @media (prefers-reduced-motion: reduce) { & *, & *::before, & *::after { animation: none !important; transition: none !important; } }
 }
 

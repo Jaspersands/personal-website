@@ -37,7 +37,7 @@
       <div class="side"><h3>Archives</h3><ul class="archives"></ul></div>
       <div class="side ads"><h3>Ads by me</h3><div>
         <p><a href="#idea">Free qubits</a>25 in stock. You break them, I fix them.</p>
-        <p><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Numbers factored</a>Up to 143. Bigger ones by appointment.<i>ft.jaspersands.com</i></p>
+        <p><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Need 143 factored?</a>Pretend quantum computer available. So is long division.<i>ft.jaspersands.com</i></p>
         <p><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">966 ideas, one price</a>Tested. Confirmed not to work.<i>qsearch.jaspersands.com</i></p>
         <p><a href="#contact">Gymnast seeks desk job</a>Some quantum computing. Available July 2027.</p></div></div>
       <div class="side"><h3>Blogroll</h3><ul>
@@ -46,7 +46,7 @@
         <li><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft-algorithms</a></li>
         <li><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Q-Search</a></li>
         <li><a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a></li></ul></div>
-      <div class="side"><h3>Photo album</h3><div class="album">${[['bike', 'outside', 'A loaded bicycle in the mountains'], ['ketchup', 'writing', 'A small boy and a plate of ketchup'], ['rings', 'outside', 'Still rings'], ['laptop', 'fun', 'A small boy at a big laptop'], ['oceanside', 'outside', 'A triathlon finish'], ['sourpatch', 'outside', 'A hug for a giant candy statue']].map(([n, to, alt]) => `<a href="#${to}"><img src="img/${n}.jpg" loading="lazy" width="90" height="90" alt="${alt}"></a>`).join('')}</div></div>
+      <div class="side"><h3>Photo album</h3><div class="album">${[['bike', 'outside', 'A loaded bicycle in the mountains'], ['ketchup', 'writing', 'A small child and a plate of ketchup'], ['rings', 'outside', 'Still rings'], ['laptop', 'fun', 'A small child at a big laptop'], ['oceanside', 'outside', 'A triathlon finish'], ['sourpatch', 'outside', 'A hug for a giant candy statue']].map(([n, to, alt]) => `<a href="#${to}"><img src="img/${n}.jpg" loading="lazy" width="90" height="90" alt="${alt}"></a>`).join('')}</div></div>
       <div class="side poll"><h3>Poll</h3><p>What’s for lunch?</p><div class="skin-box"><button type="button">Cheese pizza</button><button type="button">Pepperoni pizza</button><button type="button">Something else</button></div><p role="status" class="out"></p></div>
       <div class="side quiz"><h3>Quiz</h3><p>Which qubit are you? Pick one.</p><div class="skin-box"><button type="button">0</button><button type="button">1</button></div><p role="status" class="out"></p></div>
       <div class="side quote"><h3>Quote of the day</h3><p class="q"></p><p><button type="button" class="plain">Another day, please</button></p></div>

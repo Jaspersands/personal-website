@@ -220,11 +220,11 @@
           <div><dt>Length</dt><dd>27.5 million shots</dd></div>
           <div><dt>Maximum grade</dt><dd>3.2%</dd></div>
         </dl>
-        <p>A checkered plain, kept this way on purpose. The corners are qubits, which make mistakes constantly. The tiles are checks. A tile can tell that something next to it changed. It can’t tell what.</p>
+        <p>A checkered plain, kept this way on purpose. The corners are qubits, which make mistakes constantly. The tiles are checks. A tile notices when one of its corners flips. It can’t tell which one.</p>
         <p>Walk a hiker in from the west and watch what the tiles notice. Then call the ranger, who sees only the lit tiles and has to work out the rest.</p>
         <div class="toy" id="patch"></div>
-        <p>The ranger is the decoder from <b>stabilizer-qec</b>, running in this page. Jasper wrote it in Rust, along with the simulator around it. To check both, they took the raw measurements from Google’s Willow and Sycamore memory experiments, all 27.5 million shots, and rebuilt every one. It matches bit for bit.</p>
-        <p>Below about 3.2% noise, a bigger field protects you better. Above it, a bigger field is just more places to break.</p>
+        <p>The ranger is the decoder from <b>stabilizer-qec</b>, running in this page. Jasper wrote it in Rust, along with the simulator around it. To check both, they took the raw measurements from 550 of Google’s Willow and Sycamore memory experiments, 27.5 million shots, and rebuilt every one. It matches bit for bit.</p>
+        <p>In a simple model of the noise the line is at about 3.2%. Below it, a bigger field protects you better. Above it, a bigger field is just more places to break.</p>
         <figure class="profile" data-trail="surface-code-flats"></figure>
         <ul class="links">
           <li><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">The simulator</a></li>
@@ -245,12 +245,12 @@
           <div><dt>Length</dt><dd>316 experiments</dd></div>
         </dl>
         <figure class="profile" data-trail="shors-pass"></figure>
-        <p>The pass goes between two hills, Eleven and Thirteen. It is 143 m high, which is 11 × 13, and also the biggest number factored here so far.</p>
-        <p>A quantum computer has to run an algorithm and fix its own mistakes at the same time. For <b>ft-algorithms</b>, Jasper ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and sent Shor’s algorithm across it one fault at a time. The same machine runs phase estimation for three small molecules: H₂, HeH⁺ and LiH.</p>
+        <p>The pass goes between two hills, Eleven and Thirteen. It is 143 m high, which is 11 × 13, and also the biggest number sent across here so far.</p>
+        <p>A quantum computer has to run an algorithm and fix its own mistakes at the same time. For <b>ft-algorithms</b>, Jasper ran 316 simulated experiments to learn how often the basic operations fail, built a pretend machine out of those numbers, and sent Shor’s algorithm across it one fault at a time. The same machine runs phase estimation for three small molecules: H₂, HeH⁺ and LiH.</p>
         <figure class="chart" id="odds">
           <figcaption><b>Odds of getting over.</b> Share of runs that land on a right answer when factoring 35, at 0.1% noise. A larger code distance means more protection.</figcaption>
         </figure>
-        <p>It also reproduces a published estimate. Gidney’s 2025 paper needs code distance 25 to break a 2,048-bit key, under that paper’s noise projection. So does this. With the noise actually measured, one shot needs distance 27 to 29.</p>
+        <p>It also reproduces a published estimate. Gidney’s 2025 paper needs code distance 25 to break a 2,048-bit key, under that paper’s noise projection. So does this. With the error rates measured in those simulations, one shot would need distance 27 to 29.</p>
         <ul class="links">
           <li><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Project site</a></li>
           <li><a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code on GitHub</a></li>
@@ -761,7 +761,7 @@
         <li><a href="#shors-pass"><b>Shor’s Pass</b> <span>ft-algorithms, Shor’s algorithm on a faulty machine</span></a> <i>E4</i></li>
         <li><a href="#q-search-junction"><b>Q-Search Junction</b> <span>Q-Search, 966 ideas that did not work</span></a> <i>E3</i></li>
         <li><a href="#quantum-dot-overlook"><b>Quantum Dot Overlook</b> <span>The thesis: reading silicon qubits</span></a> <i>C4</i></li>
-        <li><a href="#duck-pond"><b>Duck Pond</b> <span>WhatTheDuck, a winner at iQuHACK 2026</span></a> <i>D4</i></li>
+        <li><a href="#duck-pond"><b>Duck Pond</b> <span>WhatTheDuck, a challenge winner at iQuHACK 2026</span></a> <i>D4</i></li>
         <li><a href="#compression-canyon"><b>Compression Canyon</b> <span>Lossless compression with language models</span></a> <i>G4</i></li>
         <li><a href="#adiabatic-shortcut"><b>Adiabatic Shortcut</b> <span>A noise-aware adiabatic ansatz</span></a> <i>C2</i></li>
         <li><a href="#hyperbolic-basin"><b>Hyperbolic Basin</b> <span>HyperAMR, bacterial DNA in hyperbolic space</span></a> <i>H1</i></li>
@@ -884,7 +884,7 @@
     <h2 id="todo-h">Things to do</h2>
     <div>
       <h3>Walk on a quantum computer</h3>
-      <p>stabilizer-qec simulates error-corrected quantum computers and decodes what went wrong in them. It has rebuilt every one of Google’s Willow and Sycamore memory experiments, 27.5 million shots, bit for bit.</p>
+      <p>stabilizer-qec simulates error-corrected quantum computers and decodes what went wrong in them. It has rebuilt 550 of Google’s Willow and Sycamore memory experiments, 27.5 million shots, bit for bit.</p>
       <p><a class="to-map" href="#surface-code-flats"><svg class="icon" aria-hidden="true"><use href="#i-tiles"/></svg>Surface Code Flats</a> <a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">qcompiler.jaspersands.com</a><br><a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener" aria-label="Code for stabilizer-qec">Code</a></p>
     </div>
     <div>
@@ -929,7 +929,7 @@
       <h2>Safety around qubits</h2>
       <div class="two">
         <p><b>Keep your distance.</b> Qubits make mistakes constantly, and you can’t check on one, because looking at it ruins it.</p>
-        <p><b>Stay in a group.</b> One good qubit is spread over a whole grid of mediocre ones, with little checks between the neighbors. A check can tell that something nearby changed. It can’t tell what.</p>
+        <p><b>Stay in a group.</b> One good qubit is spread over a whole grid of mediocre ones, with little checks between the neighbors. A check notices when one of its neighbors flips. It can’t tell which one.</p>
         <p><b>If the checks light up,</b> stay calm and work out what must have happened. That’s called decoding. Guess right and nobody ever knows there was a problem. Guess wrong and you’ve broken the thing you were protecting.</p>
         <p><b>Cosmic rays.</b> “SEUs (stray cosmic rays flipping computer bits, funniest part of our universe).” Stay indoors if you are a computer.</p>
       </div>
@@ -998,7 +998,7 @@
       <h3><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></h3>
       <p class="sub">For people who want to learn a little too much about me</p>
       <p class="fine">17 September 2026</p>
-      <p>How Jasper went from eating almost nothing to eating everything. The food and water on the map come from here.</p>
+      <p>How Jasper went from eating almost nothing to eating everything, and what happened after that. The food and water on the map come from here.</p>
     </article>
     <article>
       <h3><a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></h3>

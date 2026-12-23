@@ -39,7 +39,7 @@
 
   function layout(next = shapeOf(root.clientWidth, innerHeight), afresh = false) {
     closeCard();
-    const anchor = topmost();
+    const from = keepPlace();
     const same = !afresh && shape.sheets && next.sheets;
     if (afresh) TeX.forget();
     shape = next;
@@ -54,7 +54,8 @@
       afterLayout();
     }
     root.classList.add('ready');
-    if (anchor) anchor.el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    width = root.clientWidth;
+    if (from) returnTo(from);
     spy();
   }
 
@@ -184,7 +185,7 @@
 
   /** Leave room for the longest thing each caption can say, so that nothing below it ever moves. */
   const LONGEST = {
-    patch: 'The decoder blamed the wrong qubits and was right anyway. The stored bit is intact.',
+    patch: 'The decoder blamed the wrong qubits and was right anyway. The stored bit is right again.',
     stars: 'For <span class="m"><i>p</i> = 101</span>, two copies replace 101. Nothing is gained.',
     plot: 'Distance 15, cultivated magic states: 0.775.',
     map: 'The network says 4, the old counter 7. There are 4. Score after 12 maps: 11 to 7.'
@@ -273,7 +274,7 @@
       box.append(p);
     } else if (target.matches('.fn')) { copy.classList.remove('js-fn', 'fn'); box.append(...copy.childNodes); }
     else { copy.classList.remove('here'); box.append(copy); }
-    box._picture = target.matches('figure');
+    box._kind = target.matches('.wide') ? 'wide' : target.matches('figure') ? 'pic' : '';
     return box;
   }
 
@@ -282,31 +283,35 @@
     if (!content) { closeCard(); return false; }
     clearTimeout(timer);
     owner = link;
+    card.className = [content._kind, touch ? 'low' : ''].join(' ').trim();
+    card.setAttribute('aria-label', 'Preview' + (link.matches('.c:not(.undef)') ? `: reference ${link.textContent}` : ''));
     card.replaceChildren(...content.childNodes);
-    card.classList.toggle('pic', !!content._picture);
-    card.classList.toggle('low', touch);
     if (touch) {
-      const go = document.createElement('p');
+      // whatever is too long scrolls, and the way out stays where it is
+      const scroll = document.createElement('div'), go = document.createElement('p');
+      scroll.className = 'scroll';
+      scroll.append(...card.childNodes);
       go.className = 'go';
       go.innerHTML = `<a class="r" href="${link.hash}">Go there</a><a class="r" role="button" tabindex="0" data-close>Close</a>`;
-      card.append(go);
+      card.append(scroll, go);
     }
-    card.style.left = card.style.top = card.style.width = '';
+    card.style.left = card.style.top = card.style.width = card.style.maxHeight = '';
     card.hidden = false;
-    const r = link.getBoundingClientRect(), room = Math.max(innerHeight - r.bottom, r.top) - 20;
-    const picture = content._picture && !touch && $('img, svg', card);
+    const r = link.getBoundingClientRect(), over = r.top - 21, under = innerHeight - r.bottom - 21;
+    const picture = content._kind === 'pic' && !touch && $('img, svg', card);
     if (picture) {
       // no taller than the space above or below the link
       const p = picture.getBoundingClientRect(), pad = card.clientWidth - p.width;
-      card.style.width = Math.max(190, Math.min(p.width, (room - 96) * p.width / p.height)) + pad + 2 + 'px';
+      card.style.width = Math.max(190, Math.min(p.width, (Math.max(over, under) - 96) * p.width / p.height)) + pad + 2 + 'px';
     }
     TeX.setParagraphs($$('p:not(.go):not(.warn):not(.but):not(.tnote), figcaption', card));
-    if (!touch) {
+    if (touch) card.focus({ preventScroll: true });
+    else {
       const c = card.getBoundingClientRect(), edge = root.classList.contains('docked') ? 268 : 8;
-      const left = Math.max(edge, Math.min(r.left - 14, root.clientWidth - c.width - 12));
-      const below = r.bottom + 9 + c.height < innerHeight || r.top < c.height + 12;
-      card.style.left = left + scrollX + 'px';
-      card.style.top = (below ? r.bottom + 9 : r.top - c.height - 9) + scrollY + 'px';
+      const below = c.height <= under || under >= over, h = Math.min(c.height, below ? under : over);
+      card.style.maxHeight = h + 1 + 'px';
+      card.style.left = Math.max(edge, Math.min(r.left - 14, root.clientWidth - c.width - 12)) + scrollX + 'px';
+      card.style.top = (below ? r.bottom + 9 : r.top - h - 9) + scrollY + 'px';
     }
     return true;
   }
@@ -342,7 +347,7 @@
   const visible = el => { const r = el.getBoundingClientRect(); return r.top > 0 && r.top + Math.min(r.height, innerHeight * .5) < innerHeight; };
 
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-close]')) { closeCard(); return; }
+    if (e.target.closest('[data-close]')) { const back = owner; closeCard(); back?.focus({ preventScroll: true }); return; }
     const link = e.target.closest('a[href^="#"]');
     if (!link || !ready()) return;
     // a footnote in the single column opens under the line that carries its mark
@@ -395,6 +400,7 @@
     else if (outline.contains(document.activeElement)) button.focus({ preventScroll: true });
   }
   button.addEventListener('click', () => toggleOutline());
+  for (const moved of ['popstate', 'hashchange']) addEventListener(moved, () => toggleOutline(false));       // the Back button puts it away too
 
   const at = document.createElement('span');
   at.className = 'at';
@@ -419,16 +425,57 @@
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
 
-  /** The block at the top of the window, to come back to after the page changes shape. */
-  function topmost() {
-    if (!ready() || scrollY < 200) return null;
-    for (const el of $$('h2, h3, p, figure, li', paper)) if (el.id && el.getBoundingClientRect().bottom > 0) return { el };
-    return null;
+  /* ---------------------------------------------------------------- the reader's place */
+
+  // Turning a phone or widening a window sets every line again. So remember which letter stands at the top of the
+  // window (or how much of a picture has gone by) and put it back where it was.
+  const UNITS = 'h1, h2, h3, p, figcaption, li, .eq, pre, tr, .plate, figure > img, .bio > img';
+  const letters = node => node.data.replace(/\s+/g, '').length;
+  const range = document.createRange(), boxOf = node => { range.selectNodeContents(node); return range.getBoundingClientRect(); };
+  let width = root.clientWidth, place = null, idle = 0;
+
+  /** The text of a block in order, also when the sheets have cut it in two. */
+  function textOf(el) {
+    const nodes = [];
+    for (const part of [el, ...$$('.cont', paper).filter(c => c._of === el)]) {
+      const walk = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) if (!walk.currentNode.parentNode.closest('.opened')) nodes.push(walk.currentNode);
+    }
+    return nodes;
   }
+
+  function keepPlace() {
+    if (!ready() || root.clientWidth !== width) return place;              // the window has changed and the lines have not, so it is too late to look
+    place = null;
+    if (scrollY < 40) return place;
+    const unit = $$(UNITS, paper).find(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.height; });
+    if (!unit) return place;
+    const el = unit._of || unit, r = unit.getBoundingClientRect();
+    place = { el, y: r.top, gone: Math.max(0, -r.top / r.height) };
+    if (unit.matches('img, .plate')) return place;
+    let count = 0;
+    for (const node of textOf(el)) {
+      const b = boxOf(node);
+      if (unit.contains(node) && b.height && b.bottom > 0) return place = { el, y: b.top, letter: count };
+      count += letters(node);
+    }
+    return place;
+  }
+
+  function returnTo({ el, y, gone, letter }) {
+    let r = el.getBoundingClientRect();
+    if (letter === undefined) y = gone ? -gone * r.height : y;
+    else for (const node of textOf(el)) {
+      letter -= letters(node);
+      if (letter < 0) { r = boxOf(node); break; }
+    }
+    scrollBy({ top: r.top - y, behavior: 'instant' });
+  }
+  addEventListener('scroll', () => { clearTimeout(idle); idle = setTimeout(keepPlace, 150); }, { passive: true });
 
   /* ---------------------------------------------------------------- start */
 
-  let width = root.clientWidth, wait = 0;
+  let wait = 0;
   addEventListener('resize', () => {
     clearTimeout(wait);
     wait = setTimeout(() => {
@@ -436,7 +483,6 @@
       const next = shapeOf(root.clientWidth, innerHeight);
       // a phone's address bar changes the height all the time; only the width matters to a column
       if (!next.sheets && !shape.sheets && root.clientWidth === width) return;
-      width = root.clientWidth;
       layout(next);
     }, 120);
   });
@@ -447,11 +493,13 @@
   addEventListener('afterprint', () => { if (before) { before = null; layout(); } });
 
   $$('.gallery, .bib, .enum, .itemize', paper).forEach(el => { el._parts = [...el.children]; });
+  $$('a.c:not(.undef)', paper).forEach(a => a.setAttribute('aria-label', 'Reference ' + a.textContent));
   Figures.stars.host = $('#stars');
   Figures.plot.host = $('#plot');
   function start() {
     layout();
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const visit = performance.getEntriesByType('navigation')[0];
+    if (location.hash && (!visit || visit.type === 'navigate')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     // the decoder and the networks are fetched when their figures are nearly on screen
     const jobs = { patch: Figures.patch, map: Figures.map };
     const near = new IntersectionObserver(entries => {

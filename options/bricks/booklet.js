@@ -49,9 +49,9 @@
   /* what a step uses. A step that only takes things away shows those, crossed out */
   function uses(model, n) { const s = model.steps[n - 1], off = !s.bricks.length && !!s.remove; return { off, bricks: off ? model.steps.slice(0, n - 1).flatMap(t => t.bricks).filter(b => b[5] && s.remove.includes(b[5].tag)) : s.bricks }; }
   function partsOf(model, n) {
-    const roomy = wide.matches && innerHeight > 520, scale = roomy ? clamp(Math.min(innerWidth / 1440, innerHeight / 860), 0.7, 1.600) : 0, id = model.title + n + scale.toFixed(1); if (pics.has(id)) return pics.get(id);
-    const { off, bricks } = uses(model, n); let list = kinds(bricks); const more = list.length > 7 && !model.steps[n - 1].all ? list.length - 6 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, 6);
-    const W = roomy ? 150 * scale : 84, H = roomy ? 84 * scale : 50, top = roomy ? 26 * scale : 15;
+    const roomy = wide.matches && innerHeight > 520, tight = wide.matches && !roomy, scale = roomy ? clamp(Math.min(innerWidth / 1440, innerHeight / 860), 0.7, 1.600) : 0, side = tight ? clamp(innerWidth / 16, 38, 52) : 0, id = [model.title, n, side | 0, innerHeight < 620, scale.toFixed(1)].join(); if (pics.has(id)) return pics.get(id);
+    const { off, bricks } = uses(model, n), most = tight || !roomy && innerHeight < 620 ? 4 : model.steps[n - 1].all ? 99 : 7; let list = kinds(bricks); const more = list.length > most ? list.length - most + 1 : 0; if (more) list = list.sort((a, b) => b.n - a.n).slice(0, most - 1);
+    const W = roomy ? 150 * scale : tight ? side : 84, H = roomy ? 84 * scale : tight ? side * 0.6 : 50, top = roomy ? 26 * scale : tight ? 10 : 15;      // tight: a phone on its side
     for (const k of list) k.size = measure(k.b);
     const fits = list.map(k => Math.min(W / k.size[0], H / k.size[1])), common = clamp(Math.min(top, ...fits), top * 0.42, top);
     const figs = list.map((k, i) => { const u = Math.min(common, fits[i]), w = Math.ceil(k.size[0] * u) + 6, h = Math.ceil(k.size[1] * u) + 6; const f = el('figure', off ? 'off' : ''); f.append(stage.r.picture([k.b], w, h, Math.min(2, devicePixelRatio || 1) * 1.250, { ...LOOK, pad: 3, max: u, ink: clamp(u * 0.075, 0.8, 1.350), shadow: 0 }), el('figcaption', '', k.n + '×')); return f; });

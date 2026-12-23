@@ -87,6 +87,7 @@ button { font: inherit; color: inherit; }
 .map.open { position: fixed; inset: 0; z-index: 60; }
 .js .map.open .view { background: #fff; height: 100%; max-height: none; min-height: 0; touch-action: none; }
 html.locked { overflow: hidden; }
+html.locked body > div { visibility: hidden; }      /* the little house that leads back to the street steps aside while the map has the window */
 
 /* line work */
 .lines path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
@@ -264,6 +265,7 @@ figcaption { font-size: 14px; line-height: 1.35; margin-top: 7px; color: var(--s
 .index h3 { font-size: 17px; margin: 0 0 6px; }
 .index h3 span { font-weight: 400; color: var(--soft); font-size: 15px; letter-spacing: 0; }
 .intro { font-size: 19px; line-height: 1.38; padding: 16px var(--edge) 22px; }
+@media (min-width: 720px) { .intro { padding-right: 84px; } }
 .intro b { display: block; font-size: 23px; line-height: 1.16; letter-spacing: -.018em; margin-bottom: 7px; }
 .legend h3 { margin-top: 20px; }
 .key li { display: flex; align-items: center; gap: 12px; padding: 4px 0; line-height: 1.25; }
