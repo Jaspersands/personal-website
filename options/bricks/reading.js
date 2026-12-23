@@ -1,0 +1,1 @@
+window.Reading = { open() {} };

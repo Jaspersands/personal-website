@@ -1,0 +1,27 @@
+{{Short description|Natural number}}
+{{pp-semi}}
+{{Ambox|type=delete|icon=delete|text='''This article is being considered for deletion''' in accordance with Jasperpedia's [[Jasperpedia:About#Policies|notability policy]].<br />Please share your thoughts on the matter at [[Talk:Jasper Sands#Is 143 notable?|the discussion]].|date=December 2026}}
+{{Infobox number
+| name = 143
+| cardinal = one hundred forty-three
+| factorization = 11 × 13
+| divisors = 1, 11, 13, 143
+| binary = 10001111<sub>2</sub>
+| previously_known = Yes
+}}
+'''143''' ('''one hundred forty-three''') is the natural number following 142 and preceding 144. It is the product of 11 and 13.
+
+== In quantum computing ==
+143 is the largest number that has been factored by [[ft-algorithms]], the program in which [[Jasper Sands]] runs Shor's algorithm on a simulated quantum computer one fault at a time.<ref name="ft-report">{{cite web |last=Sands |first=Jasper |title=ft-algorithms: report |url=https://ft.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref> The answer was 11 × 13. This was already known, and agreed with the value given above.
+
+The same result can be obtained by dividing 143 by 11. The quantum method is considered more promising for larger numbers.
+
+== In mathematics ==
+<!-- Do not add "it is also a number of cookies". There is no source. -->
+143 is the sum of three consecutive primes (43 + 47 + 53) and also of seven consecutive primes (11 + 13 + 17 + 19 + 23 + 29 + 31). It is one less than 144, which is a square and a Fibonacci number, and which does not have an article.
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Numbers between 142 and 144]]
+[[Category:Articles considered for deletion]]

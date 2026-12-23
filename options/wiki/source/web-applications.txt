@@ -1,0 +1,43 @@
+{{Short description|Small programs made for fun}}
+{{pp-semi}}
+{{Hatnote|For programs made for work, see [[stabilizer-qec]] and [[ft-algorithms]].}}
+[[Jasper Sands]] has made a number of '''web applications''' for fun. They are free to use, and none of them is on Sands's official website.
+
+{| class="wikitable"
+|+ Web applications
+! scope="col" | Name !! scope="col" | What it does !! scope="col" | Address
+|-
+! scope="row" | [[#QWordle|QWordle]]
+| Wordle with quantum circuits || [https://qwordle.jaspersands.com qwordle.jaspersands.com]
+|-
+! scope="row" | [[#F1 Fantasy Helper|F1 Fantasy Helper]]
+| Picks a Formula 1 fantasy team || [https://f1.jaspersands.com f1.jaspersands.com]
+|-
+! scope="row" | [[#Tour de France Fantasy Helper|Tour de France Fantasy Helper]]
+| The same, uphill || [https://tdf.jaspersands.com tdf.jaspersands.com]
+|-
+! scope="row" | [[#CrossplayAI|CrossplayAI]]
+| Suggests moves in Crossplay || [https://crossplay.jaspersands.com crossplay.jaspersands.com]
+|}
+
+== QWordle ==
+QWordle is a version of Wordle in which the word is a quantum circuit made of five gates.<ref name="qwordle">{{cite web |title=QWordle |url=https://qwordle.jaspersands.com |access-date=23 December 2026}}</ref> The player has six guesses. There is a new puzzle every day and there are three levels of difficulty. A large vocabulary is of no help.
+
+== F1 Fantasy Helper ==
+The F1 Fantasy Helper picks a Formula 1 fantasy lineup that fits under the budget cap.<ref name="f1">{{cite web |title=F1 Fantasy Helper |url=https://f1.jaspersands.com |access-date=23 December 2026}}</ref> It treats the drivers as a knapsack problem, in which objects of different weights and values are packed into a bag. It has no favorite driver.
+
+== Tour de France Fantasy Helper ==
+The Tour de France Fantasy Helper does the same for the Tour de France.<ref name="tdf">{{cite web |title=Tour de France Fantasy Helper |url=https://tdf.jaspersands.com |access-date=23 December 2026}}</ref> There is more climbing.
+
+== CrossplayAI ==
+CrossplayAI reads a screenshot of a Crossplay board and suggests moves.<ref name="crossplay">{{cite web |title=CrossplayAI |url=https://crossplay.jaspersands.com |access-date=23 December 2026}}</ref> Whether this is cheating is a matter between the user and the opponent, and Jasperpedia takes no position.
+
+== Other projects ==
+* '''ASLingo''' (fall 2024) is an app for learning sign language, made by a team of three.<ref name="github">{{cite web |title=Jaspersands |url=https://github.com/Jaspersands |website=GitHub |access-date=23 December 2026}}</ref>
+* '''QubitYield''' (November 2026) puts a price on a better quantum processor. It was made at the Columbia Lab-to-Market Quantum & AI hackathon. The data are fictional and the results are simulated.<ref name="github" />
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Web applications]]
+[[Category:Games with six guesses]]

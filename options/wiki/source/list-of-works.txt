@@ -1,0 +1,54 @@
+{{Short description|Papers, software, talks and essays}}
+{{pp-semi}}
+This is a '''list of works by [[Jasper Sands]]'''. It includes things that worked and things that were written up anyway.
+
+== Papers and write-ups ==
+{| class="wikitable"
+! scope="col" | Year !! scope="col" | Title !! scope="col" | With !! scope="col" | Finding
+|-
+| 2026 || "[[Polynomial sequences and hidden subgroups in nilpotent groups]]" ([https://arxiv.org/abs/2612.21838 arXiv]) || Muhammad Imran || An exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class
+|-
+| 2025 || "Practical LLM-based lossless compression" ([https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf PDF], [https://github.com/Jaspersands/LLMcompression code]) || Mike Azure || If a language model can guess the next word, nobody has to store it. Text comes out 5 to 16 times smaller on average, and 39 times at best. It beats gzip and zstd on size and is far slower than both.
+|-
+| 2025 || "Noise-aware adiabatic ansatz" ([https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf PDF], [https://github.com/Jaspersands/digitized-adiabatic-tfim code]) || Kate Bonner || A correction that is exact on paper was a net loss on a real, noisy IBM chip (Heron r2)
+|-
+| 2025 || "HyperAMR" ([https://jaspersands.com/assets/hyperamr_paper.pdf PDF]) || John C. Papciak || Puts pieces of bacterial DNA and labels for antibiotic resistance in the same hyperbolic space
+|}
+
+== Software ==
+* ''[[stabilizer-qec]]'': [https://qcompiler.jaspersands.com/ website], [https://github.com/Jaspersands/quantum-simulator-qec code], [https://pypi.org/project/stabilizer-qec/ PyPI], [https://doi.org/10.5281/zenodo.23212075 Zenodo]
+* ''[[ft-algorithms]]'': [https://ft.jaspersands.com/ website], [https://github.com/Jaspersands/ft-algorithms code], [https://pypi.org/project/ftalgo/ PyPI], [https://doi.org/10.5281/zenodo.23792569 Zenodo]
+* ''[[Q-Search]]'': [https://qsearch.jaspersands.com/ website], [https://github.com/Jaspersands/qsearch code]
+* ''[[WhatTheDuck]]'': [https://github.com/ShayManor/WhatTheDuck code], [https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf slides]
+* ''fosterTuning'': [https://github.com/Jaspersands/fosterTuning code]
+* [[QWordle and other web applications]]
+* ''JaspersCoolDirt'' (2020). Contents not reviewed.
+
+== Talks ==
+* "Matrix product states" ([https://jaspersands.com/assets/mps_presentation.pdf PDF])
+* "Quantum signal processing via QSVT" ([https://jaspersands.com/assets/qsvt_presentation.pdf PDF])
+
+== Essays ==
+{{Main|Sasper Jands}}
+* "[https://sasperjands.substack.com/p/humanity-was-never-the-goal Humanity was never the goal]" (4 December 2026)
+* "[https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater Memoir of a reformed picky eater]" (17 September 2026)
+* "[https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans Bonus food photos for all my super fans]" (17 September 2026)
+
+== Hackathons ==
+{| class="wikitable"
+! scope="col" | Date !! scope="col" | Event !! scope="col" | Result
+|-
+| 2026 || MIT iQuHACK (''[[WhatTheDuck]]'') || {{Won|Overall winner, and NVIDIA Ecosystem Award}}
+|-
+| 2026 || Harmoniqs Quantum Design Hackathon || {{Won|Audience Favorite}}
+|-
+| 2026 || Qualcomm Snapdragon Hackathon || {{Partial|Runner-Up}}
+|-
+| Nov 2026 || Columbia Lab-to-Market Quantum & AI (''[[QWordle and other web applications#Other projects|QubitYield]]'') || Entered
+|}
+
+== Early works ==
+* Hamster report (undated; attributed). See [[Hamster maze trial]].
+
+{{Navbox Jasper Sands}}
+[[Category:Lists]]

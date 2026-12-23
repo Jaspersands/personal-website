@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The long way</title>
+<meta name="claude:search" content="Jasper Sands' personal site as a 6,200-mile bicycle ride you scroll through. A drawn cyclist pedals from a pink dawn in Holland to sunrise in Sydney, past windmills, red desert, mountains at night and New York, while roadside signs explain Jasper's quantum computing research, paper, projects, jobs, essays and how to get in touch. There is a route map, and a plain page with everything on it.">
+<meta name="description" content="You scroll, Jasper Sands pedals. 6,200 miles from Amsterdam to Sydney, with the quantum computing, the paper, the projects and the picky eating on the road signs.">
+<meta name="theme-color" content="#4F74AE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F0A3A8'/%3E%3Cpath d='M0 0h64v26H0z' fill='%236C86BE' /%3E%3Ccircle cx='32' cy='26' r='12' fill='%23FFF3D0'/%3E%3Cpath d='M0 40h64v10a14 14 0 0 1-14 14H14A14 14 0 0 1 0 50z' fill='%233F6E5E'/%3E%3Cpath d='M0 47h64v6H0z' fill='%23B4564A'/%3E%3Ccircle cx='32' cy='36' r='14.5' fill='none' stroke='%2314263A' stroke-width='4'/%3E%3Cpath d='M32 22v28M18 36h28M22.2 26.2l19.6 19.6M41.8 26.2 22.2 45.8' stroke='%2314263A' stroke-width='1.6'/%3E%3Ccircle cx='32' cy='36' r='3' fill='%23D6F21B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&amp;family=National+Park:wght@600;800&amp;family=Overpass:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+/* Until the ride has started, hold back the long page so it doesn't flash by. If the ride never starts, show it after all. */
+document.documentElement.className = 'waiting';
+setTimeout(function () { document.documentElement.classList.remove('waiting'); }, 6000);
+</script>
+</head>
+<body>
+
+<a class="skiplink" href="#everything">Skip the ride and read everything</a>
+
+<!-- The drawn world. Two sheets with the signs between them, so the bike can ride in front of a sign. -->
+<div id="stage" aria-hidden="true">
+  <canvas id="back"></canvas>
+  <canvas id="front"></canvas>
+  <div id="blink"></div>
+</div>
+
+<main id="road">
+
+  <header id="start">
+    <h1>Jasper Sands</h1>
+    <p class="hint">Scroll to pedal.</p>
+    <p class="skip"><a href="#everything">Skip the ride</a></p>
+  </header>
+
+  <div class="contents" id="everything">
+    <p class="contents-title">Everything, on one page</p>
+    <p>The signs from the whole trip, in order. <a href="#start" class="toride">Take the bike instead</a>.</p>
+    <nav aria-label="Everything on this page">
+      <ul>
+        <li><a href="#hello">Who I am</a></li>
+        <li><a href="#paper">The paper</a></li>
+        <li><a href="#stabilizer-qec">stabilizer-qec</a></li>
+        <li><a href="#ft-algorithms">ft-algorithms</a></li>
+        <li><a href="#q-search">Q-Search</a></li>
+        <li><a href="#whattheduck">WhatTheDuck</a></li>
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#essay">Writing</a></li>
+        <li><a href="#jobs">Jobs</a></li>
+        <li><a href="#school">School</a></li>
+        <li><a href="#cafe">Side projects</a></li>
+        <li><a href="#four-trips">Bikes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- ======================= Amsterdam to Barcelona ======================= -->
+  <section class="leg" data-leg="holland">
+    <h2><span class="from">Amsterdam to Barcelona</span> <span class="year">2018, 1,500 miles</span></h2>
+
+    <article class="stop" id="hello" data-x="10" data-name="Hello">
+      <img class="still" src="img/stops/hello.webp" width="1280" height="640" loading="lazy" alt="Drawing: a loaded touring bike rides a red cycle path past rows of tulips and windmills at dawn.">
+      <div class="sign enamel">
+        <img class="portrait" src="img/portrait.jpg" width="480" height="527" alt="Jasper smiling, in a navy sweater over a light blue collar">
+        <h3>Hi, I’m Jasper</h3>
+        <p>I work on quantum computers, which are brilliant at a few things and terrible at remembering anything. I mostly work on the remembering.</p>
+        <p>I’m doing a master’s at Columbia and writing my thesis in Sydney. Before that: twelve years of gymnastics, about 6,200 miles on a loaded bicycle, and a long career in picky eating (retired).</p>
+      </div>
+    </article>
+
+    <article class="stop" id="signpost" data-x="41.5" data-name="Signpost">
+      <img class="still" src="img/stops/signpost.webp" width="1280" height="640" loading="lazy" alt="Drawing: poplars, cows and a windmill behind the road, with the bike reflected in a canal.">
+      <div class="sign cycle">
+        <h3>If you’re in a hurry</h3>
+        <ul class="arms">
+          <li><a href="#stabilizer-qec"><span>stabilizer-qec</span> <b data-mi="163"></b></a></li>
+          <li><a href="#ft-algorithms"><span>ft-algorithms</span> <b data-mi="176"></b></a></li>
+          <li><a href="#q-search"><span>Q-Search</span> <b data-mi="197"></b></a></li>
+          <li><a href="#jobs"><span>Jobs</span> <b data-mi="240"></b></a></li>
+          <li><a href="#essay"><span>Writing</span> <b data-mi="345"></b></a></li>
+          <li><a href="#paper"><span>The paper</span> <b data-mi="382"></b></a></li>
+          <li><a href="#thesis"><span>The thesis</span> <b data-mi="414"></b></a></li>
+          <li><a href="#contact"><span>Contact</span> <b data-mi="432"></b></a></li>
+        </ul>
+        <p class="foot">Or <a href="#everything">skip the ride</a> and read it all on one page.</p>
+      </div>
+    </article>
+
+    <article class="stop" id="cafe" data-x="64" data-name="Café: things I made for fun">
+      <img class="still" src="img/stops/cafe.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike rolls past a stone café with a striped awning, a field of lavender in front.">
+      <div class="sign slate">
+        <h3>Made for fun</h3>
+        <dl class="menu">
+          <div><dt><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></dt><dd>Wordle, except the word is a quantum circuit. Five gates, six guesses, a new one every day.</dd></div>
+          <div><dt><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></dt><dd>Picks a Formula 1 fantasy team under the budget cap. It has no favorite driver.</dd></div>
+          <div><dt><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></dt><dd>The same thing with more climbing.</dd></div>
+          <div><dt><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></dt><dd>Show it a screenshot of your Crossplay board and it suggests moves. Whether that’s cheating is between you and your opponent.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="stop" id="four-trips" data-x="84" data-name="Milestone: four trips">
+      <img class="still" src="img/stops/four-trips.webp" width="1280" height="640" loading="lazy" alt="Drawing: umbrella pines and a stone wall above the sea, with a yellow and white kilometre stone by the road.">
+      <div class="sign borne">
+        <h3>Four trips, about 6,200 miles</h3>
+        <p>Tent, food, tools and water, all strapped to the bike.</p>
+        <table>
+          <tbody>
+            <tr><td>2018</td><th scope="row">Amsterdam to Barcelona</th><td>1,500 mi</td></tr>
+            <tr><td>2019</td><th scope="row">Savannah to Los Angeles</th><td>3,200 mi</td></tr>
+            <tr><td>2021</td><th scope="row">Montana Rockies</th><td>1,000 mi</td></tr>
+            <tr><td>2025</td><th scope="row">Jasper to Banff</th><td>500 mi</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================= Savannah to Los Angeles ======================= -->
+  <section class="leg" data-leg="south">
+    <h2><span class="from">Savannah to Los Angeles</span> <span class="year">2019, 3,200 miles</span></h2>
+
+    <article class="stop" id="school" data-x="106" data-name="Historical marker: school">
+      <img class="still" src="img/stops/school.webp" width="1280" height="640" loading="lazy" alt="Drawing: live oaks hung with Spanish moss over a white fence at noon.">
+      <div class="sign marker">
+        <h3>School</h3>
+        <p><strong>Columbia University.</strong> Master’s in computer science, quantum computing track. September 2025 to May 2027.</p>
+        <p><strong>Washington University in St. Louis.</strong> Bachelor’s in computer science and economics, 2021 to 2025, with the spring of 2024 in Copenhagen.</p>
+        <p>I ran Columbia’s quantum algorithms reading group. We got through all 33 chapters. I’ve also been a teaching assistant for Intro to Quantum Computing, Parallel &amp; Concurrent Programming, and Reverse Engineering &amp; Malware Analysis.</p>
+      </div>
+    </article>
+
+    <article class="stop" id="fuel" data-x="117" data-name="Fruit stand: fuel">
+      <img class="still" src="img/stops/fuel.webp" width="1280" height="640" loading="lazy" alt="Drawing: a roadside stand with a green striped awning that sells only gummies and bagels.">
+      <div class="sign stand">
+        <figure><img src="img/sour-patch.jpg" width="640" height="794" loading="lazy" alt="Jasper, eyes closed, hugging a shoulder-high red Sour Patch Kid statue in a candy shop"><figcaption>“My one true love”</figcaption></figure>
+        <div>
+          <h3>Fuel</h3>
+          <blockquote>“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella bagels.”</blockquote>
+          <p class="rideonly">Anything floating over the road is yours. Ride through it.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="stop" id="stabilizer-qec" data-x="163" data-name="stabilizer-qec">
+      <img class="still" src="img/stops/stabilizer-qec.webp" width="1280" height="640" loading="lazy" alt="Drawing: wheat fields, big clouds, a barn, and a red sign by the road that says stabilizer-qec.">
+      <div class="sign rhyme">
+        <h3>stabilizer-qec</h3>
+        <p class="lead">A simulator for error-corrected quantum computers, and the decoder that cleans up after them.</p>
+        <p>Qubits make mistakes constantly, and you can’t look at them to check, because looking ruins them. So you spread one good qubit over a whole grid of mediocre ones and put little checks between the neighbors. When something goes wrong a couple of checks light up, and from those lights you have to work out what happened. That’s called decoding.</p>
+        <p>I wrote mine in Rust. To check it, I took the raw measurements from Google’s Willow and Sycamore memory experiments, all 27.5 million shots, and rebuilt every one. It matches bit for bit.</p>
+        <p class="links"><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Try it</a> <a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code</a> <a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI</a></p>
+      </div>
+    </article>
+
+    <article class="stop" id="ft-algorithms" data-x="176" data-name="Water tower: ft-algorithms">
+      <img class="still" src="img/stops/ft-algorithms.webp" width="1280" height="640" loading="lazy" alt="Drawing: a water tower over the fields with 143 = 11 × 13 painted on it.">
+      <div class="sign tower">
+        <h3>ft-algorithms</h3>
+        <p>What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time.</p>
+        <p>It has factored numbers as big as 143. (It’s 11 × 13. You’re welcome.)</p>
+        <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">See it run</a> <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a> <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI</a></p>
+      </div>
+    </article>
+
+    <article class="stop" id="q-search" data-x="197" data-name="Billboard: Q-Search">
+      <img class="still" src="img/stops/q-search.webp" width="1280" height="640" loading="lazy" alt="Drawing: saguaros and red mesas in late afternoon light.">
+      <div class="sign bleached">
+        <p class="shout"><b>966</b> ideas.<br>None of them worked.</p>
+        <h3>Q-Search</h3>
+        <p>Quantum computers beat ordinary ones at a few things, like factoring. Q-Search is an open, AI-assisted hunt for more of those things. It writes down every idea that fails, and why, so nobody has to fail the same way twice.</p>
+        <p>The score on 12 November 2026: 966 ideas ruled out, 0 breakthroughs.</p>
+        <p class="links"><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Read the failures</a> <a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">Code</a></p>
+      </div>
+    </article>
+
+    <article class="stop" id="whattheduck" data-x="214" data-name="Giant duck: WhatTheDuck">
+      <img class="still" src="img/stops/whattheduck.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike passes a two-storey yellow duck in the desert.">
+      <div class="sign duck">
+        <h3>WhatTheDuck</h3>
+        <p>We won MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day. Yes, it’s really called WhatTheDuck.</p>
+        <p>The usual way takes about 1/ε² random samples to get within ε of the answer. Ours takes about 1/ε, and our measurements agreed.</p>
+        <p class="links"><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a> <a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">Slides</a></p>
+      </div>
+    </article>
+
+    <article class="stop" id="jobs" data-x="240" data-name="Exits: jobs">
+      <img class="still" src="img/stops/jobs.webp" width="1280" height="640" loading="lazy" alt="Drawing: green exit signs with company names on them, wind turbines and Joshua trees behind, at sunset.">
+      <div class="sign exits">
+        <h3>Jobs, by exit</h3>
+        <ul>
+          <li><b class="tab">2026</b><h4>Smack Technologies</h4><p>Built physics and sensor simulations for their AI, and made corpus generation 64 times faster.</p></li>
+          <li><b class="tab">2024</b><h4>Highnote</h4><p>Built the security monitoring for a company that issues payment cards. Over a terabyte of logs a day, more than 100 alarms.</p></li>
+          <li><b class="tab">2023</b><h4>Mindtrip</h4><p>Built the tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month and an unknown number of heart rates.</p></li>
+          <li><b class="tab">2020</b><h4>Bugcrowd</h4><p>Read bug reports from hackers all over the world and worked out which ones were real.</p></li>
+          <li><b class="tab">2020</b><h4>Sparkiverse</h4><p>Taught kids to code. When COVID hit, class moved into Minecraft.</p></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="stop" id="gymnastics" data-x="253" data-name="Rings: gymnastics">
+      <img class="still" src="img/stops/gymnastics.webp" width="1280" height="640" loading="lazy" alt="Drawing: a pair of gymnastic rings on a frame at the beach, palms and a pier against an orange sky.">
+      <div class="sign arena">
+        <figure><img src="img/rings.jpg" width="1100" height="728" loading="lazy" alt="Jasper holding a support on the still rings in a maroon singlet, in a dark arena"><figcaption>Still rings, collegiate meet</figcaption></figure>
+        <h3>Twelve years of gymnastics</h3>
+        <p>Stanford Boys Gymnastics, then captain of the WashU club team. My ankles would like that noted.</p>
+      </div>
+    </article>
+
+    <article class="stop" id="triathlon" data-x="265.5" data-name="Finish line: triathlon">
+      <img class="still" src="img/stops/triathlon.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike rolls under a red inflatable finish arch with 5:18 on the clock, the sun going down behind it.">
+      <div class="sign finish">
+        <figure><img src="img/oceanside.jpg" width="1120" height="528" loading="lazy" alt="Jasper crossing the finish line at Oceanside with both arms thrown wide, crowd along the barriers"></figure>
+        <h3>Oceanside 70.3 in 5:18</h3>
+        <p>That was 2025. I started Lake Placid the same year, until a stress fracture had other ideas. I also do long ocean swims. “It’s definitely the least stimulating thing I do.”</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================= Montana ======================= -->
+  <section class="leg" data-leg="montana">
+    <h2><span class="from">The Montana Rockies</span> <span class="year">2021, 1,000 miles</span></h2>
+
+    <article class="stop" id="memoir" data-x="297" data-name="Campfire: the picky eater memoir">
+      <img class="still" src="img/stops/memoir.webp" width="1280" height="640" loading="lazy" alt="Drawing: a campfire and a small tent lit from inside, somebody reading in it, pines and stars above.">
+      <div class="sign camp">
+        <h3>Memoir of a reformed picky eater</h3>
+        <p>How I went from eating almost nothing to eating everything on the table, including yours.</p>
+        <div class="snaps">
+          <figure><img src="img/ketchup.jpg" width="480" height="430" loading="lazy" alt="Jasper as a small boy, with a plate of apple and banana and a plate of ketchup"><figcaption>“I used to dip EVERYTHING in ketchup”</figcaption></figure>
+          <figure><img src="img/lettuce.jpg" width="480" height="683" loading="lazy" alt="Jasper looking glum over a burrito bowl full of lettuce"><figcaption>First lettuce.</figcaption></figure>
+          <figure><img src="img/cheesecake.jpg" width="480" height="360" loading="lazy" alt="Deadpan selfie of Jasper next to a homemade cheesecake on the stove"><figcaption>“I’m so proud of this cheesecake I made.”</figcaption></figure>
+        </div>
+        <p class="links"><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Read the memoir</a> <a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================= Jasper to Banff ======================= -->
+  <section class="leg" data-leg="icefields">
+    <h2><span class="from">Jasper to Banff</span> <span class="year">2025, 500 miles</span></h2>
+
+    <article class="stop" id="same-road" data-x="325" data-name="Viewpoint: same road">
+      <img class="still" src="img/stops/same-road.webp" width="1280" height="640" loading="lazy" alt="Drawing: glaciated peaks by moonlight, a turquoise lake in front holding the moon and the bike’s reflection.">
+      <div class="sign view">
+        <figure><img src="img/icefields.jpg" width="1400" height="938" loading="lazy" alt="Jasper from behind on a loaded touring bike, neon yellow shirt and red pack, on a road falling toward a turquoise lake and glaciated peaks"></figure>
+        <h3>Same road</h3>
+        <p>Icefields Parkway, Jasper to Banff. Yes, I rode out of Jasper. No relation. The mountains behind this sign are traced from the photo.</p>
+      </div>
+    </article>
+
+    <article class="stop" id="essay" data-x="345" data-name="Trailhead: Humanity was never the goal">
+      <img class="still" src="img/stops/essay.webp" width="1280" height="640" loading="lazy" alt="Drawing: green aurora over dark mountains and spruces, all of it doubled in a still lake.">
+      <div class="sign trail">
+        <h3>Humanity was never the goal</h3>
+        <p class="lead">Humans will have to get over humans</p>
+        <p>Evolution, AI, and why I don’t think we get to be in charge forever.</p>
+        <dl class="facts"><div><dt>Length</dt><dd>about 8,500 words</dd></div><div><dt>Footnotes</dt><dd>25</dd></div><div><dt>Bring</dt><dd>a snack</dd></div></dl>
+        <p class="links"><a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Read the essay</a> <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">All my writing</a></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================= New York ======================= -->
+  <section class="leg" data-leg="newyork">
+    <h2><span class="from">New York</span> <span class="year">Columbia, off the bike</span></h2>
+
+    <article class="stop" id="newsstand" data-x="369" data-name="Newsstand: earlier papers and labs">
+      <img class="still" src="img/stops/newsstand.webp" width="1280" height="640" loading="lazy" alt="Drawing: a newsstand and brick buildings with lit windows on a wet New York street at night.">
+      <div class="sign news">
+        <h3>Earlier papers</h3>
+        <ul class="papers">
+          <li><h4>Text compression with language models</h4><p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. With Mike Azure.</p><p class="links"><a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">Code</a></p></li>
+          <li><h4>Noise-aware adiabatic simulation</h4><p>We had a correction that was perfect on paper. We ran it on a real IBM chip and it made things worse. With Kate Bonner.</p><p class="links"><a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">Paper</a> <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">Code</a></p></li>
+          <li><h4>HyperAMR</h4><p>Bits of bacterial DNA and antibiotic-resistance labels, put in the same hyperbolic space. With John C. Papciak.</p><p class="links"><a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">Paper</a></p></li>
+        </ul>
+        <h4>Labs</h4>
+        <p>At Columbia: catching spam and phishing with Asaf Cidon, estimating crop losses with Eugene Wu (<a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>), and fewer hallucinations in protein models with Venkat Venkatasubramanian. At WashU: a model that <a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">answers questions about foster-care rules</a>, and parsing billions of forum posts with Umar Iqbal.</p>
+        <h4>Talks</h4>
+        <p class="links"><a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">Matrix product states</a> <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">Quantum signal processing</a></p>
+      </div>
+    </article>
+
+    <article class="stop" id="paper" data-x="382.5" data-name="Billboard: the paper">
+      <img class="still" src="img/stops/paper.webp" width="1280" height="640" loading="lazy" alt="Drawing: a lit rooftop billboard for the paper, with a train crossing a bridge behind it.">
+      <div class="sign bulbs">
+        <h3>Polynomial sequences and hidden subgroups in nilpotent groups</h3>
+        <p class="by">Muhammad Imran and Jasper Sands, December 2026</p>
+        <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: <i>a</i> then <i>b</i> is the same as <i>b</i> then <i>a</i>. Muhammad and I wrote one for a family of problems where order does matter, up to a point. (The family is called nilpotent groups, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
+        <p class="small">In the paper’s words, more or less: an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class.</p>
+        <p class="links"><a class="big" href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Read it on arXiv</a> <a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a> <a href="#clock">The trick, on a clock</a></p>
+      </div>
+    </article>
+
+    <article class="stop" id="clock" data-x="394.5" data-name="Street clock: how the trick works">
+      <img class="still" src="img/stops/clock.webp" width="1280" height="640" loading="lazy" alt="Drawing: a green street clock with only five hours on it, outside a bookshop.">
+      <div class="sign clockface">
+        <h3>The trick, on a clock</h3>
+        <p>Every measurement leaves behind a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and the clock has five hours. Get the hand back to 0.</p>
+        <div id="toy"></div>
+        <p>Adding ones takes five copies. Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy, and stretching by 2 multiplies its number by 4. So 1² + 2² = 5, which is zero, and two copies will do.</p>
+        <p class="small">One step in the paper was inspired by a manuscript my AI search project wrote. We don’t rely on it and haven’t verified it, so it got a citation and a raised eyebrow.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ======================= Sydney ======================= -->
+  <section class="leg" data-leg="sydney">
+    <h2><span class="from">Sydney</span> <span class="year">Now, off the bike</span></h2>
+
+    <article class="stop" id="thesis" data-x="414" data-name="Ferry wharf: the thesis">
+      <img class="still" src="img/stops/thesis.webp" width="1280" height="640" loading="lazy" alt="Drawing: a green and cream ferry crosses Sydney Harbour at sunrise, gum trees on the near shore.">
+      <div class="sign wharf">
+        <h3>The thesis</h3>
+        <p>Before you can use a silicon qubit you have to find it, which means staring at grainy pictures and counting stripes, one per electron. People do this by hand. I’m teaching a neural network to do the staring.</p>
+        <div id="stripes"></div>
+        <p class="small">At Diraq and UNSW Sydney until May 2027, supervised by Dr. Nard Dumoulin Stuyck, with Dr. Henry Yuen at Columbia.</p>
+      </div>
+    </article>
+
+    <article class="stop" id="contact" data-x="431" data-name="Contact">
+      <img class="still" src="img/stops/contact.webp" width="1280" height="640" loading="lazy" alt="Drawing: the Sydney Opera House in front of the harbour bridge at sunrise, with a cockatoo opening a wheelie bin.">
+      <div class="sign roo">
+        <h3>I’m looking for a job from July 2027</h3>
+        <p>Full time, in quantum computing or AI research.</p>
+        <p class="mail"><a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a></p>
+        <p class="links"><a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a> <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a> <a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a> <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a></p>
+        <p>Also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1.</p>
+      </div>
+    </article>
+
+    <article class="stop" id="the-end" data-x="442" data-name="End of the road">
+      <img class="still" src="img/stops/the-end.webp" width="1280" height="640" loading="lazy" alt="Drawing: the bike stopped at the harbour, sun up, a cockatoo sitting on the helmet.">
+      <footer class="sign last">
+        <h3>That’s 6,200 miles</h3>
+        <p>The end points are real. Everything drawn in between is an artist’s guess.</p>
+        <p id="tally"></p>
+        <blockquote>“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</blockquote>
+        <p class="links"><a class="big rideonly" id="home" href="#start">Ride home</a> <a class="rideonly" href="#everything">Read it all on one page</a> <a class="pageonly toride" href="#start">Take the bike</a> <a href="mailto:jaspersands02@gmail.com">Tell me a secret</a></p>
+      </footer>
+    </article>
+  </section>
+
+  <p class="colophon pageonly">“You are a new person every single second (this is my official position on anything I’ve said in the past).”</p>
+</main>
+
+<!-- The bike computer. Everything it says is also in the page. -->
+<div id="computer" hidden>
+  <canvas id="lcd" width="1" height="1" aria-hidden="true"></canvas>
+  <button type="button" id="mapbtn" aria-haspopup="dialog">Map</button>
+  <button type="button" id="nextbtn">Next stop</button>
+</div>
+
+<button type="button" id="bell" class="bell" hidden aria-label="Ring the bell"></button>
+
+<dialog id="map" aria-labelledby="maptitle">
+  <div class="mapbar">
+    <h2 id="maptitle">Route map</h2>
+    <button type="button" id="mapclose">Close</button>
+  </div>
+  <ol id="route"></ol>
+  <div class="mapfoot">
+    <a href="#everything">Skip the ride and read everything</a>
+    <button type="button" id="sound" aria-pressed="false">Sound is off</button>
+  </div>
+</dialog>
+
+<script src="js/util.js"></script>
+<script src="js/light.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/rider.js"></script>
+<script src="js/scene-1-holland.js"></script>
+<script src="js/scene-2-france.js"></script>
+<script src="js/scene-3-south.js"></script>
+<script src="js/scene-4-plains.js"></script>
+<script src="js/scene-5-desert.js"></script>
+<script src="js/scene-6-pacific.js"></script>
+<script src="js/scene-7-montana.js"></script>
+<script src="js/scene-8-icefields.js"></script>
+<script src="js/scene-9-newyork.js"></script>
+<script src="js/scene-10-sydney.js"></script>
+<script src="js/toys.js"></script>
+<script src="js/ride.js"></script>
+</body>
+</html>

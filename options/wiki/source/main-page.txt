@@ -1,0 +1,46 @@
+{{Short description|Front page of Jasperpedia}}
+{{pp-semi}}
+{{Main Page banner|text='''Welcome to Jasperpedia''', the encyclopedia of one person, which anybody can read and one person can edit.}}
+{{Main Page column|left|
+{{Main Page box|green|title=From today's featured article|
+[[File:kid-ketchup.jpg|border|link=Diet of Jasper Sands|alt=Jasper as a small child at a table with a plate of apple and banana and a plate that holds only ketchup]]
+The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: Bread, Ketchup, Pizza, Sour Patch and Vacuum. For most of its history it was narrow. Every school lunch was pizza, and a trip to France was packed for with tubs of peanut butter. In college Sands started trying everything, and later trained for triathlon on as much as 8,000 calories a day. The table of foods lists nineteen, of which two were met for the first time inside a tub of ketchup. ([[Diet of Jasper Sands|'''Full article...''']])
+
+{{Main Page more|Recently featured: [[Surface code]] · [[Hamster maze trial]] · [[Cycling tours of Jasper Sands]]}}
+}}
+{{Main Page box|green|title=Did you know ...|
+* ... that '''[[Jasper Sands]]''' had not tried rice before college?
+* ... that a '''[[surface code]]''' can tell that something nearby has changed, but not what?
+* ... that a '''[[hamster maze trial|hamster]]''' was once timed looking for broccoli, and that nobody knows how long it took?
+* ... that a simulated quantum computer has factored '''[[143 (number)|143]]''', and that the answer was the one everybody expected?
+* ... that '''[[Q-Search]]''' has kept a list of 966 ideas that do not work, so that other people can fail at something new?
+* ... that in 2025 '''[[Cycling tours of Jasper Sands#Jasper to Banff (2025)|Jasper left Jasper]]''' by bicycle?
+{{Main Page more|[[Special:Random|Random article]] · [[Special:AllPages|All articles]]}}
+}}
+}}
+{{Main Page column|right|
+{{Main Page box|blue|title=In the news|
+{{Living figure|starthumb}}
+* Muhammad Imran and Jasper Sands '''[[Polynomial sequences and hidden subgroups in nilpotent groups|post a paper]]''' with an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. It is right every time. ([https://arxiv.org/abs/2612.21838 arXiv])
+* '''[[Sasper Jands]]''' publishes "[[Humanity was never the goal]]", an essay of about 8,500 words, and sets a target of twelve subscribers.
+* '''[[Q-Search]]''' rules out its 966th idea for a new quantum speedup.
+* In Sydney, a neural network learns to '''[[Charge-stability map|count stripes]]'''.
+{{Main Page more|'''Ongoing:''' [[Charge-stability map#Thesis|Thesis]] · [[Breakthrough|Search for a breakthrough]]<br />'''Recent deaths:''' [[Q-Search#Results|966 ideas]]<br />'''Upcoming:''' [[Jasperpedia:Personal appeal|Full-time work (July 2027)]]}}
+}}
+{{Main Page box|blue|title=On this day|
+{{Living figure|onthisday}}
+}}
+}}
+{{Main Page box|purple|title=Today's featured picture|
+{{Featured picture|bike-icefields.jpg|alt=A two-lane road running downhill between dark pines toward a turquoise lake under glaciated peaks, with Jasper seen from behind on a loaded bicycle on the shoulder|'''[[Cycling tours of Jasper Sands|Jasper leaving Jasper]]''', 2025. The Icefields Parkway, on the way from Jasper, Alberta, to Banff. The tent, the food, the tools and the water are on the bicycle. It is 500 miles.}}
+}}
+{{Main Page box|plain|title=Other areas of Jasperpedia|
+* '''[[Talk:Jasper Sands|Talk page]]''': the place for disagreements, most of them about ketchup.
+* '''[[Jasper Sands (Simple English)|Simple English edition]]''': the same person in shorter sentences. One article.
+* '''[[Jasperpedia:About|About Jasperpedia]]''': the policies, including the one on lettuce.
+* '''[[Jasperpedia:Personal appeal|Personal appeal]]''': how to hire the subject.
+}}
+{{Main Page box|plain|title=Jasperpedia's sister projects|
+Jasperpedia is about Jasper Sands, who also runs a range of [[QWordle and other web applications|other projects]]:
+{{Sister projects}}
+}}

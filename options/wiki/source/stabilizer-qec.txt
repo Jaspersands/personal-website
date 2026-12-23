@@ -1,0 +1,61 @@
+{{Short description|Simulator and decoder for error-corrected quantum computers}}
+{{pp-semi}}
+{{Infobox software
+| name = stabilizer-qec
+| image = patch.svg
+| alt = A distance 7 surface code patch drawn as a grid of dots with blue and red checkerboard tiles, one short chain of errors marked
+| caption = A patch of [[surface code]], distance 7
+| developer = [[Jasper Sands]]
+| written_in = Rust
+| platform = Python, WebAssembly
+| genre = Simulator, decoder
+| website = [https://qcompiler.jaspersands.com/ qcompiler.jaspersands.com]
+| repository = [https://github.com/Jaspersands/quantum-simulator-qec GitHub]
+| package = [https://pypi.org/project/stabilizer-qec/ PyPI]
+| doi = [https://doi.org/10.5281/zenodo.23212075 10.5281/zenodo.23212075]
+}}
+'''stabilizer-qec''' is a simulator for error-corrected quantum computers, together with the decoders that work out what went wrong.<ref name="qec-site">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec |url=https://qcompiler.jaspersands.com/ |access-date=23 December 2026}}</ref> It was written by [[Jasper Sands]] in Rust and is available as a Python package.<ref name="qec-pypi">{{cite web |title=stabilizer-qec |url=https://pypi.org/project/stabilizer-qec/ |website=PyPI |access-date=23 December 2026}}</ref> A copy compiled to WebAssembly is embedded in the article [[Surface code]], where it repairs damage done by readers.
+
+== Features ==
+{| class="wikitable"
+|+ What it can do<ref name="qec-code">{{cite web |last=Sands |first=Jasper |title=quantum-simulator-qec |url=https://github.com/Jaspersands/quantum-simulator-qec |website=GitHub |access-date=23 December 2026}}</ref>
+! scope="row" | Codes
+| Rotated and XZZX [[surface code]]s, IBM's gross code, lattice surgery
+|-
+! scope="row" | Decoders
+| Sparse-blossom matching (plain and correlated), BP+OSD, Union-Find
+|}
+IBM's gross code is named after the number 144.
+
+== Checking ==
+A program that corrects errors is in an awkward position when it contains one. stabilizer-qec was therefore compared with two established tools, Stim and PyMatching, and agrees with them edge for edge and shot for shot.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
+
+It was then given the raw measurements from Google's Willow and Sycamore memory experiments, 27.5 million shots in all, and rebuilt every one of the experiments from them. The result matches bit for bit.<ref name="qec-report" />
+
+== Thresholds ==
+{| class="wikitable"
+|+ Error rate below which a bigger code is a better one<ref name="qec-report" />{{efn|Under phenomenological noise, in which the checks can be wrong as well as the qubits.}}
+! scope="col" | Decoder !! scope="col" class="num" | Threshold
+|-
+| Exact matching || 3.2%
+|-
+| Union-Find || 2.7%
+|}
+
+== Use ==
+The simulator supplies the error rates for [[ft-algorithms]]. On Jasperpedia one of its decoders patrols Figure 1 of [[Surface code]] under the name [[User:SyndromeBot|SyndromeBot]].
+
+== Notes ==
+{{notelist}}
+
+== References ==
+{{reflist}}
+
+== External links ==
+* [https://qcompiler.jaspersands.com/ Official website] and [https://qcompiler.jaspersands.com/report/report.html report]
+* [https://github.com/Jaspersands/quantum-simulator-qec Source code] on GitHub
+* [https://pypi.org/project/stabilizer-qec/ stabilizer-qec] on PyPI
+* [https://doi.org/10.5281/zenodo.23212075 Archived release] on Zenodo
+{{Navbox Jasper Sands}}
+[[Category:Quantum error correction]]
+[[Category:Software written in Rust]]

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jasper Sands</title>
+<meta name="claude:search" content="The personal website of Jasper Sands, who works on quantum error correction, drawn as one big red and pink picnic blanket. The blanket is a real error-correcting code: drag across it to make mistakes and a decoder stitches them up. Below it are Jasper's paper, projects, thesis (with a stripe-counting game), bike trips, food photos, essays, résumé and email.">
+<meta name="description" content="Jasper Sands is a master's student at Columbia working on quantum error correction, quantum algorithms and machine learning for silicon qubits, with a thesis year in Sydney. Papers, projects, writing and how to get in touch.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ff4b2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath fill='%23ff4b2b' d='M10 10h20v20H10zM30 30h20v20H30zM30 10a10 10 0 0 1 20 0zM30 50a10 10 0 0 1-20 0z'/%3E%3Cpath fill='%23ff9fae' d='M30 10h20v20H30zM10 30h20v20H10zM10 30a10 10 0 0 1 0-20zM50 30a10 10 0 0 1 0 20z'/%3E%3Ccircle cx='30' cy='30' r='8.5' fill='%231f35ff' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Recursive:wght,CASL@300..1000,0..1&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#hello">Skip the blanket</a>
+
+<div id="page">
+
+<!-- ======================================================= the blanket -->
+<header class="hero on-white" id="top">
+  <div class="cloth" id="cloth" tabindex="0" role="application" aria-label="A picnic blanket that is also a quantum error-correcting code, with my name written across it in errors. Arrow keys move from knot to knot, space breaks one, and the decoder mends it.">
+    <canvas id="blanket" aria-hidden="true"></canvas>
+  </div>
+  <script src="qec/engine.js"></script>
+  <script src="qec/sessions.js"></script>
+  <script src="js/blanket.js"></script>
+  <div class="band">
+    <h1>Jasper <span>Sands</span></h1>
+    <p class="oneliner">I help quantum computers remember things.</p>
+    <p class="say" id="hero-say" aria-live="polite">The blanket is a real error-correcting code. Drag across it to make some mistakes, and my decoder will stitch them up.</p>
+    <p class="buttons"><button class="btn" id="hero-again" type="button">Write it again</button> <button class="btn quiet" id="hero-break" type="button">Break it properly</button></p>
+  </div>
+  <script src="js/hero.js"></script>
+</header>
+
+<main id="main">
+
+<!-- ======================================================= hello -->
+<section class="hello on-b" id="hello">
+  <figure class="portrait scallop">
+    <img src="img/portrait.jpg" width="800" height="960" alt="Jasper smiling at the camera, in a navy sweater over a light blue collar.">
+  </figure>
+  <div class="hello-text">
+    <h2>Hi, I’m Jasper.</h2>
+    <p class="lead">I work on quantum computers, which are brilliant at a few things and terrible at remembering anything. I mostly work on the remembering.</p>
+    <p>I’m doing a master’s at Columbia and writing my thesis in Sydney, where I’m teaching a neural network to read measurements of silicon qubits so a person doesn’t have to squint at them. Before that: twelve years of gymnastics, about 6,200 miles on a loaded bicycle, and a long career in picky eating (retired).</p>
+    <p>In a hurry? Here’s my <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">résumé</a>, my <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a> and my email, <a href="mailto:jaspersands02@gmail.com">jaspersands02@gmail.com</a>. I’m looking for a job from July 2027.</p>
+  </div>
+  <div class="news">
+    <h3>Lately</h3>
+    <p class="news-paper"><time datetime="2026-12-14">14 December 2026</time> A paper with Muhammad Imran, <a href="#paper">Polynomial sequences and hidden subgroups in nilpotent groups</a>. It’s about finding a pattern that doesn’t want to be found. There’s a toy.</p>
+    <p class="news-essay"><time datetime="2026-12-04">4 December 2026</time> An essay, <a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a>, about evolution, AI and what comes after us.</p>
+  </div>
+  <div class="hem" data-start="0"></div>
+</section>
+
+<!-- ======================================================= what was that -->
+<section class="how on-white" id="how">
+  <div class="how-text">
+    <h2>What was that up there?</h2>
+    <p>Qubits make mistakes constantly, and you can’t look at them to check, because looking ruins them. So you spread one good qubit over a whole grid of mediocre ones and put little checks between the neighbors. On the blanket, the knots are the mediocre qubits. The tiles are the checks.</p>
+  </div>
+  <div class="how-patch" id="patch" role="group" aria-label="A small patch of the blanket, 25 knots in five rows">
+    <canvas id="patch-canvas" aria-hidden="true"></canvas>
+  </div>
+  <div class="how-steps" id="steps">
+    <div class="step" id="step-break">
+      <h3>Break it</h3>
+      <p>Tap a knot. The red tiles beside it wake up. (The pink ones watch for a different kind of mistake.) A tile can tell that something nearby changed. It can’t tell what, which is why it looks like that. Break a few more in a row and only the tiles at the two ends stay up.</p>
+      <p class="buttons"><button class="btn" type="button" data-do="mend">Let the decoder have a go</button></p>
+    </div>
+    <div class="step" id="step-mend">
+      <h3>Mend it</h3>
+      <p>All the decoder gets is the list of tiles that woke up. From that it has to work out what happened. Mine looks for the fewest mistakes that would explain it, and stitches those.</p>
+      <p class="buttons"><button class="btn" type="button" data-do="guess">Now you be the decoder</button> <button class="btn quiet" type="button" data-do="break">Break it some more</button></p>
+    </div>
+    <div class="step" id="step-guess">
+      <h3>Your turn</h3>
+      <p id="guess-text">I’ve broken some knots and I’m not saying which. Tap knots to flip them until every tile is asleep. Guess right and nobody ever knows there was a problem. Guess wrong and you’ve broken the thing you were protecting.</p>
+      <p class="buttons"><button class="btn" type="button" data-do="guess" id="another">Give me another one</button> <button class="btn quiet" type="button" data-do="solve" id="give-up">I give up, show me</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= work -->
+<section class="work" id="work" aria-labelledby="work-title">
+
+  <!-- the paper -->
+  <article class="paper on-blue" id="paper">
+    <div class="hem up" data-start="1"></div>
+    <h2 id="work-title">Work</h2>
+    <div class="paper-text">
+      <h3><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Polynomial sequences and hidden subgroups in nilpotent groups</a></h3>
+      <p class="meta">A paper with Muhammad Imran. arXiv, 14 December 2026, 28 pages.</p>
+      <p>Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: a then b is the same as b then a. Muhammad and I wrote one for a family of problems where order does matter, up to a point. (The family is called nilpotent groups, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
+      <p class="links"><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Read it on arXiv</a> <a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">PDF</a></p>
+      <p class="footnote">One step was inspired by a manuscript that <a href="#qsearch">my AI search project</a> wrote. We don’t rely on it and haven’t verified it, so it got a citation and a raised eyebrow.</p>
+      <details>
+        <summary>The version for physicists</summary>
+        <p>An exact polynomial-time quantum algorithm for the hidden subgroup problem in nilpotent groups of any fixed class. The primes dividing the group order have to be supplied, but they can be as large as you like; the earlier exact algorithm, by Imran and Ivanyos, needed them bounded.</p>
+        <p>The lift is to a group of polynomial sequences, where u(n) can become u(θn): the same values in a different order, with the label multiplied by a power of θ. For the Heisenberg group with every label equal to 1, the old way needs p copies and this never needs more than three.</p>
+      </details>
+    </div>
+    <div class="zero" id="zero" role="group" aria-labelledby="zero-title">
+      <h4 id="zero-title">Make zero</h4>
+      <p class="zero-intro" id="ones-note">Every measurement leaves behind a number you don’t want. Say it’s always a 1. Collect copies until the numbers add up to zero, counting round a ring of <span id="zero-p">5</span> dots.</p>
+      <p class="zero-intro" id="stretch-note" hidden>Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy. Stretch it by 2 and it visits the same dots in a different order, and its number is multiplied by 4.</p>
+      <div class="modes" role="group" aria-label="Rules">
+        <button type="button" class="btn toggle" id="mode-ones" aria-pressed="true">Ones only</button>
+        <button type="button" class="btn toggle" id="mode-stretch" aria-pressed="false">Stretching allowed</button>
+      </div>
+      <div class="ring" id="ring-box"><canvas id="ring" aria-hidden="true"></canvas></div>
+      <div class="zero-out" aria-live="polite"><p class="sum" id="zero-sum">1 + 1 + 1 + 1 + 1 = 5</p><p id="zero-say">Once round the ring and back at zero. It took five copies.</p></div>
+      <div class="zero-controls">
+        <div class="ones" id="ones">
+          <button type="button" class="btn" id="one-more">Add a copy</button>
+          <button type="button" class="btn quiet" id="one-rest">Add all the rest</button>
+        </div>
+        <div class="stretch" id="stretch" hidden>
+          <label><span>First copy</span><input type="range" id="s0" min="0" max="2" value="1"><output id="o0" for="s0">1</output></label>
+          <label><span>Second copy</span><input type="range" id="s1" min="0" max="2" value="0"><output id="o1" for="s1">0</output></label>
+          <label><span>Third copy</span><input type="range" id="s2" min="0" max="2" value="0"><output id="o2" for="s2">0</output></label>
+          <button type="button" class="btn quiet" id="zero-show">Show me one that works</button>
+        </div>
+        <fieldset class="primes" id="primes">
+          <legend>Dots on the ring</legend>
+          <label><input type="radio" name="p" value="3"><span>3</span></label><label><input type="radio" name="p" value="5" checked><span>5</span></label><label><input type="radio" name="p" value="7"><span>7</span></label><label><input type="radio" name="p" value="11"><span>11</span></label><label><input type="radio" name="p" value="13"><span>13</span></label><label><input type="radio" name="p" value="101"><span>101</span></label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="hem" data-start="0"></div>
+  </article>
+
+  <!-- stabilizer-qec -->
+  <article class="shots on-a" id="stabilizer-qec">
+    <p class="number" id="number"><span class="sr">27,500,000</span><span aria-hidden="true"><b>27<i class="c">,</i></b><b>5<i class="o">0</i><i class="o">0</i><i class="c">,</i></b><b><i class="o">0</i><i class="o">0</i><i class="o">0</i></b></span></p>
+    <h3>stabilizer-qec</h3>
+    <div class="shots-text">
+      <p class="lead">That’s every shot from Google’s Willow and Sycamore memory experiments. I rebuilt all of them from the raw measurements, and they match bit for bit.</p>
+      <p>I did it to check a simulator I wrote in Rust for error-corrected quantum computers, along with the decoders that work out what went wrong. The same code, compiled for the browser, is what stitches up the blanket on this page.</p>
+      <p>Below about 3.2% noise, a bigger grid protects you better. Above it, a bigger grid is just more places to break.</p>
+      <p class="links"><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Play with the simulator</a> <a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code</a> <a href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI</a></p>
+      <details>
+        <summary>The version for physicists</summary>
+        <p>Rotated and XZZX surface codes, IBM’s gross code, and lattice surgery. Decoders: sparse-blossom matching (plain and correlated), BP+OSD and Union-Find. It agrees with Stim and PyMatching edge for edge and shot for shot. Thresholds measured on it under phenomenological noise: 3.2% with exact matching, 2.7% with Union-Find.</p>
+      </details>
+    </div>
+    <div class="hem" data-start="1"></div>
+  </article>
+
+  <!-- ft-algorithms -->
+  <article class="ft on-white" id="ft-algorithms">
+    <p class="equation"><span>143 =</span> <span>11 × 13</span></p>
+    <div class="fold" id="fold">
+      <div class="fold-box" id="fold-box"><canvas id="fold-canvas" aria-hidden="true"></canvas></div>
+      <label for="fold-width">Here are 143 tiles. Lay them out in a rectangle with none to spare.</label>
+      <input type="range" id="fold-width" min="8" max="18" value="13">
+      <p class="fold-say" id="fold-say" aria-live="polite">13 across, 11 down, none to spare. That’s all factoring is.</p>
+    </div>
+    <h3>ft-algorithms</h3>
+    <div class="ft-text">
+      <p>What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. It has factored numbers as big as 143. (You’re welcome.)</p>
+      <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">See it run</a> <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a> <a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI</a></p>
+      <details>
+        <summary>The version for physicists</summary>
+        <p>316 circuit-level experiments on stabilizer-qec set the error rate of each logical operation. Shor’s algorithm (N up to 143) and phase estimation for H₂, HeH⁺ and LiH then run on that machine fault by fault, with magic-state factories.</p>
+        <p>It reproduces Gidney’s 2025 distance of 25 for RSA-2048 under that paper’s noise projection, and Lee et al.’s 31 for FeMoco. With the noise actually measured, one RSA-2048 shot needs distance 27 to 29.</p>
+      </details>
+    </div>
+    <figure class="growth" id="growth">
+      <figcaption>
+        <h4>A bigger blanket lets the right answer through</h4>
+        <p>I had it factor 35 with 0.1% noise, on six sizes of blanket. The bars are the share of runs that landed on a right answer. Nine knots by nine, and it’s hopeless. At seventeen by seventeen the noise might as well not be there.</p>
+      </figcaption>
+      <div class="plot">
+        <ol class="bars" id="bars">
+          <li style="--v:.006;--d:9"><b>0.6%</b><span>9 × 9</span></li>
+          <li style="--v:.288;--d:11"><b>29%</b><span>11 × 11</span></li>
+          <li style="--v:.703;--d:13"><b>70%</b><span>13 × 13</span></li>
+          <li style="--v:.775;--d:15"><b>78%</b><span>15 × 15</span></li>
+          <li style="--v:.794;--d:17"><b>79%</b><span>17 × 17</span></li>
+          <li style="--v:.790;--d:19"><b>79%</b><span>19 × 19</span></li>
+        </ol>
+        <p class="ceiling">No noise at all: 79%</p>
+      </div>
+    </figure>
+  </article>
+
+  <!-- Q-Search -->
+  <article class="search on-b" id="qsearch">
+    <div class="search-text">
+      <h3>Q-Search</h3>
+      <p class="lead">966 ideas for new quantum speedups. All of them wrong. I kept notes.</p>
+      <p>Quantum computers beat ordinary ones at a few things, like factoring. Q-Search looks for more of those things and writes down every idea that fails, and why, so nobody has to fail the same way twice.</p>
+      <p class="links"><a href="https://qsearch.jaspersands.com/" target="_blank" rel="noopener">Read the failures</a> <a href="https://github.com/Jaspersands/qsearch" target="_blank" rel="noopener">Code</a></p>
+      <details>
+        <summary>The version for physicists</summary>
+        <p>An open, AI-assisted search for quantum speedups. As of 12 November 2026: 966 ideas ruled out over 796 experiments, each kept with the reason it failed, and 24 proof debts still open. The verdict is “No breakthrough yet”, and no speedup is claimed.</p>
+      </details>
+    </div>
+    <div class="wall" id="wall">
+      <canvas id="wall-canvas" role="img" aria-label="A wall of 966 cross-stitches, one for every idea that was ruled out. Some are in blue and spell out: not yet."></canvas>
+      <div class="next"><button type="button" id="next-idea" aria-label="The empty square for idea 967"></button><p id="wall-say" aria-live="polite">One stitch per idea. The empty square is for the next one.</p></div>
+    </div>
+  </article>
+
+  <!-- thesis -->
+  <article class="thesis on-white" id="thesis">
+    <div class="hem up" data-start="1"></div>
+    <div class="thesis-text">
+      <h3>The thesis</h3>
+      <p>Before you can use a silicon qubit you have to find it, which means staring at grainy pictures and counting stripes, one per electron. People do this by hand. My thesis, at Diraq and UNSW in Sydney, is teaching a neural network to do the staring.</p>
+    </div>
+    <div class="game" id="game">
+      <div class="map scallop"><canvas id="map" width="512" height="512" role="img" aria-label="A grainy synthetic picture with some faint, nearly vertical stripes"></canvas></div>
+      <div class="game-side">
+        <p class="ask" id="ask">How many stripes?</p>
+        <div class="answers" id="answers" role="group" aria-label="Your answer">
+          <button type="button" class="btn tile">0</button><button type="button" class="btn tile">1</button><button type="button" class="btn tile">2</button><button type="button" class="btn tile">3</button><button type="button" class="btn tile">4</button><button type="button" class="btn tile">5</button><button type="button" class="btn tile">6</button><button type="button" class="btn tile">7</button><button type="button" class="btn quiet wide" data-reject>Can’t be read</button>
+        </div>
+        <p class="verdict" id="verdict" aria-live="polite">You against the network. It gets the same picture you do.</p>
+        <p class="buttons"><button type="button" class="btn off" id="next-map">Next picture</button></p>
+        <dl class="score" id="score"><div><dt>You</dt><dd id="score-you">0</dd></div><div><dt>The network</dt><dd id="score-net">0</dd></div><div><dt>An old line counter</dt><dd id="score-old">0</dd></div></dl>
+      </div>
+    </div>
+    <div class="thesis-notes">
+      <p>These pictures are synthetic: a program draws them, so it knows the right answer. The network was trained on synthetic pictures only. On 2,000 it hadn’t seen it counted exactly right 99.65% of the time. An old-fashioned line counter got 75.4%.</p>
+      <details>
+        <summary>The version for physicists</summary>
+        <p>Automating the measurement of silicon spin qubits with machine learning, supervised by Dr. Nard Dumoulin Stuyck (Diraq/UNSW) with Dr. Henry Yuen (Columbia). It continues <a href="https://arxiv.org/abs/2607.20871" target="_blank" rel="noopener">Vallabhapurapu et al.</a>, where two small networks read the electron number of a pair of quantum dots from a charge-stability map: one decides whether the map is fit to read, the other finds the transition lines.</p>
+        <p>The networks here are compact reimplementations trained on synthetic maps, running in your browser.</p>
+      </details>
+    </div>
+  </article>
+
+  <!-- WhatTheDuck -->
+  <article class="duck on-b" id="whattheduck">
+    <div class="duck-text">
+      <h3>WhatTheDuck</h3>
+      <p class="lead">We won MIT’s quantum hackathon, iQuHACK 2026, plus NVIDIA’s award, by estimating how much money a bank could lose on a bad day.</p>
+      <p>Yes, it’s really called WhatTheDuck.</p>
+      <p class="links"><a href="https://github.com/ShayManor/WhatTheDuck" target="_blank" rel="noopener">Code</a> <a href="https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf" target="_blank" rel="noopener">Slides</a></p>
+      <details>
+        <summary>The version for physicists</summary>
+        <p>Overall winner of the State Street × Classiq challenge, plus the NVIDIA Ecosystem Award. Quantum amplitude estimation for Value at Risk: classical sampling needs about 1/ε² samples, this needs about 1/ε, and the measurements matched. I wrote the GPU state preparation, the threshold oracle and the bisection search in CUDA-Q. It also qualified us for the NYU Abu Dhabi hackathon in 2027.</p>
+      </details>
+    </div>
+    <div class="pond" id="pond"><div class="water back"><div class="hem up" data-start="0"></div></div>
+      <button type="button" class="duckling" id="duckling" aria-label="A white duck. Press it and it dives."><svg viewBox="0 0 640 470" aria-hidden="true">
+        <defs><path id="duck-body" d="M126 122C132 84 164 64 198 66C238 68 262 100 257 140C253 172 236 192 233 218C231 242 250 254 284 252C350 248 408 234 466 238C500 240 526 222 544 198C552 186 572 188 576 204C592 208 598 226 590 240C600 254 596 274 582 280C566 326 540 364 500 396C420 440 220 440 146 396C98 366 84 322 98 282C108 252 138 232 144 206C147 192 136 184 130 172C124 158 123 140 126 122Z"/><path id="duck-wing" d="M240 312C236 276 286 256 350 260C420 264 482 262 538 236C550 232 558 244 548 254C536 266 522 274 508 280C518 282 522 292 512 299C500 308 486 314 472 318C480 322 480 332 468 337C420 358 350 366 300 354C262 345 242 334 240 312Z"/><clipPath id="duck-clip"><use href="#duck-body"/></clipPath></defs>
+        <g id="duck">
+          <g class="bill"><path class="foot" d="M352 416C356 438 352 456 340 470C356 482 384 478 394 464C390 446 382 432 380 414Z"/><path class="foot two" d="M404 408C410 430 408 448 398 462C414 474 440 468 450 454C444 436 436 422 432 402Z"/></g>
+          <path class="curl" d="M560 200C560 162 516 150 506 176C501 194 520 204 529 192"/>
+          <use href="#duck-body" class="white"/>
+          <g clip-path="url(#duck-clip)" class="shade"><path d="M126 176C152 196 196 192 222 158C214 196 170 214 142 208Z"/><path d="M80 290C108 340 180 372 270 382C400 394 520 350 610 262L610 460L80 460Z"/><use href="#duck-wing" x="2" y="13"/></g>
+          <use href="#duck-wing" class="white"/>
+          <path class="feathers" d="M282 300a16 16 0 0 0 32 0M322 298a16 16 0 0 0 32 0M362 297a16 16 0 0 0 32 0M402 295a16 16 0 0 0 32 0M302 326a16 16 0 0 0 32 0M342 326a16 16 0 0 0 32 0M382 324a16 16 0 0 0 32 0"/>
+          <path class="bill-low" d="M136 162C108 176 80 180 58 174C64 185 92 191 118 187C130 185 138 179 141 171Z"/>
+          <path class="bill" d="M127 114C116 131 92 145 60 148C40 150 34 162 46 170C66 180 110 180 142 165C148 146 142 126 127 114Z"/>
+          <ellipse class="ink" cx="97" cy="149" rx="7" ry="3.2" transform="rotate(-20 97 149)"/>
+          <g class="eye"><circle class="ink" cx="174" cy="121" r="11.5"/><circle class="white" cx="170" cy="117" r="3.8"/></g>
+        </g>
+      </svg></button>
+      <div class="water front"><div class="hem up" data-start="1"></div><i class="wave"></i><i class="wave"></i></div></div>
+  </article>
+
+  <!-- smaller things -->
+  <article class="smaller on-white" id="smaller">
+    <h3>Smaller things</h3>
+    <div class="smaller-list">
+      <p>If a language model can guess the next word, you don’t have to save it. Storing only the surprises makes text 5 to 16 times smaller. It is also so slow that you should keep using gzip. With Mike Azure, 2025: <a href="https://jaspersands.com/assets/practical-llm-based-lossless-compression.pdf" target="_blank" rel="noopener">write-up</a>, <a href="https://github.com/Jaspersands/LLMcompression" target="_blank" rel="noopener">code</a>.</p>
+      <p>We had a correction that was perfect on paper. We ran it on a real IBM chip and it made things worse. With Kate Bonner, 2025: <a href="https://jaspersands.com/assets/noise-aware-adiabatic-ansatz.pdf" target="_blank" rel="noopener">paper</a>, <a href="https://github.com/Jaspersands/digitized-adiabatic-tfim" target="_blank" rel="noopener">code</a>.</p>
+      <p>HyperAMR puts bits of bacterial DNA and antibiotic-resistance labels in one hyperbolic space, so that related things end up near each other. With John C. Papciak, 2025: <a href="https://jaspersands.com/assets/hyperamr_paper.pdf" target="_blank" rel="noopener">write-up</a>.</p>
+      <p>Slides from two talks: <a href="https://jaspersands.com/assets/mps_presentation.pdf" target="_blank" rel="noopener">matrix product states</a> and <a href="https://jaspersands.com/assets/qsvt_presentation.pdf" target="_blank" rel="noopener">quantum signal processing via QSVT</a>.</p>
+      <p>Two more hackathons from 2026: Audience Favorite at the Harmoniqs Quantum Design Hackathon, Runner-Up at the Qualcomm Snapdragon Hackathon.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ======================================================= made for fun -->
+<section class="fun on-a" id="fun">
+  <div class="hem up" data-start="0"></div>
+  <h2>Made for fun</h2>
+  <ul class="checkers">
+    <li><h3><a href="https://qwordle.jaspersands.com" target="_blank" rel="noopener">QWordle</a></h3><p>Wordle, except the word is a quantum circuit. Five gates, six guesses, a new one every day.</p></li>
+    <li><h3><a href="https://f1.jaspersands.com" target="_blank" rel="noopener">F1 Fantasy Helper</a></h3><p>Picks a Formula 1 fantasy team under the budget cap. It has no favorite driver.</p></li>
+    <li><h3><a href="https://tdf.jaspersands.com" target="_blank" rel="noopener">Tour de France Fantasy Helper</a></h3><p>The same thing with more climbing.</p></li>
+    <li><h3><a href="https://crossplay.jaspersands.com" target="_blank" rel="noopener">CrossplayAI</a></h3><p>Show it a screenshot of your Crossplay board and it suggests moves. Whether that’s cheating is between you and your opponent.</p></li>
+    <li><h3>ASLingo</h3><p>An app for learning sign language, made by three of us in fall 2024. The README says “FIRST PLACE BABY!!!!”</p></li>
+    <li><h3>QubitYield</h3><p>Puts a price on a better quantum processor. Fictional data, simulated results, real hackathon.</p></li>
+  </ul>
+  <p class="oldest">My oldest public repository is from October 2017 and its README is only its own name. There’s another from 2020 called JaspersCoolDirt.</p>
+</section>
+
+<!-- ======================================================= outside -->
+<section class="outside on-white" id="outside">
+  <h2>Outside</h2>
+  <figure class="icefields">
+    <div class="photo"><picture><source media="(max-width: 700px)" srcset="img/icefields-tall.jpg" width="900" height="1055"><img src="img/icefields.jpg" width="1800" height="1206" loading="lazy" alt="Seen from behind, a rider in a neon yellow shirt on a loaded touring bike heads down an empty road toward a turquoise lake and snowy mountains."></picture><div class="hem" data-start="0"></div><div class="hem up" data-start="1"></div></div>
+    <figcaption>Icefields Parkway, Jasper to Banff</figcaption>
+  </figure>
+  <div class="tours">
+    <p class="lead">Four trips, about 6,200 miles, everything I needed strapped to the bike. One tile is a hundred miles.</p>
+    <ol>
+      <li style="--miles:15"><span class="strip" aria-hidden="true"></span><b>1,500 miles</b> <span>Amsterdam to Barcelona, 2018</span></li>
+      <li style="--miles:32"><span class="strip" aria-hidden="true"></span><b>3,200 miles</b> <span>Savannah to Los Angeles, 2019</span></li>
+      <li style="--miles:10"><span class="strip" aria-hidden="true"></span><b>1,000 miles</b> <span>The Montana Rockies, 2021</span></li>
+      <li style="--miles:5"><span class="strip" aria-hidden="true"></span><b>500 miles</b> <span>Jasper to Banff, 2025. No relation.</span></li>
+    </ol>
+    <blockquote>“During two cross-continental bike trips in high school, I lived entirely on Sour Patch Kids and Nutella bagels.”</blockquote>
+  </div>
+  <div class="sports">
+    <figure class="rings scallop"><img src="img/rings.jpg" width="784" height="909" loading="lazy" alt="Jasper on the still rings in a maroon singlet, arms straight, legs split, in a dark arena."></figure>
+    <div class="rings-text">
+      <h3>Twelve years of gymnastics</h3>
+      <p>Stanford Boys Gymnastics, then captain of the WashU club team. My ankles would like it noted that they were also there.</p>
+    </div>
+    <figure class="oceanside scallop"><img src="img/oceanside.jpg" width="1120" height="528" loading="lazy" alt="Jasper running down the finish carpet at Oceanside with both arms thrown wide."></figure>
+    <div class="oceanside-text">
+      <h3>5:18 at Oceanside</h3>
+      <p>That’s a 70.3, in 2025. Lake Placid the same year, until a stress fracture had other ideas. I also swim a long way in the ocean. “It’s definitely the least stimulating thing I do.”</p>
+    </div>
+    <p class="also">Also: sponsor outreach and track testing for the Columbia Autonomous Racing Club, which I joined in its founding semester, voter registration drives with WashU Votes, and tutoring math and reading with St. Louis Tutor Me.</p>
+  </div>
+</section>
+
+<!-- ======================================================= eating -->
+<section class="eating on-a" id="eating">
+  <div class="hem up" data-start="1"></div>
+  <div class="eating-top">
+    <h2>A brief history of eating</h2>
+    <p class="arrows"><button type="button" class="btn round" id="eat-back" aria-label="Earlier photos">←</button> <button type="button" class="btn round" id="eat-on" aria-label="Later photos">→</button></p>
+  </div>
+  <div class="strip-scroll" id="strip" tabindex="0" role="region" aria-label="Ten photos of Jasper eating, oldest first. Scrolls sideways.">
+    <div class="photos">
+      <figure style="--w:5;--h:8"><img src="img/kid-bread.jpg" width="568" height="881" loading="lazy" alt="A baby in a blue sweater biting into a bread roll bigger than its fist."><figcaption>“Under one year old. Don’t worry. I’ve always loved bread”</figcaption></figure>
+      <figure style="--w:5;--h:7"><img src="img/kid-yogurt.jpg" width="640" height="853" loading="lazy" alt="A toddler in green corduroy with a yogurt mustache."><figcaption>“Yogurt my day 1 fr”</figcaption></figure>
+      <figure style="--w:7;--h:6"><img src="img/kid-ketchup.jpg" width="815" height="730" loading="lazy" alt="A small boy at a table with a plate of apple and banana behind him and a plate of ketchup in front."><figcaption>“I used to dip EVERYTHING in ketchup, including the apples and bananas you see in the background…”</figcaption></figure>
+      <figure style="--w:8;--h:6"><img src="img/kid-carnivore.jpg" width="800" height="597" loading="lazy" alt="A boy gnawing on a rack of ribs nearly as long as his arm."><figcaption>“I was practically carnivorous until college”</figcaption></figure>
+      <figure style="--w:7;--h:8"><img src="img/kid-first-pizza.jpg" width="820" height="903" loading="lazy" alt="A boy at a window table eating small triangles of pizza."><figcaption>“First photo I can find of me eating pizza”</figcaption></figure>
+      <figure style="--w:9;--h:6"><img src="img/five-food-groups.jpg" width="1100" height="781" loading="lazy" alt="A takeout tray with broccoli, chicken, an apple, a banana and chocolate milk. Two hands hold a plastic knife and fork upright."><figcaption>“All five food groups: chicken, broccoli, apple, banana, chocolate milk”</figcaption></figure>
+      <figure style="--w:5;--h:7"><img src="img/first-lettuce.jpg" width="700" height="996" loading="lazy" alt="Jasper looking glumly past a burrito bowl full of lettuce."><figcaption>“Pictured: Jasper with his first ever Chipotle including an ingredient other than steak”</figcaption></figure>
+      <figure style="--w:6;--h:8"><img src="img/sour-patch.jpg" width="820" height="1018" loading="lazy" alt="Jasper hugging a shoulder-high red Sour Patch Kid statue, eyes closed."><figcaption>“My one true love”</figcaption></figure>
+      <figure style="--w:8;--h:6"><img src="img/cheesecake.jpg" width="1000" height="750" loading="lazy" alt="Jasper taking a deadpan selfie next to a cheesecake on a stove."><figcaption>“I’m so proud of this cheesecake I made.”</figcaption></figure>
+      <figure style="--w:7;--h:8"><img src="img/frozen-pizzas.jpg" width="820" height="934" loading="lazy" alt="Jasper solemnly presenting a stack of three frozen pizzas in a shop."><figcaption>“Katie’s found in NYC!”</figcaption></figure>
+      <div class="memoir"><p>“I rate being a picky eater 2.5/10, would not recommend.”</p><p>(Later revised to 1.5.) The whole story is in the <a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a>.</p></div>
+    </div>
+  </div>
+  <div class="antway" id="antway"><button type="button" id="ant" aria-label="An ant"></button><p id="ant-say" role="status"></p></div>
+</section>
+
+<!-- ======================================================= writing -->
+<section class="writing on-white" id="writing">
+  <div class="hem up" data-start="0"></div>
+  <h2>Writing</h2>
+  <ol>
+    <li class="post one">
+      <h3><a href="https://sasperjands.substack.com/p/humanity-was-never-the-goal" target="_blank" rel="noopener">Humanity was never the goal</a></h3>
+      <p>Evolution, AI, and why I don’t think we get to be in charge forever. 25 footnotes. Bring a snack.</p>
+      <p class="when">4 December 2026, about 8,500 words</p>
+    </li>
+    <li class="post two">
+      <h3><a href="https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater" target="_blank" rel="noopener">Memoir of a reformed picky eater</a></h3>
+      <p>How I went from eating almost nothing to eating everything on the table, including yours.</p>
+      <p class="when">17 September 2026</p>
+    </li>
+    <li class="post three">
+      <h3><a href="https://sasperjands.substack.com/p/bonus-photos-for-all-my-super-fans" target="_blank" rel="noopener">Bonus food photos for all my super fans</a></h3>
+      <p>The evidence.</p>
+      <p class="when">17 September 2026</p>
+    </li>
+  </ol>
+  <p class="substack">It all goes out on <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">sasperjands.substack.com</a> (say it out loud) to “my eleven loyal subscribers”.</p>
+</section>
+
+<!-- ======================================================= resume -->
+<section class="resume on-b" id="resume">
+  <div class="resume-head">
+    <h2>The résumé part</h2>
+    <p class="buttons"><a class="btn" href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a> <a class="btn" href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
+    <figure class="laptop scallop"><img src="img/kid-laptop.jpg" width="900" height="675" loading="lazy" alt="A small boy in a racing-car T-shirt at a big black laptop, with handwritten homework next to it."></figure>
+    <p class="laptop-caption">“I was getting ready for our technological future from a young age”</p>
+  </div>
+  <div class="history">
+    <h3>School</h3>
+    <dl>
+      <dt>Sep 2025 to May 2027</dt><dd><b>Columbia University.</b> Master’s in computer science, quantum computing track. The thesis year is at Diraq and UNSW Sydney.</dd>
+      <dt>Aug 2021 to May 2025</dt><dd><b>Washington University in St. Louis.</b> Bachelor’s in computer science and economics, with a spring at DIS Copenhagen in 2024.</dd>
+    </dl>
+    <h3>Jobs</h3>
+    <dl>
+      <dt>May to Aug 2026</dt><dd><b>Smack Technologies,</b> AI intern. Built physics and sensor simulations for their AI, and made corpus generation 64 times faster.</dd>
+      <dt>May to Jul 2024</dt><dd><b>Highnote,</b> cybersecurity engineer intern. Built the security monitoring for a company that issues payment cards. Over a terabyte of logs a day, more than 100 alarms.</dd>
+      <dt>May to Jul 2023</dt><dd><b>Mindtrip,</b> software engineer intern. Built the tools that stopped engineers from editing the live database by hand. Saved about 250 hours a month and an unknown number of heart rates.</dd>
+      <dt>May to Jul 2020</dt><dd><b>Bugcrowd,</b> associate application security engineer. Read bug reports from hackers all over the world and worked out which ones were real.</dd>
+      <dt>Jan to Jul 2020</dt><dd><b>Sparkiverse,</b> programming instructor. Taught kids to code. When COVID hit, class moved into Minecraft.</dd>
+    </dl>
+    <h3>Research and teaching</h3>
+    <dl>
+      <dt>Sep 2025 to Jun 2026</dt><dd><b>Quantum algorithms reading group,</b> Columbia. I ran it. We got through all 33 chapters of Andrew Childs’ notes.</dd>
+      <dt>Sep 2025 to Jun 2026</dt><dd><b>Cidon Systems Research Lab,</b> Columbia. Catching spam and phishing, with Dr. Asaf Cidon and Barracuda Networks.</dd>
+      <dt>Sep to Dec 2025</dt><dd><b><a href="https://columbia-desdr.github.io/" target="_blank" rel="noopener">Desdr</a>,</b> Columbia, with Dr. Eugene Wu. Open-source crop insurance for places with little history to go on.</dd>
+      <dt>May to Dec 2025</dt><dd><b>CRIS Lab,</b> Columbia, with Dr. Venkat Venkatasubramanian. Fewer hallucinations in generative protein modeling.</dd>
+      <dt>Sep 2024 to Jun 2025</dt><dd><b>Computer Vision &amp; AI Lab,</b> WashU, with Dr. Umar Iqbal. Pipelines that parsed billions of forum posts.</dd>
+      <dt>Sep 2024 to May 2025</dt><dd><b><a href="https://github.com/Jaspersands/fosterTuning" target="_blank" rel="noopener">Foster Care Policy Database</a>,</b> WashU. Taught LLaMA-3 to answer questions about foster-care rules from over 50,000 policy documents.</dd>
+      <dt>At both</dt><dd><b>Teaching assistant</b> for Intro to Quantum Computing (Columbia), Parallel &amp; Concurrent Programming, and Reverse Engineering &amp; Malware Analysis (WashU).</dd>
+    </dl>
+  </div>
+  <div class="hem" data-start="0"></div>
+</section>
+
+<!-- ======================================================= say hi -->
+<section class="hi on-a" id="say-hi">
+  <h2>Say hi</h2>
+  <blockquote>“You probably feel like you know me a bit better now. But I don’t know you any better. So if you read this, you’re now obligated to tell me a deep, dark secret. I await.”</blockquote>
+  <p class="email"><a href="mailto:jaspersands02@gmail.com">jaspersands02<wbr>@gmail.com</a></p>
+  <div class="hi-side">
+    <p class="lead">I’m looking for a full-time job in quantum computing or AI research starting July 2027. Also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1.</p>
+    <p class="links"><a href="https://github.com/Jaspersands" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/jaspersands" target="_blank" rel="noopener">LinkedIn</a> <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a> <a href="https://jaspersands.com/assets/jaspersands_resume.pdf" target="_blank" rel="noopener">Résumé</a> <a href="https://jaspersands.com/assets/jaspersands_cv.pdf" target="_blank" rel="noopener">CV</a> <a href="mailto:js6908@columbia.edu">js6908@columbia.edu</a></p>
+  </div>
+</section>
+</main>
+
+<!-- ======================================================= the end of the blanket -->
+<footer class="end on-white">
+  <div class="end-cloth" aria-hidden="true"><div class="hem" data-start="1"></div></div>
+  <div class="end-row">
+    <blockquote>“You are a new person every single second (this is my official position on anything I’ve said in the past).”</blockquote>
+    <div class="label"><svg viewBox="0 0 220 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l5 25h26l5-25M6 14c6 5 10 5 15 0s10-5 21 0M17 24l12 8M29 24l-12 8"/><path d="M62 37V12h30v25zM68 26c4-7 14-7 18 0c-4 6-14 6-18 0zM77 26h.1M60 40L94 9"/><path d="M130 10a14 14 0 1 0 .1 0M130 17v7l5 4"/><path d="M172 36c0-16 8-22 20-22h12l6 22zM182 27h.1M190 27h.1M198 27h.1"/></g></svg>
+      <p>100% surface code</p>
+      <p>Filling: Rust</p>
+      <p>Size: <span id="label-size">27</span> knots by <span id="label-size-2">27</span></p>
+      <p>Wash X and Z separately</p>
+      <p>Do not measure</p>
+      <p>If torn, ask the decoder</p></div>
+  </div>
+</footer>
+
+</div><!-- page -->
+
+<!-- ======================================================= menu -->
+<nav class="menu" id="menu" aria-label="Site">
+  <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="menu-sheet">Menu</button>
+  <div class="menu-sheet" id="menu-sheet" hidden>
+    <ul>
+      <li><a href="#top">The blanket</a></li>
+      <li><a href="#hello">Hello</a></li>
+      <li><a href="#how">What was that up there?</a></li>
+      <li><a href="#work">Work</a>
+        <ul>
+          <li><a href="#paper">The paper</a></li>
+          <li><a href="#stabilizer-qec">stabilizer-qec</a></li>
+          <li><a href="#ft-algorithms">ft-algorithms</a></li>
+          <li><a href="#qsearch">Q-Search</a></li>
+          <li><a href="#thesis">Thesis</a></li>
+          <li><a href="#whattheduck">WhatTheDuck</a></li>
+          <li><a href="#smaller">Smaller things</a></li>
+        </ul>
+      </li>
+      <li><a href="#fun">Made for fun</a></li>
+      <li><a href="#outside">Outside</a></li>
+      <li><a href="#eating">Eating</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#resume">The résumé part</a></li>
+      <li><a href="#say-hi">Say hi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<script src="js/explain.js"></script>
+<script src="js/zero.js"></script>
+<script src="js/wall.js"></script>
+<script src="js/stripes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

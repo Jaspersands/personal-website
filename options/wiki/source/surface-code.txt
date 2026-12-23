@@ -1,0 +1,39 @@
+{{Short description|Method of protecting one good qubit with many mediocre ones}}
+{{pp-semi|text=This page is semi-protected. Figure 1 is not.}}
+{{Hatnote|This article is about the method. For the software, see [[stabilizer-qec]].}}
+The '''surface code''' is a way of protecting one good qubit by spreading it over a grid of mediocre ones. It is the main subject of the research of [[Jasper Sands]].<ref name="qec-site">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec |url=https://qcompiler.jaspersands.com/ |access-date=23 December 2026}}</ref>
+
+{{Living figure|patch}}
+
+== Principle ==
+Qubits make mistakes constantly, and nobody can look at them to check, because looking ruins them. In a surface code the information is not kept in any one qubit. It is spread over a whole grid of them (the dots in Figure 1), and small checks are put between the neighbors (the tiles).
+
+A check can tell that something nearby has changed. It cannot tell what. When something goes wrong a couple of checks light up, and from those lights somebody has to work out what happened. This is called decoding. If the guess is right, nobody ever knows there was a problem. If the guess is wrong, the thing being protected has just been broken by its protector.
+
+== Vandalism ==
+<!-- This heading is correct. -->
+Readers are permitted to vandalize Figure 1. Selecting a qubit flips it, and selecting it again puts it back. The figure is patrolled by [[User:SyndromeBot|SyndromeBot]], which reverts most vandalism on sight. SyndromeBot is a real decoder, written by Sands in Rust and running in the reader's browser.<ref name="qec-code">{{cite web |last=Sands |first=Jasper |title=quantum-simulator-qec |url=https://github.com/Jaspersands/quantum-simulator-qec |website=GitHub |access-date=23 December 2026}}</ref> Like any decoder it sees only the checks. It is not told what was broken, and it does not know whether it has fixed it.
+
+A few things to know before starting:
+* A row of neighboring errors lights only the checks at its two ends, so one large act of vandalism looks much the same as two small ones.
+* A row that runs off the correct edge lights only one check.
+* A row of errors that reaches all the way across, from one side to the opposite one, lights nothing. SyndromeBot will report that all is well. This is called a logical error, and is the thing the code exists to prevent.
+* On a patch of distance 7, a row of three from the edge is repaired. After a row of four, the shortest explanation is the wrong one, and SyndromeBot will confidently finish the reader's work.
+
+== Bigger is sometimes better ==
+Below a certain level of noise, a bigger grid protects better. Above it, a bigger grid is just more places to break. The level at which this turns around is called the threshold. Measured on Sands's simulator it is 3.2% with exact matching and 2.7% with a faster decoder called Union-Find, for the kind of noise in which the checks themselves are also wrong some of the time.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
+
+Figure 2 runs the simpler version, in which the checks are always right, on the reader's own device. The threshold there is higher, because the problem is easier.
+
+{{Living figure|trials}}
+
+== See also ==
+* [[stabilizer-qec]], the simulator and the decoders
+* [[ft-algorithms]], what can be done with a great many of these
+* [[Charge-stability map]], how to find a qubit in the first place
+
+== References ==
+{{reflist}}
+{{Navbox Jasper Sands}}
+[[Category:Quantum error correction]]
+[[Category:Pages that may be vandalized in one place]]

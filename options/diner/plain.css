@@ -1,0 +1,4 @@
+/* plain.css: what a picky eater gets. One typeface, one size, nothing touching. Also used for printing. */
+body { background: #fff; color: #000; font: 400 17px/1.6 Arial, Helvetica, sans-serif; }
+#menu, .wall, .window, .floor { display: block; max-width: 34em; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3, h4, p, li, a, b, span { font-size: 1em; font-weight: 400; }

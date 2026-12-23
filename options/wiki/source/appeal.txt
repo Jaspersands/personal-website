@@ -1,0 +1,40 @@
+{{Short description|How to hire the subject of this encyclopedia}}
+{{pp-semi}}
+{{Shortcut|JP:HIRE}}
+{{Appeal letter|
+[[File:portrait.jpg|appeal|alt=Jasper Sands smiling at the camera in a navy sweater over a light blue collar, in warm light]]
+Hi, I'm Jasper. This encyclopedia is about me.
+
+I work on quantum computers, which are brilliant at a few things and terrible at remembering anything. I mostly work on the remembering. I'm doing a master's at Columbia and writing my thesis in Sydney, where I'm teaching a neural network to read measurements of silicon qubits so a person doesn't have to squint at them.
+
+'''I'm looking for a full-time job in quantum computing or AI research starting July 2027.'''
+
+If everybody reading this gave me one, the appeal would be over within the hour, and I'd have a scheduling problem. One is plenty.
+}}
+{{Appeal form}}
+
+== What I've done ==
+* '''A paper''', with Muhammad Imran: a quantum algorithm that finds a hidden pattern and is right every single time. [[Polynomial sequences and hidden subgroups in nilpotent groups|Article]], [https://arxiv.org/abs/2612.21838 arXiv].
+* '''stabilizer-qec''': a simulator for error-corrected quantum computers, and the decoders that clean up after them. [[stabilizer-qec|Article]], [https://qcompiler.jaspersands.com/ website].
+* '''ft-algorithms''': Shor's algorithm on a pretend quantum computer that breaks as often as a real one. [[ft-algorithms|Article]], [https://ft.jaspersands.com/ website].
+* '''Q-Search''': 966 ideas for new quantum speedups, all of them wrong. I kept notes. [[Q-Search|Article]], [https://qsearch.jaspersands.com/ website].
+* '''WhatTheDuck''': we won MIT's quantum hackathon by estimating how much money a bank could lose on a bad day. [[WhatTheDuck|Article]], [https://github.com/ShayManor/WhatTheDuck code].
+* '''Jobs''' at Smack Technologies, Highnote, Mindtrip, Bugcrowd and Sparkiverse. [[Jasper Sands#Career|Table]].
+
+== Papers, please ==
+* [https://jaspersands.com/assets/jaspersands_resume.pdf Résumé] (PDF), the short one
+* [https://jaspersands.com/assets/jaspersands_cv.pdf CV] (PDF), the long one
+* [https://github.com/Jaspersands GitHub]
+* [https://www.linkedin.com/in/jaspersands LinkedIn]
+* [https://sasperjands.substack.com Substack], which is mostly about lunch
+* Email: [mailto:jaspersands02@gmail.com jaspersands02@gmail.com] or [mailto:js6908@columbia.edu js6908@columbia.edu]
+
+== If you aren't hiring ==
+I'm also happy to talk about the Vikings, Lego, Harry Potter, or Formula 1. And if you got here by way of the memoir, there's this:
+
+{{Blockquote|You probably feel like you know me a bit better now. But I don't know you any better. So if you read this, you're now obligated to tell me a deep, dark secret. I await.|source=''Memoir of a reformed picky eater''<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref>}}
+
+== References ==
+{{reflist}}
+[[Category:Jasperpedia]]
+[[Category:People available from July 2027]]

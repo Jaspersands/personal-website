@@ -1,0 +1,1 @@
+(function (root) { (root.Models = root.Models || {}).heap = { title: 'Leftovers', view: { yaw: 30, pitch: 34 }, steps: [{ say: '', bricks: [['brick 2x2', 'red', 0, 0, 0]] }] }; })(typeof globalThis !== 'undefined' ? globalThis : this);
