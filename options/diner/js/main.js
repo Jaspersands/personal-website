@@ -12,7 +12,7 @@
     [12, 'The cook is counting stripes.', 'THE COOK IS', 'COUNTING STRIPES'],
     [14, 'Lunch. There won’t be leftovers.', 'LUNCH. THERE WON’T', 'BE ANY LEFTOVERS'],
     [18, 'The cook is teaching a computer to count.', 'COOK IS TEACHING A', 'COMPUTER TO COUNT'],
-    [21, 'Dinner. Guard your plate.', 'DINNER', 'GUARD YOUR PLATE'],
+    [21, 'Dinner. One steak, hold everything.', 'DINNER. ONE STEAK,', 'HOLD EVERYTHING'],
     [24, 'Kitchen’s closing. The cook is excited to eat tomorrow.', 'KITCHEN’S CLOSING', 'MORE FOOD TOMORROW']
   ];
   function sydney() {

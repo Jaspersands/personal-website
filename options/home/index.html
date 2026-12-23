@@ -70,7 +70,7 @@
   <div class="how-steps" id="steps">
     <div class="step" id="step-break">
       <h3>Break it</h3>
-      <p>Tap a knot. The <span id="kind-one">red</span> tiles beside it wake up. (The <span id="kind-two">pink</span> ones watch for a different kind of mistake.) A tile can tell that something nearby changed. It can’t tell what, which is why it looks like that. Break a few more in a row and only the tiles at the two ends stay up.</p>
+      <p>Tap a knot. The <span id="kind-one">red</span> tiles beside it wake up. (The <span id="kind-two">pink</span> ones watch for a different kind of mistake.) A tile notices when one of its knots breaks. It can’t tell which one, hence the look on its face. Break a few more in a row and only the tiles at the two ends stay up.</p>
       <p class="buttons"><button class="btn" type="button" data-do="mend">Let the decoder have a go</button></p>
     </div>
     <div class="step" id="step-mend">
@@ -140,9 +140,9 @@
     <p class="number" id="number"><span class="sr">27,500,000</span><span aria-hidden="true"><b>27<i class="c">,</i></b><b>5<i class="o">0</i><i class="o">0</i><i class="c">,</i></b><b><i class="o">0</i><i class="o">0</i><i class="o">0</i></b></span></p>
     <h3>stabilizer-qec</h3>
     <div class="shots-text">
-      <p class="lead">That’s every shot from Google’s Willow and Sycamore memory experiments. I rebuilt all of them from the raw measurements, and they match bit for bit.</p>
+      <p class="lead">That’s every shot from 550 of Google’s Willow and Sycamore memory experiments. I rebuilt all of them from the raw measurements, and they match bit for bit.</p>
       <p>I did it to check a simulator I wrote in Rust for error-corrected quantum computers, along with the decoders that work out what went wrong. The same code, compiled for the browser, is what stitches up the blanket on this page.</p>
-      <p>Below about 3.2% noise, a bigger grid protects you better. Above it, a bigger grid is just more places to break.</p>
+      <p>In a simple model of the noise, a bigger grid protects you better below about 3.2%. Above that, a bigger grid is just more places to break.</p>
       <p class="links"><a href="https://qcompiler.jaspersands.com/" target="_blank" rel="noopener">Play with the simulator</a> <a href="https://qcompiler.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://github.com/Jaspersands/quantum-simulator-qec" target="_blank" rel="noopener">Code</a> <a href="https://pypi.org/project/stabilizer-qec/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23212075" target="_blank" rel="noopener">DOI</a></p>
       <details>
         <summary>The version for physicists</summary>
@@ -163,18 +163,18 @@
     </div>
     <h3>ft-algorithms</h3>
     <div class="ft-text">
-      <p>What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. It has factored numbers as big as 143. (You’re welcome.)</p>
+      <p>What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 simulated experiments to learn how often the basic operations fail, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. The biggest number I’ve run it on is 143. (You’re welcome.)</p>
       <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">See it run</a> <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a> <a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI</a></p>
       <details>
         <summary>The version for physicists</summary>
-        <p>316 circuit-level experiments on stabilizer-qec set the error rate of each logical operation. Shor’s algorithm (N up to 143) and phase estimation for H₂, HeH⁺ and LiH then run on that machine fault by fault, with magic-state factories. The chart is with cultivated magic states.</p>
-        <p>It reproduces Gidney’s 2025 distance of 25 for RSA-2048 under that paper’s noise projection, and Lee et al.’s 31 for FeMoco. With the noise actually measured, one RSA-2048 shot needs distance 27 to 29.</p>
+        <p>316 circuit-level simulations on stabilizer-qec set the error rates of the basic logical operations. Shor’s algorithm (N up to 143) and phase estimation for H₂, HeH⁺ and LiH then run on that machine fault by fault, with magic-state factories. The chart is with cultivated magic states.</p>
+        <p>It reproduces Gidney’s 2025 distance of 25 for RSA-2048 under that paper’s noise projection, and Lee et al.’s 31 for FeMoco. With the error rates measured in those simulations, one RSA-2048 shot would need distance 27 to 29.</p>
       </details>
     </div>
     <figure class="growth" id="growth">
       <figcaption>
         <h4>A bigger blanket lets the right answer through</h4>
-        <p>I had it factor 35 with 0.1% noise, on six sizes of blanket. The bars are the share of runs that landed on a right answer. Nine knots by nine, and it’s hopeless. At seventeen by seventeen the noise might as well not be there.</p>
+        <p>I set it to factor 35 with 0.1% noise, on six sizes of blanket. The bars are the share of runs that landed on a right answer. Nine knots by nine, and it’s hopeless. At seventeen by seventeen the noise might as well not be there.</p>
       </figcaption>
       <div class="plot">
         <ol class="bars" id="bars">
@@ -476,5 +476,6 @@
 <script src="js/wall.js"></script>
 <script src="js/stripes.js"></script>
 <script src="js/main.js"></script>
+<script src="../back.js" data-n="1"></script>
 </body>
 </html>

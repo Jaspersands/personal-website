@@ -8,7 +8,7 @@ The '''surface code''' is a way of protecting one good qubit by spreading it ove
 == Principle ==
 Qubits make mistakes constantly, and nobody can look at them to check, because looking ruins them. In a surface code the information is not kept in any one qubit. It is spread over a whole grid of them (the dots in Figure 1), and small checks are put between the neighbors (the tiles).
 
-A check can tell that something nearby has changed. It cannot tell what. When something goes wrong a couple of checks light up, and from those lights somebody has to work out what happened. This is called decoding. If the guess is right, nobody ever knows there was a problem. If the guess is wrong, the thing being protected has just been broken by its protector.
+A check notices when one of its neighbors flips. It cannot tell which one. When something goes wrong a couple of checks light up, and from those lights somebody has to work out what happened. This is called decoding. If the guess is right, nobody ever knows there was a problem. If the guess is wrong, the thing being protected has just been broken by its protector.
 
 == Vandalism ==
 <!-- This heading is correct. -->
@@ -21,7 +21,7 @@ A few things to know before starting:
 * On a patch of distance 7, a row of three from the edge is repaired. After a row of four, the shortest explanation is the wrong one, and SyndromeBot will confidently finish the reader's work.
 
 == Bigger is sometimes better ==
-Below a certain level of noise, a bigger grid protects better. Above it, a bigger grid is just more places to break. The level at which this turns around is called the threshold. Measured on Sands's simulator it is 3.2% with exact matching and 2.7% with another decoder, called Union-Find, for the kind of noise in which the checks themselves are also wrong some of the time.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
+Below a certain level of noise, a bigger grid protects better. Above it, a bigger grid is just more places to break. The level at which this turns around is called the threshold. Measured on Sands's simulator it is 3.2% with exact matching and 2.7% with another decoder, called Union-Find, for the kind of noise in which the checks themselves are also wrong some of the time.<ref name="site">{{cite web |last=Sands |first=Jasper |title=Jasper Sands |url=https://jaspersands.com/ |website=jaspersands.com |access-date=23 December 2026}}</ref>
 
 Figure 2 runs the simpler version, in which the checks are always right, on the reader's own device. The threshold there is higher, because the problem is easier.
 

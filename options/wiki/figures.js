@@ -223,15 +223,17 @@ window.Figures = (() => {
         );
         return;
       }
-      say('SyndromeBot is reverting your edit.');
-      write(true, `Reverted ${plural(n, 'edit')} by ${you} to the last good version`);
+      say(lit ? 'SyndromeBot is reverting your edit.' : 'SyndromeBot sees nothing to revert.');
+      write(true, lit ? `Reverted ${plural(n, 'edit')} by ${you} to the last good version` : 'All checks satisfied, nothing to do');
       setTimeout(
         () => {
           busy = false;
           fresh();
           draw();
           say(
-            rest
+            !lit
+              ? '<b>No check noticed.</b> Your edits cancel one another out, so SyndromeBot did nothing, and nothing needed doing.'
+              : rest
               ? '<b>Reverted.</b> SyndromeBot took a different route from yours and arrived in the same place, which counts. The stored qubit is unharmed.'
               : `<b>Reverted.</b> The stored qubit is unharmed. SyndromeBot was never told what you did.`
           );

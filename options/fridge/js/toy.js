@@ -27,7 +27,7 @@ export class Toy {
     this.heat.addEventListener('input', () => this.warm()); this.runB.addEventListener('click', () => this.toggle()); $('#repair').addEventListener('click', () => this.repair()); $('#wipe').addEventListener('click', () => { this.stop(); this.wipe(); this.rounds = 0; this.tell('rounds survived'); });
     if (this.calm.matches) this.runB.textContent = 'Run one round'; this.warm();
   }
-  async load() { if (this.loading) return this.loading; return this.loading = (async () => { const eng = await window.QEC.load('qec/stabilizer_qec.wasm'); this.s = window.QECSessions.create(eng.rawExports, D); this.kind = this.s.stabs.map(c => c.type); })().catch(e => { this.tell('the decoder would not load'); console.warn(e); }); }
+  async load() { if (this.loading) return this.loading; return this.loading = (async () => { const eng = await window.QEC.load('qec/stabilizer_qec.wasm'); this.s = window.QECSessions.create(eng.rawExports, D); this.kind = this.s.stabs.map(c => c.type); })().catch(e => { this.tell('The decoder didn’t load. Reload the page and it usually does.', 'Sorry'); console.warn(e); }); }
   get p() { return .005 * Math.pow(40, this.heat.value / 100); }
   warm() { const n = Math.round(1 / this.p); this.out.textContent = `1 in ${n} qubits flips each round`; }
   tell(text, n = this.rounds) { this.count.textContent = n; this.count.classList.toggle('word', isNaN(n)); this.msg.textContent = text; }
@@ -49,10 +49,10 @@ export class Toy {
   tear(n) { while (this.shown < this.crack.length && this.shown < n) { const { i, main } = this.crack[this.shown++], q = QUBITS[i]; this.err[i] = 1; this.buttons[i].ariaPressed = 'true'; this.set(q.x, q.y, 0, 1); this.set(q.x, q.y, 1, 1); this.face.data[(q.y * 15 + q.x) * 4 + 2] = main ? 128 : 255; this.moving = true; } if (this.calm.matches) this.got.set(this.want); }
   async tap(i) {
     await this.load(); if (!this.s) return; if (this.running) this.stop(); if (this.phase === 'lost') { this.phase = 'rest'; this.wipe(); } this.flip(i, 'X'); this.paint(); const n = this.err.reduce((a, b) => a + b, 0), lit = this.s.syndrome().reduce((a, b) => a + b, 0);
-    this.tell(n && !lit ? (this.s.decode().logical ? 'checks lit, so nobody will ever notice. That’s the worst kind.' : 'checks lit, because nothing is wrong. Flip every corner of a tile like that and the flips cancel out.') : (lit === 1 ? 'check lit by ' : 'checks lit by ') + (n === 1 ? 'one flipped qubit' : n + ' flipped qubits'), lit); if (!n) this.tell('rounds survived', 0);
+    this.tell(n && !lit ? (this.s.decode().logical ? 'checks lit. The good qubit is gone, and nothing noticed.' : 'checks lit. Those flips cancel out. Nothing is wrong.') : (lit === 1 ? 'check lit by ' : 'checks lit by ') + (n === 1 ? 'one flipped qubit' : n + ' flipped qubits'), lit); if (!n) this.tell('rounds survived', 0);
   }
   async repair() {
-    await this.load(); if (!this.s) return; this.stop(); const n = this.err.reduce((a, b) => a + b, 0); if (!n) { this.tell('Nothing to repair. Tap a few dots first.', 0); return; }
+    await this.load(); if (!this.s) return; this.stop(); const n = this.err.reduce((a, b) => a + b, 0); if (!n) { this.tell('qubits flipped. Flip one first.', 0); return; }
     this.blind = !this.s.syndrome().some(Boolean); const r = this.s.decode(); this.paint(r); this.phase = 'mend'; this.t = 0; this.verdict = r; this.manual = true; this.touch(); if (this.calm.matches) this.finish();
   }
   toggle() { if (this.calm.matches) return this.load().then(() => { this.begin(); this.answer(); this.finish(); }); this.running ? this.stop() : this.start(); }
@@ -62,8 +62,8 @@ export class Toy {
   answer() { this.verdict = this.s.decode(); this.paint(this.verdict); }
   finish() {
     const r = this.verdict; this.s.applyCorrection(r.cx, r.cz);
-    if (r.logical) { this.phase = 'lost'; this.t = 0; this.split(r); const n = this.rounds; this.manual ? this.tell(this.blind ? 'No checks lit, so it did nothing. The errors already run from edge to edge: a logical error.' : 'It guessed the short way round. The errors run from edge to edge: a logical error.', 'Wrong') : this.tell((n === 1 ? 'round' : 'rounds') + ', then it guessed wrong. The errors run from edge to edge: a logical error.'); this.sayEl.textContent = this.manual ? 'Logical error.' : `Logical error after ${n} ${n === 1 ? 'round' : 'rounds'}.`; if (!this.manual) this.best = Math.max(this.best, n), this.rounds = 0; }
-    else { this.wipe(); this.phase = 'rest'; this.t = 0; if (this.manual) { this.tell('Nobody will ever know there was a problem.', 'Fixed'); this.sayEl.textContent = 'Repaired.'; } else { this.rounds++; this.tell((this.rounds === 1 ? 'round survived' : 'rounds survived') + (this.best ? `. Best so far: ${this.best}.` : '')); } }
+    if (r.logical) { this.phase = 'lost'; this.t = 0; this.split(r); const n = this.rounds; this.manual ? this.tell(this.blind ? 'No checks lit, so it did nothing. The errors run edge to edge. A logical error.' : 'It guessed the short way. The errors run edge to edge. A logical error.', 'Wrong') : this.tell((n === 1 ? 'round' : 'rounds') + ', then a wrong guess. The errors run edge to edge. A logical error.'); this.sayEl.textContent = this.manual ? 'Logical error.' : `Logical error after ${n} ${n === 1 ? 'round' : 'rounds'}.`; if (!this.manual) this.best = Math.max(this.best, n), this.rounds = 0; }
+    else { this.wipe(); this.phase = 'rest'; this.t = 0; if (this.manual) { this.tell('The good qubit is fine.', 'Fixed'); this.sayEl.textContent = 'Repaired.'; } else { this.rounds++; this.tell((this.rounds === 1 ? 'round survived' : 'rounds survived') + (this.best ? `. Best so far: ${this.best}.` : '')); } }
   }
   /* Called every frame while anything moves. */
   step(dt) {

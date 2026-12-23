@@ -77,6 +77,7 @@ html { scroll-behavior: smooth; }
     & #outside .body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; } & #outside .item { margin: 0; padding: 18px 18px 14px; } & #outside .photo img { height: 300px; } & #gym { display: flex; flex-direction: column; } & #gym .photo { flex: 1; display: grid; grid-template-rows: 1fr auto; } & #outside #gym .photo img { height: 100%; min-height: 300px; }
     & #contact .slogan { font-size: 104px; }
   }
+  @media (max-width: 380px) { & .greeting { letter-spacing: .05em; } }
   @media (prefers-reduced-motion: reduce) { & .live i::after { animation: none; } & * { transition: none !important; } }
 }
 @keyframes ping26 { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.8); opacity: 0; } }

@@ -14,17 +14,17 @@
 | best_703 = 5:18 (Oceanside, 2025)
 | fuel = 4,000 to 8,000 calories a day
 }}
-[[Jasper Sands]] was a gymnast for twelve years and then became a triathlete.<ref name="cv">{{cite web |last=Sands |first=Jasper |title=Curriculum vitae |url=https://jaspersands.com/assets/jaspersands_cv.pdf |website=jaspersands.com |format=PDF |access-date=23 December 2026}}</ref> The two careers are usually treated together because of the ankles.
+[[Jasper Sands]] was a gymnast for twelve years and then became a triathlete.<ref name="site">{{cite web |last=Sands |first=Jasper |title=Jasper Sands |url=https://jaspersands.com/ |website=jaspersands.com |access-date=23 December 2026}}</ref> The two careers are usually treated together because of the ankles.
 
 == Gymnastics ==
-Sands trained with Stanford Boys Gymnastics and later captained the club team at [[Washington University in St. Louis|WashU]].<ref name="cv" /> The photographic record consists of the still rings, an event in which the feet do not touch anything until the end.
+Sands trained with Stanford Boys Gymnastics and later captained the club team at [[Washington University in St. Louis|WashU]].<ref name="site" /> The photographic record consists of the still rings, an event in which the feet do not touch anything until the end.
 
 Sands's own summary is brief: "After twelve years as a gymnast, both my ankles had been destroyed."<ref name="memoir">{{cite web |last=Sands |first=Jasper |date=17 September 2026 |title=Memoir of a reformed picky eater |url=https://sasperjands.substack.com/p/memoir-of-a-reformed-picky-eater |website=Jasper |publisher=Substack |access-date=23 December 2026}}</ref>
 
 == Triathlon ==
 [[File:oceanside.jpg|thumb|alt=Jasper, arms thrown wide and grinning, running up a red and black finish carpet between crowds|Oceanside 70.3, 2025. The arms were not required.]]
 {| class="wikitable"
-|+ Results<ref name="cv" />
+|+ Results<ref name="site" />
 ! scope="col" | Year !! scope="col" | Race !! scope="col" | Result
 |-
 | 2025 || Oceanside Ironman 70.3 || 5:18

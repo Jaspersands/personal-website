@@ -176,7 +176,7 @@
       if (reduced.matches) { cross(); return; }
       setTimeout(() => {
         const t0 = performance.now(), from = x, to = way.clientWidth + 90, ms = Math.max(1600, (to - from) * 3.2);
-        (function run(T) { const p = Math.min(1, (T - t0) / ms); const nx = from + (to - from) * p; step += (nx - x) * 0.8; target = to; x = nx; place(); wiggle(); if (p < 1) requestAnimationFrame(run); else cross(); })(t0);
+        (function run(T) { const p = Math.min(1, Math.max(0, (T - t0) / ms)); const nx = from + (to - from) * p; step += (nx - x) * 0.8; target = to; x = nx; place(); wiggle(); if (p < 1) requestAnimationFrame(run); else cross(); })(t0);
       }, 900);
     });
   }

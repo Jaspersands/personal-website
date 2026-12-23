@@ -29,8 +29,8 @@ main { padding: clamp(1.25rem, 4vw, 4rem) var(--pad) calc(var(--bar) + 1.125rem)
 #s { position: relative; margin: 0; max-width: 46em; font-size: 22px; line-height: 1.42; letter-spacing: -.004em; text-wrap: pretty; }
 #s::after { content: ""; display: block; clear: both; }
 /* about the size main.js will choose, so nothing jumps while it loads */
-.js #s { font-size: calc(6.2vw + 2.3vh); font-size: calc(6.2vw + 2.3svh); }
-@media (orientation: landscape) { .js #s { font-size: min(138px, calc(1.5vw + 7.8vh - 4px)); } }
+.js #s { font-size: calc(6.3vw + 2.25vh - 2.5px); font-size: calc(6.3vw + 2.25svh - 2.5px); }
+@media (orientation: landscape) { .js #s { font-size: min(130px, calc(1.9vw + 7.3vh - 5px)); } }
 
 /* a phrase you can open */
 .o {
@@ -99,8 +99,8 @@ html:not(.js) .bar { display: none; }
 .bar button { font: 700 1.0625rem/1 Concrete, Georgia, serif; color: inherit; background: none; border: 0; min-height: 2.75rem; padding: 0 .15rem; cursor: pointer; white-space: nowrap; }
 .bar button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .index { padding: 1rem 0 .25rem; border-bottom: 2px solid var(--ink); }
-.index p { max-width: 46rem; font-size: 1.1875rem; line-height: 2.1; padding-bottom: .75rem; }
-.index a { text-decoration-thickness: 2px; text-underline-offset: .2em; padding: .5rem 0; }
+.index p { max-width: 54em; font-size: clamp(1.1875rem, .6rem + 1.1vw, 1.75rem); line-height: 1.9; padding-bottom: .75rem; text-wrap: pretty; }
+.index a { text-decoration-thickness: 2px; text-underline-offset: .2em; padding: .5rem 0; white-space: nowrap; }
 .index a:not(.x) { color: inherit; }
 .index a:hover { background: #fff; }
 

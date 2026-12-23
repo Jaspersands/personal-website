@@ -61,25 +61,32 @@
   const LINES = ['Doesn’t fit.', 'Nor that one.', 'Close. No.', 'No.', 'Also no.', 'It was never going to be that one.', 'No, but a nice color.', 'Not even a little.'];
   Toys.leftovers = {
     hello: 'One of these might fill the gap. Tap one.',
-    play(stage, { tools, say, button }) {
+    play(stage, { tools, say, button, spare }) {            // spare: they have built all seven bags, so there is one more piece, number N, and it is theirs
       let seed = 966; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-      const N = stage.model.count, bricks = stage.B.filter(b => b.tag === 'loose'), st = stage.set.state, info = bricks.map(b => stage.set.info[b.i]), hole = stage.model.hole, GREY = root.Plastic.index.grey;
-      const pile = new Pile(info.map(f => f.hi.map((x, j) => (x - f.lo[j]) / 2)), rnd), tried = new Uint8Array(N), size = new Float32Array(N), when = Float32Array.from({ length: N }, (_, i) => 60 + i * 2.6), trips = []; let clock = 0, poured = 0, count = 0, queue = null, line = 0, finger = null, told = 0;
+      const N = stage.model.count, M = spare ? N + 1 : N, bricks = stage.B.filter(b => b.tag === 'loose').concat(spare ? stage.B.filter(b => b.tag === 'spare') : []), st = stage.set.state, info = bricks.map(b => stage.set.info[b.i]), hole = stage.model.hole, GREY = root.Plastic.index.grey;
+      const pile = new Pile(info.map(f => f.hi.map((x, j) => (x - f.lo[j]) / 2)), rnd), tried = new Uint8Array(M), size = new Float32Array(M), when = Float32Array.from({ length: N }, (_, i) => 60 + i * 2.6), trips = []; let clock = 0, poured = 0, count = 0, queue = null, line = 0, finger = null, told = 0;
       const start = () => [(rnd() - 0.5) * 9, 23 + rnd() * 3, 6 + (rnd() - 0.5) * 6];
       const put = i => { const b = bricks[i], a = stage.set.at(b.i, 0), q = stage.set.at(b.i, 1), m = info[i].mid, k = i * 3; st[a] = pile.p[k] - m[0]; st[a + 1] = pile.p[k + 1] - m[1]; st[a + 2] = pile.p[k + 2] - m[2]; st[a + 3] = size[i]; st[q] = pile.q[i * 4]; st[q + 1] = pile.q[i * 4 + 1]; st[q + 2] = pile.q[i * 4 + 2]; st[q + 3] = pile.q[i * 4 + 3]; b.s = size[i]; };
       const grey = i => { st[stage.set.at(bricks[i].i, 3)] = tried[i] ? GREY : -1; };
       if (still.matches) { for (let i = 0; i < N; i++) { pile.add(i, [(rnd() - 0.5) * 9, 1 + i * 0.022, 5.6 + (rnd() - 0.5) * 6], [0, 0, 0]); size[i] = 1; } for (let i = 0; i < 150; i++) pile.step(1 / 60); poured = N; for (let i = 0; i < N; i++) put(i); }
+      /* theirs comes down last and clicks onto the top of the wall. It only joins the heap once somebody has tried it */
+      const own = spare ? { t: 0, gone: false } : null, here = i => pile.live[i] || (i === N && own.t >= 0.5 && !own.gone);
+      function perch(dt) {
+        const was = own.t, f = info[N]; own.t += dt; const u = Math.min(1, own.t / 0.34), press = Math.sin(clamp((own.t - 0.34) / 0.14, 0, 1) * Math.PI) * 0.09;
+        pile.p.set([6, 16.8 + f.mid[1] - f.lo[1] + 11 * (1 - u * u) - press, -0.5], N * 3); pile.q.set([0, 0, 0, 1], N * 4); size[N] = 1; put(N); if (was < 0.34 && u === 1) Sound.click(2);
+      }
+      if (own) { st[stage.set.at(bricks[N].i, 2) + 3] = 1; say.textContent = '966 that did not fit, plus yours, on top of the wall. Tap it.'; if (still.matches) perch(1); }
 
       const tell = (t, quiet) => { say.setAttribute('aria-live', quiet ? 'off' : 'polite'); say.textContent = t; };
       function result(i) {
+        if (i === N) { tell(tried[N] ? 'You could sand it down a bit.' : 'Yours doesn’t fit either. Welcome to research.'); tried[N] = 1; return grey(N); }
         const again = tried[i]; if (!again) { tried[i] = 1; count++; } grey(i);
         if (queue) { if (count === N) { queue = null; tell(`${N} tried. None of them fit. Somebody had to check.`); all.textContent = 'Start again'; all.disabled = one.disabled = false; } else if (clock - told > 60) { told = clock; tell(`${count} tried. None fit.`, true); } return; }
         tell(again ? 'You’ve tried that one.' : `${LINES[line++ % LINES.length]} ${N - count} to go.`); if (count === N) all.textContent = 'Start again';
       }
       /* out of the heap, up to the hole, shove, shove again the other way round, no */
       function trip(i, quick) {
-        if (!pile.live[i]) return; pile.live[i] = 0; pile.wake(1);
-        if (still.matches) { result(i); pile.live[i] = 1; return; }
+        if (!here(i)) return; if (still.matches) return result(i); if (i === N) own.gone = true; pile.live[i] = 0; pile.wake(1);
         const k = i * 3; trips.push({ i, t: 0, quick, p: [pile.p[k], pile.p[k + 1], pile.p[k + 2]], q: [...pile.q.subarray(i * 4, i * 4 + 4)], hit: 0, dx: (rnd() - 0.5) * 1.6, dy: (rnd() - 0.5) * 1.2, turn: rnd() * 360 });
       }
       const ease = u => u * u * (3 - 2 * u);
@@ -100,24 +107,25 @@
         const steps = Math.max(1, Math.min(3, Math.round(dt / 16.7))), t0 = performance.now(); let awake = false;
         for (let s = 0; s < steps; s++) {
           clock += 16.7; while (poured < N && when[poured] <= clock) { pile.add(poured, start(), [(rnd() - 0.5) * 3, -9, (rnd() - 0.5) * 3]); size[poured] = 1; if (poured % 9 === 0) Sound.click(0.6 + rnd() * 3, 0.35); poured++; }
+          if (own && own.t < 0.5 && poured === N && (pile.still > 3 || clock > 7000)) perch(1 / 60);
           if (queue) { rate = Math.min(4.6, rate + 0.016); let k = rate; while (queue.length && (k >= 1 || rnd() < k)) { trip(queue.pop(), true); k--; } }
           if (finger && finger.down) stir();
           if (pile.still < 24 || finger && finger.down) awake = pile.step(1 / 60) || awake; for (let j = trips.length - 1; j >= 0; j--) if (!travel(trips[j], 1 / 60)) trips.splice(j, 1);
         }
         cost = cost * 0.95 + (performance.now() - t0) / steps * 0.05; if (cost > 6) pile.its = 2;                                   // a slower machine gets a slightly softer heap
-        for (let i = 0; i < poured; i++) if (pile.live[i]) put(i);
-        const busy = awake || poured < N || trips.length > 0 || !!queue || !!(finger && finger.down); if (!busy && stage.oncalm) stage.oncalm(); return busy;
+        for (let i = 0; i < M; i++) if (pile.live[i]) put(i);
+        const busy = awake || poured < N || (own && own.t < 0.5) || trips.length > 0 || !!queue || !!(finger && finger.down); if (!busy && stage.oncalm) stage.oncalm(); return busy;
       });
 
       /* a finger pushes whatever is on top */
       const screen = (x, y) => [(x - stage.eye.ox) / stage.eye.ppu, (stage.eye.oy - y) / stage.eye.ppu];
       function stir() {
         const { R, U, D } = stage.r.basis(), c = stage.eye.centre, f = finger, sp = Math.sin(stage.r.view.pitch * Math.PI / 180), F = [D[0] / Math.cos(stage.r.view.pitch * Math.PI / 180), 0, D[2] / Math.cos(stage.r.view.pitch * Math.PI / 180)], gx = (f.x - f.px) * 34, gy = -(f.y - f.py) / sp * 34; let top = -1e9; const near = [], RAD = 1.9;
-        for (let i = 0, k = 0; i < N; i++, k += 3) if (pile.live[i]) { const P = [pile.p[k] - c[0], pile.p[k + 1] - c[1], pile.p[k + 2] - c[2]], sx = dot(P, R) - f.x, sy = dot(P, U) - f.y, d = Math.hypot(sx, sy); if (d < RAD) { const z = dot(P, D); if (z > top) top = z; near.push([i, sx, sy, d, z]); } }
+        for (let i = 0, k = 0; i < M; i++, k += 3) if (pile.live[i]) { const P = [pile.p[k] - c[0], pile.p[k + 1] - c[1], pile.p[k + 2] - c[2]], sx = dot(P, R) - f.x, sy = dot(P, U) - f.y, d = Math.hypot(sx, sy); if (d < RAD) { const z = dot(P, D); if (z > top) top = z; near.push([i, sx, sy, d, z]); } }
         for (const [i, sx, sy, d, z] of near) if (z > top - 3.2) { const k = i * 3, g = 1 - d / RAD, v = pile.v, out = 7 * g / (d + 0.2), ax = gx * 0.85 + sx * out, ay = gy * 0.85 - sy * out; v[k] += (R[0] * ax + F[0] * ay - v[k]) * 0.4 * Math.min(1, g + 0.3); v[k + 2] += (R[2] * ax + F[2] * ay - v[k + 2]) * 0.4 * Math.min(1, g + 0.3); v[k + 1] += (2.2 + Math.hypot(gx, gy) * 0.22 - v[k + 1]) * 0.35 * g; }
         f.px += (f.x - f.px) * 0.5; f.py += (f.y - f.py) * 0.5; pile.wake();
       }
-      function under(x, y) { const { R, U, D } = stage.r.basis(), c = stage.eye.centre, [a, b] = screen(x, y); let best = -1, z = -1e9; for (let i = 0, k = 0; i < N; i++, k += 3) if (pile.live[i] && size[i]) { const P = [pile.p[k] - c[0], pile.p[k + 1] - c[1], pile.p[k + 2] - c[2]], d = Math.hypot(dot(P, R) - a, dot(P, U) - b), t = dot(P, D) - d * 1.2; if (d < Math.max(pile.r[i], 14 / stage.eye.ppu) && t > z) { z = t; best = i; } } return best; }
+      function under(x, y) { const { R, U, D } = stage.r.basis(), c = stage.eye.centre, [a, b] = screen(x, y); let best = -1, z = -1e9; for (let i = 0, k = 0; i < M; i++, k += 3) if (size[i] && here(i)) { const P = [pile.p[k] - c[0], pile.p[k + 1] - c[1], pile.p[k + 2] - c[2]], d = Math.hypot(dot(P, R) - a, dot(P, U) - b), t = dot(P, D) - d * 1.2; if (d < Math.max(pile.r[i], 14 / stage.eye.ppu) && t > z) { z = t; best = i; } } return best; }
       stage.toy = {
         down(x, y) { if (under(x, y) < 0) return false; const [a, b] = screen(x, y); finger = { x: a, y: b, px: a, py: b, down: false }; return true; },
         move(x, y) { if (!finger || still.matches) return; const [a, b] = screen(x, y); if (!finger.down && Math.hypot(a - finger.x, b - finger.y) * stage.eye.ppu < 7) return; if (!finger.down && stage.onturn) stage.onturn(); finger.down = true; finger.x = a; finger.y = b; stage.ask(); },
@@ -126,11 +134,11 @@
       };
       const one = button('Try one', () => { if (queue) return; let i = Math.floor(rnd() * N); for (let k = 0; k < N && (tried[i] || !pile.live[i]); k++) i = (i + 1) % N; trip(i); stage.ask(); });
       const all = button('Try all 966', () => {
-        if (count === N) { tried.fill(0); count = 0; for (let i = 0; i < N; i++) grey(i); all.textContent = 'Try all 966'; tell('Same 966. Maybe this time.'); stage.ask(); return; }
+        if (count === N) { tried.fill(0); count = 0; for (let i = 0; i < M; i++) grey(i); all.textContent = 'Try all 966'; tell('Same 966. Maybe this time.'); stage.ask(); return; }
         if (still.matches) { for (let i = 0; i < N; i++) { tried[i] = 1; grey(i); } count = N; tell(`${N} tried. None of them fit. Somebody had to check.`); all.textContent = 'Start again'; stage.ask(); return; }
         queue = Array.from({ length: N }, (_, i) => i).filter(i => !tried[i]).sort((a, b) => pile.p[a * 3 + 1] - pile.p[b * 3 + 1]); rate = 0.12; all.disabled = one.disabled = true; stage.ask();
       });
-      tools.append(one, all); stage.ask(); root.__pile = pile;
+      tools.append(one, all); if (own) tools.append(button('Try yours', () => { if (!queue) trip(N); stage.ask(); })); stage.ask(); root.__pile = pile;
       return () => { stage.canvas.style.cursor = ''; };
     }
   };

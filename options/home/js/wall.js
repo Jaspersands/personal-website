@@ -39,8 +39,8 @@
   }
 
   function frame(T) {
-    raf = 0; let moving = false; const dt = Math.min(0.05, (T - last) / 1000); last = T;
-    if (sewn < N && start) { sewn = Math.min(N, (T - start) / 2300 * N); moving = true; }
+    raf = 0; let moving = false; const dt = Math.min(0.05, Math.max(0, (T - last) / 1000)); last = T;
+    if (sewn < N && start) { sewn = Math.min(N, Math.max(0, (T - start) / 2300 * N)); moving = true; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, s * cols, s * rows);
     ctx.fillStyle = colour('white'); ctx.beginPath();
     for (let i = 0; i < N; i++) ctx.rect((i % cols) * s + s * 0.05, Math.floor(i / cols) * s + s * 0.05, s * 0.9, s * 0.9);

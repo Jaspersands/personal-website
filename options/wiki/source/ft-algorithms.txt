@@ -15,7 +15,7 @@
 '''ft-algorithms''' is a program by [[Jasper Sands]] that runs algorithms on a simulated quantum computer which is busy fixing its own mistakes.<ref name="ft-site">{{cite web |last=Sands |first=Jasper |title=ft-algorithms |url=https://ft.jaspersands.com/ |access-date=23 December 2026}}</ref> It is used to find out how good the fixing has to be before the answer comes out right.
 
 == Method ==
-Sands first ran 316 experiments on [[stabilizer-qec]] to learn how often each operation of an error-corrected machine fails. A pretend machine was built out of those numbers, complete with the factories that supply its magic states. Algorithms are then run on it one fault at a time.<ref name="ft-report">{{cite web |last=Sands |first=Jasper |title=ft-algorithms: report |url=https://ft.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
+Sands first ran 316 simulated experiments on [[stabilizer-qec]] to learn how often the basic operations of an error-corrected machine fail. A pretend machine was built out of those numbers, complete with the factories that supply its magic states. Algorithms are then run on it one fault at a time.<ref name="ft-report">{{cite web |last=Sands |first=Jasper |title=ft-algorithms: report |url=https://ft.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref>
 
 The algorithms are Shor's algorithm, for numbers up to [[143 (number)|143]], and phase estimation for three small molecules (H<sub>2</sub>, HeH<sup>+</sup> and LiH). 143 is 11 × 13. This result had been obtained previously by other methods.
 
@@ -27,7 +27,7 @@ Figure 1 shows how often the machine lands on a right answer when factoring 35, 
 At distance 9 the machine is almost always wrong. At distance 17, given cultivated magic states, it does as well as if nothing were breaking.
 
 == Larger numbers ==
-The model has been checked against two published estimates for machines that do not exist yet. It gives the same code distance, 25, as Craig Gidney's 2025 estimate for breaking RSA-2048 when it is run with that paper's assumptions about noise, and the same distance, 31, as Lee and others for the molecule FeMoco. With the noise Sands actually measured, a single RSA-2048 run needs a distance of 27 to 29.<ref name="ft-report" />
+The model has been checked against two published estimates for machines that do not exist yet. It gives the same code distance, 25, as Craig Gidney's 2025 estimate for breaking RSA-2048 when it is run with that paper's assumptions about noise, and the same distance, 31, as Lee and others for the molecule FeMoco. With the error rates Sands measured in simulation, a single RSA-2048 run would need a distance of 27 to 29.<ref name="ft-report" />
 
 No RSA key has been harmed.
 

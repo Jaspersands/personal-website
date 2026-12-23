@@ -180,7 +180,7 @@
       <h3><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Polynomial sequences and hidden subgroups in nilpotent groups</a></h3>
       <p class="meta">Muhammad Imran and Jasper Sands. arXiv:2612.21838, 14 December 2026, 28 pages.</p>
       <p data-w="paper-1">Shor’s algorithm factors numbers by finding a hidden pattern, and it can because order doesn’t matter in that problem: a then b is the same as b then a. Muhammad Imran and I wrote one for a family of problems where order does matter, up to a point. (It’s nilpotent groups of fixed class, if you’d like to ruin a dinner party.) Ours is exact, which means it gives the right answer with probability one.</p>
-      <p data-w="paper-2">Every copy of the quantum state carries a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and you’re counting mod 5. Adding ones takes five copies. Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy, and stretching by 2 multiplies its number by 4. So 1² + 2² = 5, which is zero, and two copies will do.</p>
+      <p data-w="paper-2">Every copy of the quantum state carries a number you don’t want, and you need a few copies whose numbers cancel to zero. Say every number is 1 and you’re counting mod 5. Adding ones takes five copies. Our trick swaps the problem for a bigger one where you’re allowed to stretch a copy, and stretching by 2 multiplies its number by 4. So 1² + 2² = 5, which is zero, and two copies will do.</p>
       <form class="toy" id="zero">
         <fieldset>
           <legend>Make zero out of ones, counting mod</legend>
@@ -191,7 +191,7 @@
           <label><input type="radio" name="p" value="13"><span>13</span></label>
           <label><input type="radio" name="p" value="101"><span>101</span></label>
         </fieldset>
-        <p class="status" id="zero-out" role="status">Adding ones: 5 copies. With stretching: 1² + 2² = 5, so 2 copies.</p>
+        <p class="status" id="zero-out" role="status">Adding ones: 5 copies. With stretching: 1² + 2² = 5, so 2 copies.</p>
       </form>
       <p class="aside" data-w="paper-3">In the language of the abstract, it’s an exact quantum algorithm for the hidden subgroup problem in nilpotent groups of fixed class. One step was inspired by a manuscript my AI search project wrote. We don’t rely on it and haven’t verified it, so it got a citation and a raised eyebrow.</p>
       <p class="links"><a href="https://arxiv.org/abs/2612.21838" target="_blank" rel="noopener">Read it on arXiv</a> <a href="https://arxiv.org/pdf/2612.21838" target="_blank" rel="noopener">Paper PDF</a></p>
@@ -236,7 +236,7 @@
     </article>
     <article class="item" id="ft-algorithms">
       <h3><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">ft-algorithms</a></h3>
-      <p data-w="p-ft">What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. It has factored numbers as big as 143. (It’s 11 × 13. You’re welcome.)</p>
+      <p data-w="p-ft">What does it take to run an algorithm on a quantum computer that’s busy fixing its own mistakes? I ran 316 experiments to learn how often each operation fails, built a pretend machine out of those numbers, and ran Shor’s algorithm on it one fault at a time. It has factored numbers as big as 143. (It’s 11 × 13. You’re welcome.)</p>
       <p class="links"><a href="https://ft.jaspersands.com/" target="_blank" rel="noopener">Site</a> <a href="https://github.com/Jaspersands/ft-algorithms" target="_blank" rel="noopener">Code</a> <a href="https://ft.jaspersands.com/report/report.html" target="_blank" rel="noopener">Report</a> <a href="https://pypi.org/project/ftalgo/" target="_blank" rel="noopener">PyPI</a> <a href="https://doi.org/10.5281/zenodo.23792569" target="_blank" rel="noopener">DOI</a></p>
     </article>
     <article class="item" id="q-search">
@@ -399,5 +399,6 @@
 
 <div id="floats"></div>
 
+<script src="../back.js" data-n="10"></script>
 </body>
 </html>

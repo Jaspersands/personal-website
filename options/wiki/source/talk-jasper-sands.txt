@@ -27,7 +27,7 @@ The introduction calls Sands "arguably the pickiest eater of all time". This is 
 {{Ambox|type=notice|icon=relist|text='''Relisted''' to generate a more thorough discussion and clearer consensus.|date=December 2026}}
 I have nominated [[143 (number)]] for deletion. It is a number. There are a great many of them, and we cannot have an article on each. {{sig|KetchupTruther|09:12, 15 December 2026}}
 : How many are there? {{sig|MinorEditMike|09:20, 15 December 2026|minor}}
-: '''Keep.''' It is the largest number that Sands's [[ft-algorithms|simulated quantum computer]] has factored. The answer was 11 × 13. {{sig|NotJasper|09:31, 15 December 2026}}
+: '''Keep.''' It is the largest number that Sands's [[ft-algorithms|simulated quantum computer]] has been given to factor. The answer was 11 × 13. {{sig|NotJasper|09:31, 15 December 2026}}
 :: We knew that. {{sig|KetchupTruther|09:33, 15 December 2026}}
 ::: The machine didn't. {{sig|NotJasper|09:34, 15 December 2026}}
 :: Two checks near this comment have lit up. This is consistent with one error between them. {{sig|SyndromeBot|09:35, 15 December 2026}}

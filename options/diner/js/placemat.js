@@ -172,7 +172,7 @@
     const ROWS = ['QRRCGYS', 'PUALEGO', 'UABNNBK', 'OYDIPAE', 'OYRFTNT', 'SSPFUFC', 'SUDIYFH', 'EOULZGU', 'WACRNZP', 'LTKDACA', 'HSTEAKK'], W = 7, H = 11;
     const FIND = { // word: [x, y, dx, dy, what's true about it]
       QUBIT: [0, 0, 1, 1, 'QUBIT. Looking at one ruins it.'], SYDNEY: [0, 5, 1, -1, 'SYDNEY. Where the thesis is happening, until May 2027.'], BANFF: [5, 2, 0, 1, 'BANFF. 500 miles by bike, starting in Jasper.'], DUCK: [2, 6, 0, 1, 'DUCK. Won its challenge at MIT’s iQuHACK in 2026.'],
-      RINGS: [2, 4, 1, -1, 'RINGS. Twelve years of gymnastics.'], STEAK: [1, 10, 1, 0, 'STEAK. Plain, alone on the plate.'], PIZZA: [2, 5, 1, 1, 'PIZZA. School lunch, every single day.'], LEGO: [3, 1, 1, 0, 'LEGO. Was offered as a bribe, in return for one bite.'],
+      RINGS: [2, 4, 1, -1, 'RINGS. Gymnastics, twelve years. Not the onion kind.'], STEAK: [1, 10, 1, 0, 'STEAK. Plain, alone on the plate.'], PIZZA: [2, 5, 1, 1, 'PIZZA. School lunch, every single day.'], LEGO: [3, 1, 1, 0, 'LEGO. Was offered as a bribe, in return for one bite.'],
       OATS: [1, 7, 0, 1, 'OATS. “I bring dry oats, specifically oat bran, with me everywhere I go.”'], KETCHUP: [6, 2, 0, 1, 'KETCHUP. There’s a bottle at the bottom of the page. Go on.']
     };
     const grid = $('words-grid'), list = $('words-list'), say = t => { $('words-say').textContent = t; }, cells = [], found = new Set(); let first = null; grid.style.gridTemplateColumns = `repeat(${W}, 1fr)`;

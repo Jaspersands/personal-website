@@ -15,7 +15,7 @@
 '''143''' ('''one hundred forty-three''') is the natural number following 142 and preceding 144. It is the product of 11 and 13.
 
 == In quantum computing ==
-143 is the largest number that has been factored by [[ft-algorithms]], the program in which [[Jasper Sands]] runs Shor's algorithm on a simulated quantum computer one fault at a time.<ref name="ft-report">{{cite web |last=Sands |first=Jasper |title=ft-algorithms: report |url=https://ft.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref> The answer was 11 × 13, in agreement with the infobox.
+143 is the largest number that has been given to [[ft-algorithms]], the program in which [[Jasper Sands]] runs Shor's algorithm on a simulated quantum computer one fault at a time.<ref name="ft-report">{{cite web |last=Sands |first=Jasper |title=ft-algorithms: report |url=https://ft.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref> The answer was 11 × 13, in agreement with the infobox.
 
 The same result can be obtained by dividing 143 by 11. The quantum method is considered more promising for larger numbers.
 

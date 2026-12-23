@@ -70,7 +70,7 @@
       m.face([top[a], top[b], B, A].reverse().reverse(), g2); m.face([A, B, C, D], g2 + 0.5); m.face([D, C, top[c], top[d]], g2); }
     m.face(bot.slice().reverse(), 0);
   } }];
-  steps.push({ say: 'A bill. The other kind is on the opposite page.', bricks: [bill(1.85, 1.05, 0.26, 0.92, 1), bill(2.4, 1.4, 0.3, 1.2, 0)] });
+  steps.push({ say: 'A bill. Nobody has to pay this one.', bricks: [bill(1.85, 1.05, 0.26, 0.92, 1), bill(2.4, 1.4, 0.3, 1.2, 0)] });
   const bow = s => ['custom', 'red', HX + 1.62, W(HY - 0.62), BZ, { tag: 'duck', from: [6, 0, 0], key: ' bow' + s, draw(m) {
     const p = [[0.12, 0.42], [1.25, 0.0], [1.32, 0.5], [1.25, 1.0], [0.12, 0.62]], t = 0.42, v = (x, [z, y]) => [x, y, z * s], n = p.length;
     const a = p.map(q => v(t, q)), b = p.map(q => v(0, q)); m.face(s > 0 ? a.slice().reverse() : a); m.face(s > 0 ? b : b.slice().reverse());

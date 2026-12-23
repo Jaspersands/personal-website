@@ -39,8 +39,7 @@ figcaption { text-wrap: balance; }
 .sign figcaption { font-size: 14px; line-height: 1.35; margin-top: 7px; }
 .links { display: flex; flex-wrap: wrap; gap: 2px 17px; align-items: center; }
 .sign .links { margin-top: 10px; margin-bottom: -8px; }
-.links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-.links a::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 100%; min-width: 44px; height: 44px; }     /* short words get a full thumb's width */
+.links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-weight: 700; }
 .links a.big { text-decoration: none; padding: 4px 18px 2px; font-weight: 800; font-size: 18px; min-height: 48px; }
 
 /* blue enamel, like a street name in Amsterdam */
@@ -233,7 +232,7 @@ figcaption { text-wrap: balance; }
 .contents { padding: clamp(28px, 4vw, 52px) clamp(20px, 6vw, 72px) 20px; max-width: 1180px; margin: 0 auto; }
 .contents-title { font: 400 clamp(27px, 4.6vw, 46px)/1.1 var(--big); margin-bottom: 12px; text-wrap: balance; }
 .contents nav ul { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 14px; }
-.contents nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.contents nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 700; }
 .contents > p a { display: inline-block; padding: 10px 0; font-weight: 700; }
 .pagebar { position: sticky; top: 0; z-index: 5; display: flex; gap: clamp(14px, 4vw, 26px); align-items: center; white-space: nowrap; padding: 0 clamp(20px, 6vw, 72px); background: #14263A; color: #fff; }
 .pagebar b { margin-right: auto; padding-top: 3px; }

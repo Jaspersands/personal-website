@@ -42,7 +42,7 @@ This is a '''list of works by [[Jasper Sands]]'''. It includes things that worke
 {| class="wikitable"
 ! scope="col" | Date !! scope="col" | Event !! scope="col" | Result
 |-
-| 2026 || State Street and Classiq challenge at MIT's iQuHACK (''[[WhatTheDuck]]'') || {{Won|Overall winner, and NVIDIA Ecosystem Award}}
+| 2026 || State Street and Classiq challenge at MIT's iQuHACK (''[[WhatTheDuck]]'') || {{Won|Overall winner, State Street × Classiq challenge, and NVIDIA Ecosystem Award}}
 |-
 | 2026 || Harmoniqs Quantum Design Hackathon || {{Won|Audience Favorite}}
 |-

@@ -181,9 +181,10 @@
   const cancel = () => { if (auto && !blinking) auto = null; };
   function rideTo(x1, dur, o = {}) { const x0 = toX(scrolled()); if (R.calm) { window.scrollTo(0, o.p === undefined ? toP(x1) : o.p); if (o.done) o.done(); return; } auto = { x0, x1, dur, t: 0, ...o }; }
   function autoStep(dt) {
-    if (!auto) return; auto.t += dt; const u = Math.min(1, auto.t / auto.dur), k = auto.rush ? 0.08 : 0.32;        // speed up, cruise, slow down
+    if (!auto) return; if (auto.y !== undefined && Math.abs(window.scrollY - auto.y) > 40) { auto = null; return; }      // somebody is dragging the scrollbar: let go
+    auto.t += dt; const u = Math.min(1, auto.t / auto.dur), k = auto.rush ? 0.08 : 0.32;        // speed up, cruise, slow down
     const e = u < k ? u * u / (2 * k * (1 - k)) : u > 1 - k ? 1 - (1 - u) * (1 - u) / (2 * k * (1 - k)) : (u - k / 2) / (1 - k);
-    const a = auto; window.scrollTo(0, u >= 1 && a.p !== undefined ? a.p : toP(lerp(a.x0, a.x1, e))); if (u >= 1) { auto = null; if (a.done) a.done(); }
+    const a = auto; a.y = u >= 1 && a.p !== undefined ? a.p : toP(lerp(a.x0, a.x1, e)); window.scrollTo(0, a.y); if (u >= 1) { auto = null; if (a.done) a.done(); }
   }
   function blink(x, then) {
     const c = css(R.light(x).sky[2]); blinkEl.style.background = c; if (R.calm) { then(); return; }
@@ -316,7 +317,7 @@
     if (r.bottom > box.bottom - 14 || r.top < box.top + 14) { const off = clamp(scrolled() - s.top, 0, s.over) + (r.top + r.height / 2) - (box.top + box.height / 2); cancel(); window.scrollTo(0, s.top + clamp(off, 0, s.over)); }
   });
 
-  let queued = 0; const relayout = () => { if (!riding || queued) return; queued = requestAnimationFrame(() => { queued = 0; const x = cam, had = document.activeElement; root.classList.add('measuring'); layout(x); window.scrollTo(0, toP(x)); current = null; for (const s of stops) s.on = false;
+  let queued = 0; const relayout = () => { if (!riding || queued) return; queued = requestAnimationFrame(() => { queued = 0; const x = cam, had = document.activeElement; root.classList.add('measuring'); layout(x); window.scrollTo(0, toP(x)); if (auto) auto.y = undefined; current = null; for (const s of stops) s.on = false;
     showSigns(toP(x)); road.getBoundingClientRect(); root.classList.remove('measuring'); if (had && had !== document.activeElement && had.isConnected) had.focus({ preventScroll: true });       // the open sign stays open, and so does your place in it
     bell.style.width = 1.8 * V.U + 'px'; bell.style.height = 1.95 * V.U + 'px'; }); };
   let size = ''; addEventListener('resize', () => { const k = root.clientWidth + 'x' + probe.offsetHeight + 'x' + (window.devicePixelRatio || 1); if (k !== size) { size = k; relayout(); } }); document.addEventListener('resized', relayout);

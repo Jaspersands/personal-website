@@ -71,7 +71,9 @@
     /* ------------------------------ three: the pop-up, once you've shown interest */
     let asked = false;
     const beg = () => {
-      if (asked || !s.alive) return; asked = true;
+      if (asked || !s.alive) return;
+      if (top.classList.contains('menu-open')) { s.after(1500, beg); return; }      // it can wait until the menu is shut
+      asked = true;
       const was = document.activeElement, box = add('<div class="letter16 in" role="dialog" aria-label="Newsletter"><button type="button" class="x" aria-label="Close">×</button><h2>Wait! Before you go.</h2><p>You weren’t going anywhere, but join “my eleven loyal subscribers” anyway.</p><a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Make it twelve</a><button type="button" class="no">No thanks, I’d rather know less about lunch</button></div>', floats);
       const shut = () => { if (!box.isConnected) return; box.remove(); if (was && was.focus && was !== document.body) was.focus({ preventScroll: true }); };
       s.on(box, 'click', e => { if (e.target.closest('button, a')) shut(); });

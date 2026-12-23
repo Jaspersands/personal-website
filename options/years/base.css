@@ -15,7 +15,10 @@ html.locked { overflow: hidden; }
 
 /* The page slides sideways, the way a slide projector changes slides. */
 #page { position: relative; z-index: 1; min-height: calc(100vh - var(--dock)); min-height: calc(100svh - var(--dock)); overflow: clip; }
-body { overflow-x: clip; }
+/* Both of them: the first is handed to the window, the second really clips. Without it a phone
+   makes room for the page that is sliding off to the right. */
+html, body { overflow-x: clip; }
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } #page, #floats { overflow: hidden; } }
 html.js body { padding-bottom: var(--dock); }
 html.away #page, html.away #floats { pointer-events: none; }
 #floats { position: fixed; z-index: 700; left: 0; right: 0; top: 0; bottom: var(--dock); pointer-events: none; overflow: clip; }
@@ -49,7 +52,7 @@ html:not(.js) #dock, html:not(.js) #contents, html:not(.js) #between { display: 
 .dial:focus-visible::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 116px; height: 46px; margin-left: -58px; border: 3px solid var(--index); border-radius: 8px; }
 .maker { display: none; }
 
-.key { position: absolute; top: 5px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.key { position: absolute; isolation: isolate; top: 5px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
 .key svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .key .i-play, .key .i-stop { fill: currentColor; stroke-linejoin: round; }
 .key .i-stop { display: none; }

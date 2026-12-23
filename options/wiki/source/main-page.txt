@@ -10,9 +10,9 @@ The '''[[Diet of Jasper Sands]]''' is divided by historians into five periods: B
 }}
 {{Main Page box|green|title=Did you know ...|
 * ... that '''[[Jasper Sands]]''' had not tried rice before college?
-* ... that a '''[[surface code]]''' can tell that something nearby has changed, but not what?
+* ... that a '''[[surface code]]''' can tell that something has gone wrong, but not what?
 * ... that a '''[[hamster maze trial|hamster]]''' was once timed looking for broccoli, and that nobody knows how long it took?
-* ... that a simulated quantum computer has factored '''[[143 (number)|143]]''', and that the answer was the one everybody expected?
+* ... that a simulated quantum computer has been asked to factor '''[[143 (number)|143]]''', and that the answer was the one everybody expected?
 * ... that '''[[Q-Search]]''' has kept a list of 966 ideas that do not work, so that other people can fail at something new?
 * ... that in 2025 '''[[Cycling tours of Jasper Sands#Jasper to Banff (2025)|Jasper left Jasper]]''' by bicycle?
 {{Main Page more|[[Special:Random|Random article]] · [[Special:AllPages|All articles]]}}

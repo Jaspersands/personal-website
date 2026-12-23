@@ -35,13 +35,14 @@
       add(`<span class="stand"><span class="app" style="--c1:${a};--c2:${b}">${icon(it.id)}${badge[it.id] ? `<span class="badge" aria-hidden="true">${badge[it.id]}</span>` : ''}</span></span>`, it, 'prepend');
       if (!live) continue;
     }
-    const fun = $('#fun'), tip = add('<p class="tip">Press and hold an icon.</p>', $('#fun .body'));
+    const fun = $('#fun'), tip = add('<p class="tip"><button type="button">Press and hold an icon.</button></p>', $('#fun .aside'), 'before').firstChild;
     let hold = 0, since = 0;
     const jiggle = on => {
       s.cls(fun, 'jiggle'); fun.classList.toggle('jiggle', on); tip.textContent = on ? 'Go on, then. Delete one.' : 'Press and hold an icon.';
       fun.querySelectorAll('.app .x').forEach(x => x.remove());
       if (on) { since = performance.now(); fun.querySelectorAll('.app').forEach(app => { const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.style.padding = 0; x.textContent = '×'; x.setAttribute('aria-label', 'Delete ' + app.closest('.item').querySelector('h3').textContent); app.append(x); }); }
     };
+    s.on(tip, 'click', () => jiggle(!fun.classList.contains('jiggle')));      // the same thing for a keyboard
     s.on(fun, 'pointerdown', e => { const app = e.target.closest('.app'); if (!app || e.target.closest('.x')) return; clearTimeout(hold); hold = s.after(480, () => jiggle(true)); });
     for (const t of ['pointerup', 'pointercancel', 'pointerleave']) s.on(fun, t, () => clearTimeout(hold));
     s.on(fun, 'contextmenu', e => { if (e.target.closest('.app')) e.preventDefault(); });

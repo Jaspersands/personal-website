@@ -75,6 +75,6 @@
   form.addEventListener('change', () => {
     const p = +new FormData(form).get('p'), s = squares[p], sum = s.reduce((a, b) => a + b * b, 0);
     const line = s.map(x => x + SUP).join(' + ') + ' = ' + sum + (sum === p ? '' : ` = ${sum / p} × ${p}`);
-    out.textContent = `Adding ones: ${p} copies. With stretching: ${line}, so ${s.length} copies.` + (p === 3 ? ' (A draw. It gets better.)' : p === 101 ? ' (There it is.)' : '');
+    out.textContent = `Adding ones: ${p} copies. With stretching: ${line.replace(/ /g, '\u00a0')}, so ${s.length} copies.` + (p === 3 ? ' (A draw. It gets better.)' : p === 101 ? ' (There it is.)' : '');
   });
 })();

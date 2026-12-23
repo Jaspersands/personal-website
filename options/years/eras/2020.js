@@ -1,7 +1,7 @@
 /* 2020.js: a dark mode with a launch event, a countdown, and a microphone that never works. */
 'use strict';
 (window.YEARS = window.YEARS || {})[2020] = {
-  greeting: 'Now available in dark mode',
+  greeting: 'I hope this page finds you well',
   label: 'Everything is soft, gray and slightly pressed. Dark mode gets an announcement.',
   fonts: ['500 40px Rubik', '400 17px Rubik'],
 

@@ -24,6 +24,7 @@ ul, ol { padding: 0; list-style: none; }
 .bubble { position: absolute; z-index: 20; left: 286px; top: 690px; width: 60px; height: 46px; touch-action: none; }
 .bubble svg { display: block; overflow: visible; } .bubble.out { opacity: 0; transition: opacity .16s; }
 
+p, li, figcaption { text-wrap: pretty; } .kidfood p { text-wrap: wrap; }
 .script { font: 400 46px/1 var(--script); letter-spacing: 0; }
 
 /* ── cover ── */
@@ -344,7 +345,7 @@ ul, ol { padding: 0; list-style: none; }
   .story .print { display: grid; grid-template-columns: 1fr 1fr; } .story__steaks { padding: 40px 14px 30px; display: flex; flex-direction: column; justify-content: center; } .story__steaks .food { width: 116%; max-width: none; margin-left: -12%; } .story__steaks p { font-size: 25px; margin-top: 12px; } .story__text { padding: 34px 32px 38px; }
   .off__head { margin-left: 10px; } .refills { max-width: 520px; margin-inline: auto; }
   .cook .print { padding: 34px 34px 40px; display: grid; grid-template-columns: 216px 1fr; column-gap: 34px; } .cook__plaque { margin: 0 0 20px; }
-  .cook__work .worked:first-child { margin-top: 0; }
+  .cook__work > :first-child > .worked:first-child { margin-top: 0; }
   .window { padding-inline: 34px; } .window__row { max-width: 680px; } .window__frame { height: 660px; padding: 0; } .window__view { --sx: 63%; --sy: 206px; background: linear-gradient(var(--sky0, #7fcfe9), var(--sky1, #e4f6f3) 62%); } .window__view img { top: auto; bottom: 0; right: 0; width: 100%; } .curtain { height: 100px; } .forhire { position: absolute; left: 20px; bottom: 20px; width: 300px; } .forhire h2 { font-size: 56px; }
 }
 @media (min-width: 1000px) {
@@ -392,7 +393,7 @@ ul, ol { padding: 0; list-style: none; }
   .snap--rings { grid-area: 3 / 1 / 4 / 6; margin: 40px 0 0 20px; } .slip--rings { grid-area: 4 / 1 / 5 / 5; margin: -14px 0 0 60px; z-index: 2; } .snap--tri { grid-area: 3 / 6 / 4 / 13; margin: 76px 0 0 30px; } .snap--tri figcaption { padding-left: 46%; } .slip--tri { grid-area: 4 / 5 / 5 / 9; margin: -92px 0 0 50px; z-index: 2; } .refills { grid-area: 4 / 9 / 5 / 13; margin: 10px 0 0 34px; z-index: 3; }
 
   .cook .print { grid-template-columns: 270px 1fr; column-gap: 50px; padding: 44px 46px 54px; } .cook__plaque { width: 262px; } .cook__intro .script { font-size: 84px; }
-  .cook__work { columns: 2; column-gap: 44px; } .cook__work .worked { margin: 0 0 30px; } .cook__work .worked li { break-inside: avoid; } .worked__h { break-after: avoid; } .ring { display: block; margin-top: 26px; font-size: 36px; text-align: center; } .ring img { width: 210px; margin: 0 auto 2px 28px; }
+  .cook__work { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; align-items: start; } .cook__work .worked { margin: 0 0 30px; } .ring { display: block; margin-top: 26px; font-size: 36px; text-align: center; } .ring img { width: 210px; margin: 0 auto 2px 28px; }
 
   .wall__in { padding: 54px 30px 50px; } .wall__head .script { font-size: 92px; } .frames { columns: 5; column-gap: 30px; margin-top: 34px; } .fr { padding-bottom: 34px; } .fr--tape { padding-bottom: 34px; } .fr--polaroid { padding-bottom: 50px; } .fr--polaroid::before { inset: 0 0 36px; }
   .window__row { display: grid; grid-template-columns: 1.52fr 1fr; gap: 56px; align-items: start; } .window { padding: 10px 40px 70px; } .window__row { max-width: 1140px; } .window__view { --sy: 199px; }

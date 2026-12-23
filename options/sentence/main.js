@@ -51,28 +51,31 @@
     const pad = getComputedStyle(main), high = innerHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom), wide = main.clientWidth - 2 * parseFloat(pad.paddingLeft);
     const here = figures.filter(shown), tall = here.reduce((a, f) => a + ratio(f), 0), phone = innerWidth < 700, least = smallest();
     const spare = here.some(f => f.matches('canvas')) ? 2.9 : 0, fills = () => text.offsetHeight + spare * size > high;   // a toy talks back, which can take two lines more
-    beside = false; figures.forEach(f => { f.style.cssText = ''; });
+    const last = here[here.length - 1], end = el => el.getBoundingClientRect().bottom, room = here.length === 1 && !last.matches('img') ? 10.5 : 8;   // ems a figure is entitled to; a toy on its own needs elbow room
+    beside = false; figures.forEach(f => { f.style.cssText = ''; }); text.style.maxWidth = here.length && !phone ? '52em' : '';   // up to the edge of the page when a photo is there
     set(least, 0); text.style.width = 'min-content'; const longest = text.offsetWidth / least; text.style.width = '';
     const fits = tenths => {
       set(tenths / 10, 0);
       if (!here.length || phone) return !fills();
-      for (let w = Math.min(wide * .44, size * 15, (high - line(here[0]) - size * here.length) / tall), over; w >= Math.max(180, size * 8); w -= over / tall + 1) {
+      for (let w = Math.min(wide * .44, size * 15, (high - line(here[0]) - size * here.length) / tall), over; w >= Math.max(180, size * (end(last) > end(stop) ? 6 : room)); w -= over / tall + 1) {
         set(size, w); if (!fills()) return true; over = text.offsetHeight + spare * size - high;
       }
       return false;
     };
     let lo = Math.round(least * 10), hi = Math.floor(Math.min(innerWidth * .155, 168, wide / longest) * 10) + 1;
-    if (fits(lo)) { while (hi - lo > 1) { const mid = lo + hi >> 1; if (fits(mid)) lo = mid; else hi = mid; } fits(lo); return; }
-    beside = here.length > 0 && wide - least * 35 - 44 > 230; set(least, 0);   // it takes more than a screen anyway
+    const biggest = ok => { while (hi - lo > 1) { const mid = lo + hi >> 1; if (ok(mid)) lo = mid; else hi = mid; } ok(lo); };
+    if (fits(lo)) return biggest(fits);
+    beside = here.length > 0 && wide - least * 35 - 44 > 230; hi = beside ? 2 * lo : lo + 1;   // it takes more than a screen, unless it was only the photos that did
+    biggest(tenths => { set(tenths / 10, 0); return end(stop) - text.getBoundingClientRect().top <= high; });
   }
   /* on a wide screen a long text gets a margin, and photos and toys move out there, next to the words they belong to */
   function margin() {
-    const here = figures.filter(shown), column = smallest() * 35, free = main.clientWidth - 2 * parseFloat(getComputedStyle(main).paddingLeft) - column - 44, gap = 20;
+    const here = figures.filter(shown), wide = main.clientWidth - 2 * parseFloat(getComputedStyle(main).paddingLeft), column = Math.min(size * 35, wide - 274), free = wide - column - 44, gap = 20;
     text.style.width = column + 'px';
     const at = here.map(line), two = free > 430, low = two ? [0, 0] : [0], half = two ? Math.min(360, (free - gap) / 2) : Math.min(380, free), full = Math.min(420, free);
     here.forEach((f, i) => {
-      const y1 = Math.max(at[i], ...low), alone = !two || (y1 - at[i] < 40 && (i + 1 === at.length || at[i + 1] > y1 + full * ratio(f)));   // nothing else wants this stretch of margin
-      const w = two && alone ? full : half, h = w * ratio(f), c = alone ? 0 : low.indexOf(Math.min(...low)), y = alone ? y1 : Math.max(at[i], low[c]);
+      const y1 = Math.max(at[i], ...low), most = Math.min(full, ((i + 1 < at.length ? at[i + 1] : 1e6) - y1 - gap) / ratio(f));   // how wide before it runs into the next one
+      const alone = !two || (y1 - at[i] < 40 && most > half * 1.15), w = two && alone ? most : half, h = w * ratio(f), c = alone ? 0 : low.indexOf(Math.min(...low)), y = alone ? y1 : Math.max(at[i], low[c]);
       if (alone) low.fill(y + h + gap); else low[c] = y + h + gap;
       f.style.cssText = `width:${w}px;height:${h}px;left:${column + 44 + c * (half + gap)}px;top:${y}px`;
     });
@@ -249,11 +252,11 @@
       m.img.forEach((v, i) => { const w = 250 - Math.min(1, v * 1.05) * 235; im.data.set([w, w, w, 255], i * 4); });
       small.getContext('2d').putImageData(im, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(small, 0, 0, 512, 512);
       const q = await csm.screen(m); if (mine !== job) return;
-      if (q.clean < .5) return tell(says, 'my network refuses to count this one, ' + (q.unstable > q.unclear ? 'because a charge jumped halfway through and the bottom half is shifted' : 'and honestly I can’t blame it'));
+      if (q.clean < .5) return tell(says, 'refuses to count this one, ' + (q.unstable > q.unclear ? 'because it thinks a charge jumped' : 'and honestly I can’t blame it'));
       const r = await csm.count(m); if (mine !== job) return;
       g.save(); g.globalCompositeOperation = 'multiply'; g.lineWidth = 26; g.strokeStyle = '#ffe83d';
       r.lines.forEach(l => { g.beginPath(); g.moveTo(l.xs * 4, l.ys * 4); g.lineTo(l.xe * 4, l.ye * 4); g.stroke(); }); g.restore();
-      tell(says, 'my network counts ' + (r.n ? r.n === 1 ? '1 stripe, so there is 1 electron' : `${r.n} stripes, so there are ${r.n} electrons` : 'no stripes, so nobody’s home'));
+      tell(says, 'counts ' + (r.n ? r.n === 1 ? '1\u00a0stripe, so there is 1\u00a0electron' : `${r.n}\u00a0stripes, so there are ${r.n}\u00a0electrons` : 'no stripes, so nobody’s home'));
     }
     const good = () => { let m, i = 0; do m = csm.newMap('clean'); while (m.label.n < 3 && i++ < 40); return m; };
     $('map-new').addEventListener('click', () => show(csm.newMap()));
@@ -268,9 +271,9 @@
   cycle($('dist'), [[9, .6], [11, 29], [13, 70], [15, 78], [17, 79], [19, 79]], 2, ([d, v]) => { $('dist-pct').textContent = v + '%'; $('dist').setAttribute('aria-label', `distance ${d}, tap to change`); });
   /* p dots on a circle, joined by counting in steps: every copy visits the same dots, in its own order */
   function star(p, steps) {
-    const at = k => [150 + 126 * Math.sin(2 * Math.PI * k / p), 150 - 126 * Math.cos(2 * Math.PI * k / p)].map(v => v.toFixed(1)), dots = Array.from({ length: p }, (_, k) => k), el = $('star');
-    el.innerHTML = steps.map(s => `<path pathLength="1" d="M${dots.map(k => at(k * s).join(' ')).join('L')}Z"/>`).join('') + dots.map(k => `<circle cx="${at(k)[0]}" cy="${at(k)[1]}" r="${p > 50 ? 2.5 : 8}"/>`).join('');
-    el.style.setProperty('--thick', p > 50 ? 2 : 11); el.setAttribute('aria-label', `${p} dots in a circle, joined up in steps of ${steps.join(', ')}`);
+    const at = k => [150 + 126 * Math.sin(2 * Math.PI * k / p), 150 - 126 * Math.cos(2 * Math.PI * k / p)].map(v => v.toFixed(1)), dots = Array.from({ length: p }, (_, k) => k), el = $('star'), [thick, r] = p > 50 ? [.8, 2] : p > 10 ? [5, 6.5] : [11, 8];
+    el.innerHTML = steps.map(s => `<path pathLength="1" d="M${dots.map(k => at(k * s).join(' ')).join('L')}Z"/>`).join('') + dots.map(k => `<circle cx="${at(k)[0]}" cy="${at(k)[1]}" r="${r}"/>`).join('');
+    el.style.setProperty('--thick', thick); el.setAttribute('aria-label', `${p} dots in a circle, joined up in steps of ${steps.join(', ')}`);
     el.classList.remove('draw'); void el.getBoundingClientRect(); el.classList.add('draw');
   }
   cycle($('prime'), [[5, [1, 2]], [7, [1, 2, 3]], [13, [2, 3]], [101, [1, 10]]], 0, ([p, steps]) => {

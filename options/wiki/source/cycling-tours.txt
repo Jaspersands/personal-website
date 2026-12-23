@@ -12,11 +12,11 @@
 | cargo = Tent, food, tools, water
 | fuel = Sour Patch Kids, Nutella bagels
 }}
-The '''cycling tours of [[Jasper Sands]]''' are four self-supported bicycle tours made between 2018 and 2025, with a combined distance of about {{convert|6200|mi}}.<ref name="cv">{{cite web |last=Sands |first=Jasper |title=Curriculum vitae |url=https://jaspersands.com/assets/jaspersands_cv.pdf |website=jaspersands.com |format=PDF |access-date=23 December 2026}}</ref> Self-supported means that the tent, the food, the tools and the water all travel on the bike, along with Sands.
+The '''cycling tours of [[Jasper Sands]]''' are four self-supported bicycle tours made between 2018 and 2025, with a combined distance of about {{convert|6200|mi}}.<ref name="site">{{cite web |last=Sands |first=Jasper |title=Jasper Sands |url=https://jaspersands.com/ |website=jaspersands.com |access-date=23 December 2026}}</ref> Self-supported means that the tent, the food, the tools and the water all travel on the bike, along with Sands.
 
 == List of tours ==
 {| class="wikitable sortable"
-|+ Tours<ref name="cv" />
+|+ Tours<ref name="site" />
 ! scope="col" | Year !! scope="col" | From !! scope="col" | To !! scope="col" class="num" | Miles !! scope="col" class="num" | km
 |-
 | 2018 || Amsterdam || Barcelona || 1,500 || 2,400

@@ -377,7 +377,7 @@
               ? `<p>This page has the same history as the rest of Jasperpedia. See <a href="#history-jasper-sands">Jasper Sands: Revision history</a>.</p>`
               : hits.length
                 ? `<p>${hits.length === 1 ? 'One' : hits.length} of the 108 revisions of Sands’s actual website ${hits.length === 1 ? 'concerns' : 'concern'} the subject of this article. ${hits.length === 1 ? 'It is' : 'They are'} given here word for word.</p><ol class="revs plain">${hits.map(x => `<li><time>${stamp(x[1])}</time> <code>${x[0]}</code> <span class="msg">(${esc(x[2])})</span></li>`).join('')}</ol>`
-                : `<p>None of the 108 revisions of Sands’s actual website mentions the subject of this article.</p><p>Jasperpedia regards this as an oversight.</p>`) +
+                : `<p>None of the 108 edit summaries of Sands’s actual website mentions the subject of this article.</p><p>Jasperpedia regards this as an oversight.</p>`) +
             (all ? '' : '<p><a href="#history-jasper-sands">Selected revisions of the whole website</a></p>');
         })
         .catch(() => {

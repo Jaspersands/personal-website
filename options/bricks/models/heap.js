@@ -44,5 +44,5 @@
     const o = i % 60 === 7 ? odd[(i - 7) / 60 % odd.length | 0] : [KINDS[j][0], PAINT[Math.floor(rnd() * PAINT.length)], 0, 0, 0, KINDS[j][2]];
     loose.push([o[0], o[1], 0, 0, 0, { ...o[5], tag: 'loose' }]);
   }
-  (root.Models = root.Models || {}).heap = { title: 'Leftovers', view: { yaw: 20, pitch: 30 }, box: { lo: [-10.2, 0, -1], hi: [10.2, 17, 13] }, count: COUNT, hole: [0, MID, 0], coarse, steps: [{ say: '', bricks: [...wall, ...loose], remove: ['loose'] }] };
+  (root.Models = root.Models || {}).heap = { title: 'Leftovers', view: { yaw: 20, pitch: 30 }, box: { lo: [-10.2, 0, -1], hi: [10.2, 17, 13] }, count: COUNT, hole: [0, MID, 0], coarse, steps: [{ say: '', bricks: [...wall, ...loose, ['brick 2x1', 'red', 0, 0, 0, { tag: 'spare' }]], remove: ['loose', 'spare'] }] };   // spare: see leftOver in booklet.js
 })(typeof globalThis !== 'undefined' ? globalThis : this);

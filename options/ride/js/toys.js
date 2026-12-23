@@ -87,11 +87,11 @@
       for (let i = 1; i <= 5; i++) nums.append($('button', { type: 'button', textContent: i, onclick() { guess(i); } }));
     }
     async function guess(mine) {
-      if (busy) return; busy = true; const n = map.label.n; let its = null, lines = null; say.textContent = net ? 'Counting.' : 'Fetching the network.';
+      if (busy || !map) return; busy = true; const n = map.label.n; let its = null, lines = null; say.textContent = net ? 'Counting.' : 'Fetching the network.';
       try { if (!net) { await script('csm/csm-decode.js'); net = await openNet(); } lines = await net(map); its = lines.length; } catch (e) { net = null; }
       draw(lines);
       const s = (k) => (k === 1 ? '1 stripe' : `${k} stripes`), you = mine === n ? 'You got it' : `You said ${mine}`;
-      say.textContent = its === null ? `There are ${s(n)}. ${you}. (The network didn’t load, so it gets no points.)` : `There ${n === 1 ? 'is' : 'are'} ${s(n)}. ${you}. ${its === n ? (mine === n ? 'So did the network.' : 'The network got it.') : `The network said ${its}. It happens.`}`;
+      say.textContent = its === null ? `There ${n === 1 ? 'is' : 'are'} ${s(n)}. ${you}. (The network didn’t load, so it gets no points.)` : `There ${n === 1 ? 'is' : 'are'} ${s(n)}. ${you}. ${its === n ? (mine === n ? 'So did the network.' : 'The network got it.') : `The network said ${its}. It happens.`}`;
       nums.textContent = ''; const again = $('button', { type: 'button', textContent: 'Another one', onclick: deal }); nums.append(again); again.focus({ preventScroll: true }); busy = false;
     }
     const side = $('div'); side.append(say, nums); const wrap = $('div', { className: 'stripetoy' }); wrap.append(cv, side);

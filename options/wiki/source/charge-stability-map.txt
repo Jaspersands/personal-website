@@ -8,7 +8,7 @@ A '''charge-stability map''' is a grainy, striped picture that shows how many el
 == Thesis ==
 {{Infobox thesis
 | name = Thesis
-| title = Automating the measurement of silicon spin qubits with machine learning
+| title = Automation of silicon spin qubit measurements using machine learning
 | author = [[Jasper Sands]]
 | degree = MS, Columbia University
 | written_at = Diraq and UNSW Sydney

@@ -19,7 +19,7 @@
 Banks measure the size of a bad day with a figure called Value at Risk. The usual way to compute it is to simulate a great many days and look at the worst ones. To get the error down to {{math|''ε''}} this takes about {{math|1/''ε''<sup>2</sup>}} samples. A quantum technique called amplitude estimation needs about {{math|1/''ε''}}. The team built it, and in simulation it came close to that.<ref name="duck-slides">{{cite web |title=WhatTheDuck: iQuHACK 2026 presentation |url=https://github.com/ShayManor/WhatTheDuck/blob/main/docs/iQuHack_2026_presentation.pdf |website=GitHub |format=PDF |access-date=23 December 2026}}</ref>
 
 {| class="wikitable"
-|+ What the difference amounts to, roughly
+|+ If the counts were exactly 1/ε² and 1/ε
 ! scope="col" class="num" | Error {{math|''ε''}} !! scope="col" class="num" | Ordinary samples !! scope="col" class="num" | Quantum queries
 |-
 | 0.1 || 100 || 10

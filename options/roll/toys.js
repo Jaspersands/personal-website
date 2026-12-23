@@ -67,7 +67,7 @@ window.Toys = (() => {
     async function mend() {
       try { await decode(); } catch { return; }
       const quiet = !noticed();
-      say(fix.lost ? quiet ? 'Not one check noticed, and the qubit is gone. That’s the nightmare version.' : 'Every check is happy now, and the answer is wrong. That’s a logical error, the thing I’m trying to prevent.'
+      say(fix.lost ? quiet ? 'Not one check noticed, and the qubit is gone. That’s the nightmare version.' : 'All the checks are happy and the answer is wrong. That’s a logical error, the thing I’m trying to prevent.'
         : quiet ? 'Not one check noticed, and for once it didn’t matter.' : 'Green is the decoder’s guess, and it guessed right. Nobody will ever know.');
       timer = setTimeout(clear, 3200);
     }
@@ -101,9 +101,9 @@ window.Toys = (() => {
     };
     if (!big) { const auto = loop(async on => { draw(); while (on() && !calm.matches) { await wait(1300); if (!on()) return; step = step % 8 + 1; if (step < 2) step = 2; await trace(on); } }); return { start: auto.start, stop: auto.stop, resize: draw }; }
     const one = loop(trace), every = ['', 'every dot', 'Every second dot', 'Every third dot', 'Every fourth dot', 'Every fifth dot', 'Every sixth dot', 'Every seventh dot', 'Every eighth dot'];
-    const where = { 2: '', 3: '', 4: ', and on a ring of 17 that’s zero. Two copies, and not 17. That’s the trick.', 5: ', which goes once around and lands on 9. You had it.', 6: ', which lands on 3.', 7: ', which lands on 16. So close.', 8: ', which lands on 14.' };
-    const more = button('Stretch it more', () => set(step + 1)), less = button('Less', () => set(step - 1));
-    function set(k) { step = Math.max(1, Math.min(8, k)); less.disabled = step === 1; more.disabled = step === 8; say(step === 1 ? 'Not stretched yet. 1 + 1 = 2.' : `${every[step]}. 1 + ${step} × ${step} = ${1 + step * step}${where[step] || '.'}`); one.start(); }
+    const where = { 2: '', 3: '', 4: ', which on this ring is zero. Two copies instead of 17. That’s the trick.', 5: ', which goes once around and lands on 9. You had it.', 6: ', which lands on 3.', 7: ', which lands on 16. So close.', 8: ', which lands on 14.' };
+    const more = button('Stretch it more', () => set(step % 8 + 1)), less = button('Less', () => set((step + 6) % 8 + 1));
+    function set(k) { step = k; say(step === 1 ? 'Not stretched yet. 1 + 1 = 2.' : `${every[step]}. 1 + ${step} × ${step} = ${1 + step * step}${where[step] || '.'}`); one.start(); }
     c.addEventListener('click', () => set(step % 8 + 1));
     return { start: () => set(1), stop: one.stop, resize: draw, buttons: [more, less] };
   }
@@ -114,7 +114,7 @@ window.Toys = (() => {
   const sheet = () => sheet.p ||= new Promise((ok, no) => { const m = new Image(); m.onload = () => ok(m); m.onerror = no; m.src = 'img/t/stripes.webp'; });
   const DIGIT = ['M5 1Q1 1 1 6 1 11 5 11 9 11 9 6 9 1 5 1', 'M3 3 6 1V11', 'M1 3Q3 0 6 1 9 3 7 6L1 11H9', 'M1 2Q7-1 8 3 8 5 4 6 9 6 8 9 6 12 1 10', 'M7 11V1L1 8H9', 'M8 1H2L1 5Q8 4 8 8 7 12 1 10', 'M7 1Q0 5 2 9 5 13 8 9 8 5 2 7', 'M1 1H9L4 11'];
   function stripes(c, big, say) {
-    const g = c.getContext('2d'), pic = document.createElement('canvas'); pic.width = pic.height = 128; let map = null, lines = null, pen = 1, tally = -1, job = 0, next = 0, live = null;
+    const g = c.getContext('2d'), pic = document.createElement('canvas'); pic.width = pic.height = 128; let map = null, counted = false, lines = null, pen = 1, tally = -1, job = 0, next = 0, live = null;
     function draw() {
       const W = c.width, H = c.height; if (tally < 0 && !lines && !draw.any) { g.fillStyle = '#c9cace'; g.fillRect(0, 0, W, H); return; }
       const k = Math.max(W, H) / 128, xs = lines && lines.length ? lines.flatMap(l => [l.xs, l.xe]) : [64], mid = (Math.min(...xs) + Math.max(...xs)) / 2;
@@ -130,18 +130,19 @@ window.Toys = (() => {
     }
     const total = n => say(n ? `Synthetic picture. ${word(n)} ${n === 1 ? 'stripe, so one electron' : `stripes, so ${word(n).toLowerCase()} electrons`}.` : 'Synthetic picture. No stripes, so no electrons. Nobody’s home.');
     async function stored() {
-      const mine = ++job, m = await sheet(), tall = c.height > c.width * 1.5; let i; do i = next++ % marked.length; while (tall && ![1, 2, 3, 5, 7].includes(i)); if (mine !== job) return;
+      const mine = ++job; counted = false; const m = await sheet(), tall = c.height > c.width * 1.5; let i; do i = next++ % marked.length; while (tall && ![1, 2, 3, 5, 7].includes(i)); if (mine !== job) return;
       map = null; pic.getContext('2d').drawImage(m, i * 128, 0, 128, 128, 0, 0, 128, 128); draw.any = true; const found = marked[i].map(([xs, ys, xe, ye]) => ({ xs, ys, xe, ye })); if (big) total(found.length); await write(mine, found);
     }
     async function fresh(m) {
-      const mine = ++job; map = m || live.newMap(); const im = new ImageData(128, 128); map.img.forEach((v, i) => { const w = 238 - Math.min(1, v * 1.05) * 215; im.data.set([w, w, w * 1.02, 255], i * 4); }); pic.getContext('2d').putImageData(im, 0, 0); draw.any = true;
+      const mine = ++job; map = m || live.newMap(); counted = false; const im = new ImageData(128, 128); map.img.forEach((v, i) => { const w = 238 - Math.min(1, v * 1.05) * 215; im.data.set([w, w, w * 1.02, 255], i * 4); }); pic.getContext('2d').putImageData(im, 0, 0); draw.any = true;
       lines = null; tally = -1; draw(); const q = await live.screen(map); if (mine !== job) return;
       if (q.clean < .5) return say(q.unstable > q.unclear ? 'It won’t count this one. It thinks a charge jumped during the scan.' : 'It won’t count this one, and honestly I can’t blame it.');
-      const r = await live.count(map); if (mine !== job) return; total(r.n); await write(mine, r.lines.slice());
+      const r = await live.count(map); if (mine !== job) return; counted = true; total(r.n); await write(mine, r.lines.slice());
     }
     if (!big) { const auto = loop(async on => { try { await stored(); while (on() && !calm.matches) { await wait(5200); if (on()) await stored(); } } catch { draw(); } }); return { start: auto.start, stop: auto.stop, resize: draw }; }
     const another = button('Another one', () => live ? fresh() : stored().catch(() => {}));
-    const bump = button('Bump the table', () => { if (live) fresh(live.jump(map || live.newMap('clean'), 60, 9)); });
+    /* everything below one row shifts sideways, and that row has to cross the stripes or nobody would see it */
+    const bump = button('Bump the table', async () => { const m = counted ? map : live.newMap('clean'), l = counted ? lines : (await live.count(m)).lines, y = l.length ? l.reduce((s, q) => s + q.ys + q.ye, 0) / l.length / 2 : 60; fresh(live.jump(m, Math.round(y), 9)); });
     return {
       start() {
         bump.disabled = !live; stored().catch(() => say('The pictures didn’t load, sorry. Imagine some stripes.'));
@@ -170,7 +171,7 @@ window.Toys = (() => {
   function deleted(c, big, say) {
     const N = 966, g = c.getContext('2d'), alive = new Uint8Array(N);
     function draw() {
-      const W = c.width, H = c.height, cols = W >= H * 1.2 ? 42 : W * 1.2 <= H ? 23 : 31, rows = Math.ceil(N / cols), top = big ? 0 : H * .34, u = Math.min(W / (cols + 1), (H - top) / (rows + 1)), ox = (W - (cols - 1) * u) / 2, oy = top + (H - top - (rows - 1) * u) / 2;
+      const W = c.width, H = c.height, top = big ? 0 : H * .34, shape = W / (H - top), cols = shape > 1.35 ? 42 : shape < .8 ? 23 : 31, rows = Math.ceil(N / cols), u = Math.min(W / (cols + 1), (H - top) / (rows + 1)), ox = (W - (cols - 1) * u) / 2, oy = top + (H - top - (rows - 1) * u) / 2;
       g.fillStyle = '#e9e9ee'; g.fillRect(0, 0, W, H);
       for (let i = 0; i < N; i++) { const x = ox + i % cols * u, y = oy + Math.floor(i / cols) * u; if (alive[i]) { g.fillStyle = LEAF; g.beginPath(); g.arc(x, y, u * .38, 0, 7); g.fill(); } else { g.strokeStyle = '#8a8d99'; g.lineWidth = Math.max(1, u * .13); const r = u * .24; g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke(); } }
     }

@@ -239,7 +239,7 @@
     const hits = b => taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
     const near = closed.on || !kept && (k > vw / W * 1.25 || sea.offsetHeight > (H - 1252) * k); sea.classList.toggle('gone', near);       // the words on the sea are for arriving, and have to fit on it
     if (sea.offsetWidth && !near) taken.push([552 * k, 1252 * k, 552 * k + sea.offsetWidth, 1252 * k + sea.offsetHeight]);
-    const box = view.getBoundingClientRect(), walls = [...view.querySelectorAll('.corner, .tools, .notice:not([hidden])')].map(n => n.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - box.left - cam.x - 4, r.top - box.top - cam.y - 4, r.right - box.left - cam.x + 4, r.bottom - box.top - cam.y + 4]);
+    const box = view.getBoundingClientRect(), walls = kept ? [[1215, 668, 1280, 770], [1000, 765, 1280, 800]] : [...view.querySelectorAll('.corner, .tools, .notice:not([hidden])')].map(n => n.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - box.left - cam.x - 4, r.top - box.top - cam.y - 4, r.right - box.left - cam.x + 4, r.bottom - box.top - cam.y + 4]);
     const icons = pins.filter(p => p.rank <= most || p.id === current).map(p => [p.x * k - 12, p.y * k - 12, p.x * k + 12, p.y * k + 12, p]);
     for (const p of [...pins].sort((a, b) => (b.id === current) - (a.id === current))) {
       const X = p.x * k, Y = p.y * k, on = p.id === current, c = p.node.classList;
@@ -396,8 +396,8 @@
     }
     function draw() {
       const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(vw * dpr), h = Math.round(vh * dpr);
-      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.width = vw + 'px'; cv.style.height = vh + 'px'; }
-      const { k, x, y } = cam, z = clamp(.6 + .5 * k, .75, 1.7); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h); ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * x, dpr * y);
+      if (kept || cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.width = vw + 'px'; cv.style.height = vh + 'px'; }
+      const { k, x, y } = cam, z = clamp(.6 + .5 * k, .75, 1.7); ctx.setTransform(1, 0, 0, 1, 0, 0); if (!kept) ctx.clearRect(0, 0, w, h); ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * x, dpr * y);
       const a = -x / k - 40, b = -y / k - 40, c = a + vw / k + 80, d = b + vh / k + 80, ends = [];
       ctx.lineJoin = ctx.lineCap = 'round'; ctx.beginPath(); let n = 0;
       for (const t of list) {
@@ -496,7 +496,7 @@
   Object.assign(cam, front());
   settle();
   /* on paper the whole sheet is laid flat, 1280 wide, and goes back to where it was afterwards */
-  addEventListener('beforeprint', () => { if (kept) return; stop(); kept = { ...cam }; place(4400); map.classList.add('paper'); measure(); insetR = insetB = 0; vw = 1280; vh = 800; Object.assign(cam, { k: vw / W, x: 0, y: 0 }); laid = 0; settle(); for (const im of document.images) im.loading = 'eager'; });
+  addEventListener('beforeprint', () => { if (kept) return; stop(); kept = { ...cam }; place(4400); map.classList.add('paper'); measure(); insetR = insetB = 0; view.style.setProperty('--inset', '0px'); vw = 1280; vh = 800; Object.assign(cam, { k: vw / W, x: 0, y: 0 }); laid = 0; settle(); for (const im of document.images) im.loading = 'eager'; });
   addEventListener('afterprint', () => { if (!kept) return; const { k, x, y } = kept; kept = null; map.classList.remove('paper'); measure(); measureView(); sizeInsets(); Object.assign(cam, { k, x, y }); hold(cam); laid = 0; settle(); place(mile); });
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => kept || resize(), 80); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); declutter(); });

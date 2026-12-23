@@ -18,7 +18,7 @@
     s.words('idea-1', 'In today’s rapidly evolving quantum landscape, qubits are fragile. They falter. They forget. That’s where error correction comes in: a rich tapestry of checks, woven between neighbors, each one whispering a single truth. Something changed.');
     s.words('idea-2', 'And here’s the thing nobody tells you: it’s not about fixing errors. It’s about <em>listening</em> to them. That isn’t decoding. That’s empathy.');
     s.words('paper-1', 'This isn’t just a paper. It’s an invitation to rethink order itself. Inspired by Shor’s groundbreaking algorithm, Muhammad Imran and Jasper Sands delve into nilpotent groups of fixed class, where a then b is no longer the same as b then a, and emerge with an algorithm that is exact, elegant and efficient.');
-    s.words('paper-2', 'The secret? Stretching. By embracing a bigger group, the authors unlock a powerful insight: 1² + 2² = 5, which is zero when you count mod 5. Two copies. Not five. Two.');
+    s.words('paper-2', 'The secret? Stretching. By embracing a bigger group, the authors unlock a powerful insight: 1² + 2² = 5, which is zero when you count mod 5. Two copies. Not five. Two.');
     s.words('paper-3', 'One step was inspired by a manuscript from Jasper’s own AI search project. The paper doesn’t rely on it and the authors haven’t verified it, which makes it a powerful testament to human and machine collaboration.');
     s.words('writing-1', 'On <a href="https://sasperjands.substack.com" target="_blank" rel="noopener">Substack</a>, Jasper shares thoughtful reflections with a vibrant community of eleven.');
     s.words('p-qec', 'Meet stabilizer-qec: a robust, elegant and seamless simulator, thoughtfully crafted in Rust. 27.5 million shots from Google’s Willow and Sycamore experiments, rebuilt bit for bit. Because trust isn’t a feature. It’s a foundation.');
@@ -31,7 +31,7 @@
 
     /* ------------------------------ the furniture */
     const h1 = $('#name'), name = h1.innerHTML; h1.innerHTML = 'Jasper <em>Sands</em>'; s.undo(() => { h1.innerHTML = name; });
-    const greet = $('#greeting'), was = greet.innerHTML; greet.innerHTML = spark + ' ' + was; s.undo(() => { greet.innerHTML = was; });
+    const greet = $('#greeting'), was = greet.innerHTML; greet.innerHTML = `${spark}<span>${was}</span>`; s.undo(() => { greet.innerHTML = was; });
     add(`<p class="cta26"><a href="#projects">Explore my work</a><a href="#contact">Let’s connect</a></p>`, $('.brand'));
     const live = add('<p class="live mono"><i></i>Available July 2027</p>', $('.brand'));
     const stats = add('<div class="stats26"><div><strong>27.5M</strong><span class="mono">shots, rebuilt</span></div><div><strong>966</strong><span class="mono">ideas, explored</span></div><div><strong>6,200</strong><span class="mono">miles, embraced</span></div><div><strong>∞</strong><span class="mono">curiosity</span></div></div>', $('.brand'), 'after');
@@ -54,7 +54,7 @@
 
     /* ------------------------------ twelve things to notice */
     const marks = [
-      [greet, 'Tiny capitals, miles apart. Nobody has ever read one of these.'],
+      [greet.querySelector('span'), 'Tiny capitals, miles apart. Nobody has ever read one of these.'],
       [h1.querySelector('em'), 'One word in rust italics. There is always exactly one.'],
       [$('.tagline'), 'Cream paper and an elegant serif. This is what the computer thinks taste is.'],
       [live, 'A green dot that pulses. Nothing is live.'],

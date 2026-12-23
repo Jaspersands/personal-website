@@ -14,7 +14,7 @@
     if (toys.has(c)) return toys.get(c);
     const v = c.closest('.view'), says = v && v.querySelector('.says');
     const t = kit[c.dataset.toy](c, 'big' in c.dataset, (text, quietly) => { if (says) { says.setAttribute('aria-live', quietly ? 'off' : 'polite'); says.textContent = text; } });
-    if (t.buttons) { const p = document.createElement('p'); p.className = 'toys'; p.append(...t.buttons); says.after(p); }
+    if (t.buttons) { const p = document.createElement('p'); p.className = 'toys'; p.append(...t.buttons); says.before(p); }
     toys.set(c, t); return t;
   }
   const start = c => { fit(c); toy(c).resize(); toy(c).start(); };
@@ -73,7 +73,7 @@
     now = v; views.classList.toggle('on', !!v); $('wall').inert = bar.inert = !!v; root.style.overflow = v ? 'hidden' : ''; if (kit) pause(!!v);
     if (!v) { document.title = home; return; }
     eager(v); v.classList.add('on'); v.scrollTop = 0; for (const p of ['--c', '--i', '--ar']) views.style.setProperty(p, v.style.getPropertyValue(p));
-    if (v.scrollHeight > v.clientHeight + 2) v.tabIndex = 0; else v.removeAttribute('tabindex');
+    if (v.scrollHeight > v.clientHeight + 2 && !v.querySelector('a, button')) v.tabIndex = 0; else v.removeAttribute('tabindex');
     document.title = v.dataset.name; const c = v.querySelector('canvas'); if (c && kit) start(c); if (v.id === 'film') film.start();
   }
   let marked = [], last = null; const mark = pairs => { marked.forEach(([el]) => { el.style.viewTransitionName = ''; }); marked = pairs.filter(([el]) => el); marked.forEach(([el, name]) => { el.style.viewTransitionName = name; }); };
@@ -110,8 +110,8 @@
     const reel = document.querySelector('.reel'), shots = [...reel.children], bits = document.createElement('div'), knob = $('pause'), says = $('film').querySelector('.says'), last = shots.length - 1; let i = 0, timer = 0, rolling = false;
     bits.className = 'bits'; bits.append(...shots.map(() => document.createElement('i'))); reel.append(bits);
     function draw() {
-      shots.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('by', Math.abs(k - i) === 1); }); [...bits.children].forEach((b, k) => b.classList.toggle('on', k <= i)); says.textContent = shots[i].textContent;
-      const m = shots[i].querySelector('img'); if (m && !calm.matches) m.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }], { duration: 5200, fill: 'forwards' });
+      shots.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('by', Math.abs(k - i) === 1); }); [...bits.children].forEach((b, k) => b.classList.toggle('on', k <= i));
+      const m = shots[i].querySelector('img'); says.textContent = [...shots[i].querySelectorAll('b, span')].map(n => n.textContent).concat(m ? m.alt : []).join('. '); if (m && !calm.matches) m.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }], { duration: 5200, fill: 'forwards' });
       clearTimeout(timer); if (i === last) rolling = false; if (rolling) timer = setTimeout(step, i ? 3600 : 2000, 1); knob.textContent = rolling ? 'Pause' : i === last ? 'Again' : 'Play';
     }
     function step(d) { if (i + d < 0 || i + d > last) return false; i += d; draw(); return true; }

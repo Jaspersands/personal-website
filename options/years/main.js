@@ -76,18 +76,20 @@
     soon(() => neighbours(i));
   }
 
-  /* Which part of the page is being read, and how far into it. */
+  /* Which part of the page is being read, and how far into it. Only the sections every year has:
+     1998's guestbook and 2023's prices are gone by the time we land. */
+  const rooms = [...page.querySelectorAll('main > section')];
   function whereAmI() {
     if (scrollY < 60) return null;
     if (scrollY + innerHeight > root.scrollHeight - 4) return { end: true };
     const line = 130; let best = null;
-    for (const s of page.querySelectorAll('main > section')) { const r = s.getBoundingClientRect(); if (r.height && r.top <= line && r.bottom > 0) best = { id: s.id, part: Math.min(1, (line - r.top) / r.height) }; }
+    for (const s of rooms) { const r = s.getBoundingClientRect(); if (r.height && r.top <= line && (!best || r.top > best.top)) best = { room: s, top: r.top, part: Math.min(1, (line - r.top) / r.height) }; }
     return best;
   }
   function backTo(spot) {
     if (!spot) return scrollTo({ top: 0, behavior: 'instant' });
     if (spot.end) return scrollTo({ top: root.scrollHeight, behavior: 'instant' });
-    const r = $(spot.id).getBoundingClientRect();
+    const r = spot.room.getBoundingClientRect();
     scrollTo({ top: r.height ? Math.max(0, scrollY + r.top + r.height * spot.part - 130) : 0, behavior: 'instant' });
   }
   function change(i) { const spot = whereAmI(); moveIn(i); backTo(spot); }

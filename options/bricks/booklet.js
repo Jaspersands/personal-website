@@ -118,14 +118,21 @@
   function done(quiet) {
     job++; tidy(); raining = false; mode = quiet ? 'show' : 'done'; step = quiet ? 0 : N; page.classList.remove('building', 'raining'); arrow.innerHTML = '';
     if (stage) { if (!quiet) stage.finish(); stage.resize(); stage.rest(stage.N, false); }
-    if (!quiet && N && !memory.built.includes(page.id)) { memory.built.push(page.id); keep(); mark(); }
+    const news = !quiet && N && !memory.built.includes(page.id); if (news) { memory.built.push(page.id); keep(); mark(); }
     const toy = window.Toys && Toys[page.id]; say.textContent = '';
-    if (stage && toy) { say.textContent = quiet ? [N ? pieces() : '', toy.hello].join(' ').trim() : toy.done || toy.hello; stage.leave = toy.play(stage, { tools, say, button, el, page, script, quiet }) || null; }
+    if (stage && toy) { say.textContent = quiet ? [N ? pieces() : '', toy.hello].join(' ').trim() : toy.done || toy.hello; stage.leave = toy.play(stage, { tools, say, button, el, page, script, quiet, spare: allBuilt() }) || null; if (news && page.dataset.bag && allBuilt()) leftOver(); }
     else if (N) say.textContent = pieces();
     count(); label();
   }
   const pieces = () => `${stage.B.length} pieces, ${N} steps.`;
-  const mark = () => $$('.index a').forEach(a => a.classList.toggle('built', memory.built.includes(a.hash.slice(1))));
+  const BAGS = PAGES.filter(s => s.dataset.bag).map(s => s.id), allBuilt = () => BAGS.every(id => memory.built.includes(id));
+  const mark = () => { $$('.index a').forEach(a => a.classList.toggle('built', memory.built.includes(a.hash.slice(1)))); $('.yours').hidden = !allBuilt(); };
+  /* finish the seventh bag and there is one piece left over. There always is. pile.js drops the same one on the heap */
+  function leftOver() {
+    say.textContent = 'That’s all seven bags, and there’s one piece left over. There always is.';
+    const b = button('Put it with the others', () => to('leftovers')); b.classList.add('piece'); tools.append(b);
+    b.prepend(stage.r.picture([['brick 2x1', 'red', 0, 0, 0]], 40, 32, Math.min(2, devicePixelRatio || 1) * 1.250, { ...LOOK, pad: 2, max: 14, ink: 1.200, shadow: 0 }));
+  }
 
   /* ---------- pages ---------- */
   const readVar = (s, v) => getComputedStyle(s).getPropertyValue(v).trim() || '#55BFF2';
@@ -145,7 +152,7 @@
     const b = $('.build', s); $('.top', b).after(desk); b.append(foot, arrow, sound, spin); $('span', spin).innerHTML = s.dataset.heap ? 'Give it<br>a stir' : 'Drag to<br>turn it'; say.textContent = ''; tools.textContent = '';
     if (!stage && !noGL) try { stage = new Stage(); stage.onflick = d => (d > 0 ? go : goBack)(); stage.onturn = () => { spin.classList.add('gone'); memory[page.dataset.heap ? 'stirred' : 'turned'] = 1; keep(); }; } catch (e) { noGL = true; }
     spin.classList.toggle('gone', !!memory.turned || !!s.dataset.heap || noGL); sound.hidden = noGL; if (stage) stage.oncalm = s.dataset.heap ? () => { if (!memory.stirred) spin.classList.remove('gone'); } : null;
-    if (noGL) { say.textContent = 'The building part needs WebGL, and your browser would rather not. Here’s one I made earlier.'; mode = 'flat'; return; }
+    if (noGL) { doc.classList.add('no-bricks'); say.textContent = 'The building part needs WebGL, and your browser would rather not. Here’s one I made earlier.'; mode = 'flat'; return; }
     const name = s.dataset.model || 'heap'; await script('models/' + name + '.js'); if (s.dataset.heap) await script('pile.js'); if (tk !== turning) return;
     const model = Models[name]; s.style.setProperty('--digits', String(model.steps.length).length); N = s.dataset.heap ? 0 : model.steps.length; stage.again = () => { const n = mode === 'build' ? step : N; stage.set = null; stage.open(b, $('.room', b), model, n); if (mode !== 'build') done(true); };
     stage.open(b, $('.room', b), model, model.steps.length); s.classList.add('live'); done(true); if (s.dataset.heap) mode = 'flat';
@@ -158,7 +165,7 @@
     const inn = screen.animate([{ transform: `translateX(${dir * 102}%)` }, { transform: 'none' }], { duration: 230, easing: 'cubic-bezier(.3,0,.3,1)', fill: 'forwards' });
     return Promise.race([inn.finished.catch(() => {}), new Promise(r => setTimeout(r, 400))]).then(() => { setTimeout(() => screen.animate([{ transform: 'none' }, { transform: `translateX(${dir * -102}%)` }], { duration: 260, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' }), 60); });
   }
-  const hash = () => decodeURIComponent(location.hash.slice(1));
+  const hash = () => { const h = location.hash.slice(1); try { return decodeURIComponent(h); } catch (_) { return h; } };
   const to = id => { if (hash() === id || id === 'cover' && !hash()) open(id); else location.hash = id; };
 
   /* ---------- next, back ---------- */

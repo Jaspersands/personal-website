@@ -14,13 +14,13 @@ async function read(m, note) {
   if (calm.matches) rows(m, 128); else await new Promise(done => { const t0 = performance.now(); (function go(t) { if (me !== busy) return done(); const k = Math.min(128, Math.floor((t - t0) / 1100 * 128)); rows(m, Math.max(0, k)); k < 128 ? requestAnimationFrame(go) : done(); })(t0); });
   if (me !== busy) return; if (!csm) { title.textContent = 'One moment.'; line.textContent = 'The network is about a megabyte.'; csm = await net; if (me !== busy) return; }
   const q = await csm.screen(m); if (me !== busy) return;
-  if (q.clean < .5) { title.textContent = 'The network won’t count this one.'; line.textContent = q.unstable > q.unclear ? 'It thinks something jumped partway through.' : 'Too murky to tell.'; return; }
+  if (q.clean < .5) { title.textContent = 'The network refuses.'; line.textContent = q.unstable > q.unclear ? 'It suspects that a charge jumped.' : 'Too murky, it says.'; return; }
   const r = await csm.count(m); if (me !== busy) return; ctx.lineWidth = 3; ctx.strokeStyle = '#E4312B'; ctx.lineCap = 'round'; for (const l of r.lines) { ctx.beginPath(); ctx.moveTo(l.xs * 4, l.ys * 4); ctx.lineTo(l.xe * 4, l.ye * 4); ctx.stroke(); }
-  title.textContent = r.n === 1 ? 'One stripe, so one electron.' : `${words[r.n] || r.n} stripes, so ${(words[r.n] || String(r.n)).toLowerCase()} electrons.`; line.textContent = r.classical === r.n ? 'The old-fashioned counter agrees.' : `The old-fashioned counter says ${r.classical}.`;
+  const N = words[r.n] || r.n; title.textContent = r.n === 1 ? 'One stripe. One electron.' : `${N} stripes. ${N} electrons.`; line.textContent = r.classical === r.n ? 'The old-fashioned counter agrees.' : `The old-fashioned counter says ${r.classical}.`;
 }
 /* A map needs only the little generator, so it can be measured at once; the reading waits for the network. */
 let G = null, rng = null, net = null;
-const failed = e => { console.warn(e); busy++; title.textContent = 'The network didn’t load.'; line.textContent = 'It’s about a megabyte. Reloading the page usually gets it.'; box.querySelector('.buttons').hidden = true; };
+const failed = e => { console.warn(e); busy++; title.textContent = 'The network didn’t load.'; line.textContent = 'Reload the page and it usually turns up.'; box.querySelector('.buttons').hidden = true; };
 const measure = kind => { map = csm ? csm.newMap(kind) : G.generate(rng, kind || 'clean'); read(map).catch(failed); };
 fresh.addEventListener('click', () => G && measure(Math.random() < .8 ? 'clean' : undefined));
 bump.addEventListener('click', () => { if (!map) return; const row = 28 + Math.floor(Math.random() * 70), dx = (Math.random() < .5 ? -1 : 1) * Math.round(9 + Math.random() * 8); map = { img: G.injectJump(map.img, row, dx), label: { ...map.label, unstable: true } }; read(map, 'Bumped.').catch(failed); });

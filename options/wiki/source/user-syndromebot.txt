@@ -13,7 +13,7 @@ SyndromeBot sees the checks. It does not see the qubits, because looking at them
 When it does not work, SyndromeBot is the last to know. Every check goes dark, and it moves on to the next page.
 
 == Qualifications ==
-SyndromeBot works by matching. The matching in stabilizer-qec agrees with Stim and PyMatching, two established tools, edge for edge and shot for shot.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref> The same program has rebuilt all 27.5 million shots of Google's Willow and Sycamore memory experiments, which SyndromeBot likes to bring up.
+SyndromeBot works by matching. The matching in stabilizer-qec agrees with Stim and PyMatching, two established tools, edge for edge and shot for shot.<ref name="qec-report">{{cite web |last=Sands |first=Jasper |title=stabilizer-qec: report |url=https://qcompiler.jaspersands.com/report/report.html |access-date=23 December 2026}}</ref> The same program has rebuilt 27.5 million shots from 550 of Google's Willow and Sycamore memory experiments, which SyndromeBot likes to bring up.
 
 == Contributions ==
 {{Living figure|contribs}}

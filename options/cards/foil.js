@@ -86,7 +86,7 @@
 
   const VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
   const FS = `precision highp float;
-  varying vec2 v; uniform sampler2D map; uniform vec2 tilt, px; uniform vec3 metal; uniform vec4 k; // lean, colour, rough, tint
+  varying vec2 v; uniform sampler2D map, black; uniform vec2 tilt, px; uniform vec3 metal; uniform vec4 k; // lean, colour, rough, tint
   float hash(float n){return fract(sin(n*127.1)*43758.5453);}
   /* one wavelength (0 = violet, 1 = deep red) to colour */
   vec3 rainbow(float w){ if(w<0.||w>1.)return vec3(0.);
@@ -109,7 +109,7 @@
     return sum;
   }
   void main(){
-    vec3 m=texture2D(map,v).rgb; vec2 p=(v-.5)*vec2(1.,1.4);
+    vec3 m=texture2D(map,v).rgb+texture2D(black,v).rgb; vec2 p=(v-.5)*vec2(1.,1.4);
     float gold=step(.1,k.w), ang=m.r*3.14159265*256./255.;
     float id=floor(m.b*255.+.5); vec2 lean=k.x<0.?vec2(m.b-.5,.5*sin(m.b*11.))*-k.x:(vec2(hash(id+1.),hash(id+77.))-.5)*k.x; // below zero: leans that blend, so long edges stay smooth
     vec2 n=tilt*vec2(.58,.52)+lean;                                   // which way this fleck faces
@@ -143,11 +143,15 @@
     let pr; try { pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; } catch (e) { console.warn('foil:', e.message); return null; }
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
-    const U = n => gl.getUniformLocation(pr, n), uT = U('tilt'), uP = U('px'), uM = U('metal'), uK = U('k'), tex = {}; let kind = null, lost = false;
+    const U = n => gl.getUniformLocation(pr, n), uT = U('tilt'), uP = U('px'), uM = U('metal'), uK = U('k'), uMap = U('map'), uBlack = U('black'), tex = {}; let kind = null, lost = false, unit = 0;
+    const black = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, black); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array(3)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    /* The map and a black dot trade places before every frame. The dot adds nothing. It makes WebKit look up both textures afresh:
+       its Linux build now and then puts its own last frame where the map should be, and leaves it there. */
+    const put = (u, uniform, t) => { gl.activeTexture(gl.TEXTURE0 + u); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(uniform, u); };
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cv.remove(); });
     function texture(name) {
       if (tex[name]) return tex[name];
-      const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); maps[name](g);   // drawn without the graphics card: WebKit now and then hands over some other picture instead of the map
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); maps[name](g);
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, c);
       for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, stock[name].lean < 0 ? gl.LINEAR : gl.NEAREST], [gl.TEXTURE_MAG_FILTER, stock[name].lean < 0 ? gl.LINEAR : gl.NEAREST]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
@@ -159,13 +163,13 @@
       show(name, slot) {
         if (lost || !maps[name]) return false; kind = name;
         const w = Math.round(Math.min(W, Math.max(200, slot.clientWidth * Math.min(px, window.devicePixelRatio || 1) || W))); cv.width = w; cv.height = Math.round(w * 1.4);
-        gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uP, 1 / cv.width, 1 / cv.height); gl.bindTexture(gl.TEXTURE_2D, texture(name));
+        gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uP, 1 / cv.width, 1 / cv.height); texture(name);
         const s = stock[name]; gl.uniform3fv(uM, s.metal); gl.uniform4f(uK, s.lean, s.colour, s.rough, s.tint);
         this.draw(0, 0); if (cv.parentNode !== slot) slot.appendChild(cv); return true;
       },
-      warm(name) { if (lost || !maps[name] || tex[name]) return; texture(name); if (kind) gl.bindTexture(gl.TEXTURE_2D, tex[kind]); },   // work a map out ahead of time, then hand the card on show its own back
+      warm(name) { if (!lost && maps[name]) texture(name); },   // work a map out ahead of time
       hide() { kind = null; cv.remove(); },
-      draw(x, y) { if (!kind || lost) return; gl.uniform2f(uT, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      draw(x, y) { if (!kind || lost) return; unit ^= 1; put(unit, uMap, tex[kind]); put(1 - unit, uBlack, black); gl.uniform2f(uT, x, y); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     };
   }
   window.Foil = { create, maps, stock };

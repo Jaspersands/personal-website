@@ -19,12 +19,12 @@
       const p = waiting.get(m.id); if (!p) return; waiting.delete(m.id); m.type === 'error' ? p[1](new Error(m.message)) : p[0](m); };
     const load = name => new Promise((res, rej) => { loads.set(name, [res, rej]); worker.postMessage({ type: 'load', name, url: new URL(base + 'models/' + name + '.json', document.baseURI).href }); });
     const run = (name, img) => new Promise((res, rej) => { const i = ++id; waiting.set(i, [res, rej]); const c = new Float32Array(img); worker.postMessage({ type: 'run', name, id: i, img: c }, [c.buffer]); });
-    await Promise.all([load('classifier'), load('compact')]);
+    let screener = null; await load('compact');      // the second network is fetched only if somebody asks to screen a map; this page never does
     const rng = G.makeRng((Date.now() & 0xffffff) ^ 0x5eed), mix = [['clean', .7], ['degraded', .1], ['unstable', .1], ['unclear', .1]];
     return { H, W, rng,
       newMap: kind => G.generate(rng, kind || rng.choiceP(mix.map(m => m[0]), mix.map(m => m[1]))),
       jump: (map, row, dx) => ({ img: G.injectJump(map.img, row, dx), label: { ...map.label, unstable: true } }),
-      async screen(map) { const r = await run('classifier', map.img), p = r.out.probs; return { clean: p[0], unstable: p[1], unclear: p[2], ms: r.ms }; },
+      async screen(map) { await (screener ||= load('classifier')); const r = await run('classifier', map.img), p = r.out.probs; return { clean: p[0], unstable: p[1], unclear: p[2], ms: r.ms }; },
       async count(map) { const r = await run('compact', map.img), lines = D.decodeLines(r.out.heat, H, W); return { n: lines.length, lines, heat: r.out.heat, ms: r.ms, classical: D.classicalCount(map.img, H, W, { sigmaY: 4, sigmaX: 2.5, prominence: 0.5, minSep: 6 }).count }; },
       close: () => worker.terminate() };
   }

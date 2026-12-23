@@ -133,7 +133,7 @@
     if (mode !== 'guess') return;
     const t = api.t, C = api.C;
     if (showing) {
-      const a = still() ? 1 : Math.min(1, (T - solvedAt) / 260), r = t * 0.34 * a;
+      const a = still() ? 1 : Math.min(1, Math.max(0, (T - solvedAt) / 260)), r = t * 0.34 * a;        // a frame can be stamped before the press that asked for it
       for (const [colour, extra] of [[C.white, t * 0.06], [C.blue, 0]]) { ctx.fillStyle = colour; ctx.beginPath(); secret.forEach((on, q) => { if (on) { ctx.moveTo(api.px[q] + r + extra, api.py[q]); ctx.arc(api.px[q], api.py[q], r + extra, 0, TAU); } }); ctx.fill(); }
     }
     ctx.lineCap = 'round';

@@ -20,7 +20,7 @@
     const e = add('<button type="button" class="e" aria-label="Put the e back"><i aria-hidden="true">e</i></button>', logo);
     let busy = false;
     s.on(e, 'click', () => {
-      if (busy) return; busy = true;
+      if (busy) return; busy = true; e.classList.add('up');
       const size = parseFloat(getComputedStyle(logo).fontSize), room = size * .5, letter = e.querySelector('i'), E = e.getBoundingClientRect();
       const left = [...logo.querySelectorAll('.a')], right = [...logo.querySelectorAll('.b, .sands')], seam = left[0].getBoundingClientRect().right;
       const dx = seam - room / 2 - E.left - size * .02, still = s.still, ms = still ? 0 : 420, hold = 1500;
@@ -28,7 +28,7 @@
       const A = go(left, `translateX(${-room / 2}px)`), B = go(right, `translateX(${room / 2}px)`);
       const home = 'translate(-.1em,.16em) rotate(74deg)', put = `translate(${dx}px,${size * .005}px) rotate(0deg)`;
       const C = letter.animate(still ? [{ transform: put }, { transform: put }] : [{ transform: home }, { transform: `translate(${dx * .55}px,${-size * .75}px) rotate(20deg)`, offset: .55 }, { transform: put }], { duration: still ? 1 : 620, easing: 'ease-in-out', fill: 'forwards' });
-      s.after(620 + hold, () => { [...A, ...B].forEach(a => { a.reverse(); }); C.reverse(); s.after(700, () => { [...A, ...B, C].forEach(a => a.cancel()); busy = false; }); });
+      s.after(620 + hold, () => { [...A, ...B].forEach(a => { a.reverse(); }); C.reverse(); s.after(380, () => e.classList.remove('up')); s.after(700, () => { [...A, ...B, C].forEach(a => a.cancel()); busy = false; }); });
     });
 
     add('<div class="calls"><a class="go" href="#contact">Say hi, it’s free!</a><a class="go pale" href="#idea">Take the tour</a></div>', $('.brand'));

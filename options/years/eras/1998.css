@@ -76,7 +76,7 @@
   & .aside, & .hint { color: #cccccc; font-size: 15.5px; }
   & .job { border: 3px dashed #ffff00; padding: 9px; color: #ffff00; }
   & .links a { display: inline-block; padding: 8px 5px; font-weight: 700; }
-  & .links a::before { content: "[ "; color: #ffffff; } & .links a::after { content: " ]"; color: #ffffff; }
+  & .links a::before, & .links a::after { content: "["; display: inline-block; margin-right: .3em; color: #ffffff; } & .links a::after { content: "]"; margin: 0 0 0 .3em; }
   & li .links { display: block; }
 
   & .photo { margin: 2px auto 14px; }
@@ -137,7 +137,7 @@
 
   @media (min-width: 680px) {
     font-size: 18px;
-    & h1 { font-size: min(15.4vw, 132px); width: auto; white-space: nowrap; padding: .5em 0 .3em; margin-bottom: -.14em; }
+    & h1 { font-size: min(13.4vw, 132px); width: auto; white-space: nowrap; padding: .5em 0 .3em; margin-bottom: -.14em; }
     & .tagline { font-size: 27px; } & .webmaster { gap: 26px; margin-top: 16px; } & .webmaster img { width: 254px; image-rendering: pixelated; }
     & .at { width: 90px; height: 96px; font-size: 92px; line-height: 92px; }
     & .works { gap: 26px; } & .works .barrier { width: 304px; height: 116px; } & .works .barrier img { width: 304px; height: 232px; }

@@ -38,6 +38,7 @@ h1, .num { font-weight: 200; letter-spacing: -.035em; line-height: .92; font-var
 h1 { font-size: clamp(54px, 15.6vw, 92px); margin-left: -.045em; }
 .num { font-size: clamp(84px, 26.5vw, 150px); margin-left: -.05em; white-space: nowrap; }
 h3 { font-size: 25px; line-height: 1.2; font-weight: 600; letter-spacing: -.005em; }
+h3, .feel { text-wrap: balance; } p, dd, td, figcaption { text-wrap: pretty; }
 h4 { font-size: 18px; line-height: 1.3; font-weight: 600; }
 .feel { font-size: 19px; line-height: 1.4; max-width: 25em; }
 .big { font-size: 21px; line-height: 1.42; }
@@ -72,12 +73,15 @@ dd .links { margin-top: 0 !important; } .links a:focus-visible { outline-offset:
 .miles { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .miles th { text-align: left; font-weight: 500; } .miles th, .miles td { padding: 9px 0; border-top: 1px solid rgb(23 22 74 / .28); }
 .miles td { text-align: right; padding-left: 14px; white-space: nowrap; } .miles tr:last-child > * { border-bottom: 1px solid rgb(23 22 74 / .28); }
+.miles .sum > * { font-weight: 600; } .miles caption:not(.sr) { text-align: left; padding-bottom: 10px; }
+.did { width: 100%; border-collapse: collapse; } .did th, .did td { padding: 9px 0; border-top: 1px solid rgb(23 22 74 / .28); text-align: left; vertical-align: top; } .did th { width: 37%; padding-right: 16px; font-weight: 500; } .did tr:last-child > * { border-bottom: 1px solid rgb(23 22 74 / .28); } .deep .miles tr > * { border-color: rgb(241 246 255 / .34); }
 
 /* lists */
 .jobs { list-style: none; padding: 0; } .jobs li + li { margin-top: 1.5em; } .jobs span { font-size: 16px; } .jobs p { margin-top: .25em; }
 .fun dt { font-weight: 600; font-size: 18px; } .fun dt + dd { margin: .15em 0 0; } .fun dd + dt { margin-top: 1.3em; }
 .fun dt a { display: inline-block; padding: 9px 0; margin: -9px 0; }
 .title { font-size: 28px; line-height: 1.16; font-weight: 500; }
+.stop { font-size: 28px; line-height: 1.2; font-weight: 300; margin-top: 1.7em !important; }
 .secret { font-size: 23px; line-height: 1.38; margin-top: 1.6em !important; }
 .mail a { font-size: clamp(22px, 6.3vw, 30px); font-weight: 300; display: inline-flex; min-height: 48px; align-items: center; }
 
@@ -102,9 +106,11 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 3px sol
 .chart .probe path { stroke-opacity: 0; } .chart.on .probe path { stroke-opacity: .5; }
 .chart figcaption, .tally figcaption { margin-top: 10px; } .chart .read { font-weight: 600; }
 summary { min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; font-weight: 500; }
-details table { border-collapse: collapse; font-variant-numeric: tabular-nums; } details th, details td { text-align: left; padding: 5px 26px 5px 0; font-weight: 400; border-top: 1px solid rgb(23 22 74 / .25); } details thead th { font-weight: 600; border: 0; } details p { margin-top: 8px; font-size: 15px; }
+details table { border-collapse: collapse; font-variant-numeric: tabular-nums; } details th, details td { text-align: left; padding: 5px 26px 5px 0; font-weight: 400; border-top: 1px solid rgb(23 22 74 / .25); } details thead th { font-weight: 600; border: 0; } details p { margin-top: 8px; font-size: 15px; } .more p + p { margin-top: .8em; }
 .tally svg { display: block; width: 100%; height: auto; } .tally path { stroke: var(--dark); stroke-width: 1.1; }
-.tally figcaption { display: flex; justify-content: space-between; gap: 20px; font-size: 17px; } .tally b { font-size: 46px; font-weight: 200; letter-spacing: -.03em; line-height: 1; display: block; }
+.tally figcaption { display: flex; justify-content: space-between; gap: 20px; font-size: 17px; } .tally figcaption svg { display: inline-block; width: 11px; height: 11px; margin-right: 7px; } .tally figcaption path { fill: none; stroke-width: 1.2; } .tally b { font-size: 46px; font-weight: 200; letter-spacing: -.03em; line-height: 1; display: block; }
+/* what is what on the chip */
+.key { list-style: none; padding: 0; } .key li { display: flex; gap: 14px; } .key li + li { margin-top: 7px; } .key svg { flex: none; width: 24px; height: 24px; margin-top: 1px; }
 .panel { font-variant-numeric: tabular-nums; } .panel > * + * { margin-top: 10px; }
 [hidden] { display: none !important; }
 /* phones: the count sits beside its message, so the chip, the count and the buttons share even a short screen */
@@ -121,7 +127,7 @@ details table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 #stage { height: calc(64 * var(--vh)); z-index: 2; pointer-events: none; }
 html:not(.live) #ladder, html:not(.live) #open-index, html:not(.live) #gl { display: none; }
 /* before the script runs (or if it never does), the picture already hangs where the 3D machine is about to */
-html:not(.live) #stage { position: relative; z-index: 0; height: calc(55 * var(--vh)); overflow: hidden; background: var(--k300); } html:not(.live) #poster { left: 50%; top: calc(100px - 10.1 * var(--vh)); translate: -50% 0; width: calc(46.35 * var(--vh)); height: auto; } html:not(.live) .first { padding-top: 2px; } html:not(.live) :is(#map, .panel, #star-next) { display: none; } html:not(.live) .hint { visibility: hidden; }
+html:not(.live) #stage { position: relative; z-index: 0; height: calc(55 * var(--vh)); overflow: hidden; background: var(--k300); } html:not(.live) #poster { left: 50%; top: calc(100px - 10.1 * var(--vh)); translate: -50% 0; width: calc(46.35 * var(--vh)); height: auto; } html:not(.live) .first { padding-top: 2px; } html:not(.live) :is(#map, .key, .panel, #star-say, #star-next) { display: none; } html:not(.live) .hint { visibility: hidden; }
 #gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .45s; } .lit #gl { opacity: 1; }
 #poster, .flat-chip, .flat-star { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; } .lit #poster, .lit .flat-chip, .lit .flat-star { display: none; }
 .flat-star { overflow: visible; opacity: 0; } .flat-star path { fill: none; stroke: var(--gold); stroke-width: .009; } .flat-star circle { fill: var(--gold); }

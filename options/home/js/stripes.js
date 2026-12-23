@@ -8,7 +8,7 @@
   const ctx = canvas.getContext('2d'), answers = $('answers'), verdict = $('verdict'), next = $('next-map'), ask = $('ask');
   const buttons = Array.from(answers.querySelectorAll('button')), reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'], word = k => WORD[k] || String(k), Word = k => word(k)[0].toUpperCase() + word(k).slice(1);
-  let csm = null, gen = null, rng = null, round = 0, map = null, reading = null, done = true, net = true, anim = 0;
+  let csm = Promise.resolve(null), awake = false, gen = null, rng = null, round = 0, map = null, reading = null, done = true, anim = 0, patience = 7000;
   const score = { you: 0, net: 0, old: 0 };
 
   /* ---------- colouring a picture ---------- */
@@ -44,16 +44,19 @@
   }
   function newRound() {
     map = deal(); round++; done = false; paint(map);
-    ask.textContent = 'How many stripes?'; verdict.textContent = round === 1 ? 'You against the network. It gets the same picture you do.' : 'The network has its answer. Yours?';
+    ask.textContent = 'How many stripes?'; verdict.textContent = round === 1 ? 'You against the network. It gets the same picture you do.' : awake ? 'The network has its answer. Yours?' : 'Here’s another one.';
     buttons.forEach(b => { b.disabled = false; b.classList.remove('picked'); b.removeAttribute('aria-pressed'); }); next.classList.add('off'); game.classList.remove('done');
     canvas.setAttribute('aria-label', 'A grainy synthetic picture with some faint, nearly vertical stripes');
-    const m = map; reading = csm ? Promise.all([csm.screen(m), csm.count(m)]).catch(() => null) : Promise.resolve(null);
+    const m = map; reading = csm.then(c => c && Promise.all([c.screen(m), c.count(m)])).catch(() => null);
   }
   async function answer(b) {
     if (done) return; done = true;
     buttons.forEach(o => { o.disabled = true; }); b.classList.add('picked'); b.setAttribute('aria-pressed', 'true');
     const pass = b.hasAttribute('data-reject'), mine = pass ? -1 : +b.textContent, bad = map.label.unstable || map.label.unclear, truth = bad ? -1 : map.label.n;
-    const r = await reading, refuses = r && r[0].clean < 0.5, theirs = r ? (refuses ? -1 : r[1].n) : null, old = r ? r[1].classical : null;
+    // The two networks may still be on their way. Say so, and after a while go on without them.
+    const slow = setTimeout(() => { verdict.textContent = 'You were faster. The network is still downloading.'; }, 350);
+    const r = await Promise.race([reading, new Promise(ok => setTimeout(ok, patience, null))]); clearTimeout(slow); if (!r) patience = 2500;
+    const refuses = r && r[0].clean < 0.5, theirs = r ? (refuses ? -1 : r[1].n) : null, old = r ? r[1].classical : null;
     const me = mine === truth, it = theirs === truth;
     if (me) score.you++; if (it) score.net++; if (old === truth) score.old++;
     $('score-you').textContent = score.you; $('score-net').textContent = r ? score.net : '–'; $('score-old').textContent = r ? score.old : '–';
@@ -91,11 +94,10 @@
     if (begun) return; begun = true;
     try {
       await script('csm/csm-gen.js'); gen = window.CSMGen; rng = gen.makeRng((Date.now() & 0xffffff) ^ 0x1ce);
-      await Promise.all([script('csm/csm-decode.js'), script('csm/csm-client.js')]);
-      const loading = window.CSM.create('csm/');
-      map = null; csm = await loading;
-    } catch (_) { csm = null; }
-    if (gen) newRound(); else { game.hidden = true; }
+    } catch (_) { game.hidden = true; return; }
+    // The first picture doesn't wait for the networks, which are a good megabyte.
+    csm = Promise.all([script('csm/csm-decode.js'), script('csm/csm-client.js')]).then(() => window.CSM.create('csm/')).then(c => { awake = true; return c; }).catch(() => null);
+    newRound();
   }
   if ('IntersectionObserver' in window) new IntersectionObserver((en, ob) => { if (en.some(x => x.isIntersecting)) { ob.disconnect(); begin(); } }, { rootMargin: '900px 0px' }).observe(canvas); else begin();
 })();

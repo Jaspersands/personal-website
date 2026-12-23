@@ -54,7 +54,7 @@
     }
     const total = picks.reduce((s, k) => s + (typeof MENU[k].amt === 'number' ? MENU[k].amt : 0), 0), noise = Math.round(total * .032);
     sum.replaceChildren(sumRow('Subtotal', fmt(total), '', { animate, delay: t }), sumRow('Noise, 3.2%', fmt(noise), '', { animate, delay: t + 260 }), sumRow('You owe', '$0', 'due', { animate, delay: t + 620, speed: .12 }));
-    const n = el('div'); n.append(el('small', '', picks.length ? 'None of these numbers are dollars. I’m on “a student’s salary ($0)”, so it’s on the house.' : 'Press the + on anything and I’ll write it down.')); sum.append(n);
+    const n = el('div'); n.append(el('small', '', picks.length ? 'It’s on the house. The house is on “a student’s salary ($0)”.' : 'Press the + on anything and I’ll write it down.')); sum.append(n);
   }
   function orderUp() {
     if (!order.hidden) { drawCheck(false); return; }
@@ -65,7 +65,7 @@
   }
   function toggle(k) {
     const on = !picks.includes(k); picks = on ? picks.concat(k) : picks.filter(x => x !== k); save(); drawButtons(); drawPad(on);
-    say(on ? `${MENU[k].name} is on your check.` : `${MENU[k].name} is off your check.`);
+    say(on ? `On your check: ${MENU[k].name}.` : `Crossed off: ${MENU[k].name}.`);
     if (on && window.Kitchen) Kitchen.scribble(); if (on && pad.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) pad.animate([{ transform: 'none' }, { transform: 'translateY(-9px) rotate(-2deg)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
   }
   function side(back, instant) {
